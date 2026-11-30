@@ -62,3 +62,12 @@ The X step threw on a 401/403 and the run went on with the last saved results, w
 ## New sources need the publisher mapping too (19 November)
 Replicate's first run added 139 listings with raw account names ("google", "kwaivgi") and no country, because only Hugging Face accounts went through the publisher mapping. Lesson: every new source that creates listings goes through `applyPublisher`, and quick scans re-apply it to saved listings.
 
+## Generic descriptions hide what's useful (30 November)
+Dozens of cards said the same thing ("Turns speech into text", "Translates text", "Chats and writes") because descriptions came from the task alone. The facts that tell them apart were already in the data: languages, the language pair in a translation model's name, download rank within its task, format words in the name (Core ML, GGUF, faster-whisper), the model card's base model, size and independent scores. Lesson: describe a listing by what distinguishes it from its neighbours, and only from stated facts; self-reported scores without a named test set stay out of comparisons.
+
+## Counts and results must share one test (30 November)
+The Spotlight search shows a live count on every choice. Writing the count logic separately from the list filter would let them drift, so each choice has one test (`PRED` in `app.js`) used by both. Lesson: when a UI shows "N results" before you act, compute it with the very function that produces the results.
+
+## The Pages "artifact not found" hiccup came back (30 November)
+A deploy failed again with "No artifacts named github-pages were found" right after a successful upload. Re-running the whole run (not the failed job) fixed it, as before (`gh api -X POST repos/jamalxcode/CleverFox/actions/runs/<id>/rerun`).
+

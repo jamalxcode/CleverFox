@@ -29,6 +29,14 @@ The fox gives you three picks in each lane: **run it yourself**, **apps**, and *
 
 Then it gives you **one clear next step**, "How to start with qwen2.5-coder →", with the exact command for your memory, or the app download buttons.
 
+## 🔎 Search like Spotlight
+
+One search box does it all. Type words, or tap choices underneath: what it does, where it runs, cost, language, maker country and more, each with a live count. Every choice you make becomes a coloured pill in the box: ✕ to drop it, Backspace to drop the last, Clear to start over. Start typing "swa" and the fox suggests Swahili. Rest the pointer on any choice and it explains itself ("Speech: AI that hears and speaks").
+
+## 🃏 Cards that say what makes each one special
+
+No more forty cards that all read "Turns speech into text". Each card says what it does in its own words ("Turns Japanese speech into text", "Translates English into Russian", "Reads text from pictures and documents (OCR)"), what sets it apart ("Most downloaded speech-to-text model here · Core ML version, for iPhone, iPad and Mac"), and how capable it is: "🧠 Smarter than 52% of the scored models you can run yourself" from Epoch AI's independent score, or, without one, "⚡ Mid-size: good for everyday tasks (by size)", honestly labelled as a rough guide.
+
 ## 🧭 Every listing answers what people actually ask
 
 | | |
@@ -118,7 +126,7 @@ npm run serve                  # then open http://localhost:8000
 | [Business rules](docs/BUSINESS-RULES.md) | every rule and number the code applies |
 | [Interface rules](docs/INTERFACE-RULES.md) | how the pages look and behave |
 | [Workflow](docs/WORKFLOW.md) | the daily pipeline and how changes are made |
-| [Decisions](docs/DECISIONS.md) | 93 numbered decisions, each with the why |
+| [Decisions](docs/DECISIONS.md) | 98 numbered decisions, each with the why |
 | [Design ideas](docs/DESIGN-IDEAS.md) | built, planned, still open, and turned down (with reasons) |
 | [Lessons learned](docs/LESSONS.md) | what broke or surprised us, so it doesn't happen twice |
 | [Conversation log](docs/CONVERSATIONS.md) | notes from every design session |

@@ -135,6 +135,17 @@ Each run reads its sources, builds, checks the pages, saves the data to the `dat
 
 ## Development
 
+- [ ] **From the 30 November critique (waiting for the owner's go-ahead):**
+  - shorter cards: merge the power and "stands out" lines into one line of at most 2 facts; drop the repeated verdict sentences when a card opens;
+  - a one-tap country prompt at the top (from the browser's guess), then ✓/✗ for that country on every app and host card;
+  - Apps as the default tab when the question is "on my phone" or "the web";
+  - friendly display names ("Llama 3.2") with the repo id underneath;
+  - hide uncensored models unless their choice is on, like community versions;
+  - one primary button in the Find pane (fold Compare and Share);
+  - translate the text added since decision 92 (chips, call-outs, power and "stands out" lines, Today, setup, bands) in `i18n.js`;
+  - fill size and task from model cards' config for the 590 models without a size and 69 without a task; a quality bar for task-less, little-downloaded uploads;
+  - slim `models.json` (1.76 MB raw) and `apps.json`; a tap-friendly ⓘ for call-outs on phones.
+
 - [ ] **YouTube channels:** all 8 handles resolved on the first run. Add regional AI makers' official channels (Qwen, DeepSeek, Mistral, Sarvam, G42 and others) once their handles are confirmed on their own websites.
 
 - [x] **Check the first llm-releases.com read:** robots.txt allows it; its release pages give 84 Hugging Face models (decision 71).

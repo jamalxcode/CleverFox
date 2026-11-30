@@ -12,6 +12,10 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-11-30: docs and README brought up to date (7)
+**Asked:** update the repo with design decisions and our chat.
+**Outcome:** decisions 94–98 and their log entries were saved with each change; this pass added them to CLAUDE.md's current state and the README (Spotlight search, cards that say what makes each one special, 98 decisions), put the critique's open points in TODO, and added three lessons (describe by what distinguishes; counts and results share one test; the Pages artifact hiccup).
+
 ## 2026-11-30: spotlight search, after Laserdot+
 **Asked:** a critique of CleverFox (answered: tall cards again, the country value hidden, models crowding out apps, raw names, uncensored leaking into lists, too many buttons in Find, half-translated new text, data gaps, weight), then: use the search box from Laserdot+, Spotlight-like, with choices that can be added and removed.
 **Outcome (decision 98):** one search box with pills for chosen choices, suggestions as you type, and choice bands by family with live counts (Laserdot+'s `FilterPills` and `ChoiceBands` pattern, rebuilt for the web). The critique's other points wait for the owner's go-ahead.
