@@ -783,3 +783,5 @@ body::before { display: none; } /* no scanlines */
 .tip { position: fixed; z-index: 60; max-width: min(280px, calc(100vw - 16px)); padding: 8px 12px; border-radius: 8px; background: var(--text); color: var(--bg); font-size: .85rem; line-height: 1.4; box-shadow: var(--shadow); pointer-events: none; }
 .tip::after { content: ""; position: absolute; left: var(--arrow, 50%); top: 100%; transform: translateX(-50%); border: 6px solid transparent; border-top-color: var(--text); }
 .tip.below::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: var(--text); }
+.standout { margin: 0 0 6px; font-size: .86rem; color: var(--text); }
+.standout .sep { color: var(--muted); }

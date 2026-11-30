@@ -38,6 +38,8 @@ export const CAP_TIPS = {
   tools: 'AI that can use tools and take actions for you: call apps, browse and carry out steps (agents).',
   uncensored: 'Safety filters removed by someone other than the maker, so it answers things the original refuses. Use at your own risk, and follow the law.',
 };
+// "73M", "7b", "1.5B", "8x7B" → a number of parameters (the first size listed), for size classes.
+export function paramsNum(p) { const m = String(p || '').match(/(?:(\d+)x)?([\d.]+)\s*([kmbt])/i); if (!m) return NaN; return (+m[1] || 1) * +m[2] * { k: 1e3, m: 1e6, b: 1e9, t: 1e12 }[m[3].toLowerCase()]; }
 export const FREE_TEXT = { free_download: 'Free download', free: 'Free', free_tier: 'Free tier', trial: 'Free trial', paid: 'Paid', unknown: 'Price unknown' };
 export const DEVICES = [[4, 'a phone or Raspberry Pi (4 GB)'], [8, 'a basic laptop with 8 GB'], [16, 'a 16 GB laptop or Mac, or a 12–16 GB graphics card'], [24, 'a 24 GB graphics card (e.g. RTX 3090/4090) or a 32 GB Mac'], [48, 'a 48 GB graphics card or a 64 GB Mac or PC'], [96, 'a 128 GB Mac or several graphics cards'], [Infinity, 'a server with several data-center GPUs']];
 export const deviceFor = (gb) => DEVICES.find(([m]) => gb <= m)[1];
@@ -224,7 +226,23 @@ export function plainWhat(r, brief = false) {
   // Downloadable but without a one-click format: it still runs on a computer with Python tools.
   const dl = (r.distributions || []).some((d) => d.availability === 'downloadable');
   const where = r.local_ready ? ', and runs on your own device' : dl && r.platforms ? (r.answers?.online ? ', online or on your computer with Python tools' : ', on your computer with Python tools') : r.answers?.online ? ', online through API providers' : '';
-  return brief ? `${what}.` : `${what}${where}.`; // brief (cards): where it runs is already a chip
+  if (/diariz/i.test(r.name)) return 'Tells who spoke when in a recording (speaker diarization), rather than writing the words down.';
+  // Language scope, when stated: "Turns Japanese speech into text." / "Turns speech into text in 99 languages."
+  const langs = Array.isArray(r.languages?.value) ? r.languages.value : [];
+  let w = what;
+  // Translation: the pair its own name states ("opus-mt-en-ru": English to Russian; "mul": many languages), else the languages listed.
+  if (what === 'Translates text') {
+    const L = (c) => (c === 'mul' ? 'many languages' : langName(c) !== c ? langName(c) : null);
+    const m = String(r.name).toLowerCase().match(/(?:^|[-_])([a-z]{2,3})-([a-z]{2,3})$/);
+    const list = (xs) => xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs[0];
+    if (m && L(m[1]) && L(m[2]) && m[1] !== m[2]) return `Translates ${L(m[1])} into ${L(m[2])}${m[2] === 'mul' ? '' : ''}.`;
+    if (langs.length >= 2 && langs.length <= 5) return `Translates between ${list(langs.map((c) => langName(c)))}.`;
+    if (langs.length > 5) return `Translates between ${langs.length} languages.`;
+  }
+  if (langs.length === 1 && langs[0] !== 'en' && langName(langs[0])) w = what.replace(/^Turns speech/, `Turns ${langName(langs[0])} speech`).replace(/^Turns text into speech/, `Reads ${langName(langs[0])} text out loud`).replace(/^Chats and writes$/, `Chats and writes in ${langName(langs[0])}`);
+  else if (langs.length === 1 && langs[0] === 'en' && /speech/.test(what)) w = `${what} (English)`;
+  else if (langs.length > 3 && /^(Turns|Translates|Chats)/.test(what)) w = `${what} in ${langs.length} languages`;
+  return brief ? `${w}.` : `${w}${where}.`; // brief (cards): where it runs is already a chip
 }
 
 // Flags: warnings always, then at most a few notable positives. Everything else goes in the quiet facts line.
@@ -254,7 +272,7 @@ export function metaLine(r) {
     if (known(r.availability) && r.availability.value !== 'downloadable') m.push(AVAIL_LABELS[r.availability.value] || r.availability.value);
     if (known(r.parameters)) m.push(r.parameters.value);
     const langs = Array.isArray(r.languages?.value) ? r.languages.value : [];
-    if (langs.length && !(langs.length === 1 && langs[0] === 'en')) m.push(langs.length > 3 ? `${langs.length} languages` : langs.map(langName).join(', '));
+    if (langs.length && !(langs.length === 1 && langs[0] === 'en') && !TEMPLATED.test(r.description || '')) m.push(langs.length > 3 ? `${langs.length} languages` : langs.map(langName).join(', ')); // templated ones say it in their description
     const dl = (r.popularity || []).reduce((n, p) => n + (p.downloads_30d || 0) + pullsNum(p.pulls), 0); if (dl) m.push(`${fmtNum(dl)} downloads`);
     const runs = (r.popularity || []).reduce((n, p) => n + (p.runs || 0), 0); if (runs) m.push(`${fmtNum(runs)} runs on Replicate`);
     if (a.benchmarks && !r.independent_benchmarks?.length) m.push(`${a.benchmarks} self-reported benchmark${a.benchmarks > 1 ? 's' : ''}`);
@@ -502,6 +520,7 @@ export function card(r) {
   return `<li class="card${suits(r) === 0 && (view.mem || view.country) ? ' best' : ''}${(r.type === 'app' || r.type === 'host') && r.verification_status !== 'verified' ? ' candidate' : ''}" id="${esc(r.id.replace(/[:/]/g, '-'))}"><details><summary>
     <div class="card-head">${monogram(r)}<div class="card-title"><h2>${esc(r.name)}</h2><span class="pub">${esc(r.publisher_name || r.publisher)}${region}</span></div>${signals(r)}</div>
     <p class="desc">${esc(plainWhat(r, true))}</p>
+    ${r.stand_out?.length ? `<p class="standout">${r.stand_out.map(esc).join('<span class="sep" aria-hidden="true"> · </span>')}</p>` : ''}
     ${verdictChips(r, 3)}
     ${memBar(r)}
     <div class="badges">${cardBadges(r)}</div>

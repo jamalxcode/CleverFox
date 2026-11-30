@@ -627,6 +627,29 @@ if (!checkOnly) {
   writeFileSync(join(root, 'data', 'meta.json'), JSON.stringify({ schema_version: 1, generated_at, license: 'CC-BY-4.0', counts, countries, languages, freshness, store_payments: storePayments ? { google_play: storePayments.google_play } : null, runtimes: runtimeDocs, benchmark_sources: BENCH.sources || {} }));
   // List files carry only what the list needs (cards, filters, search, sorting). Opening a card
   // fetches the listing's full record from its page folder (l/.../record.json).
+  // What sets a model apart from others doing the same job (decision 95), from stated facts only: its download rank
+  // among models with the same main task, what its own name says it is (a Core ML or GGUF version, faster Whisper,
+  // speaker diarization…), what its model card says it's built on, and its size. No scores without their test set.
+  { const R0 = await import('../render.js');
+    const TASK_NOUN = { 'automatic-speech-recognition': 'speech-to-text', 'text-to-speech': 'text-to-speech', 'text-generation': 'chat and writing', 'image-text-to-text': 'image-and-text', 'text-to-image': 'image-making', 'image-to-image': 'image-editing',
+      translation: 'translation', 'image-to-text': 'image-describing', 'text-classification': 'text-sorting', 'sentence-similarity': 'search (embedding)', 'feature-extraction': 'search (embedding)', summarization: 'summarising', 'image-to-video': 'video-making', 'text-to-video': 'video-making', 'text-to-audio': 'audio-making' };
+    const NAME_HINTS = [[/coreml/i, 'Core ML version, for iPhone, iPad and Mac'], [/\bmlx\b|-mlx/i, 'MLX version, for Macs with Apple chips'],
+      [/faster-whisper|ctranslate|-ct2\b/i, 'A faster build of Whisper (CTranslate2)'], [/distil/i, 'Distilled: smaller and quicker than its original'], [/onnx/i, 'ONNX version, for many apps and browsers'], [/gguf/i, 'GGUF version, for llama.cpp, Ollama and LM Studio']];
+    const models = published.filter((r) => r.type === 'model');
+    const byTask = new Map();
+    for (const r of models) { const t = (r.tasks || [])[0]; if (!t || r.copy_of) continue; if (!byTask.has(t)) byTask.set(t, []); byTask.get(t).push(r); }
+    for (const list of byTask.values()) list.sort((a, b) => R0.popularity(b) - R0.popularity(a));
+    const ORD = ['', 'Most downloaded', '2nd most downloaded', '3rd most downloaded', '4th most downloaded', '5th most downloaded'];
+    for (const r of models) {
+      const out = []; const t = (r.tasks || [])[0];
+      const rank = t && !r.copy_of ? byTask.get(t).indexOf(r) + 1 : 0;
+      if (rank >= 1 && rank <= 5 && byTask.get(t).length >= 8 && R0.popularity(r) > 0 && !/diariz/i.test(r.name)) out.push(`${ORD[rank]} ${TASK_NOUN[t] || t.replace(/-/g, ' ')} model here`);
+      const hint = NAME_HINTS.find(([re]) => re.test(r.name)); if (hint) out.push(hint[1]);
+      const orig = r.origin?.originals?.[0]?.hf_id; if (orig && !hint) out.push(`Built on ${orig.split('/').pop()}`);
+      const p = r.parameters?.value; if (p && p !== 'unknown' && out.length < 3 && /,/.test(String(p))) out.push(`Comes in ${String(p).split(',').map((x) => x.trim()).slice(0, 4).join(', ')}`);
+      else if (p && p !== 'unknown' && out.length < 3) { const n = R0.paramsNum ? R0.paramsNum(p) : NaN; out.push(`${String(p).split(',')[0].trim()} parameters${Number.isFinite(n) ? (n < 5e8 ? ' (very small)' : n < 4e9 ? ' (small)' : n < 15e9 ? ' (medium)' : ' (large)') : ''}`); }
+      if (out.length) r.stand_out = out.slice(0, 3); else delete r.stand_out;
+    } }
   // Card signals (decision 92): new this week (not the catalog's first day), trending when found, X posts, YouTube videos.
   { const start = published.map((r) => (r.first_seen_at || '').slice(0, 10)).filter(Boolean).sort()[0];
     for (const r of published) {

@@ -12,6 +12,10 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-11-30: what sets each model apart
+**Asked:** the top speech models all say "Turns speech into text", and translation models all say "Translates text": add what distinguishes each, what it's especially good at.
+**Outcome (decision 95):** descriptions name the languages (and translation pairs from the model's name); a "stands out" line gives the download rank for its task, what its name says it is (Core ML, faster Whisper, GGUF…), what it's built on, and its size. No performance claims: the scores we hold don't name their test sets.
+
 ## 2026-11-30: call-outs on choices
 **Asked:** when the mouse rests on a choice, show a call-out explaining it (uncensored: safety filters removed, use at your own risk; speech: AI that hears and speaks).
 **Outcome (decision 94):** plain-words call-outs on every task chip, tab, preset and toolbar button, also on keyboard focus and for screen readers.

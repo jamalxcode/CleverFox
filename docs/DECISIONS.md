@@ -538,6 +538,14 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 
 **Why:** the owner asked for it; words like "Vision", "Search" (embeddings) or "abliterated" don't explain themselves to newcomers.
 
+### 95. What sets each model apart
+**Decision:** cards of the same kind no longer all read "Turns speech into text" or "Translates text":
+- **The description names the languages** when stated: "Turns Japanese speech into text", "Turns speech into text in 99 languages", "Reads English text out loud"; translation models give the pair their own name states ("opus-mt-en-ru": "Translates English into Russian"; "mul": many languages), or else the languages listed ("Translates between English, French, Romanian and German", "between 196 languages"). Speaker diarization models say "Tells who spoke when", not "turns speech into text".
+- **A "stands out" line** (up to 3, written by the build into `stand_out`): its download rank among models with the same main task when in the top 5 (and the task has 8+ models), what its own name says it is (Core ML, MLX, ONNX or GGUF version, a faster build of Whisper, distilled), what its model card says it's built on, and its size ("Comes in 1b, 3b", or "73M parameters (very small)").
+- **No performance numbers on cards:** the self-reported scores we hold don't name their test set, so they can't be compared; they stay in Details as "self-reported".
+
+**Why:** the owner pointed at identical speech and translation cards and asked what makes each good. These lines only restate stated facts (popularity, the name, the model card), never a claimed quality.
+
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.
