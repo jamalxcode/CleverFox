@@ -544,6 +544,8 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 - **A "stands out" line** (up to 3, written by the build into `stand_out`): its download rank among models with the same main task when in the top 5 (and the task has 8+ models), what its own name says it is (Core ML, MLX, ONNX or GGUF version, a faster build of Whisper, distilled), what its model card says it's built on, and its size ("Comes in 1b, 3b", or "73M parameters (very small)").
 - **No performance numbers on cards:** the self-reported scores we hold don't name their test set, so they can't be compared; they stay in Details as "self-reported".
 
+**Extended the same day** to embedding and chat models: embeddings say "Finds text with a similar meaning, for search tools" plus their languages ("in English text", "in 49 languages", "in many languages" from a multilingual name), rerankers say "Re-orders search results…", and both kinds share one ranking group. Chat models add what else they're good for from their stated abilities ("also understands images, uses tools (agents) and reasons step by step", at most 3), and embeddings and chat models show how much text they read at once ("Reads up to 128K tokens at once (long documents)") when stated.
+
 **Why:** the owner pointed at identical speech and translation cards and asked what makes each good. These lines only restate stated facts (popularity, the name, the model card), never a claimed quality.
 
 ## Open decisions

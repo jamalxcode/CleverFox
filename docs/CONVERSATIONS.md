@@ -12,6 +12,10 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-11-30: embeddings and chat models, what stands out
+**Asked:** embedding models all say "turns text into numbers"; chat models only say "chats and writes": what else can each do, what makes it stand out?
+**Outcome (extends decision 95):** embeddings name their languages and rerankers say what they do; chat models list up to 3 more abilities from their stated abilities; both show how much text they read at once.
+
 ## 2026-11-30: what sets each model apart
 **Asked:** the top speech models all say "Turns speech into text", and translation models all say "Translates text": add what distinguishes each, what it's especially good at.
 **Outcome (decision 95):** descriptions name the languages (and translation pairs from the model's name); a "stands out" line gives the download rank for its task, what its name says it is (Core ML, faster Whisper, GGUF…), what it's built on, and its size. No performance claims: the scores we hold don't name their test sets.

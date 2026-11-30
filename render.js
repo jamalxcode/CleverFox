@@ -222,7 +222,8 @@ export function plainWhat(r, brief = false) {
   const what = t.includes('automatic-speech-recognition') ? 'Turns speech into text' : t.includes('text-to-speech') ? 'Turns text into speech'
     : g.includes('images') ? 'Makes and edits images' : g.includes('video') ? 'Makes videos' : g.includes('coding') ? 'Writes and explains code'
     : g.includes('vision') ? 'Chats about images and text' : g.includes('chat') || g.includes('writing') ? 'Chats and writes' : g.includes('translation') ? 'Translates text'
-    : g.includes('search') ? 'Turns text into numbers for search tools (an embedding model, not a chatbot)' : t.includes('text-classification') ? 'Sorts text into labels (not a chatbot)' : 'An AI model';
+    : /rerank/i.test(r.name) || t.includes('text-ranking') ? 'Re-orders search results by how well they answer the question (a reranker, not a chatbot)'
+    : g.includes('search') ? 'Finds text with a similar meaning, for search tools (an embedding model, not a chatbot)' : t.includes('text-classification') ? 'Sorts text into labels (not a chatbot)' : 'An AI model';
   // Downloadable but without a one-click format: it still runs on a computer with Python tools.
   const dl = (r.distributions || []).some((d) => d.availability === 'downloadable');
   const where = r.local_ready ? ', and runs on your own device' : dl && r.platforms ? (r.answers?.online ? ', online or on your computer with Python tools' : ', on your computer with Python tools') : r.answers?.online ? ', online through API providers' : '';
@@ -230,6 +231,12 @@ export function plainWhat(r, brief = false) {
   // Language scope, when stated: "Turns Japanese speech into text." / "Turns speech into text in 99 languages."
   const langs = Array.isArray(r.languages?.value) ? r.languages.value : [];
   let w = what;
+  // Embeddings and rerankers: which languages they understand ("-en" in the name, or the languages listed).
+  if (/^(Finds text|Re-orders)/.test(what)) {
+    const head = what.replace(/ \((an embedding model|a reranker), not a chatbot\)$/, ''); const kind = what.match(/\((an embedding model|a reranker), not a chatbot\)/)?.[1] || '';
+    const scope = langs.length === 1 || (!langs.length && /(?:^|[-_])en(?:[-_]|$)/i.test(r.name)) ? `in ${langName(langs[0] || 'en')} text` : langs.length > 3 ? `in ${langs.length} languages` : !langs.length && /multilingual|-m3\b|xlm|labse/i.test(r.name) ? 'in many languages' : '';
+    return `${head}${scope ? ` ${scope}` : ''}${kind ? ` (${kind}, not a chatbot)` : ''}.`;
+  }
   // Translation: the pair its own name states ("opus-mt-en-ru": English to Russian; "mul": many languages), else the languages listed.
   if (what === 'Translates text') {
     const L = (c) => (c === 'mul' ? 'many languages' : langName(c) !== c ? langName(c) : null);
@@ -242,6 +249,12 @@ export function plainWhat(r, brief = false) {
   if (langs.length === 1 && langs[0] !== 'en' && langName(langs[0])) w = what.replace(/^Turns speech/, `Turns ${langName(langs[0])} speech`).replace(/^Turns text into speech/, `Reads ${langName(langs[0])} text out loud`).replace(/^Chats and writes$/, `Chats and writes in ${langName(langs[0])}`);
   else if (langs.length === 1 && langs[0] === 'en' && /speech/.test(what)) w = `${what} (English)`;
   else if (langs.length > 3 && /^(Turns|Translates|Chats)/.test(what)) w = `${what} in ${langs.length} languages`;
+  // Chat models: what else it's good for, from its stated abilities ("also understands images, uses tools and reasons step by step").
+  if (/^Chats/.test(what)) {
+    const EXTRA = [['vision', 'understands images'], ['tools', 'uses tools (agents)'], ['reasoning', 'reasons step by step'], ['coding', 'writes code'], ['math', 'solves maths'], ['translation', 'translates'], ['speech', 'works with speech']];
+    const extras = EXTRA.filter(([k]) => g.includes(k) && !(k === 'vision' && /images/.test(what))).map(([, t]) => t).slice(0, 3);
+    if (extras.length) w = `${w}; also ${extras.length > 1 ? `${extras.slice(0, -1).join(', ')} and ${extras.at(-1)}` : extras[0]}`;
+  }
   return brief ? `${w}.` : `${w}${where}.`; // brief (cards): where it runs is already a chip
 }
 

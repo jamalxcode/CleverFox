@@ -632,19 +632,25 @@ if (!checkOnly) {
   // speaker diarization…), what its model card says it's built on, and its size. No scores without their test set.
   { const R0 = await import('../render.js');
     const TASK_NOUN = { 'automatic-speech-recognition': 'speech-to-text', 'text-to-speech': 'text-to-speech', 'text-generation': 'chat and writing', 'image-text-to-text': 'image-and-text', 'text-to-image': 'image-making', 'image-to-image': 'image-editing',
-      translation: 'translation', 'image-to-text': 'image-describing', 'text-classification': 'text-sorting', 'sentence-similarity': 'search (embedding)', 'feature-extraction': 'search (embedding)', summarization: 'summarising', 'image-to-video': 'video-making', 'text-to-video': 'video-making', 'text-to-audio': 'audio-making' };
+      translation: 'translation', 'image-to-text': 'image-describing', 'text-classification': 'text-sorting', 'sentence-similarity': 'embedding', 'feature-extraction': 'embedding', 'text-ranking': 'reranker', summarization: 'summarising', 'image-to-video': 'video-making', 'text-to-video': 'video-making', 'text-to-audio': 'audio-making' };
     const NAME_HINTS = [[/coreml/i, 'Core ML version, for iPhone, iPad and Mac'], [/\bmlx\b|-mlx/i, 'MLX version, for Macs with Apple chips'],
       [/faster-whisper|ctranslate|-ct2\b/i, 'A faster build of Whisper (CTranslate2)'], [/distil/i, 'Distilled: smaller and quicker than its original'], [/onnx/i, 'ONNX version, for many apps and browsers'], [/gguf/i, 'GGUF version, for llama.cpp, Ollama and LM Studio']];
     const models = published.filter((r) => r.type === 'model');
     const byTask = new Map();
-    for (const r of models) { const t = (r.tasks || [])[0]; if (!t || r.copy_of) continue; if (!byTask.has(t)) byTask.set(t, []); byTask.get(t).push(r); }
+    const EMB = new Set(['feature-extraction', 'sentence-similarity']);
+    const taskOf = (r) => { const t = (r.tasks || [])[0]; return /rerank/i.test(r.name) || t === 'text-ranking' ? 'text-ranking' : EMB.has(t) ? 'sentence-similarity' : t; };
+    for (const r of models) { const t = taskOf(r); if (!t || r.copy_of) continue; if (!byTask.has(t)) byTask.set(t, []); byTask.get(t).push(r); }
     for (const list of byTask.values()) list.sort((a, b) => R0.popularity(b) - R0.popularity(a));
     const ORD = ['', 'Most downloaded', '2nd most downloaded', '3rd most downloaded', '4th most downloaded', '5th most downloaded'];
     for (const r of models) {
-      const out = []; const t = (r.tasks || [])[0];
+      const out = []; const t = taskOf(r);
       const rank = t && !r.copy_of ? byTask.get(t).indexOf(r) + 1 : 0;
       if (rank >= 1 && rank <= 5 && byTask.get(t).length >= 8 && R0.popularity(r) > 0 && !/diariz/i.test(r.name)) out.push(`${ORD[rank]} ${TASK_NOUN[t] || t.replace(/-/g, ' ')} model here`);
       const hint = NAME_HINTS.find(([re]) => re.test(r.name)); if (hint) out.push(hint[1]);
+      // How much text it reads at once, when stated (useful for embeddings: long documents vs sentences).
+      const ctx = r.ollama?.context || r.distributions?.find((d) => d.context)?.context;
+      if (ctx && out.length < 3 && t === 'sentence-similarity') out.push(`Reads up to ${ctx} tokens at once`);
+      else if (ctx && out.length < 3 && ['text-generation', 'image-text-to-text'].includes(t)) out.push(`Reads up to ${ctx} tokens at once${/^\d+K$/i.test(ctx) && parseInt(ctx, 10) >= 100 ? ' (long documents)' : ''}`);
       const orig = r.origin?.originals?.[0]?.hf_id; if (orig && !hint) out.push(`Built on ${orig.split('/').pop()}`);
       const p = r.parameters?.value; if (p && p !== 'unknown' && out.length < 3 && /,/.test(String(p))) out.push(`Comes in ${String(p).split(',').map((x) => x.trim()).slice(0, 4).join(', ')}`);
       else if (p && p !== 'unknown' && out.length < 3) { const n = R0.paramsNum ? R0.paramsNum(p) : NaN; out.push(`${String(p).split(',')[0].trim()} parameters${Number.isFinite(n) ? (n < 5e8 ? ' (very small)' : n < 4e9 ? ' (small)' : n < 15e9 ? ' (medium)' : ' (large)') : ''}`); }
