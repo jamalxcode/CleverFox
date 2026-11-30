@@ -85,8 +85,11 @@ function renderCaps() {
   const box = $('#caps');
   if (state.type === 'host') { box.hidden = true; return; }
   const have = new Set(recordsOf(state.type).flatMap((r) => r.answers?.good_for || []));
+  // How many each chip shows when tapped (community versions stay grouped under their original, as in the list).
+  const capCount = {}; const ids = idsOf(state.type);
+  for (const r of recordsOf(state.type)) { if (r.copy_of && ids.has(r.copy_of)) continue; for (const c of new Set(r.answers?.good_for || [])) capCount[c] = (capCount[c] || 0) + 1; }
   box.hidden = false;
-  box.innerHTML = '<span class="caps-label">What do you need?</span>' + Object.entries(CAPS).filter(([k]) => have.has(k)).map(([k, l]) => `<button type="button" class="cap" data-cap="${k}" aria-pressed="${state.cap === k}">${esc(noEmoji(l))}</button>`).join('');
+  box.innerHTML = '<span class="caps-label">What do you need?</span>' + Object.entries(CAPS).filter(([k]) => have.has(k)).map(([k, l]) => `<button type="button" class="cap" data-cap="${k}" aria-pressed="${state.cap === k}">${esc(noEmoji(l))} <span class="count">${capCount[k] || 0}</span></button>`).join('');
   // Models: uncensored / abliterated as a chip beside the tasks (the same setting as the toggle under ⚙️ Filters).
   if (state.type === 'model') { const n = recordsOf('model').filter((r) => r.answers?.uncensored).length; if (n) box.insertAdjacentHTML('beforeend', `<button type="button" class="cap cap-unc" data-unc aria-pressed="${!!state.f.model.uncensored}" title="Changed by someone other than the maker to refuse fewer requests">Uncensored / abliterated <span class="count">${n}</span></button>`); }
 }

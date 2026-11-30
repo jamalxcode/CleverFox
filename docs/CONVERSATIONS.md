@@ -12,6 +12,10 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-11-30: presets wrap, counts on chips
+**Asked:** have the quick-start choices wrap down rather than scroll sideways; show a number on every "What do you need?" chip, like the uncensored one.
+**Outcome:** presets wrap at every width; each task chip shows how many listings it gives (Chat 545, Coding 43, …), matching the result count.
+
 ## 2026-11-30: docs and README brought up to date (6)
 **Asked:** update the repo with design decisions and our chat.
 **Outcome:** decisions 89–93 and their log entries were already saved with each change; this pass refreshed the counts (about 2,010 listings: 1,449 models, 430 datasets, 93 apps, 40 hosts; 82 of 133 apps and hosts verified), the README (the calm look, chips, List view, Today's pick, the uncensored chip, "Needs you", 93 decisions), CLAUDE.md's current state, and TODO (Replicate done; watch X costs; publisher countries still unknown).

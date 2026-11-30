@@ -773,3 +773,9 @@ body::before { display: none; } /* no scanlines */
 .topnav a, :root[data-theme="dim"] .topnav a { text-decoration: none; }
 .fox-tip { border-left: 0; background: var(--chip); }
 .setup-edit { color: var(--text); text-decoration: underline; }
+/* quick-start presets wrap onto new lines instead of scrolling sideways (all widths) */
+.presets, .presets[id] { flex-wrap: wrap; overflow-x: visible; padding-bottom: 0; }
+@media (max-width: 700px) { .presets { flex-wrap: wrap; overflow-x: visible; } }
+.cap .count { margin-left: 4px; color: var(--muted); font-weight: 400; }
+.cap[aria-pressed="true"] .count { color: inherit; }
+.cap .count { color: var(--text); }
