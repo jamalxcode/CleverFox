@@ -12,6 +12,10 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-11-30: docs and README brought up to date (6)
+**Asked:** update the repo with design decisions and our chat.
+**Outcome:** decisions 89–93 and their log entries were already saved with each change; this pass refreshed the counts (about 2,010 listings: 1,449 models, 430 datasets, 93 apps, 40 hosts; 82 of 133 apps and hosts verified), the README (the calm look, chips, List view, Today's pick, the uncensored chip, "Needs you", 93 decisions), CLAUDE.md's current state, and TODO (Replicate done; watch X costs; publisher countries still unknown).
+
 ## 2026-11-30: sleeker, calmer page
 **Asked:** the screen feels messy: it shows what's offered but should be sleeker, more organised and less confusing; 10 suggestions; then "do 1 2 3 4 6 7 8 9".
 **Outcome (decision 93):** one typeface and no terminal decorations; emojis only where they mean something; a top bar with a More menu, one look button and the language menu; one toolbar row (memory slider in Your setup); one Today line; cards without repeated facts and with aligned buttons; picks as tabs; shadows instead of borders. Phone: the first listing moved from 2,022 px to 1,593 px. The page check passes in all three looks.
@@ -42,7 +46,7 @@ Entry format:
 **Where:** Claude Code session.
 **Asked:** what to do on Replicate's token page (create a token, add it as `REPLICATE_API_TOKEN`), a 1Password note for it (signed in with GitHub, no separate password), then check Replicate works, and fix the two problems found.
 
-**Outcome:** Replicate answered (144 new models, 139 candidate listings). Replicate owners now map to organisations (`replicate:<owner>` in `data/publisher-map.json`), and quick scans re-apply names to saved listings. X had been refused since 18 November without saying why; `tools/x.mjs` now saves X's reason and the status page shows "Fix X access" with what to do.
+**Outcome:** Replicate answered (144 new models, 139 candidate listings). Replicate owners now map to organisations (`replicate:<owner>` in `data/publisher-map.json`), and quick scans re-apply names to saved listings. X had been refused since 18 November without saying why; `tools/x.mjs` now saves X's reason and the status page shows "Fix X access" with what to do. X's reason was "monthly spend cap reached" (the cap is per developer account, likely shared with the owner's other app); the owner raised it, and X scanned again at 07:07 UTC, with "Fix X access" clearing itself.
 
 ## 2026-11-19: "Needs you" on the status page
 **Where:** Claude Code session.

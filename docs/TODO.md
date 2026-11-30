@@ -4,7 +4,9 @@ What's still to do, as of 15 November 2026. Decisions behind each item are in [D
 
 ## For the owner (needs your accounts or money)
 
-- [ ] **Replicate token:** make a free Replicate account, create an API token at replicate.com/account/api-tokens, and add it as the repo secret `REPLICATE_API_TOKEN`. Until then the Replicate source is skipped.
+- [x] **Replicate token:** added 19 November; 144 models seen, 139 candidate listings with publisher names mapped.
+- [ ] **X costs:** watch the X developer console's Usage after 22 November (expanded objects are now billed; CleverFox no longer asks for any, decision 91). The monthly spend cap is shared with the owner's other app, so keep it above both apps' use.
+- [ ] **Publisher countries still unknown** for Recraft, Pruna AI, Bria AI, Ideogram and Ultralytics (no Wikidata company entry with a country); add a `qid` in `data/publisher-map.json` if one appears.
 
 - [x] **YouTube key:** added 16 November; it powers both official channels (the RSS feeds answered 404) and keyword search.
 

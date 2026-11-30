@@ -14,7 +14,7 @@ Read `docs/TODO.md` (outstanding tasks), `docs/SPECIFICATION.md` (the spec, incl
 
 ## Current state
 
-The site is live with about 1,380 listings: 988 models, 283 datasets, 69 apps and 40 hosts (including 14 API providers). **82 of the 96 apps and hosts are verified**: their facts were compared with their official pages, with quotes (decision 67); the rest are flagged "not yet verified" and kept out of picks and guides. It combines:
+The site is live with about 2,010 listings: 1,449 models, 430 datasets, 93 apps and 40 hosts (including 14 API providers). **82 of the 133 apps and hosts are verified**: their facts were compared with their official pages, with quotes (decision 67); the rest are flagged "not yet verified" and kept out of picks and guides. It combines:
 - researched seed records;
 - daily imports from Hugging Face and the Ollama library;
 - independent benchmarks (Epoch AI);
@@ -22,8 +22,8 @@ The site is live with about 1,380 listings: 988 models, 283 datasets, 69 apps an
 - API providers per model (Hugging Face Inference Providers, OpenRouter);
 - an App Store check and Google Play payment methods per country;
 - a daily re-check of access pages;
-- discovery: X, Hugging Face new releases, llm-releases.com, GitHub new projects and releases, YouTube, Replicate (new models become candidate listings; needs the `REPLICATE_API_TOKEN` secret), and with no sign-up: OpenRouter's new models, AI makers' news feeds (`data/announce-feeds.json`), Hugging Face Daily Papers, Hacker News launches, App Store searches in 20 countries, and Ollama's newest in quick scans (decision 83);
-- pipeline safety and health: listings are never dropped (kept, re-checked, marked removed at source), bad imported records are quarantined, and a status page (`status/`) flags sources that drop or stop (decision 86);
+- discovery: X, Hugging Face new releases, llm-releases.com, GitHub new projects and releases, YouTube, Replicate (new models become candidate listings, with publisher names mapped as `replicate:<owner>`; token set 19 November), and with no sign-up: OpenRouter's new models, AI makers' news feeds (`data/announce-feeds.json`), Hugging Face Daily Papers, Hacker News launches, App Store searches in 20 countries, and Ollama's newest in quick scans (decision 83);
+- pipeline safety and health: listings are never dropped (kept, re-checked, marked removed at source), bad imported records are quarantined, and a status page (`status/`) flags sources that drop or stop (decision 86) and lists what needs the owner under "Needs you" (decision 90; admin-only once the custom domain is set);
 - on each listing, "Reactions on X" and "Videos on YouTube" buttons, plus up to 3 collected YouTube videos that name it (decision 73), and on listing pages a "What people show on YouTube" panel with reviews (decision 78).
 
 cron-job.org starts the workflow 3 times a day, and `tools/mode.mjs` picks a full refresh or a quick scan. The site gives:
@@ -35,6 +35,7 @@ cron-job.org starts the workflow 3 times a day, and `tools/mode.mjs` picks a ful
 - return visits: a setup line, picks remembered, one next step, saved and recently viewed, "new for you", similar listings, and help for empty results (decision 77);
 - answers at a glance: a verdict strip on every card and listing page, one question bar, picks first, folded filters, "Using it in [country]" with country-aware ways to pay, and labelled facts (decision 79);
 - two titled sections on the main page, "Find what to use" and "Browse the catalog" (decision 87), side by side on wide screens under a top bar to every section (decision 89); three looks, Dark, In between and Light (decisions 80–82); community versions grouped under their originals (decision 86);
+- cards with short verdict chips, maker monograms and signals (new, trending, X, YouTube), a Cards / List switch, Today's pick, a memory slider, keyboard shortcuts and fox reactions (decision 92), in a calm layout: one typeface, emojis only where they mean something, a More menu, one toolbar row, picks as tabs, shadows instead of borders (decision 93);
 - a freshness line;
 - an interface in 6 languages.
 

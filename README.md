@@ -7,7 +7,7 @@
 
 Most AI directories assume you live in San Francisco, own a Visa card and a big graphics card, and speak English. CleverFox doesn't.
 
-Tell the fox what you want to do, what you're using, and where you are. It sniffs through about **1,380 AI models, datasets, apps and hosting providers** and tells you what works for *you*:
+Tell the fox what you want to do, what you're using, and where you are. It sniffs through about **2,000 AI models, datasets, apps and hosting providers** and tells you what works for *you*:
 
 - 🌍 Is it available in my country?
 - 💳 Can I pay without a Visa or Mastercard? (mobile money, UPI, Pix, crypto, app stores, phone bill…)
@@ -52,7 +52,7 @@ Unknown means unknown. If no source says it, CleverFox doesn't make it up.
 - **Picks remembered.** Come back, and your picks are already there, refreshed with today's catalog.
 - **🆕 New for you since your last visit.** New listings matching your task, your device and your country. Not everything new, just what's new *for you*.
 - **☆ Save** anything to find it again, and pick up where you left off.
-- **🔁 Community versions** (fine-tunes and copies by other people) tuck under their original, so the list shows the real thing first.
+- **🔁 Community versions** (fine-tunes and copies by other people) tuck under their original, so the list shows the real thing first. Want the uncensored / abliterated ones? There's a chip for that.
 - **🔎 Similar** listings on every page, and a helping hand when a search finds nothing ("remove *Free* → 34 results").
 - **🔔 Optional reminders** in *your own* calendar, plus an RSS feed for each task. Delete the event and it's gone. CleverFox never sends you anything.
 
@@ -68,7 +68,7 @@ A scheduled pipeline wakes up 3 times a day and goes hunting:
   📰 llm-releases.com                        ─┤
   🐙 GitHub new projects and releases        ─┼─▶ check ─▶ catalog ─▶ 🦊 site
   ▶️ YouTube makers' channels and reviews    ─┤
-  🔁 Replicate new models (needs its token)  ─┤
+  🔁 Replicate new models                   ─┤
   ☁️ OpenRouter · 📰 makers' news · 📄 papers ─┤
   🟧 Hacker News · 🐱 Product Hunt · 📱 App Store ─┘
 ```
@@ -80,18 +80,18 @@ Once a day it also refreshes the big imports (Hugging Face, Ollama), API provide
 The fox never quietly drops anything:
 - **Listings are kept.** Ones that fall out of the top lists stay, and get re-checked. If their page is gone at the source, they're marked "removed at its source".
 - **A bad record can't stop the site.** One odd record from an outside source is set aside (quarantined) instead of blocking the update.
-- **Every source is watched.** The 🩺 [status page](https://jamalxcode.github.io/CleverFox/status/) shows what each source brought, when it last answered, and flags any that drop or stop.
+- **Every source is watched.** The 🩺 [status page](https://jamalxcode.github.io/CleverFox/status/) shows what each source brought, when it last answered, flags any that drop or stop, and lists anything that needs a human ("Needs you": a missing key, X's spend cap, listings to re-check).
 
 ## 🔍 Trust, but verify
 
-- **82 of 96 apps and hosts are verified:** their facts were compared with quotes from their official pages. The rest wear a ⚠️ "not yet verified" badge and stay out of picks and guides.
+- **82 of 133 apps and hosts are verified:** their facts were compared with quotes from their official pages. The rest wear a ⚠️ "not yet verified" badge and stay out of picks and guides.
 - **Every fact has a source** behind ⓘ, with the date it was checked.
 - **Sites that block bots stay blocked.** The fox doesn't sneak in. Those listings simply stay unverified.
 - **The App Store check** finds the official app and flags look-alikes.
 
 ## 😎 The look
 
-A dark **Matrix terminal**: neon green, faint digital rain behind the header, and monospace labels. It's readable first: every colour passes WCAG AA, and the rain stops for anyone who prefers less motion. Prefer daylight? Tap 🌗 **In between** for a softer slate grey with colour-blind-friendly colours, or ☀️ **Light** for "terminal paper". The interface also comes in English, العربية, हिन्दी, Português, Bahasa Indonesia and Kiswahili.
+Calm and app-store clean: one easy-to-read typeface, soft cards, and emojis only where they mean something (🆕 new, 🔥 trending, 💬 talked about on X, ▶️ on YouTube). Every card shows its answers as short chips ("✓ Fits 8 GB", "✓ No card needed"), with a coloured badge for its maker; switch to **List** to scan a dozen at a glance. The fox picks one thing a day for you (🦊 Today's pick), hops when you save something, and has keyboard shortcuts for the impatient (`?`). Underneath it's still the **Matrix** look, neon green with faint digital rain on your first visit, and every colour passes WCAG AA. Prefer daylight? One tap cycles 🌗 **In between** (softer slate, colour-blind-friendly) and ☀️ **Light**. The interface also comes in English, العربية, हिन्दी, Português, Bahasa Indonesia and Kiswahili.
 
 ## 🧰 Under the hood
 
@@ -118,7 +118,7 @@ npm run serve                  # then open http://localhost:8000
 | [Business rules](docs/BUSINESS-RULES.md) | every rule and number the code applies |
 | [Interface rules](docs/INTERFACE-RULES.md) | how the pages look and behave |
 | [Workflow](docs/WORKFLOW.md) | the daily pipeline and how changes are made |
-| [Decisions](docs/DECISIONS.md) | 87 numbered decisions, each with the why |
+| [Decisions](docs/DECISIONS.md) | 93 numbered decisions, each with the why |
 | [Design ideas](docs/DESIGN-IDEAS.md) | built, planned, still open, and turned down (with reasons) |
 | [Lessons learned](docs/LESSONS.md) | what broke or surprised us, so it doesn't happen twice |
 | [Conversation log](docs/CONVERSATIONS.md) | notes from every design session |
