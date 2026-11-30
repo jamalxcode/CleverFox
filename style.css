@@ -692,3 +692,6 @@ html.returning header.top { display: none; }
   .view-row { gap: 8px; }
 }
 .vc { position: relative; } /* keeps its screen-reader text inside sideways-scrolling lanes */
+/* the uncensored / abliterated chip: set apart from the task chips */
+.cap-unc { border-style: dashed; border-color: var(--warn); }
+.cap-unc .count { color: inherit; margin-left: 4px; font-family: var(--mono); }

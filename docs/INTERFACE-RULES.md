@@ -37,6 +37,7 @@ How CleverFox's pages look and behave. Follow these when changing `index.html`, 
 - **Keyboard:** / search, j/k next/previous, o open, s save, r Surprise me, v Cards/List, ? help (a dialog). Ignored while typing in a field.
 - **The fox reacts** to save, Surprise me and empty results (CSS only, off for reduced motion). No sounds, no counters.
 - **Empty X or YouTube panels are one line** with their links, never a big empty box.
+- **Uncensored / abliterated is a chip** in the Models tab's "What do you need?" row (dashed amber border, with its count), the same setting as the toggle under ⚙️ Filters. With it on, uncensored community versions show instead of staying grouped. Uncensored models never appear in picks, Today's pick or Surprise me.
 
 ## 1c. Picks, cards and getting around (decision 88)
 

@@ -87,6 +87,8 @@ function renderCaps() {
   const have = new Set(recordsOf(state.type).flatMap((r) => r.answers?.good_for || []));
   box.hidden = false;
   box.innerHTML = '<span class="caps-label">What do you need?</span>' + Object.entries(CAPS).filter(([k]) => have.has(k)).map(([k, l]) => `<button type="button" class="cap" data-cap="${k}" aria-pressed="${state.cap === k}">${esc(l)}</button>`).join('');
+  // Models: uncensored / abliterated as a chip beside the tasks (the same setting as the toggle under ⚙️ Filters).
+  if (state.type === 'model') { const n = recordsOf('model').filter((r) => r.answers?.uncensored).length; if (n) box.insertAdjacentHTML('beforeend', `<button type="button" class="cap cap-unc" data-unc aria-pressed="${!!state.f.model.uncensored}" title="Changed by someone other than the maker to refuse fewer requests">✂️ Uncensored / abliterated <span class="count">${n}</span></button>`); }
 }
 function renderFilters() {
   renderCaps();
@@ -113,7 +115,7 @@ const idsOf = (t) => { const list = recordsOf(t); const c = idCache.get(t); if (
 function matches(r) {
   const f = state.f[r.type];
   // Community versions sit under their original ("+N community versions") unless asked for, or a search is typed.
-  if (r.copy_of && !f.versions && !state.q && idsOf(r.type).has(r.copy_of)) return false;
+  if (r.copy_of && !f.versions && !f.uncensored && !state.q && idsOf(r.type).has(r.copy_of)) return false; // uncensored copies show when asked for
   if (state.q) {
     const hay = [r.name, r.publisher, r.description, r.family, ...(r.categories || []), ...(r.tasks || []),
       ...(Array.isArray(r.languages?.value) ? r.languages.value.map(langName) : []),
@@ -275,6 +277,7 @@ $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; stat
   $('#mb-search').addEventListener('click', () => { $('#browse').scrollIntoView(); $('#q').focus({ preventScroll: true }); });
 }
 $('#caps').addEventListener('click', (e) => {
+  if (e.target.closest('[data-unc]')) { state.f.model.uncensored = !state.f.model.uncensored || undefined; state.limit = PAGE; renderFilters(); render(); return; }
   const b = e.target.closest('button[data-cap]'); if (!b) return;
   state.cap = state.cap === b.dataset.cap ? '' : b.dataset.cap; state.limit = PAGE; renderCaps(); render();
 });

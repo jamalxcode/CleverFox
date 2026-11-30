@@ -12,6 +12,10 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-11-30: uncensored / abliterated chip
+**Asked:** add uncensored / abliterated to the Models chips row (the "What do you need?" filters).
+**Outcome:** a "✂️ Uncensored / abliterated (98)" chip after the task chips, tied to the existing toggle under ⚙️ Filters; with it on, the 23 uncensored community versions show too. Still kept out of picks, Today's pick and Surprise me.
+
 ## 2026-11-19: interface critique: denser, more useful, more fun
 **Where:** Claude Code session.
 **Asked:** critique CleverFox and improve the interface, pack maximum relevant information, make it fun; then "do it all".
