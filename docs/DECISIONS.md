@@ -567,6 +567,17 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 
 **Why:** the owner asked to review the other choices too, so each card shows what makes it especially useful, rather than a generic line shared by dozens.
 
+### 98. Spotlight search with choice bands (after Laserdot+)
+**Decision:** the search box, the "What do you need?" chips and the folded Filters panel become one Spotlight-like search, modelled on the owner's Laserdot+ app:
+- **One search box** holds every chosen choice as a pill in its family's colour, each with ✕; Backspace in an empty box removes the last; Clear removes all. Typing still searches words, and suggests matching choices as you type ("chin" → Maker country: China 239, Language: Chinese 234); ↑ ↓ and Enter add one.
+- **Choice bands** under it, one per family (models: What it does, Where it runs, Cost and openness, Language, Maker country, Availability, Model type, More), each with an Okabe–Ito colour and icon, and live counts for the current list. Several choices in one family mean any of them; families combine. Compact: the first four families (top 5 values each, task chips all), plus any family in use; "More choices" shows everything.
+- **One test per choice** serves both the list and the counts, so a count always equals what tapping gives. "Fits my device" and "Works in my country" ask for the setup first instead of showing a count.
+- Remembered as before (now several task choices); old saved views still load.
+
+**Supersedes** the single task chip row and the folded Filters panel (decisions 79, 88, 92).
+
+**Why:** the owner asked for Laserdot+'s search box: choices that can be added and removed in one place, with every option visible and counted.
+
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.

@@ -99,15 +99,14 @@
   </nav>
 
   <div class="controls">
-    <div id="caps" class="caps" hidden></div>
     <div class="search-row">
-      <input id="q" type="search" data-i18n-ph="search" placeholder="Search name, publisher, language, task…" aria-label="Search">
+      <div class="spot" id="spot"><span class="spot-ic" aria-hidden="true">🔍</span><div class="spot-pills" id="spot-pills"></div><input id="q" type="search" data-i18n-ph="search" placeholder="Search, or add choices below…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list"><button type="button" id="spot-clear" class="linkish spot-clear" hidden>Clear</button>
+        <ul id="suggest" class="suggest" role="listbox" aria-label="Choices" hidden></ul></div>
       <select id="sort" aria-label="Sort by"><option value="">Best for you</option><option value="popular">Most popular</option><option value="new">Newest</option><option value="free">Free first</option></select>
-      <button id="filters-btn" class="share-btn" type="button" data-tip="More ways to narrow the list: language, country, license, free, runs offline and more." aria-expanded="false" aria-controls="filters">Filters</button>
       <div class="view-btns" id="layout" role="group" aria-label="View"><button type="button" data-layout="" aria-pressed="true" data-tip="Cards: each listing with its key facts." aria-label="Cards">▦</button><button type="button" data-layout="list" aria-pressed="false" data-tip="List: one line per listing, to scan many at once." aria-label="List">☰</button></div>
       <button type="button" class="icon-btn keys-btn" id="keys-btn" data-tip="Keyboard shortcuts" aria-label="Keyboard shortcuts" aria-haspopup="dialog">?</button>
     </div>
-    <div id="filters" class="filters" hidden></div>
+    <div id="bands" class="bands" aria-label="Choices"></div>
   </div>
 
   <p id="summary" class="summary" aria-live="polite"></p>

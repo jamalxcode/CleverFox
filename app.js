@@ -19,7 +19,7 @@ const TYPES = ['model', 'dataset', 'app', 'host'];
 const MEMORY_CHOICES = [4, 8, 16, 24, 32, 48, 64, 128];
 const TYPE_WORDS = { model: 'models', dataset: 'datasets', app: 'apps', host: 'hosting providers' };
 const PAGE = 50;
-const state = { type: 'model', q: '', cap: '', sort: '', layout: '', mem: +(store.get('mem') || 0), country: store.get('country') || '', ulang: store.get('ulang') || '', limit: PAGE, f: { model: {}, dataset: {}, app: {}, host: {} } };
+const state = { type: 'model', q: '', caps: [], sort: '', layout: '', mem: +(store.get('mem') || 0), country: store.get('country') || '', ulang: store.get('ulang') || '', limit: PAGE, f: { model: {}, dataset: {}, app: {}, host: {} } };
 const loaded = {}; // type -> records
 const syncView = () => { view.country = state.country; view.mem = state.mem; view.ulang = state.ulang; };
 syncView();
@@ -82,41 +82,127 @@ function filterDefs(type) {
     { key: 'nocard', toggle: 'Pay without a card' },
   ];
 }
-function renderCaps() {
-  const box = $('#caps');
-  if (state.type === 'host') { box.hidden = true; return; }
-  const have = new Set(recordsOf(state.type).flatMap((r) => r.answers?.good_for || []));
-  // How many each chip shows when tapped (community versions stay grouped under their original, as in the list).
-  const capCount = {}; const ids = idsOf(state.type);
-  for (const r of recordsOf(state.type)) { if (r.copy_of && ids.has(r.copy_of)) continue; for (const c of new Set(r.answers?.good_for || [])) capCount[c] = (capCount[c] || 0) + 1; }
-  box.hidden = false;
-  box.innerHTML = '<span class="caps-label">What do you need?</span>' + Object.entries(CAPS).filter(([k]) => have.has(k)).map(([k, l]) => `<button type="button" class="cap" data-cap="${k}" aria-pressed="${state.cap === k}"${CAP_TIPS[k] ? ` data-tip="${esc(CAP_TIPS[k])}" aria-description="${esc(CAP_TIPS[k])}"` : ''}>${esc(noEmoji(l))} <span class="count">${capCount[k] || 0}</span></button>`).join('');
-  // Models: uncensored / abliterated as a chip beside the tasks (the same setting as the toggle under ⚙️ Filters).
-  if (state.type === 'model') { const n = recordsOf('model').filter((r) => r.answers?.uncensored).length; if (n) box.insertAdjacentHTML('beforeend', `<button type="button" class="cap cap-unc" data-unc aria-pressed="${!!state.f.model.uncensored}" data-tip="${esc(CAP_TIPS.uncensored)}" aria-description="${esc(CAP_TIPS.uncensored)}">Uncensored / abliterated <span class="count">${n}</span></button>`); }
+// ---- Spotlight search and choice bands (decision 98, after Laserdot+): chosen choices are pills in the search box;
+// the bands below offer every choice the list has, by family, with live counts. Several in a family mean any of them.
+// One test per choice (PRED) serves both the list and the counts, so they always agree.
+const vals = (v) => (Array.isArray(v) ? v : v && v !== true ? [v] : []);
+const hasMethodOf = (r, m) => recordAccesses(r).some((a) => methodsOf(a).some((x) => x.method === m));
+const PRED = {
+  cap: (r, v) => (r.answers?.good_for || []).includes(v),
+  lang: (r, v) => langsOf(r).has(v), region: (r, v) => r.publisher_region?.value === v, avail: (r, v) => r.availability?.value === v,
+  os: (r, v) => !!r.platforms?.[v], task: (r, v) => (r.tasks || []).includes(v), size: (r, v) => r.size_category === v,
+  cat: (r, v) => (r.categories || []).includes(v), method: (r, v) => hasMethodOf(r, v),
+  dc: (r, v) => (Array.isArray(r.data_centers?.value) ? r.data_centers.value.map((d) => d.country) : []).includes(v === '__mine' ? state.country : v),
+  gpu: (r, v) => Array.isArray(r.gpu_types?.value) && r.gpu_types.value.includes(v), kind: (r, v) => (r.kinds || []).includes(v),
+  local: (r) => !!r.local_ready, fits: (r) => !state.mem || !!(r.hardware && r.hardware.min_memory_gb <= state.mem),
+  free: (r) => (r.type === 'app' ? anyFree(r) : ['free_download', 'free', 'free_tier'].includes(r.answers?.free)),
+  nobar: (r) => !!r.answers?.no_barriers, xp: (r) => !!r.answers?.x_praised, online: (r) => !!r.answers?.online, offline: (r) => !!r.on_device,
+  uncensored: (r) => !!r.answers?.uncensored, bench: (r) => !!(r.answers?.benchmarks || r.answers?.independent),
+  nogate: (r) => r.availability?.value !== 'gated', nocard: (r) => (r.type === 'host' ? payNoCard(r.access, state.country) : anyNoCard(r)),
+  here: (r) => availableIn(r.access, state.country) === 'yes', versions: () => true,
+};
+const chosenOf = (key) => (key === 'cap' ? state.caps : vals(state.f[state.type][key]));
+const isOn = (it) => (it.val === undefined ? !!state.f[state.type][it.key] : chosenOf(it.key).includes(it.val));
+const stripCount = (l) => noEmoji(String(l).replace(/\s*\(\d[\d,]*\)$/, ''));
+// The families each tab offers: a label, an icon and a colour (fam-0…7), and their choices.
+function families(type) {
+  const defs = Object.fromEntries(filterDefs(type).map((d) => [d.key, d]));
+  const cap1 = (x) => x.charAt(0).toUpperCase() + x.slice(1);
+  const sel = (k) => (defs[k]?.opts || []).map(([v, l]) => ({ key: k, val: v, label: cap1(stripCount(l)) }));
+  const tog = (k, label, extra = {}) => (defs[k] ? { key: k, label: label || noEmoji(defs[k].toggle), needsMem: defs[k].needsMem, needsCountry: defs[k].needsCountry, ...extra } : null);
+  const have = new Set(recordsOf(type).flatMap((r) => r.answers?.good_for || []));
+  const caps = Object.entries(CAPS).filter(([k]) => have.has(k)).map(([k, l]) => ({ key: 'cap', val: k, label: noEmoji(l), tip: CAP_TIPS[k] }));
+  const F = (label, icon, items, extra = {}) => ({ label, icon, items: items.filter(Boolean), ...extra });
+  const fams = type === 'model' ? [
+    F('What it does', '🎯', caps, { all: true }),
+    F('Where it runs', '💻', [tog('local', 'Runs on my computer'), tog('fits', 'Fits my device'), tog('online', 'Use it online'), ...sel('os')]),
+    F('Cost and openness', '🆓', [tog('free', 'Free'), tog('nobar', 'No sign-up, open license')]),
+    F('Language', '🗣️', sel('lang')), F('Maker country', '🌍', sel('region')), F('Availability', '📦', sel('avail')), F('Model type', '🧩', sel('task')),
+    F('More', '✨', [tog('bench', 'Has benchmarks'), tog('xp', 'Praised on X'), tog('uncensored', 'Uncensored / abliterated', { tip: CAP_TIPS.uncensored, warn: true }), tog('versions', 'Show community versions', { nocount: true })]),
+  ] : type === 'dataset' ? [
+    F('What it\'s for', '🎯', caps, { all: true }), F('Language', '🗣️', sel('lang')), F('Data type', '🧩', sel('task')), F('Size', '📏', sel('size')),
+    F('Access', '🔓', [tog('nobar', 'No sign-up, open license'), tog('nogate', 'No sign-in gate')]), F('More', '✨', [tog('xp', 'Praised on X')]),
+  ] : type === 'app' ? [
+    F('What it does', '🎯', caps, { all: true }), F('Where', '📍', [tog('here', 'Works in my country'), tog('offline', 'Offline on my phone')]),
+    F('Cost and paying', '💳', [tog('free', 'Free or free plan'), tog('nocard', 'No card needed'), ...sel('method')]), F('Category', '🗂️', sel('cat')), F('More', '✨', [tog('xp', 'Praised on X')]),
+  ] : [
+    F('Data center', '🌍', sel('dc')), F('Paying', '💳', [tog('nocard', 'Pay without a card'), ...sel('method')]), F('GPU', '🖥️', sel('gpu')), F('Kind', '🧩', sel('kind')),
+  ];
+  return fams.map((f, i) => ({ ...f, color: i % 8 }));
 }
+// Live counts: for each family's key, the listings that match everything else, then how many have each choice.
+function countChoices(type, fams) {
+  const all = recordsOf(type); const base = new Map();
+  for (const f of fams) for (const it of f.items) {
+    if (it.nocount || (it.needsMem && !state.mem) || (it.needsCountry && !state.country)) { it.n = null; if (it.needsMem && !state.mem) it.tip = 'Set your device memory in Your setup first.'; if (it.needsCountry && !state.country) it.tip = 'Choose your country in Your setup first.'; continue; }
+    if (!base.has(it.key)) base.set(it.key, all.filter((r) => matches(r, it.key)));
+    const pred = PRED[it.key]; it.n = base.get(it.key).filter((r) => pred(r, it.val)).length;
+  }
+}
+let showAll = false; let famsNow = [];
 function renderFilters() {
-  renderCaps();
-  const f = state.f[state.type];
-  $('#filters').innerHTML = filterDefs(state.type).map((d) => {
-    if (d.toggle) {
-      const dis = (d.needsCountry && !state.country) || (d.needsMem && !state.mem);
-      return `<label class="toggle"${dis ? ` title="${d.needsMem ? 'Choose your device memory first' : 'Choose your country first'}"` : ''}><input type="checkbox" data-key="${d.key}"${f[d.key] ? ' checked' : ''}${dis ? ' disabled' : ''}> ${esc(d.toggle)}</label>`;
-    }
-    return `<select data-key="${d.key}" aria-label="${esc(d.label)}"><option value="">${esc(d.label)}</option>${d.opts.map(([v, l]) => `<option value="${esc(v)}"${f[d.key] === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  const type = state.type; famsNow = families(type); countChoices(type, famsNow);
+  const chip = (f, it) => `<button type="button" class="bchip fam-${f.color}${it.warn ? ' bchip-warn' : ''}" data-k="${esc(it.key)}"${it.val !== undefined ? ` data-v="${esc(it.val)}"` : ''} aria-pressed="${isOn(it)}"${it.tip ? ` data-tip="${esc(it.tip)}" aria-description="${esc(it.tip)}"` : ''}>${esc(it.label)}${it.n != null ? ` <span class="count">${it.n}</span>` : ''}</button>`;
+  // Compact: the first four families, plus any family with a choice in use; More choices shows every family and value.
+  const bands = famsNow.map((f, fi) => {
+    const items = f.items.filter((it) => isOn(it) || it.n == null || it.n > 0).sort((a, b) => (isOn(b) - isOn(a)) || (f.all ? 0 : ((a.val === undefined ? 0 : 1) - (b.val === undefined ? 0 : 1)) || (b.n ?? 0) - (a.n ?? 0)));
+    if (!items.length || (!showAll && fi >= 4 && !items.some(isOn))) return '';
+    const shown = showAll || f.all ? items : items.slice(0, 5);
+    return `<div class="band"><span class="band-lbl fam-${f.color}"><span aria-hidden="true">${f.icon}</span> ${esc(f.label)}</span><div class="band-chips">${shown.map((it) => chip(f, it)).join('')}${!showAll && !f.all && items.length > shown.length ? `<button type="button" class="linkish band-more" data-more>+${items.length - shown.length} more</button>` : ''}</div></div>`;
   }).join('');
-  labelFiltersBtn();
+  $('#bands').innerHTML = bands + `<p class="bands-foot"><button type="button" class="linkish" data-more>${showAll ? 'Fewer choices' : 'More choices'}</button></p>`;
+  renderPills();
 }
-// Filters fold behind one button that shows how many are in use; they open by themselves when some are.
-function labelFiltersBtn() {
-  const n = Object.values(state.f[state.type]).filter(Boolean).length;
-  $('#filters-btn').textContent = `Filters${n ? ` (${n})` : ''}`;
-  if (n && $('#filters').hidden) { $('#filters').hidden = false; $('#filters-btn').setAttribute('aria-expanded', 'true'); }
+const it_keep = () => 0; // task chips keep their order (chat, writing, coding…); others sort by count
+// Pills in the search box: one per chosen choice, in its family's colour, each with ✕.
+function renderPills() {
+  const pills = [];
+  for (const f of famsNow) for (const it of f.items) if (isOn(it)) pills.push({ f, it });
+  $('#spot-pills').innerHTML = pills.map(({ f, it }) => `<span class="pill fam-${f.color}" title="${esc(f.label)}">${esc(it.label)}<button type="button" class="pill-x" data-k="${esc(it.key)}"${it.val !== undefined ? ` data-v="${esc(it.val)}"` : ''} aria-label="Remove ${esc(it.label)}">✕</button></span>`).join('');
+  $('#spot-clear').hidden = !pills.length && !state.q;
 }
-$('#filters-btn').addEventListener('click', () => { const open = $('#filters').hidden; $('#filters').hidden = !open; $('#filters-btn').setAttribute('aria-expanded', String(open)); });
+function toggleChoice(key, val) {
+  const f = state.f[state.type];
+  const def = famsNow.flatMap((x) => x.items).find((x) => x.key === key && x.val === val);
+  if (def?.needsMem && !state.mem && !isOn(def)) { $('#setup').open = true; $('#mem').focus(); toast('Choose your device memory first.'); return; }
+  if (def?.needsCountry && !state.country && !isOn(def)) { $('#setup').open = true; $('#country').focus(); toast('Choose your country first.'); return; }
+  if (val === undefined) { if (f[key]) delete f[key]; else f[key] = true; }
+  else if (key === 'cap') state.caps = state.caps.includes(val) ? state.caps.filter((x) => x !== val) : [...state.caps, val];
+  else { const cur = vals(f[key]); const next = cur.includes(val) ? cur.filter((x) => x !== val) : [...cur, val]; if (next.length) f[key] = next; else delete f[key]; }
+  state.limit = PAGE; renderFilters(); render();
+}
+$('#bands').addEventListener('click', (e) => {
+  if (e.target.closest('[data-more]')) { showAll = !showAll; renderFilters(); return; }
+  const b = e.target.closest('[data-k]'); if (b) toggleChoice(b.dataset.k, b.dataset.v);
+});
+$('#spot-pills').addEventListener('click', (e) => { const b = e.target.closest('.pill-x'); if (b) { toggleChoice(b.dataset.k, b.dataset.v); $('#q').focus(); } });
+$('#spot-clear').addEventListener('click', () => { clearFilters(); $('#q').focus(); });
+// Suggestions as you type (Spotlight-like): choices whose name contains the words, Enter adds the highlighted one.
+let sugg = []; let suggAt = -1;
+function renderSuggest() {
+  const q = $('#q').value.trim().toLowerCase(); const box = $('#suggest');
+  sugg = q.length < 2 ? [] : famsNow.flatMap((f) => f.items.map((it) => ({ f, it }))).filter(({ it }) => !isOn(it) && (it.n == null || it.n > 0) && it.label.toLowerCase().includes(q)).sort((a, b) => (b.it.n ?? 0) - (a.it.n ?? 0)).slice(0, 7);
+  suggAt = sugg.length ? 0 : -1;
+  box.hidden = !sugg.length; $('#q').setAttribute('aria-expanded', String(!!sugg.length));
+  box.innerHTML = sugg.map(({ f, it }, i) => `<li role="option" id="sg-${i}" class="sg${i === suggAt ? ' on' : ''}" aria-selected="${i === suggAt}" data-i="${i}"><span class="sg-fam fam-${f.color}">${esc(f.label)}</span> ${esc(it.label)}${it.n != null ? ` <span class="muted">${it.n}</span>` : ''}</li>`).join('');
+  if (suggAt >= 0) $('#q').setAttribute('aria-activedescendant', `sg-${suggAt}`); else $('#q').removeAttribute('aria-activedescendant');
+}
+function pickSuggest(i) { const s = sugg[i]; if (!s) return; $('#q').value = ''; state.q = ''; $('#suggest').hidden = true; toggleChoice(s.it.key, s.it.val); }
+$('#suggest').addEventListener('mousedown', (e) => { const li = e.target.closest('[data-i]'); if (li) { e.preventDefault(); pickSuggest(+li.dataset.i); } });
+$('#q').addEventListener('keydown', (e) => {
+  if (e.key === 'Backspace' && !e.target.value) { const last = [...$('#spot-pills').querySelectorAll('.pill-x')].pop(); if (last) { e.preventDefault(); toggleChoice(last.dataset.k, last.dataset.v); } return; }
+  if (!sugg.length || $('#suggest').hidden) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); suggAt = (suggAt + (e.key === 'ArrowDown' ? 1 : sugg.length - 1)) % sugg.length; [...$('#suggest').children].forEach((li, i) => { li.classList.toggle('on', i === suggAt); li.setAttribute('aria-selected', String(i === suggAt)); }); $('#q').setAttribute('aria-activedescendant', `sg-${suggAt}`); }
+  else if (e.key === 'Enter' && suggAt >= 0) { e.preventDefault(); pickSuggest(suggAt); }
+  else if (e.key === 'Escape') { $('#suggest').hidden = true; }
+});
+$('#q').addEventListener('input', renderSuggest);
+$('#q').addEventListener('blur', () => setTimeout(() => { $('#suggest').hidden = true; }, 120));
+$('#spot').addEventListener('click', (e) => { if (!e.target.closest('button')) $('#q').focus(); });
 
 const idCache = new Map();
 const idsOf = (t) => { const list = recordsOf(t); const c = idCache.get(t); if (c && c.list === list) return c.ids; const ids = new Set(list.map((x) => x.id)); idCache.set(t, { list, ids }); return ids; };
-function matches(r) {
+function matches(r, skip) {
   const f = state.f[r.type];
   // Community versions sit under their original ("+N community versions") unless asked for, or a search is typed.
   if (r.copy_of && !f.versions && !f.uncensored && !state.q && idsOf(r.type).has(r.copy_of)) return false; // uncensored copies show when asked for
@@ -126,42 +212,11 @@ function matches(r) {
       known(r.publisher_region) ? countryName(r.publisher_region.value) : ''].join(' ').toLowerCase();
     if (!state.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
   }
-  if (state.cap && state.type !== 'host' && !(r.answers?.good_for || []).includes(state.cap)) return false;
-  if (f.nobar && !r.answers?.no_barriers) return false;
-  if (f.xp && !r.answers?.x_praised) return false;
-  if (f.online && !r.answers?.online) return false;
-  if (f.offline && !r.on_device) return false;
-  const hasMethod = (m) => recordAccesses(r).some((a) => methodsOf(a).some((x) => x.method === m));
-  if (r.type === 'model') {
-    if (f.lang && !langsOf(r).has(f.lang)) return false;
-    if (f.region && r.publisher_region?.value !== f.region) return false;
-    if (f.avail && r.availability?.value !== f.avail) return false;
-    if (f.local && !r.local_ready) return false;
-    if (f.os && !r.platforms?.[f.os]) return false;
-    if (f.fits && state.mem && !(r.hardware && r.hardware.min_memory_gb <= state.mem)) return false;
-    if (f.free && !['free_download', 'free', 'free_tier'].includes(r.answers?.free)) return false;
-    if (f.uncensored && !r.answers?.uncensored) return false;
-    if (f.bench && !r.answers?.benchmarks && !r.answers?.independent) return false;
-    if (f.task && !(r.tasks || []).includes(f.task)) return false;
-  } else if (r.type === 'dataset') {
-    if (f.lang && !langsOf(r).has(f.lang)) return false;
-    if (f.task && !(r.tasks || []).includes(f.task)) return false;
-    if (f.size && r.size_category !== f.size) return false;
-    if (f.nogate && r.availability?.value === 'gated') return false;
-  } else if (r.type === 'app') {
-    if (f.cat && !(r.categories || []).includes(f.cat)) return false;
-    if (f.method && !hasMethod(f.method)) return false;
-    if (f.free && !anyFree(r)) return false;
-    if (f.nocard && !anyNoCard(r)) return false;
-    if (f.here && availableIn(r.access, state.country) !== 'yes') return false;
-  } else {
-    const dcs = Array.isArray(r.data_centers?.value) ? r.data_centers.value.map((d) => d.country) : [];
-    const want = f.dc === '__mine' ? state.country : f.dc;
-    if (f.dc && !dcs.includes(want)) return false;
-    if (f.gpu && !(Array.isArray(r.gpu_types?.value) && r.gpu_types.value.includes(f.gpu))) return false;
-    if (f.kind && !(r.kinds || []).includes(f.kind)) return false;
-    if (f.method && !hasMethod(f.method)) return false;
-    if (f.nocard && !payNoCard(r.access, state.country)) return false;
+  if (skip !== 'cap' && state.caps.length && r.type !== 'host' && !state.caps.some((c) => PRED.cap(r, c))) return false;
+  for (const [k, v] of Object.entries(f)) {
+    if (k === skip || !PRED[k] || k === 'versions') continue;
+    if (v === true) { if (!PRED[k](r)) return false; continue; }
+    const vs = vals(v); if (vs.length && !vs.some((x) => PRED[k](r, x))) return false;
   }
   return true;
 }
@@ -185,7 +240,7 @@ function render() {
   // With nothing narrowed, everyday models (chat, writing, coding, images, speech…) come before building blocks such as embeddings.
   const EVERYDAY = ['chat', 'writing', 'coding', 'images', 'speech', 'video', 'translation', 'vision'];
   // Ready to run comes first: everyday models you can run yourself, then everyday models used online, then the rest.
-  const plain = (r) => (state.cap || state.q || r.type !== 'model') ? 0 : !(r.answers?.good_for || []).some((c) => EVERYDAY.includes(c)) ? 2 : r.local_ready ? 0 : 1;
+  const plain = (r) => (state.caps.length || state.q || r.type !== 'model') ? 0 : !(r.answers?.good_for || []).some((c) => EVERYDAY.includes(c)) ? 2 : r.local_ready ? 0 : 1;
   const isFree = (r) => ['free_download', 'free', 'free_tier'].includes(r.answers?.free) || ['free', 'free_tier'].includes(r.access?.free?.value) ? 0 : 1;
   const SORTS = { popular: (a, b) => popularity(b) - popularity(a), new: (a, b) => String(b.first_seen_at || '').localeCompare(String(a.first_seen_at || '')), free: (a, b) => isFree(a) - isFree(b) };
   const best = (a, b) => suits(a) - suits(b) || plain(a) - plain(b) || weight(a) - weight(b) || popularity(b) - popularity(a) || a.name.localeCompare(b.name);
@@ -198,7 +253,7 @@ function render() {
   for (const b of $('#layout').querySelectorAll('[data-layout]')) b.setAttribute('aria-pressed', String(b.dataset.layout === state.layout));
   $('#memslide').hidden = state.type !== 'model';
   // The tab and the filters in use, never the words typed.
-  if (!recs.length && (state.q || Object.values(state.f[state.type]).some(Boolean))) trackEmpty(`search-empty/${state.type}/${Object.entries(state.f[state.type]).filter(([, v]) => v).map(([k]) => k).sort().join('+') || 'text'}${state.cap ? '/' + state.cap : ''}`);
+  if (!recs.length && (state.q || Object.values(state.f[state.type]).some(Boolean))) trackEmpty(`search-empty/${state.type}/${Object.entries(state.f[state.type]).filter(([, v]) => v).map(([k]) => k).sort().join('+') || 'text'}${state.caps.length ? '/' + state.caps.join('+') : ''}`);
   $('#more-btn').hidden = recs.length <= state.limit;
   $('#more-btn').textContent = `Show more (${recs.length - state.limit} left)`;
   const narrowed = activeFilters().length;
@@ -213,19 +268,19 @@ function render() {
 function activeFilters() {
   const f = state.f[state.type]; const defs = filterDefs(state.type); const out = [];
   if (state.q) out.push({ key: 'q', label: `search “${state.q}”` });
-  if (state.cap && state.type !== 'host') out.push({ key: 'cap', label: CAPS[state.cap] || state.cap });
-  for (const d of defs) if (f[d.key]) out.push({ key: d.key, label: d.toggle || d.opts.find(([v]) => v === f[d.key])?.[1] || d.label });
+  if (state.caps.length && state.type !== 'host') out.push({ key: 'cap', label: state.caps.map((c) => noEmoji(CAPS[c] || c)).join(' or ') });
+  for (const d of defs) if (f[d.key] === true) out.push({ key: d.key, label: noEmoji(d.toggle) }); else if (vals(f[d.key]).length) out.push({ key: d.key, label: vals(f[d.key]).map((v) => stripCount(d.opts.find(([x]) => x === v)?.[1] || v)).join(' or ') });
   return out;
 }
 function without(key, fn) {
-  const f = state.f[state.type]; const saved = { q: state.q, cap: state.cap, v: f[key] };
-  if (key === 'q') state.q = ''; else if (key === 'cap') state.cap = ''; else f[key] = key in f && typeof f[key] === 'boolean' ? false : '';
-  try { return fn(); } finally { state.q = saved.q; state.cap = saved.cap; if (key !== 'q' && key !== 'cap') f[key] = saved.v; }
+  const f = state.f[state.type]; const saved = { q: state.q, caps: state.caps, v: f[key], had: key in f };
+  if (key === 'q') state.q = ''; else if (key === 'cap') state.caps = []; else delete f[key];
+  try { return fn(); } finally { state.q = saved.q; state.caps = saved.caps; if (key !== 'q' && key !== 'cap' && saved.had) f[key] = saved.v; }
 }
 function emptyHelp() {
   const act = activeFilters(); const all = recordsOf(state.type);
   const tries = act.map((a) => ({ ...a, n: without(a.key, () => all.filter(matches).length) })).filter((a) => a.n > 0).sort((a, b) => b.n - a.n);
-  const other = TYPES.filter((t) => t !== state.type && loaded[t] && state.q).map((t) => [t, loaded[t].filter((r) => { const c = state.cap; state.cap = ''; const ok = matchesText(r); state.cap = c; return ok; }).length]).filter(([, n]) => n);
+  const other = TYPES.filter((t) => t !== state.type && loaded[t] && state.q).map((t) => [t, loaded[t].filter((r) => matchesText(r)).length]).filter(([, n]) => n);
   return (tries.length ? `<p>Remove one filter: ${tries.slice(0, 4).map((a) => `<button type="button" class="share-btn" data-unfilter="${esc(a.key)}">✕ ${esc(a.label)} <span class="muted">(${a.n})</span></button>`).join(' ')}</p>` : '')
     + (other.length ? `<p>Or look in ${other.map(([t, n]) => `<button type="button" class="share-btn" data-goto="${t}">${esc(TYPE_WORDS[t])} (${n})</button>`).join(' ')}</p>` : '')
     + (act.length > 1 ? '<p><button type="button" class="linkish" data-clear-all>Clear all filters</button></p>' : '');
@@ -233,7 +288,7 @@ function emptyHelp() {
 const matchesText = (r) => { const hay = [r.name, r.publisher, r.description, r.family].join(' ').toLowerCase(); return state.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w)); };
 function clearFilters(key) {
   if (!key || key === 'q') { state.q = ''; $('#q').value = ''; }
-  if (!key || key === 'cap') state.cap = '';
+  if (!key || key === 'cap') state.caps = [];
   if (!key) state.f[state.type] = {}; else if (key !== 'q' && key !== 'cap') delete state.f[state.type][key];
   state.limit = PAGE; renderFilters(); render();
 }
@@ -246,7 +301,7 @@ document.addEventListener('click', (e) => {
 let viewTimer = null;
 function rememberView() {
   clearTimeout(viewTimer);
-  viewTimer = setTimeout(() => you.update((d) => { d.view = { type: state.type, q: state.q, cap: state.cap, sort: state.sort, layout: state.layout, f: state.f }; }), 600);
+  viewTimer = setTimeout(() => you.update((d) => { d.view = { type: state.type, q: state.q, caps: state.caps, sort: state.sort, layout: state.layout, f: state.f }; }), 600);
 }
 async function ensureLoaded(t) {
   if (loaded[t]) return;
@@ -263,7 +318,7 @@ $('.tabs').addEventListener('keydown', (e) => {
     setType(t); $(`#tab-${t}`).focus();
   }
 });
-$('#q').addEventListener('input', (e) => { state.q = e.target.value.trim(); state.limit = PAGE; render(); });
+$('#q').addEventListener('input', (e) => { state.q = e.target.value.trim(); state.limit = PAGE; render(); renderPills(); });
 $('#more-btn').addEventListener('click', () => { state.limit += PAGE; render(); });
 $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; state.limit = PAGE; render(); });
 // ---- getting around a long page: a slim sticky bar once the top has scrolled away, and back to top ----
@@ -280,11 +335,6 @@ $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; stat
   syncSaved(); new MutationObserver(syncSaved).observe($('#you'), { attributes: true, attributeFilter: ['hidden'] });
   $('#mb-search').addEventListener('click', () => { $('#browse').scrollIntoView(); $('#q').focus({ preventScroll: true }); });
 }
-$('#caps').addEventListener('click', (e) => {
-  if (e.target.closest('[data-unc]')) { state.f.model.uncensored = !state.f.model.uncensored || undefined; state.limit = PAGE; renderFilters(); render(); return; }
-  const b = e.target.closest('button[data-cap]'); if (!b) return;
-  state.cap = state.cap === b.dataset.cap ? '' : b.dataset.cap; state.limit = PAGE; renderCaps(); render();
-});
 // Details are built only when a card is opened (thousands of listings).
 $('#list').addEventListener('toggle', (e) => {
   const slot = e.target.querySelector?.('.detail-slot');
@@ -305,14 +355,6 @@ async function fullRecord(rec) {
   if (!fullCache.has(rec.id)) fullCache.set(rec.id, fetch(`${listingPath(rec)}record.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => rec));
   return fullCache.get(rec.id);
 }
-$('#filters').addEventListener('change', (e) => {
-  const k = e.target.dataset.key;
-  if (!k) return;
-  state.f[state.type][k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
-  state.limit = PAGE;
-  labelFiltersBtn();
-  render();
-});
 $('#mem').addEventListener('change', (e) => { state.mem = +e.target.value; syncView(); store.set('mem', e.target.value === '0' ? '' : e.target.value); renderFilters(); render(); renderSetup(); if ($('#picks').childElementCount) showPicks(false); });
 $('#ulang').addEventListener('change', (e) => { state.ulang = e.target.value; syncView(); store.set('ulang', state.ulang); render(); renderSetup(); if ($('#picks').childElementCount) showPicks(false); });
 $('#country').addEventListener('change', (e) => { state.country = e.target.value; syncView(); store.set('country', state.country); renderFilters(); render(); renderSetup(); if ($('#picks').childElementCount) showPicks(false); });
@@ -676,7 +718,7 @@ const youData = you.load();
 if (!location.hash && youData.view) {
   const v = youData.view;
   if (TYPES.includes(v.type)) state.type = v.type;
-  state.q = String(v.q || ''); $('#q').value = state.q; state.cap = String(v.cap || ''); state.sort = ['popular', 'new', 'free'].includes(v.sort) ? v.sort : ''; $('#sort').value = state.sort; state.layout = v.layout === 'list' ? 'list' : '';
+  state.q = String(v.q || ''); $('#q').value = state.q; state.caps = Array.isArray(v.caps) ? v.caps.filter((c) => CAPS[c]) : v.cap && CAPS[v.cap] ? [v.cap] : []; state.sort = ['popular', 'new', 'free'].includes(v.sort) ? v.sort : ''; $('#sort').value = state.sort; state.layout = v.layout === 'list' ? 'list' : '';
   for (const t of TYPES) if (v.f?.[t] && typeof v.f[t] === 'object') state.f[t] = v.f[t];
 }
 renderSetup();

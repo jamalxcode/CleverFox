@@ -11,7 +11,7 @@ const S = {
     tagline: 'AI models, datasets, apps and hosting from every source, and whether you can use them where you live: free options, paying without a card, local models and nearby data centers.',
     find: 'Find what to use', iwant: 'I want to', on: 'on', computer: 'my computer', phone: 'my phone', web: 'the web (no download)', go: 'Show my picks',
     note: 'Uses your device memory and country from the pickers above. Picks come from stated facts: memory fit, independent benchmarks, popularity, free options, country and ways to pay. Only checked apps and hosts.',
-    models: 'Models', datasets: 'Datasets', apps: 'Apps', hosting: 'Hosting', search: 'Search name, publisher, language, task…', empty: 'Nothing matches these filters. Try removing one.',
+    models: 'Models', datasets: 'Datasets', apps: 'Apps', hosting: 'Hosting', search: 'Search, or add choices below…', empty: 'Nothing matches these filters. Try removing one.',
     newweek: '🆕 New this week', runself: '💻 Run it yourself', offline: '📱 Offline on your phone', appsCol: '📲 Apps', online: '🧑‍💻 For developers (API)',
     runNote: 'Free, private, works offline.', offNote: 'Runs on the phone itself once a model is downloaded.', appsNote: 'Not shown if unavailable in your country.', onlineNote: 'Used from code or developer apps, with no download: pay per use through an API provider.',
     nothing: 'Nothing matches yet. Try another task or device.', share: '🔗 Share these picks', finding: 'Finding picks…', draft: '',
