@@ -225,10 +225,61 @@ export function verdictStrip(r, max = 6) {
 
 // A plain sentence of what it is, for imported listings whose description is only a template ("… published by X on Hugging Face").
 const TEMPLATED = /^(?:[\w-]+ )?model published by .+ on Hugging Face|^Local model in the Ollama library|^(?:[\w-]+ )?model (?:run by its maker|published by .+) on Replicate|^(?:[\w-]+ )?model by .+, available through OpenRouter/;
+// Datasets with only a template description: what the data is for, its languages and its size, in plain words.
+const DS_FOR = { 'text-generation': 'chat and writing', 'question-answering': 'answering questions', robotics: 'robots', 'automatic-speech-recognition': 'speech recognition', 'text-to-speech': 'making speech',
+  translation: 'translation', summarization: 'summaries', 'text-classification': 'sorting text', 'token-classification': 'finding names and places in text', 'image-classification': 'recognising pictures', 'object-detection': 'finding objects in pictures',
+  'text-to-image': 'making pictures', 'image-to-text': 'describing pictures', 'image-text-to-text': 'chatting about pictures', 'visual-question-answering': 'questions about pictures', 'image-to-3d': '3D', 'text-to-3d': '3D', 'text-to-video': 'making videos',
+  'video-text-to-text': 'understanding videos', 'table-question-answering': 'questions about tables', 'feature-extraction': 'search', 'sentence-similarity': 'search', 'text-retrieval': 'search', 'reinforcement-learning': 'reinforcement learning',
+  'audio-classification': 'recognising sounds', 'fill-mask': 'language models', 'zero-shot-classification': 'sorting text', 'image-segmentation': 'cutting out objects in pictures', 'depth-estimation': 'depth in pictures' };
+export const DS_TEMPLATE = /^Dataset published by .+ on Hugging Face/;
+function datasetWhat(r) {
+  const fors = [...new Set((r.tasks || []).filter((t) => t !== 'other').map((t) => DS_FOR[t] || t.replace(/-/g, ' ')))].slice(0, 3);
+  const langs = Array.isArray(r.languages?.value) ? r.languages.value : [];
+  const lang = langs.length > 3 ? `in ${langs.length} languages` : langs.length ? `in ${langs.map((c) => langName(c)).join(langs.length === 2 ? ' and ' : ', ')}` : '';
+  const size = r.size_category ? r.size_category.replace(/^n</, 'under ').replace(/^(\S+)<n<(\S+)$/, '$1–$2').replace(/^n>/, 'over ') + ' examples' : '';
+  const list = (xs) => xs.length > 1 ? `${xs.slice(0, -1).join(', ')}${xs.some((x) => / and /.test(x)) ? ',' : ''} and ${xs.at(-1)}` : xs[0];
+  return `Data for training and testing AI${fors.length ? ` for ${list(fors)}` : ''}${lang ? `, ${lang}` : ''}${size ? ` (${size})` : ''}.`;
+}
 export function plainWhat(r, brief = false) {
+  if (r.type === 'dataset' && DS_TEMPLATE.test(r.description || '')) return datasetWhat(r);
   if (r.type !== 'model' || !TEMPLATED.test(r.description || '')) return r.description;
   const g = r.answers?.good_for || []; const t = r.tasks || [];
-  const what = t.includes('automatic-speech-recognition') ? 'Turns speech into text' : t.includes('text-to-speech') ? 'Turns text into speech'
+  // What it does, by its stated task and what its own name says it is (decision 97): specific first, generic last.
+  const nm = String(r.name || ''); const t0 = t[0] || '';
+  const SPECIFIC = [
+    [/upscal|super-?res|esrgan/i.test(nm), 'Makes pictures sharper and bigger (an upscaler)'],
+    [/inpaint/i.test(nm), 'Fills in or replaces parts of a picture (inpainting)'],
+    [/controlnet/i.test(nm), 'Makes pictures that follow a sketch, pose or outline (ControlNet)'],
+    [/\blora\b|-lora|_lora/i.test(nm) && ['text-to-image', 'image-to-image'].includes(t0), 'Adds a style or subject to another image model (a LoRA add-on)'],
+    [/\bocr\b|-ocr|ocr-|trocr|donut|nougat|got-ocr/i.test(nm), 'Reads text from pictures and documents (OCR)'],
+    [t0 === 'image-to-text', 'Describes pictures in words (captions)'],
+    [t0 === 'image-to-image' && /edit|kontext|instruct/i.test(nm), 'Edits pictures from what you ask for in words'],
+    [t0 === 'image-to-image', 'Changes and transforms pictures you give it'],
+    [t0 === 'text-to-image', 'Makes pictures from a description you type'],
+    [t0 === 'image-to-video', 'Turns a picture into a short video'],
+    [t0 === 'text-to-video', 'Makes short videos from a description you type'],
+    [t0 === 'text-to-audio' && /music|song/i.test(nm), 'Makes music from a description you type'],
+    [t0 === 'text-to-audio', 'Makes sounds or music from a description you type'],
+    [t0 === 'audio-text-to-text', 'Listens to audio and answers questions about it'],
+    [t0 === 'summarization', 'Shortens long text into a summary'],
+    [t0 === 'any-to-any', 'Works with text, pictures and sound in one model'],
+    [t0 === 'text-classification' && /sentiment|sst-?2|polarity/i.test(nm), 'Tells whether text sounds positive or negative (sentiment)'],
+    [t0 === 'text-classification' && /emotion/i.test(nm), 'Tells which emotion a text shows'],
+    [t0 === 'text-classification' && /toxic|moderat|guard|nsfw|safety|hate|offensive/i.test(nm), 'Flags harmful or unsafe text (moderation)'],
+    [t0 === 'text-classification' && /lang(uage)?[-_]?(id|detect)|xlm-roberta-base-language/i.test(nm), 'Tells which language a text is in'],
+    [t0 === 'text-classification' && /ai-?(text|generated)|detector|gpt-?2-output/i.test(nm), 'Tells whether text was written by AI'],
+    [t0 === 'text-classification' && /nli|mnli|zero-?shot/i.test(nm), 'Sorts text into any labels you name (zero-shot)'],
+    [t0 === 'video-text-to-text', 'Watches videos and answers questions about them'],
+    [t0 === 'image-text-to-video', 'Turns a picture and a description into a short video'],
+    [t0 === 'zero-shot-classification', 'Sorts text into any labels you name (zero-shot)'],
+    [t0 === 'audio-to-audio', 'Changes or cleans up audio (for example, removes noise)'],
+    [t0 === 'token-classification', 'Picks out names, places, dates and similar in text'],
+    [t0 === 'object-detection', 'Finds and labels objects in pictures'],
+    [t0 === 'image-classification', 'Tells what a picture shows'],
+    [t0 === 'depth-estimation', 'Works out how far away things are in a picture'],
+    [t0 === 'image-segmentation' || t0 === 'mask-generation', 'Cuts out objects or backgrounds from pictures'],
+  ].find(([ok]) => ok)?.[1];
+  const what = SPECIFIC ? SPECIFIC : t.includes('automatic-speech-recognition') ? 'Turns speech into text' : t.includes('text-to-speech') ? 'Turns text into speech'
     : g.includes('images') ? 'Makes and edits images' : g.includes('video') ? 'Makes videos' : g.includes('coding') ? 'Writes and explains code'
     : g.includes('vision') ? 'Chats about images and text' : g.includes('chat') || g.includes('writing') ? 'Chats and writes' : g.includes('translation') ? 'Translates text'
     : /rerank/i.test(r.name) || t.includes('text-ranking') ? 'Re-orders search results by how well they answer the question (a reranker, not a chatbot)'
@@ -257,7 +308,7 @@ export function plainWhat(r, brief = false) {
   }
   if (langs.length === 1 && langs[0] !== 'en' && langName(langs[0])) w = what.replace(/^Turns speech/, `Turns ${langName(langs[0])} speech`).replace(/^Turns text into speech/, `Reads ${langName(langs[0])} text out loud`).replace(/^Chats and writes$/, `Chats and writes in ${langName(langs[0])}`);
   else if (langs.length === 1 && langs[0] === 'en' && /speech/.test(what)) w = `${what} (English)`;
-  else if (langs.length > 3 && /^(Turns|Translates|Chats)/.test(what)) w = `${what} in ${langs.length} languages`;
+  else if (langs.length > 3 && /^(Turns speech|Turns text into speech|Translates|Chats)/.test(what)) w = `${what} in ${langs.length} languages`;
   // Chat models: what else it's good for, from its stated abilities ("also understands images, uses tools and reasons step by step").
   if (/^Chats|^Writes and explains code/.test(what)) {
     const EXTRA = [...(/code/.test(what) ? [['chat', 'chats'], ['writing', 'writes text']] : []), ['vision', 'understands images'], ['tools', 'uses tools (agents)'], ['reasoning', 'reasons step by step'], ...(/code/.test(what) ? [] : [['coding', 'writes code']]), ['math', 'solves maths'], ['translation', 'translates'], ['speech', 'works with speech']];
@@ -299,9 +350,9 @@ export function metaLine(r) {
     const runs = (r.popularity || []).reduce((n, p) => n + (p.runs || 0), 0); if (runs) m.push(`${fmtNum(runs)} runs on Replicate`);
     if (a.benchmarks && !r.independent_benchmarks?.length) m.push(`${a.benchmarks} self-reported benchmark${a.benchmarks > 1 ? 's' : ''}`);
   } else if (r.type === 'dataset') {
-    if (r.size_category) m.push(r.size_category.replace('n<', '< ').replace('<n<', ' to ').replace('K', 'K rows').replace('M', 'M rows'));
+    if (r.size_category && !DS_TEMPLATE.test(r.description || '')) m.push(r.size_category.replace('n<', '< ').replace('<n<', ' to ').replace('K', 'K rows').replace('M', 'M rows'));
     const langs = Array.isArray(r.languages?.value) ? r.languages.value : [];
-    if (langs.length && !(langs.length === 1 && langs[0] === 'en')) m.push(langs.length > 3 ? `${langs.length} languages` : langs.map(langName).join(', '));
+    if (langs.length && !(langs.length === 1 && langs[0] === 'en') && !DS_TEMPLATE.test(r.description || '')) m.push(langs.length > 3 ? `${langs.length} languages` : langs.map(langName).join(', '));
     if (r.paper_urls?.length) m.push('has a paper');
   } else {
     if (r.categories?.length) m.push(r.categories.slice(0, 3).join(', '));

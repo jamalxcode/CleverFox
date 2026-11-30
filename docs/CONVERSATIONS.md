@@ -12,6 +12,10 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-11-30: every choice says what it's for
+**Asked:** review the other choices too; each card should show what makes it especially unique and useful.
+**Outcome (decision 97):** specific descriptions for images, video, vision, OCR, audio, summaries, text-sorting kinds, all-in-one, object finding and more; dataset cards say what the data is for, its languages and size; more "stands out" hints. Also: a deploy failed on GitHub's "artifact not found" hiccup and a rerun fixed it (as before).
+
 ## 2026-11-30: how powerful or smart each model is
 **Asked:** some info on how powerful or smart each AI is; for coding models, how good it is, what it can do, how complex or simple.
 **Outcome (decision 96):** a power line: an independent Epoch AI score as a share of comparable scored models, or a size class labelled as a rough guide; coding models list their other abilities.

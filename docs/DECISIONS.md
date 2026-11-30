@@ -557,6 +557,16 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 
 **Why:** the owner asked how powerful or smart each model is, and how complex or simple a coding model is. Independent scores answer that where they exist; size is the honest fallback, and it's labelled as one. This keeps the rule that there's no universal "best model" score.
 
+### 97. Every kind of listing says what it's for
+**Decision:** after reviewing every "What do you need?" choice, model and dataset cards describe what they specifically do, from their stated task and what their own name says:
+- **Images:** makes pictures from a description; changes pictures you give it; edits pictures from words; upscaler; inpainting; ControlNet; LoRA style add-on. **Video:** turns a picture into a short video; makes videos from a description; picture plus description. **Vision:** describes pictures (captions); reads text from pictures and documents (OCR); watches videos and answers questions.
+- **Audio:** makes music or sounds; listens to audio and answers questions; changes or cleans up audio. **Text tools:** summaries (no longer "Chats and writes"), sentiment, emotion, moderation, language detection, AI-text detection, zero-shot sorting, names-and-places extraction; all-in-one (any-to-any) models; object finding, picture recognition, depth, cut-outs.
+- **More "stands out" hints:** fast few-step models (turbo, lightning, schnell, LCM) and quantized (FP8, NF4, AWQ, GPTQ, 4-bit) versions; ranks for image editing, audio understanding, all-in-one and object finding.
+- **Datasets** with only a template description become "Data for training and testing AI for <purposes>, in <languages> (<size> examples)", and the five most downloaded say so.
+- Language counts appear only for speech, translation and chat, never for pictures or video.
+
+**Why:** the owner asked to review the other choices too, so each card shows what makes it especially useful, rather than a generic line shared by dozens.
+
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.

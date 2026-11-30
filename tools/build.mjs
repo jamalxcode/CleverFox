@@ -632,9 +632,9 @@ if (!checkOnly) {
   // speaker diarization…), what its model card says it's built on, and its size. No scores without their test set.
   { const R0 = await import('../render.js');
     const TASK_NOUN = { 'automatic-speech-recognition': 'speech-to-text', 'text-to-speech': 'text-to-speech', 'text-generation': 'chat and writing', 'image-text-to-text': 'image-and-text', 'text-to-image': 'image-making', 'image-to-image': 'image-editing',
-      translation: 'translation', 'image-to-text': 'image-describing', 'text-classification': 'text-sorting', 'sentence-similarity': 'embedding', 'feature-extraction': 'embedding', 'text-ranking': 'reranker', summarization: 'summarising', 'image-to-video': 'video-making', 'text-to-video': 'video-making', 'text-to-audio': 'audio-making' };
+      translation: 'translation', 'image-to-text': 'image-describing', 'image-to-image': 'image-editing', 'audio-text-to-text': 'audio-understanding', 'any-to-any': 'all-in-one', 'object-detection': 'object-finding', 'text-classification': 'text-sorting', 'sentence-similarity': 'embedding', 'feature-extraction': 'embedding', 'text-ranking': 'reranker', summarization: 'summarising', 'image-to-video': 'video-making', 'text-to-video': 'video-making', 'text-to-audio': 'audio-making' };
     const NAME_HINTS = [[/coreml/i, 'Core ML version, for iPhone, iPad and Mac'], [/\bmlx\b|-mlx/i, 'MLX version, for Macs with Apple chips'],
-      [/faster-whisper|ctranslate|-ct2\b/i, 'A faster build of Whisper (CTranslate2)'], [/distil/i, 'Distilled: smaller and quicker than its original'], [/onnx/i, 'ONNX version, for many apps and browsers'], [/gguf/i, 'GGUF version, for llama.cpp, Ollama and LM Studio']];
+      [/faster-whisper|ctranslate|-ct2\b/i, 'A faster build of Whisper (CTranslate2)'], [/distil/i, 'Distilled: smaller and quicker than its original'], [/turbo|lightning|schnell|\blcm\b|hyper-?sd|-fast\b/i, 'Fast: few steps per result'], [/\bfp8\b|-fp8|nf4|awq|gptq|int4|int8|4bit|8bit/i, 'Compressed to use less memory (quantized)'], [/onnx/i, 'ONNX version, for many apps and browsers'], [/gguf/i, 'GGUF version, for llama.cpp, Ollama and LM Studio']];
     const models = published.filter((r) => r.type === 'model');
     const byTask = new Map();
     const EMB = new Set(['feature-extraction', 'sentence-similarity']);
@@ -673,6 +673,10 @@ if (!checkOnly) {
       else if (p && p !== 'unknown' && out.length < 3) { const n = R0.paramsNum ? R0.paramsNum(p) : NaN; out.push(`${String(p).split(',')[0].trim()} parameters${Number.isFinite(n) ? (n < 5e8 ? ' (very small)' : n < 4e9 ? ' (small)' : n < 15e9 ? ' (medium)' : ' (large)') : ''}`); }
       if (out.length) r.stand_out = out.slice(0, 3); else delete r.stand_out;
     } }
+  // Datasets: the five most downloaded say so (decision 97).
+  { const R1 = await import('../render.js'); const ds = published.filter((r) => r.type === 'dataset' && !r.copy_of).sort((a, b) => R1.popularity(b) - R1.popularity(a));
+    const ORD = ['Most downloaded', '2nd most downloaded', '3rd most downloaded', '4th most downloaded', '5th most downloaded'];
+    ds.forEach((r, i) => { if (i < 5 && R1.popularity(r) > 0) r.stand_out = [`${ORD[i]} dataset here`]; }); }
   // Card signals (decision 92): new this week (not the catalog's first day), trending when found, X posts, YouTube videos.
   { const start = published.map((r) => (r.first_seen_at || '').slice(0, 10)).filter(Boolean).sort()[0];
     for (const r of published) {
