@@ -22,7 +22,7 @@ How CleverFox's pages look and behave. Follow these when changing `index.html`, 
 
 ## 1b2. Two panes and the top bar (decision 89)
 
-- **The top bar is always visible** (sticky) on the main page: brand, Find · Browse · Saved (only when there's something saved) · Search · New this week · Guides · Glossary · Status, then the looks and the interface language. Other pages show the same links in their header.
+- **The top bar is always visible** (sticky) on the main page: brand, Find · Browse · Saved (only when there's something saved) · Search · More ▾ (New this week, Guides, Glossary, Status), then one look button (cycles Dark → In between → Light) and the 🌐 interface language (decision 93). Other pages show the section links in their header.
 - **From 1,100 px wide,** "Find what to use" is a left pane that stays in view and scrolls on its own, and "Browse the catalog" is the right pane. Below that the panes stack, Find first.
 - **The bar stays short:** one row from 1,180 px, two rows below, links scrolling sideways on phones, at most 89 px on a phone. Jumps to a section land below the bar.
 
@@ -32,7 +32,8 @@ How CleverFox's pages look and behave. Follow these when changing `index.html`, 
 - **Each card and row has a maker monogram** (initials in one of 8 colours that pass AA with white text) and **signals**: 🆕 new this week, 🔥 trending, 💬 X posts, ▶️ YouTube videos, ✓ verified. Signals only show what was collected.
 - **Cards / List switch:** List is one line per listing linking to its page; on phones a row wraps to three lines. The choice is remembered with the view.
 - **Setup is one folded line** with ✓/○ per choice and "✎ change"; the pickers open on tap. Returning visitors don't see the intro.
-- **Today:** under the catalog title, "🦊 Today's pick" (the same all day for a given setup, never random on reload) and "🆕 New" (five newest, linking to New this week).
+- **Today:** one line under the catalog title: "🦊 Today's pick" (the same all day for a given setup, never random on reload) and "N new this week →" (decision 93).
+- **One toolbar row:** search, sort, Filters, Cards/List icons and "?" for shortcuts; the memory slider lives in Your setup (decision 93). Cards show at most 3 chips and never repeat a fact (decision 93).
 - **Memory slider** (Models tab): the same setting as "Your device"; cards update while dragging, picks once the drag pauses.
 - **Keyboard:** / search, j/k next/previous, o open, s save, r Surprise me, v Cards/List, ? help (a dialog). Ignored while typing in a field.
 - **The fox reacts** to save, Surprise me and empty results (CSS only, off for reduced motion). No sounds, no counters.
@@ -41,7 +42,7 @@ How CleverFox's pages look and behave. Follow these when changing `index.html`, 
 
 ## 1c. Picks, cards and getting around (decision 88)
 
-- **Picks:** a featured pick per lane (description, up to 3 verdicts, Start and Save), and the rest behind "+N more" on phones. Lanes follow the device; the API lane is "For developers" and comes last. Phone lanes swipe sideways.
+- **Picks:** lanes are tabs (one at a time, arrow keys between tabs; decision 93): a featured pick (description, up to 3 short chips, Start and Save) and the rest behind "+N more". Lanes follow the device; the API lane is "For developers" and comes last.
 - **Cards:** one outlined action ("Get it →" and the like) to the listing's "How to start", and "Details ▾" to open the card. Two columns at 1,000 px and wider (in the two-pane layout, from 1,300 px), and an opened card spans both.
 - **Getting around:** the top bar (decision 89), back to top after 1.5 screens, and a visible sort menu.
 - **Fun:** presets, Surprise me, the fox's tips and toasts, the memory bar and the save pop. Never points, streaks or anything that rewards time spent.
@@ -94,7 +95,8 @@ How CleverFox's pages look and behave. Follow these when changing `index.html`, 
 
 ## 8. Look and feel (decision 72)
 
-- **Matrix look by default:** dark terminal colours, neon green accents (cyan and magenta for secondary marks), monospace for headings, labels, chips and buttons, and the sans-serif Inter for body text.
+- **Matrix look by default:** dark terminal colours and neon green accents. Since decision 93, one sans-serif typeface for all reading text (headings, labels, chips, buttons); monospace only for the logo, code commands, keys and maker monograms. No terminal prefixes (`>_`, `//`, `$`), no blinking cursor, no scanlines.
+- **Calm surfaces (decision 93):** cards and panels use a soft shadow (`--shadow`) rather than borders; chips are borderless tints by verdict; dashed borders mean "not yet verified" (and mark the uncensored chip). Emojis only where they carry meaning: card signals, Today's pick, flags and listing facts, never in navigation, titles, chips or buttons.
 - **Three looks** (decision 80): Dark (Matrix, the default), In between (a brighter slate grey with colour-blind-safe colours: good is sky blue, no is orange, warnings yellow, links lavender and underlined; flat background, no scanlines, faint rain, no glow; decision 82) and Light ("terminal paper"). They're chosen with three buttons in the header (🌙 Dark · 🌗 In between · ☀️ Light; the pressed one is current, icons only on phones) and stored as `look` (`''`, `dim`, `light`). Every page sets it before drawing. The browser's light/dark preference doesn't choose the look.
 - **Decoration never costs readability:** the digital rain sits behind the header only, faintly, pauses when the tab is hidden, and is off for reduced motion and in light mode. Scanlines are faint and off in light mode.
 - **Colour roles:** green means good (✓ verdicts, positive badges) and the one primary button. Links are cyan, warnings amber, problems pink-red. Headings use the text colour. Badges, verdicts and facts use the body font, and monospace is kept for headings, labels, buttons and commands.

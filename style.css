@@ -695,3 +695,81 @@ html.returning header.top { display: none; }
 /* the uncensored / abliterated chip: set apart from the task chips */
 .cap-unc { border-style: dashed; border-color: var(--warn); }
 .cap-unc .count { color: inherit; margin-left: 4px; font-family: var(--mono); }
+/* ===== Sleek pass (decision 93): one typeface, no terminal decorations, fewer boxes, one toolbar ===== */
+:root { --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; --shadow: 0 1px 0 rgba(255, 255, 255, .04), 0 2px 10px rgba(0, 0, 0, .45); }
+:root[data-theme="dim"] { --shadow: 0 1px 3px rgba(0, 0, 0, .28), 0 2px 8px rgba(0, 0, 0, .18); }
+:root[data-theme="light"] { --shadow: 0 1px 2px rgba(16, 40, 30, .08), 0 3px 10px rgba(16, 40, 30, .07); }
+/* 1. one typeface for reading; monospace only for the logo, code and keys */
+h1, h2, h3, .tabs button, .badge, .chip, .summary, .pub, .country-label, .toggle, .cap, .share-btn, .go-btn, .more-btn, .start-here h2, .pick-col h3,
+.more, .foot .fresh, .src, .linkish, table.cmp th, .pick-how summary, input[type="search"], .look-btns button, .card-go, .topnav, .topnav a, .topnav button,
+.view-btns button, .sig, .lname, .setup-lbl, .memslide output, .page-nav, .section-title, .caps-label, .lane-tab, .more-menu summary, .icon-btn, .summary * { font-family: var(--sans); letter-spacing: normal; }
+.go-btn, .detail h3, .listing h3 { text-transform: none; }
+.section-title::before, .section-head .section-title::before, .start-here h2::before, .compare h2::before, .listing h2::before, .detail h3::before, .xside h3::before, .tagline::before { content: none; }
+.brand::after { content: none; animation: none; }
+.brand { text-shadow: none; }
+body::before { display: none; } /* no scanlines */
+.summary { color: var(--muted); font-size: .88rem; }
+/* 9. fewer boxes and lines: soft shadows for cards, borderless chips, no corner accents */
+.card { border-color: transparent; box-shadow: var(--shadow); }
+.card::before, .card::after { display: none; }
+.card.candidate { border-color: var(--warn); }
+.vc { border-color: transparent; background: var(--chip); }
+.vc.v-yes { border-color: transparent; background: color-mix(in srgb, var(--ok) 16%, var(--surface)); }
+.vc.v-no { border-color: transparent; background: color-mix(in srgb, var(--no) 16%, var(--surface)); }
+.vc.v-maybe { border-color: transparent; background: color-mix(in srgb, var(--warn) 20%, var(--surface)); }
+.cap { border-color: transparent; background: var(--chip); }
+.cap-unc { border: 1px dashed var(--warn); }
+.sig { border-color: transparent; background: var(--chip); }
+.start-here, :root[data-theme="dim"] .start-here { border: 0; border-left: 0; box-shadow: var(--shadow); }
+.pick-col { border: 0; background: transparent; padding: 0; }
+.setup { border: 0; background: var(--chip); }
+.you { border: 0; box-shadow: var(--shadow); }
+.list.as-list, .pane-browse .list.as-list { border: 0; box-shadow: var(--shadow); }
+/* 3. the top bar: plain links, a More menu, one look button */
+.topnav a, .topnav button { color: var(--text); }
+.topnav a:hover, .topnav button:hover { color: var(--accent-text); text-decoration: none; }
+.more-menu { position: relative; flex: 0 0 auto; }
+.more-menu summary { list-style: none; cursor: pointer; min-height: 36px; display: inline-flex; align-items: center; color: var(--text); }
+.more-menu summary::-webkit-details-marker { display: none; }
+.more-menu summary::after { content: " ▾"; color: var(--muted); }
+.more-pop { position: fixed; z-index: 40; margin-top: 6px; display: flex; flex-direction: column; min-width: 170px; padding: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
+.more-pop a { padding: 8px 10px; border-radius: 6px; text-decoration: none; color: var(--text); }
+.more-pop a:hover, .more-pop a:focus-visible { background: var(--chip); }
+.topnav { overflow: visible; }
+.icon-btn { font: inherit; display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 36px; padding: 0 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); cursor: pointer; }
+.icon-btn:hover { border-color: var(--accent); }
+.topbar .lang-pick select { max-width: 9rem; }
+/* 4. one toolbar row */
+.search-row { flex-wrap: nowrap; align-items: center; }
+.search-row .view-btns button { min-height: 40px; padding: 4px 11px; font-size: 1rem; }
+.search-row .keys-btn { height: 40px; }
+@media (max-width: 700px) {
+  .search-row { flex-wrap: wrap; } .search-row #q { flex: 1 1 100%; } .search-row .keys-btn { display: none; }
+}
+.setup .memslide { display: flex; margin: 10px 0 2px; }
+.setup .memslide input { flex: 1 1 auto; width: auto; max-width: 220px; }
+/* 6. one slim Today line */
+.today-line { margin: 6px 0 0; font-size: .92rem; }
+.today-lbl { font-weight: 600; }
+.today-line .sep { margin: 0 8px; color: var(--muted); }
+/* 8. picks as tabs, one lane at a time */
+.lane-tabs { display: flex; gap: 4px; margin: 14px 0 10px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.lane-tab { font: inherit; font-size: .9rem; background: none; border: 0; border-bottom: 2px solid transparent; padding: 6px 10px; color: var(--muted); cursor: pointer; white-space: nowrap; margin-bottom: -1px; }
+.lane-tab[aria-selected="true"] { color: var(--text); border-bottom-color: var(--accent); font-weight: 600; }
+.pick-cols, .pane-find .pick-cols { display: block; margin-top: 0; }
+@media (max-width: 700px) { .pick-cols { display: block; overflow: visible; } .pick-col { flex: none; } .swipe-hint { display: none !important; } }
+/* 7. cards in a row line up: buttons along the bottom */
+@media (min-width: 1300px) { .pane-browse .list:not(.as-list) { align-items: stretch; } }
+.card > details:not([open]) { height: 100%; }
+.card > details:not([open]) > summary { height: 100%; display: flex; flex-direction: column; box-sizing: border-box; }
+.card > details:not([open]) .card-foot { margin-top: auto; padding-top: 8px; }
+/* calmer titles: one line in the Find pane */
+.pane-find .section-title, .pane-find .start-here h2.section-title { font-size: 1.4rem; }
+.section-title, .start-here h2.section-title { font-weight: 700; }
+.search-row .view-btns { flex: 0 0 auto; }
+.search-row .view-btns button { min-width: 40px; }
+.search-row #filters-btn, .search-row #sort { flex: 0 0 auto; }
+.card.best, :root[data-theme="dim"] .card.best, :root[data-theme="light"] .card.best { border-color: transparent; box-shadow: var(--shadow); }
+.topnav a, :root[data-theme="dim"] .topnav a { text-decoration: none; }
+.fox-tip { border-left: 0; background: var(--chip); }
+.setup-edit { color: var(--text); text-decoration: underline; }

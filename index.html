@@ -21,13 +21,10 @@
 <nav id="topbar" class="topbar" aria-label="Sections">
   <div class="wrap wide topbar-row">
     <a class="brand" href="./"><img src="img/fox-logo.webp?v=__BUILD__" alt="" width="40" height="40">CleverFox</a>
-    <div class="topnav"><a href="#start-h">🦊 <span data-i18n="mbFind">Find</span></a><a href="#browse">📚 <span data-i18n="mbBrowse">Browse</span></a><a href="#you" id="mb-saved" hidden>⭐ <span data-i18n="mbSaved">Saved</span></a><button type="button" id="mb-search" class="linkish">🔍 <span data-i18n="mbSearch">Search</span></button><span class="topnav-sep" aria-hidden="true">|</span><a href="new/" title="New this week">🆕 <span data-i18n="mbNew">New</span></a><a href="guides/">🧭 <span data-i18n="mbGuides">Guides</span></a><a href="glossary/">📖 <span data-i18n="mbGlossary">Glossary</span></a><a href="status/">🩺 <span data-i18n="mbStatus">Status</span></a></div>
+    <div class="topnav"><a href="#start-h" data-i18n="mbFind">Find</a><a href="#browse" data-i18n="mbBrowse">Browse</a><a href="#you" id="mb-saved" hidden data-i18n="mbSaved">Saved</a><button type="button" id="mb-search" class="linkish" data-i18n="mbSearch">Search</button>
+      <details class="more-menu" id="more-menu"><summary>More</summary><div class="more-pop"><a href="new/">New this week</a><a href="guides/">Guides</a><a href="glossary/">Glossary</a><a href="status/">Status</a></div></details></div>
     <div class="top-picks">
-      <div class="look-btns" id="look" role="group" aria-label="Look">
-        <button type="button" data-look="" aria-pressed="true" title="Dark"><span aria-hidden="true">🌙</span> <span class="lbl" data-i18n="look_dark">Dark</span></button>
-        <button type="button" data-look="dim" aria-pressed="false" title="In between"><span aria-hidden="true">🌗</span> <span class="lbl" data-i18n="look_dim">In between</span></button>
-        <button type="button" data-look="light" aria-pressed="false" title="Light"><span aria-hidden="true">☀️</span> <span class="lbl" data-i18n="look_light">Light</span></button>
-      </div>
+      <button type="button" id="look" class="icon-btn" aria-label="Look: Dark. Change the look" title="Change the look (Dark, In between, Light)"><span aria-hidden="true">🌙</span></button>
       <label class="lang-pick"><span aria-hidden="true">🌐</span> <select id="lang" aria-label="Interface language"></select></label>
     </div>
   </div>
@@ -42,14 +39,14 @@
 </header>
 <button type="button" id="to-top" class="to-top" aria-label="Back to top" hidden>↑</button>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-<dialog id="keys" class="keys" aria-labelledby="keys-h"><h2 id="keys-h">⌨️ Keyboard shortcuts</h2>
+<dialog id="keys" class="keys" aria-labelledby="keys-h"><h2 id="keys-h">Keyboard shortcuts</h2>
   <dl><dt><kbd>/</kbd></dt><dd>Search the catalog</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next or previous listing</dd><dt><kbd>o</kbd></dt><dd>Open or close the listing's details</dd><dt><kbd>s</kbd></dt><dd>Save the listing</dd><dt><kbd>r</kbd></dt><dd>Surprise me</dd><dt><kbd>v</kbd></dt><dd>Switch between Cards and List</dd><dt><kbd>?</kbd></dt><dd>This help</dd></dl>
   <form method="dialog"><button class="share-btn">Close</button></form></dialog>
 
 <main class="wrap wide panes">
 <div class="pane-find">
   <section class="start-here" aria-labelledby="start-h">
-    <h2 id="start-h" class="section-title" data-i18n="find">🦊 Find what to use</h2>
+    <h2 id="start-h" class="section-title" data-i18n="find">Find what to use</h2>
     <p id="lang-draft" class="muted start-note" hidden></p>
     <div class="start-q">
       <label><span data-i18n="iwant">I want to</span> <select id="s-task" aria-label="What you want to do"></select></label>
@@ -57,10 +54,10 @@
       <button id="s-go" class="go-btn" type="button" data-i18n="go">Show my picks</button>
     </div>
     <div class="presets" id="presets"><span class="muted">Quick start:</span>
-      <button type="button" class="chip-btn" data-preset="phone">📱 Student with a phone</button>
-      <button type="button" class="chip-btn" data-preset="code16">💻 Coding on a 16 GB laptop</button>
-      <button type="button" class="chip-btn" data-preset="arabic">🆓 Free AI in Arabic</button>
-      <button type="button" class="chip-btn" data-preset="images">🎨 Make images online</button>
+      <button type="button" class="chip-btn" data-preset="phone">Student with a phone</button>
+      <button type="button" class="chip-btn" data-preset="code16">Coding on a 16 GB laptop</button>
+      <button type="button" class="chip-btn" data-preset="arabic">Free AI in Arabic</button>
+      <button type="button" class="chip-btn" data-preset="images">Make images online</button>
     </div>
     <details class="setup" id="setup"><summary id="setup-sum">Your setup</summary>
     <div class="start-you">
@@ -69,6 +66,7 @@
       <span id="country-guess"></span>
       <label class="pick" id="pick-ulang"><span data-i18n="aispeaks">AI that speaks</span> <select id="ulang" aria-label="The language you want AI to speak"><option value="" data-i18n="anylang">Any language</option></select></label>
     </div>
+    <label class="memslide" id="memslide"><span>Memory</span> <input type="range" id="mem-range" min="0" max="1" step="1" value="0" aria-describedby="mem-out"> <output id="mem-out">not set</output></label>
     </details>
     <div id="picks" aria-live="polite"></div>
   </section>
@@ -89,7 +87,7 @@
 </div>
 <div class="pane-browse">
   <div class="section-head" id="browse">
-    <div class="section-row"><h2 id="browse-h" class="section-title" data-i18n="browse">📚 Browse the catalog</h2><button type="button" id="surprise" class="share-btn">🎲 Surprise me</button></div>
+    <div class="section-row"><h2 id="browse-h" class="section-title" data-i18n="browse">Browse the catalog</h2><button type="button" id="surprise" class="share-btn">Surprise me</button></div>
     <p id="browse-sub" class="muted section-sub"></p>
     <div id="today" class="today" aria-live="polite"></div>
   </div>
@@ -105,12 +103,9 @@
     <div class="search-row">
       <input id="q" type="search" data-i18n-ph="search" placeholder="Search name, publisher, language, task…" aria-label="Search">
       <select id="sort" aria-label="Sort by"><option value="">Best for you</option><option value="popular">Most popular</option><option value="new">Newest</option><option value="free">Free first</option></select>
-      <button id="filters-btn" class="share-btn" type="button" aria-expanded="false" aria-controls="filters">⚙️ Filters</button>
-    </div>
-    <div class="view-row">
-      <div class="view-btns" id="layout" role="group" aria-label="View"><button type="button" data-layout="" aria-pressed="true">▦ Cards</button><button type="button" data-layout="list" aria-pressed="false">☰ List</button></div>
-      <label class="memslide" id="memslide"><span>💻 My memory</span> <input type="range" id="mem-range" min="0" max="1" step="1" value="0" aria-describedby="mem-out"> <output id="mem-out">not set</output></label>
-      <button type="button" class="linkish keys-btn" id="keys-btn" title="Keyboard shortcuts" aria-haspopup="dialog">⌨️ <span class="keys-lbl">Shortcuts</span></button>
+      <button id="filters-btn" class="share-btn" type="button" aria-expanded="false" aria-controls="filters">Filters</button>
+      <div class="view-btns" id="layout" role="group" aria-label="View"><button type="button" data-layout="" aria-pressed="true" aria-label="Cards" title="Cards">▦</button><button type="button" data-layout="list" aria-pressed="false" aria-label="List" title="List">☰</button></div>
+      <button type="button" class="icon-btn keys-btn" id="keys-btn" title="Keyboard shortcuts" aria-label="Keyboard shortcuts" aria-haspopup="dialog">?</button>
     </div>
     <div id="filters" class="filters" hidden></div>
   </div>

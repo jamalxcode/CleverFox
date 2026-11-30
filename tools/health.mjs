@@ -124,7 +124,7 @@ export function statusPage(rep, history, now = new Date(), needs = []) {
 <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png?v=${build}"><link rel="stylesheet" href="../style.css?v=${build}">
 <script>try { var l = localStorage.getItem('look'); if (l === 'light' || l === 'dim') document.documentElement.dataset.theme = l; } catch (e) {}</script>
 </head><body>
-<header class="top"><div class="wrap top-row"><a class="brand" href="../"><img src="../img/fox-logo.webp?v=${build}" alt="" width="40" height="40">CleverFox</a><nav class="page-nav" aria-label="Sections"><a href="../#start-h">🦊 Find</a><a href="../#browse">📚 Browse</a><a href="../new/">🆕 New this week</a><a href="../guides/">🧭 Guides</a><a href="../glossary/">📖 Glossary</a><a href="../status/">🩺 Status</a></nav></div><div class="wrap"><p><a href="../">← All listings</a></p></div></header>
+<header class="top"><div class="wrap top-row"><a class="brand" href="../"><img src="../img/fox-logo.webp?v=${build}" alt="" width="40" height="40">CleverFox</a><nav class="page-nav" aria-label="Sections"><a href="../#start-h">Find</a><a href="../#browse">Browse</a><a href="../new/">New this week</a><a href="../guides/">Guides</a><a href="../glossary/">Glossary</a><a href="../status/">Status</a></nav></div><div class="wrap"><p><a href="../">← All listings</a></p></div></header>
 <main class="wrap listing">
 <h1>🩺 Data sources status</h1>
 <p class="status-sum"><strong>${rep.problems ? `⚠️ ${rep.problems} source(s) need attention` : '✅ All fine'}</strong> · last pull ${esc(ago(now, history.at(-1)?.run || rep.at))} · ${needs.filter((n) => !n.optional).length ? `<a href="#needs-h">${needs.filter((n) => !n.optional).length} thing(s) need you</a>` : 'nothing needs you'}</p>

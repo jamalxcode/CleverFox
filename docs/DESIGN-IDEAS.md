@@ -14,6 +14,7 @@ A catalog of AI you can actually use where you live. Every model, app and host c
 - **Trust signals** (60, 64, 66, 67): verified versus not yet verified, a daily re-check of access pages, an App Store check, Google Play payments per country, and a freshness line.
 - **Discovery** (55, 65, 68, 70, 71, 75, 83): X 3 times a day, Hugging Face new releases, llm-releases.com, GitHub new projects and releases, YouTube, Replicate (waiting on its token). With no sign-up: OpenRouter's new models, AI makers' news feeds, Hugging Face Daily Papers, Hacker News launches, Bluesky, App Store searches in 20 countries (a research queue), and Ollama's newest in quick scans.
 - **Pipeline safety and health** (86): listings never dropped, bad imported records quarantined, a status page, the X re-check, makers' news on listings, community versions grouped.
+- **A sleeker, calmer page** (93): one typeface, fewer emojis, a More menu, one toolbar row, one Today line, no repeated facts, picks as tabs, shadows instead of borders.
 - **Denser cards, List view and daily extras** (92): short verdict chips, maker monograms, signals, Cards/List, a folded setup line, Today's pick, newest arrivals, a memory slider, keyboard shortcuts and fox reactions.
 - **"Needs you" on the status page** (90): what's waiting on the owner, with what to do. To become an admin-only page with the custom domain.
 - **Two panes and a top bar** (89): Find on the left, Browse on the right on wide screens, and a bar to every section.
@@ -55,6 +56,8 @@ A catalog of AI you can actually use where you live. Every model, app and host c
 - **Hardware fit for phones** beyond the offline apps list: phone memory and model sizes.
 
 ## Considered and turned down
+
+- **Task chips in a single scrolling row, and a strict 3-size type scale** (93): offered in the sleek pass; not chosen this time.
 
 - **Reports from people through a form** (decisions 39–41, superseded by 42): screenshots and personal details are too risky for a public directory. Public posts are read instead.
 - **Push notifications and accounts** (77): they need a server, accounts and a subscription store, which a static directory doesn't have. A calendar reminder and RSS give the same help under the visitor's control.

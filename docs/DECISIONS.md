@@ -516,6 +516,23 @@ Countries come later from the daily App Store check, which now includes these li
 
 **Why:** the critique counted 2 cards per desktop screen, a hidden "what's new" signal, an absurd "runs on your own device, 768 GB" verdict, stale and empty panels, and fun features tucked away. Now a desktop screen shows 4 cards or about 12 list rows, signals are on every card, and there's a reason to look once a day. Nothing rewards time spent (decision 77).
 
+### 93. A sleeker, calmer page
+**Decision:** the owner found the page messy and chose 8 of 10 suggestions:
+1. **One typeface for reading:** the system sans-serif everywhere; monospace only for the CleverFox logo, code commands, keys and the maker monograms. No `>_`, `//` or `$` prefixes, no blinking cursor, no scanlines.
+2. **Fewer emojis:** none in the top bar, section titles, task chips, presets, lane tabs or buttons; they stay on card signals (🆕 🔥 💬 ▶️), Today's pick (🦊), country flags and listing facts.
+3. **Top bar:** Find · Browse · Saved · Search · More ▾ (New this week, Guides, Glossary, Status), one look button that cycles Dark → In between → Light, and the 🌐 language menu. Other pages' links lose their emojis too.
+4. **One toolbar row:** search, sort, Filters, a Cards/List icon pair and a "?" for shortcuts. The memory slider moved into Your setup.
+6. **One Today line:** "🦊 Today's pick <name> <reasons> · N new this week →".
+7. **No repeated facts on cards:** the description drops "runs on your own device" (it's a chip), at most 3 chips, the grey line keeps sizes and downloads (license and platforms are in Details). Card buttons line up along the bottom of each row.
+8. **Picks as tabs:** Run it yourself | Apps | (Offline) | For developers, one lane at a time (arrow keys move between tabs), instead of stacked or swiped lanes.
+9. **Fewer boxes and lines:** cards and panels use a soft shadow instead of borders, chips are borderless tints, no corner accents; dashed borders stay only for "not yet verified" and the uncensored chip.
+
+Not done (by choice): task chips in one row (5) and a strict type scale (10).
+
+**Supersedes** the monospace headings and terminal decorations of decision 72, the top-bar labels of decision 89, and the two-line Today strip and separate view row of decision 92.
+
+**Why:** everything was visible but everything competed: three fonts, emojis on nearly every word, a clipped top bar, three control rows, facts repeated on each card, and borders around almost everything. The phone's first catalog listing moved up from 2,022 px to 1,593 px.
+
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.

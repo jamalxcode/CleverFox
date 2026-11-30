@@ -12,6 +12,10 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-11-30: sleeker, calmer page
+**Asked:** the screen feels messy: it shows what's offered but should be sleeker, more organised and less confusing; 10 suggestions; then "do 1 2 3 4 6 7 8 9".
+**Outcome (decision 93):** one typeface and no terminal decorations; emojis only where they mean something; a top bar with a More menu, one look button and the language menu; one toolbar row (memory slider in Your setup); one Today line; cards without repeated facts and with aligned buttons; picks as tabs; shadows instead of borders. Phone: the first listing moved from 2,022 px to 1,593 px. The page check passes in all three looks.
+
 ## 2026-11-30: uncensored / abliterated chip
 **Asked:** add uncensored / abliterated to the Models chips row (the "What do you need?" filters).
 **Outcome:** a "✂️ Uncensored / abliterated (98)" chip after the task chips, tied to the existing toggle under ⚙️ Filters; with it on, the 23 uncensored community versions show too. Still kept out of picks, Today's pick and Surprise me.

@@ -86,9 +86,9 @@ function renderCaps() {
   if (state.type === 'host') { box.hidden = true; return; }
   const have = new Set(recordsOf(state.type).flatMap((r) => r.answers?.good_for || []));
   box.hidden = false;
-  box.innerHTML = '<span class="caps-label">What do you need?</span>' + Object.entries(CAPS).filter(([k]) => have.has(k)).map(([k, l]) => `<button type="button" class="cap" data-cap="${k}" aria-pressed="${state.cap === k}">${esc(l)}</button>`).join('');
+  box.innerHTML = '<span class="caps-label">What do you need?</span>' + Object.entries(CAPS).filter(([k]) => have.has(k)).map(([k, l]) => `<button type="button" class="cap" data-cap="${k}" aria-pressed="${state.cap === k}">${esc(noEmoji(l))}</button>`).join('');
   // Models: uncensored / abliterated as a chip beside the tasks (the same setting as the toggle under ⚙️ Filters).
-  if (state.type === 'model') { const n = recordsOf('model').filter((r) => r.answers?.uncensored).length; if (n) box.insertAdjacentHTML('beforeend', `<button type="button" class="cap cap-unc" data-unc aria-pressed="${!!state.f.model.uncensored}" title="Changed by someone other than the maker to refuse fewer requests">✂️ Uncensored / abliterated <span class="count">${n}</span></button>`); }
+  if (state.type === 'model') { const n = recordsOf('model').filter((r) => r.answers?.uncensored).length; if (n) box.insertAdjacentHTML('beforeend', `<button type="button" class="cap cap-unc" data-unc aria-pressed="${!!state.f.model.uncensored}" title="Changed by someone other than the maker to refuse fewer requests">Uncensored / abliterated <span class="count">${n}</span></button>`); }
 }
 function renderFilters() {
   renderCaps();
@@ -105,7 +105,7 @@ function renderFilters() {
 // Filters fold behind one button that shows how many are in use; they open by themselves when some are.
 function labelFiltersBtn() {
   const n = Object.values(state.f[state.type]).filter(Boolean).length;
-  $('#filters-btn').textContent = `⚙️ Filters${n ? ` (${n})` : ''}`;
+  $('#filters-btn').textContent = `Filters${n ? ` (${n})` : ''}`;
   if (n && $('#filters').hidden) { $('#filters').hidden = false; $('#filters-btn').setAttribute('aria-expanded', 'true'); }
 }
 $('#filters-btn').addEventListener('click', () => { const open = $('#filters').hidden; $('#filters').hidden = !open; $('#filters-btn').setAttribute('aria-expanded', String(open)); });
@@ -316,12 +316,16 @@ $('#country').addEventListener('change', (e) => { state.country = e.target.value
 // Three looks: Dark ("Matrix", the default), In between (dim slate) and Light ("terminal paper"), stored as "look".
 // (The old "theme" setting from the first design is ignored, so everyone starts on Dark.)
 const LOOKS = ['', 'dim', 'light'];
+const LOOK_ICON = { '': ['🌙', 'Dark'], dim: ['🌗', 'In between'], light: ['☀️', 'Light'] };
 function applyTheme(t) {
   if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
-  document.querySelectorAll('#look [data-look]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.look === t)));
+  const [ic, nm] = LOOK_ICON[t] || LOOK_ICON['']; $('#look').innerHTML = `<span aria-hidden="true">${ic}</span>`; $('#look').setAttribute('aria-label', `Look: ${nm}. Change the look`);
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'light' ? '#f1faf5' : t === 'dim' ? '#3b4449' : '#04070a');
 }
-$('#look').addEventListener('click', (e) => { const b = e.target.closest('[data-look]'); if (!b) return; const t = LOOKS.includes(b.dataset.look) ? b.dataset.look : ''; store.set('look', t); applyTheme(t); });
+// One button cycles the looks: Dark → In between → Light.
+$('#look').addEventListener('click', () => { const cur = document.documentElement.dataset.theme || ''; const t = LOOKS[(LOOKS.indexOf(cur) + 1) % LOOKS.length]; store.set('look', t); applyTheme(t); toast(`Look: ${LOOK_ICON[t][1]}`); });
+// The More menu closes when you tap elsewhere or pick a link.
+document.addEventListener('click', (e) => { const m = $('#more-menu'); if (m.open && !e.target.closest('#more-menu')) m.open = false; });
 applyTheme(LOOKS.includes(store.get('look')) ? store.get('look') : '');
 
 // ---- start ----
@@ -442,7 +446,8 @@ async function showPicks(share = true) {
   // An empty column offers the nearest alternative instead of a dead end.
   const alt = (h) => h === t('runself') ? `<button type="button" class="share-btn" data-alt-device="online">${esc(t('web'))}</button>${state.mem && state.mem < 128 ? ' <span class="muted">or choose more memory above</span>' : ''}` : h === t('offline') ? `<button type="button" class="share-btn" data-alt-device="computer">${esc(t('computer'))}</button>` : `<button type="button" class="share-btn" data-alt-task="chat">${esc(t('t_chat'))}</button>`;
   for (const [h, list] of cols) if (!list.length) try { window.goatcounter?.count?.({ path: `picks-empty/${h.replace(/^\S+\s/, '')}/${s.task}/${s.device}/${s.country || 'any'}/${s.ulang || 'any'}`, title: 'No picks', event: true }); } catch {}
-  $('#picks').innerHTML = `<p class="muted swipe-hint">Swipe for more lanes →</p><div class="pick-cols">${cols.map(([h, list, note]) => `<div class="pick-col"><h3>${h}</h3><p class="muted pick-note">${esc(note)}</p>${list.length ? `<ol class="pick-list">${item(list[0], 0)}</ol>${list.length > 1 ? `<details class="pick-rest"${matchMedia('(min-width: 701px) and (max-width: 1099px)').matches ? ' open' : ''}><summary>+${list.length - 1} more</summary><ol class="pick-list">${list.slice(1).map((p) => item(p, 1)).join('')}</ol></details>` : ''}` : `<p class="muted">${esc(t('nothing'))}</p><p>Try: ${alt(h)}</p>`}</div>`).join('')}</div>
+  if (laneIdx >= cols.length) laneIdx = 0;
+  $('#picks').innerHTML = `<div class="lane-tabs" role="tablist" aria-label="Kinds of picks">${cols.map(([h], i) => `<button type="button" role="tab" class="lane-tab" id="lane-t${i}" aria-controls="lane-p${i}" aria-selected="${i === laneIdx}" tabindex="${i === laneIdx ? 0 : -1}" data-lane="${i}">${esc(noEmoji(h))}</button>`).join('')}</div><div class="pick-cols">${cols.map(([h, list, note], ci) => `<div class="pick-col" role="tabpanel" id="lane-p${ci}" aria-labelledby="lane-t${ci}"${ci === laneIdx ? '' : ' hidden'}><p class="muted pick-note">${esc(note)}</p>${list.length ? `<ol class="pick-list">${item(list[0], 0)}</ol>${list.length > 1 ? `<details class="pick-rest"><summary>+${list.length - 1} more</summary><ol class="pick-list">${list.slice(1).map((p) => item(p, 1)).join('')}</ol></details>` : ''}` : `<p class="muted">${esc(t('nothing'))}</p><p>Try: ${alt(h)}</p>`}</div>`).join('')}</div>
     ${foxTip(s, cols)}
     ${nextSteps(cols)}
     <details class="pick-how"><summary>How picks are ordered</summary><ul>${[ORDERING.local, ORDERING.offline, ORDERING.apps, ORDERING.online, ORDERING.not].map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>
@@ -497,6 +502,11 @@ document.addEventListener('click', (e) => {
 
 // ---- effortless start: what's set, what's missing, one tap to fix (country suggested from the browser's language) ----
 let setupTouched = false;
+// Words without their leading emoji (task chips, pick lanes): the page keeps emojis for signals only.
+const noEmoji = (s) => String(s).replace(/^[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D]+\s*/u, '');
+let laneIdx = 0;
+$('#picks').addEventListener('click', (e) => { const b = e.target.closest('[data-lane]'); if (!b) return; laneIdx = +b.dataset.lane; for (const x of $('#picks').querySelectorAll('[data-lane]')) { const on = x === b; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; $(`#lane-p${x.dataset.lane}`).hidden = !on; } });
+$('#picks').addEventListener('keydown', (e) => { const b = e.target.closest('[data-lane]'); if (!b || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return; const all = [...$('#picks').querySelectorAll('[data-lane]')]; const n = all[(all.indexOf(b) + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length]; n.click(); n.focus(); });
 function renderSetup() {
   // The pickers are the setup: each shows ✓ once set. The country suggested by the browser's language is one tap, never set by itself.
   const guess = (navigator.language || '').split('-')[1]?.toUpperCase();
@@ -505,8 +515,8 @@ function renderSetup() {
   $('#pick-country').classList.toggle('set', !!state.country);
   $('#pick-ulang').classList.toggle('set', !!state.ulang);
   // "Your setup: 8 GB · 🇰🇪 Kenya · Swahili ✎", folded once everything is set; open while something is missing.
-  const bits = [state.mem ? `💻 ${state.mem === 128 ? '128 GB+' : `${state.mem} GB`}` : '○ memory', state.country ? `${flag(state.country)} ${esc(countryName(state.country))}` : '○ country', state.ulang ? `🗣️ ${esc(langName(state.ulang))}` : '○ any language'];
-  $('#setup-sum').innerHTML = `<span class="setup-lbl">Your setup:</span> ${bits.join(' · ')} <span class="setup-edit">✎ change</span>`;
+  const bits = [state.mem ? `${state.mem === 128 ? '128 GB+' : `${state.mem} GB`} memory` : '○ memory', state.country ? `${flag(state.country)} ${esc(countryName(state.country))}` : '○ country', state.ulang ? `speaks ${esc(langName(state.ulang))}` : '○ any language'];
+  $('#setup-sum').innerHTML = `<span class="setup-lbl">Your setup:</span> ${bits.join(' · ')} <span class="setup-edit">Change</span>`;
   syncMemSlider();
   $('#country-guess').innerHTML = !state.country && known2 ? `<button type="button" class="linkish" data-set-country="${known2}">${flag(known2)} ${esc(countryName(known2))}?</button>` : '';
 }
@@ -593,9 +603,8 @@ function renderToday(all) {
   const pick = pool.length ? pool[dayHash(`${day}|${state.type}|${view.mem}|${view.country}`) % pool.length] : null;
   const why = pick ? verdicts(pick).filter((v) => v.state === 'yes').slice(0, 2).map((v) => shortVerdict(v.text)) : [];
   const what = pick ? String(plainWhat(pick) || '').replace(/^(.{90}).+$/s, (m, a) => `${a.replace(/\s+\S*$/, '')}…`) : '';
-  const fresh = all.filter((r) => ok(r) && r.signals?.new_at).sort((a, b) => String(b.signals.new_at).localeCompare(String(a.signals.new_at))).slice(0, 5);
-  el.innerHTML = `${pick ? `<p class="today-pick">🦊 <strong>Today's pick:</strong> <a href="${esc(listingPath(pick))}">${esc(pick.name)}</a> <span class="muted">${esc(what)}${why.length ? ` · ${esc(why.join(' · '))}` : ''}</span></p>` : ''}
-    ${fresh.length ? `<p class="today-new"><strong>🆕 New:</strong> ${fresh.map((r) => `<a class="chip-link" href="${esc(listingPath(r))}">${esc(r.name)}</a>`).join(' ')} <a href="new/" class="muted">all new →</a></p>` : ''}`;
+  const nNew = all.filter((r) => ok(r) && r.signals?.new_at && (Date.now() - new Date(r.signals.new_at)) / 86400000 <= 7).length;
+  el.innerHTML = `<p class="today-line">${pick ? `🦊 <span class="today-lbl">Today's pick</span> <a href="${esc(listingPath(pick))}">${esc(pick.name)}</a>${why.length ? ` <span class="muted">${esc(why.join(' · '))}</span>` : ''}` : ''}${nNew ? `${pick ? '<span class="sep" aria-hidden="true">·</span>' : ''}<a href="new/">${nNew} new this week →</a>` : ''}</p>`;
 }
 // ---- Cards / List ----
 $('#layout').addEventListener('click', (e) => { const b = e.target.closest('[data-layout]'); if (!b) return; state.layout = b.dataset.layout; render(); });

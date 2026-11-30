@@ -197,7 +197,7 @@ export function verdictStrip(r, max = 6) {
 
 // A plain sentence of what it is, for imported listings whose description is only a template ("… published by X on Hugging Face").
 const TEMPLATED = /^(?:[\w-]+ )?model published by .+ on Hugging Face|^Local model in the Ollama library|^(?:[\w-]+ )?model (?:run by its maker|published by .+) on Replicate|^(?:[\w-]+ )?model by .+, available through OpenRouter/;
-export function plainWhat(r) {
+export function plainWhat(r, brief = false) {
   if (r.type !== 'model' || !TEMPLATED.test(r.description || '')) return r.description;
   const g = r.answers?.good_for || []; const t = r.tasks || [];
   const what = t.includes('automatic-speech-recognition') ? 'Turns speech into text' : t.includes('text-to-speech') ? 'Turns text into speech'
@@ -207,7 +207,7 @@ export function plainWhat(r) {
   // Downloadable but without a one-click format: it still runs on a computer with Python tools.
   const dl = (r.distributions || []).some((d) => d.availability === 'downloadable');
   const where = r.local_ready ? ', and runs on your own device' : dl && r.platforms ? (r.answers?.online ? ', online or on your computer with Python tools' : ', on your computer with Python tools') : r.answers?.online ? ', online through API providers' : '';
-  return `${what}${where}.`;
+  return brief ? `${what}.` : `${what}${where}.`; // brief (cards): where it runs is already a chip
 }
 
 // Flags: warnings always, then at most a few notable positives. Everything else goes in the quiet facts line.
@@ -236,8 +236,6 @@ export function metaLine(r) {
   if (r.type === 'model') {
     if (known(r.availability) && r.availability.value !== 'downloadable') m.push(AVAIL_LABELS[r.availability.value] || r.availability.value);
     if (known(r.parameters)) m.push(r.parameters.value);
-    if (r.platforms) m.push(Object.keys(PLATFORMS).filter((p) => r.platforms[p]).map((p) => PLATFORMS[p][1]).join(', '));
-    if (lic) m.push(lic);
     const langs = Array.isArray(r.languages?.value) ? r.languages.value : [];
     if (langs.length && !(langs.length === 1 && langs[0] === 'en')) m.push(langs.length > 3 ? `${langs.length} languages` : langs.map(langName).join(', '));
     const dl = (r.popularity || []).reduce((n, p) => n + (p.downloads_30d || 0) + pullsNum(p.pulls), 0); if (dl) m.push(`${fmtNum(dl)} downloads`);
@@ -245,7 +243,6 @@ export function metaLine(r) {
     if (a.benchmarks && !r.independent_benchmarks?.length) m.push(`${a.benchmarks} self-reported benchmark${a.benchmarks > 1 ? 's' : ''}`);
   } else if (r.type === 'dataset') {
     if (r.size_category) m.push(r.size_category.replace('n<', '< ').replace('<n<', ' to ').replace('K', 'K rows').replace('M', 'M rows'));
-    if (lic) m.push(lic);
     const langs = Array.isArray(r.languages?.value) ? r.languages.value : [];
     if (langs.length && !(langs.length === 1 && langs[0] === 'en')) m.push(langs.length > 3 ? `${langs.length} languages` : langs.map(langName).join(', '));
     if (r.paper_urls?.length) m.push('has a paper');
@@ -487,8 +484,8 @@ export function card(r) {
   const region = known(r.publisher_region) ? ` ${flag(r.publisher_region.value)}` : '';
   return `<li class="card${suits(r) === 0 && (view.mem || view.country) ? ' best' : ''}${(r.type === 'app' || r.type === 'host') && r.verification_status !== 'verified' ? ' candidate' : ''}" id="${esc(r.id.replace(/[:/]/g, '-'))}"><details><summary>
     <div class="card-head">${monogram(r)}<div class="card-title"><h2>${esc(r.name)}</h2><span class="pub">${esc(r.publisher_name || r.publisher)}${region}</span></div>${signals(r)}</div>
-    <p class="desc">${esc(plainWhat(r))}</p>
-    ${verdictChips(r)}
+    <p class="desc">${esc(plainWhat(r, true))}</p>
+    ${verdictChips(r, 3)}
     ${memBar(r)}
     <div class="badges">${cardBadges(r)}</div>
     ${metaLine(r)}
