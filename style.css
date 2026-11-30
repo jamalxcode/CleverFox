@@ -785,3 +785,6 @@ body::before { display: none; } /* no scanlines */
 .tip.below::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: var(--text); }
 .standout { margin: 0 0 6px; font-size: .86rem; color: var(--text); }
 .standout .sep { color: var(--muted); }
+.power { margin: 0 0 4px; font-size: .88rem; font-weight: 600; color: var(--text); }
+.power .muted { font-weight: 400; }
+.pw-ic { margin-right: 2px; }

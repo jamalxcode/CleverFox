@@ -40,6 +40,15 @@ export const CAP_TIPS = {
 };
 // "73M", "7b", "1.5B", "8x7B" → a number of parameters (the first size listed), for size classes.
 export function paramsNum(p) { const m = String(p || '').match(/(?:(\d+)x)?([\d.]+)\s*([kmbt])/i); if (!m) return NaN; return (+m[1] || 1) * +m[2] * { k: 1e3, m: 1e6, b: 1e9, t: 1e12 }[m[3].toLowerCase()]; }
+// The power line (decision 96): an independent score in plain words, or a size class said to be a rough guide.
+const TIER = { light: ['Light', 'quick, best for simple tasks'], mid: ['Mid-size', 'good for everyday tasks'], large: ['Large', 'handles harder tasks; needs a strong computer'], xl: ['Very large', 'for the hardest tasks; usually runs on servers'] };
+export function powerLine(r) {
+  const p = r.power; if (!p) return '';
+  if (p.eci) return `<p class="power" data-tip="Epoch Capabilities Index: an independent score from Epoch AI, compared with the other models here that have one." aria-description="Epoch Capabilities Index: an independent score from Epoch AI."><span class="pw-ic" aria-hidden="true">🧠</span> Smarter than ${p.pct}% of the scored models ${p.local ? 'you can run yourself' : 'here'} <span class="muted">(ECI ${esc(p.eci)}, Epoch AI)</span></p>`;
+  const tip = 'Judged by its size (number of parameters): a rough guide, not a test score.';
+  if (p.tier) { const [n, w] = TIER[p.tier]; return `<p class="power" data-tip="${tip}" aria-description="${tip}"><span class="pw-ic" aria-hidden="true">⚡</span> ${n}: ${w} <span class="muted">(by size)</span></p>`; }
+  return `<p class="power" data-tip="${tip}" aria-description="${tip}"><span class="pw-ic" aria-hidden="true">⚡</span> Sizes from ${TIER[p.from][0].toLowerCase()} to ${TIER[p.to][0].toLowerCase()}: small ones are quick, big ones handle harder tasks <span class="muted">(by size)</span></p>`;
+}
 export const FREE_TEXT = { free_download: 'Free download', free: 'Free', free_tier: 'Free tier', trial: 'Free trial', paid: 'Paid', unknown: 'Price unknown' };
 export const DEVICES = [[4, 'a phone or Raspberry Pi (4 GB)'], [8, 'a basic laptop with 8 GB'], [16, 'a 16 GB laptop or Mac, or a 12–16 GB graphics card'], [24, 'a 24 GB graphics card (e.g. RTX 3090/4090) or a 32 GB Mac'], [48, 'a 48 GB graphics card or a 64 GB Mac or PC'], [96, 'a 128 GB Mac or several graphics cards'], [Infinity, 'a server with several data-center GPUs']];
 export const deviceFor = (gb) => DEVICES.find(([m]) => gb <= m)[1];
@@ -250,8 +259,8 @@ export function plainWhat(r, brief = false) {
   else if (langs.length === 1 && langs[0] === 'en' && /speech/.test(what)) w = `${what} (English)`;
   else if (langs.length > 3 && /^(Turns|Translates|Chats)/.test(what)) w = `${what} in ${langs.length} languages`;
   // Chat models: what else it's good for, from its stated abilities ("also understands images, uses tools and reasons step by step").
-  if (/^Chats/.test(what)) {
-    const EXTRA = [['vision', 'understands images'], ['tools', 'uses tools (agents)'], ['reasoning', 'reasons step by step'], ['coding', 'writes code'], ['math', 'solves maths'], ['translation', 'translates'], ['speech', 'works with speech']];
+  if (/^Chats|^Writes and explains code/.test(what)) {
+    const EXTRA = [...(/code/.test(what) ? [['chat', 'chats'], ['writing', 'writes text']] : []), ['vision', 'understands images'], ['tools', 'uses tools (agents)'], ['reasoning', 'reasons step by step'], ...(/code/.test(what) ? [] : [['coding', 'writes code']]), ['math', 'solves maths'], ['translation', 'translates'], ['speech', 'works with speech']];
     const extras = EXTRA.filter(([k]) => g.includes(k) && !(k === 'vision' && /images/.test(what))).map(([, t]) => t).slice(0, 3);
     if (extras.length) w = `${w}; also ${extras.length > 1 ? `${extras.slice(0, -1).join(', ')} and ${extras.at(-1)}` : extras[0]}`;
   }
@@ -271,7 +280,7 @@ export function cardBadges(r) {
   else if (r.access_check?.stale) warn.push(badge('⏳ Access facts are old', 'b-warn'));
   if (a.uncensored) warn.push(`<span class="badge b-warn" title="Changed by someone other than the maker to refuse fewer requests">✂️ Uncensored</span>`);
   const eci = (r.independent_benchmarks || []).find((x) => x.id === 'epoch_eci'); const aai = (r.independent_benchmarks || []).find((x) => x.id === 'aa_intelligence');
-  if (eci) good.push(`<span class="badge b-ok" title="Epoch Capabilities Index (Epoch AI), an independent score">🧠 ECI ${esc(eci.display)}</span>`);
+  if (eci && !r.power?.eci) good.push(`<span class="badge b-ok" title="Epoch Capabilities Index (Epoch AI), an independent score">🧠 ECI ${esc(eci.display)}</span>`);
   else if (aai) good.push(`<span class="badge b-ok" title="Artificial Analysis Intelligence Index, an independent score">🧠 AA ${esc(aai.display)}</span>`);
   if (a.x_praised) good.push(`<span class="badge b-ok" title="Praised on X by several accounts, with likes and reposts">📣 Praised on X</span>`);
   if ((r.type === 'app' || r.type === 'host') && r.access?.local_currency_pricing?.value === true) good.push(badge('💱 Local prices', 'b-ok'));
@@ -533,6 +542,7 @@ export function card(r) {
   return `<li class="card${suits(r) === 0 && (view.mem || view.country) ? ' best' : ''}${(r.type === 'app' || r.type === 'host') && r.verification_status !== 'verified' ? ' candidate' : ''}" id="${esc(r.id.replace(/[:/]/g, '-'))}"><details><summary>
     <div class="card-head">${monogram(r)}<div class="card-title"><h2>${esc(r.name)}</h2><span class="pub">${esc(r.publisher_name || r.publisher)}${region}</span></div>${signals(r)}</div>
     <p class="desc">${esc(plainWhat(r, true))}</p>
+    ${powerLine(r)}
     ${r.stand_out?.length ? `<p class="standout">${r.stand_out.map(esc).join('<span class="sep" aria-hidden="true"> · </span>')}</p>` : ''}
     ${verdictChips(r, 3)}
     ${memBar(r)}

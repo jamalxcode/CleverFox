@@ -12,6 +12,10 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-11-30: how powerful or smart each model is
+**Asked:** some info on how powerful or smart each AI is; for coding models, how good it is, what it can do, how complex or simple.
+**Outcome (decision 96):** a power line: an independent Epoch AI score as a share of comparable scored models, or a size class labelled as a rough guide; coding models list their other abilities.
+
 ## 2026-11-30: embeddings and chat models, what stands out
 **Asked:** embedding models all say "turns text into numbers"; chat models only say "chats and writes": what else can each do, what makes it stand out?
 **Outcome (extends decision 95):** embeddings name their languages and rerankers say what they do; chat models list up to 3 more abilities from their stated abilities; both show how much text they read at once.

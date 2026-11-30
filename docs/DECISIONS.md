@@ -548,6 +548,15 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 
 **Why:** the owner pointed at identical speech and translation cards and asked what makes each good. These lines only restate stated facts (popularity, the name, the model card), never a claimed quality.
 
+### 96. How capable it is, on the card
+**Decision:** model cards get a power line:
+- **With an independent score** (Epoch AI's ECI): "🧠 Smarter than N% of the scored models you can run yourself (ECI 136, Epoch AI)". Run-it-yourself models are compared with each other (27 scored); others with all 68 scored models. It replaces the bare "ECI" badge.
+- **Otherwise, for text and coding models with a stated size:** a size class said to be a rough guide, "⚡ Light: quick, best for simple tasks", "Mid-size: good for everyday tasks", "Large: handles harder tasks; needs a strong computer", "Very large: for the hardest tasks; usually runs on servers", or for several sizes "Sizes from light to large: small ones are quick, big ones handle harder tasks". A call-out says "Judged by its size: a rough guide, not a test score."
+- **Coding models list what else they do** ("also chats, writes text and uses tools (agents)"), like chat models.
+- Publisher-reported scores never feed this line.
+
+**Why:** the owner asked how powerful or smart each model is, and how complex or simple a coding model is. Independent scores answer that where they exist; size is the honest fallback, and it's labelled as one. This keeps the rule that there's no universal "best model" score.
+
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.

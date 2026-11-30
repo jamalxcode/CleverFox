@@ -641,6 +641,23 @@ if (!checkOnly) {
     const taskOf = (r) => { const t = (r.tasks || [])[0]; return /rerank/i.test(r.name) || t === 'text-ranking' ? 'text-ranking' : EMB.has(t) ? 'sentence-similarity' : t; };
     for (const r of models) { const t = taskOf(r); if (!t || r.copy_of) continue; if (!byTask.has(t)) byTask.set(t, []); byTask.get(t).push(r); }
     for (const list of byTask.values()) list.sort((a, b) => R0.popularity(b) - R0.popularity(a));
+    // How capable (decision 96): an independent score where one exists (Epoch AI's ECI, as a share of the scored models
+    // here), else a size class for text models, said to be a rough guide. Never a publisher's own claim.
+    const TEXT = new Set(['text-generation', 'image-text-to-text']);
+    const eciOf = (r) => { const e = (r.independent_benchmarks || []).find((x) => x.id === 'epoch_eci'); return e ? (+e.value || parseFloat(e.display)) : NaN; };
+    const ecis = models.map(eciOf).filter(Number.isFinite).sort((a, b) => a - b);
+    const localEcis = models.filter((r) => r.local_ready).map(eciOf).filter(Number.isFinite).sort((a, b) => a - b); // run-it-yourself models compare with each other
+    const tierOf = (n) => (n < 4e9 ? 'light' : n < 15e9 ? 'mid' : n < 80e9 ? 'large' : 'xl');
+    for (const r of models) {
+      const e = (r.independent_benchmarks || []).find((x) => x.id === 'epoch_eci'); const ev = e ? (+e.value || parseFloat(e.display)) : NaN;
+      if (Number.isFinite(ev) && ecis.length >= 10) { const pool = r.local_ready && localEcis.length >= 10 ? localEcis : ecis; r.power = { eci: e.display, pct: Math.round((100 * pool.filter((x) => x < ev).length) / pool.length), local: pool === localEcis || undefined }; continue; }
+      const t0 = (r.tasks || [])[0]; const p = r.parameters?.value;
+      if (!p || p === 'unknown' || !(TEXT.has(t0) || (r.answers?.good_for || []).includes('coding'))) { delete r.power; continue; }
+      const sizes = String(p).split(',').map((x) => R0.paramsNum(x)).filter(Number.isFinite);
+      if (!sizes.length) { delete r.power; continue; }
+      const lo = tierOf(Math.min(...sizes)); const hi = tierOf(Math.max(...sizes));
+      r.power = lo === hi ? { tier: lo } : { from: lo, to: hi };
+    }
     const ORD = ['', 'Most downloaded', '2nd most downloaded', '3rd most downloaded', '4th most downloaded', '5th most downloaded'];
     for (const r of models) {
       const out = []; const t = taskOf(r);
@@ -652,7 +669,7 @@ if (!checkOnly) {
       if (ctx && out.length < 3 && t === 'sentence-similarity') out.push(`Reads up to ${ctx} tokens at once`);
       else if (ctx && out.length < 3 && ['text-generation', 'image-text-to-text'].includes(t)) out.push(`Reads up to ${ctx} tokens at once${/^\d+K$/i.test(ctx) && parseInt(ctx, 10) >= 100 ? ' (long documents)' : ''}`);
       const orig = r.origin?.originals?.[0]?.hf_id; if (orig && !hint) out.push(`Built on ${orig.split('/').pop()}`);
-      const p = r.parameters?.value; if (p && p !== 'unknown' && out.length < 3 && /,/.test(String(p))) out.push(`Comes in ${String(p).split(',').map((x) => x.trim()).slice(0, 4).join(', ')}`);
+      const p = r.power ? null : r.parameters?.value; if (p && p !== 'unknown' && out.length < 3 && /,/.test(String(p))) out.push(`Comes in ${String(p).split(',').map((x) => x.trim()).slice(0, 4).join(', ')}`);
       else if (p && p !== 'unknown' && out.length < 3) { const n = R0.paramsNum ? R0.paramsNum(p) : NaN; out.push(`${String(p).split(',')[0].trim()} parameters${Number.isFinite(n) ? (n < 5e8 ? ' (very small)' : n < 4e9 ? ' (small)' : n < 15e9 ? ' (medium)' : ' (large)') : ''}`); }
       if (out.length) r.stand_out = out.slice(0, 3); else delete r.stand_out;
     } }

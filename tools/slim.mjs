@@ -35,6 +35,7 @@ export function slim(r) {
     variants: r.variants?.length ? r.variants.length : undefined,
     signals: r.signals,
     stand_out: r.stand_out,
+    power: r.power,
     online_from: r.online?.length ? (r.online.find((p) => p.free) ? 0 : Math.min(...r.online.map((p) => p.output ?? Infinity).filter(Number.isFinite))) : undefined,
   };
   return JSON.parse(JSON.stringify(o));
