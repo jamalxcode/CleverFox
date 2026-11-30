@@ -12,6 +12,10 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-11-30: call-outs on choices
+**Asked:** when the mouse rests on a choice, show a call-out explaining it (uncensored: safety filters removed, use at your own risk; speech: AI that hears and speaks).
+**Outcome (decision 94):** plain-words call-outs on every task chip, tab, preset and toolbar button, also on keyboard focus and for screen readers.
+
 ## 2026-11-30: presets wrap, counts on chips
 **Asked:** have the quick-start choices wrap down rather than scroll sideways; show a number on every "What do you need?" chip, like the uncensored one.
 **Outcome:** presets wrap at every width; each task chip shows how many listings it gives (Chat 545, Coding 43, …), matching the result count.

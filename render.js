@@ -21,6 +21,23 @@ export const flag = (c) => /^[A-Z]{2}$/.test(c || '') ? String.fromCodePoint(...
 export const fmtDate = (ts) => { try { return new Date(ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return ts; } };
 export const known = (c) => c && c.value !== 'unknown' && c.value !== null && c.value !== undefined;
 export const CAPS = { chat: '💬 Chat', writing: '✍️ Writing', coding: '💻 Coding', reasoning: '🧠 Reasoning', math: '➗ Math', analytics: '📊 Analytics', images: '🎨 Images', vision: '👁️ Vision', speech: '🎙️ Speech', video: '🎬 Video', translation: '🌐 Translation', search: '🔎 Search', tools: '🛠️ Tools & agents' };
+// What each "What do you need?" choice means, in plain words: shown as a call-out when the pointer rests on a chip.
+export const CAP_TIPS = {
+  chat: 'Talk with an AI assistant: ask questions, get help, have a conversation.',
+  writing: 'AI that drafts, rewrites, summarises and fixes text for you.',
+  coding: 'AI that writes, explains and fixes computer code.',
+  reasoning: 'AI that thinks step by step through hard problems before it answers.',
+  math: 'AI that solves maths problems and shows its working.',
+  analytics: 'AI that reads tables and numbers and explains what they show.',
+  images: 'AI that makes or edits pictures from a description you type.',
+  vision: 'AI that can see: it describes photos and reads screenshots and documents.',
+  speech: 'AI that hears and speaks: it turns your voice into text, or reads text out loud.',
+  video: 'AI that makes or edits short videos from a description or a picture.',
+  translation: 'AI that translates text from one language to another.',
+  search: 'Building blocks for search tools: they find text with similar meaning (embeddings and rerankers). Mostly for developers.',
+  tools: 'AI that can use tools and take actions for you: call apps, browse and carry out steps (agents).',
+  uncensored: 'Safety filters removed by someone other than the maker, so it answers things the original refuses. Use at your own risk, and follow the law.',
+};
 export const FREE_TEXT = { free_download: 'Free download', free: 'Free', free_tier: 'Free tier', trial: 'Free trial', paid: 'Paid', unknown: 'Price unknown' };
 export const DEVICES = [[4, 'a phone or Raspberry Pi (4 GB)'], [8, 'a basic laptop with 8 GB'], [16, 'a 16 GB laptop or Mac, or a 12–16 GB graphics card'], [24, 'a 24 GB graphics card (e.g. RTX 3090/4090) or a 32 GB Mac'], [48, 'a 48 GB graphics card or a 64 GB Mac or PC'], [96, 'a 128 GB Mac or several graphics cards'], [Infinity, 'a server with several data-center GPUs']];
 export const deviceFor = (gb) => DEVICES.find(([m]) => gb <= m)[1];

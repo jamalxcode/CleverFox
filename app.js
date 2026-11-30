@@ -3,6 +3,7 @@ import { LANGS, t, pickLang, applyLang } from './i18n.js?v=__BUILD__';
 import { pickModelsLocal, pickModelsOnline, pickApps, pickOffline, TASKS, encodeStart, decodeStart, ORDERING } from './picks.js?v=__BUILD__';
 import * as you from './you.js?v=__BUILD__';
 import { verdictStrip, verdictChips, plainWhat, listRow, verdicts, shortVerdict } from './render.js?v=__BUILD__';
+import { CAP_TIPS } from './render.js?v=__BUILD__';
 import { view, setCountries, esc, METHOD_LABELS, KIND_LABELS, AVAIL_LABELS, langName, countryName, flag, fmtDate, known, CAPS, popularity, availableIn, methodsOf, recordAccesses, anyNoCard, payNoCard, anyFree, card, detail, wireShare, suits, listingPath, FREE_TEXT, FREE_LABELS } from './render.js?v=__BUILD__';
 const $ = (sel) => document.querySelector(sel);
 const store = {
@@ -89,9 +90,9 @@ function renderCaps() {
   const capCount = {}; const ids = idsOf(state.type);
   for (const r of recordsOf(state.type)) { if (r.copy_of && ids.has(r.copy_of)) continue; for (const c of new Set(r.answers?.good_for || [])) capCount[c] = (capCount[c] || 0) + 1; }
   box.hidden = false;
-  box.innerHTML = '<span class="caps-label">What do you need?</span>' + Object.entries(CAPS).filter(([k]) => have.has(k)).map(([k, l]) => `<button type="button" class="cap" data-cap="${k}" aria-pressed="${state.cap === k}">${esc(noEmoji(l))} <span class="count">${capCount[k] || 0}</span></button>`).join('');
+  box.innerHTML = '<span class="caps-label">What do you need?</span>' + Object.entries(CAPS).filter(([k]) => have.has(k)).map(([k, l]) => `<button type="button" class="cap" data-cap="${k}" aria-pressed="${state.cap === k}"${CAP_TIPS[k] ? ` data-tip="${esc(CAP_TIPS[k])}" aria-description="${esc(CAP_TIPS[k])}"` : ''}>${esc(noEmoji(l))} <span class="count">${capCount[k] || 0}</span></button>`).join('');
   // Models: uncensored / abliterated as a chip beside the tasks (the same setting as the toggle under ⚙️ Filters).
-  if (state.type === 'model') { const n = recordsOf('model').filter((r) => r.answers?.uncensored).length; if (n) box.insertAdjacentHTML('beforeend', `<button type="button" class="cap cap-unc" data-unc aria-pressed="${!!state.f.model.uncensored}" title="Changed by someone other than the maker to refuse fewer requests">Uncensored / abliterated <span class="count">${n}</span></button>`); }
+  if (state.type === 'model') { const n = recordsOf('model').filter((r) => r.answers?.uncensored).length; if (n) box.insertAdjacentHTML('beforeend', `<button type="button" class="cap cap-unc" data-unc aria-pressed="${!!state.f.model.uncensored}" data-tip="${esc(CAP_TIPS.uncensored)}" aria-description="${esc(CAP_TIPS.uncensored)}">Uncensored / abliterated <span class="count">${n}</span></button>`); }
 }
 function renderFilters() {
   renderCaps();
@@ -639,6 +640,29 @@ $('#keys-btn').addEventListener('click', () => $('#keys').showModal());
 // ---- the fox reacts: a hop when you save, a spin for Surprise me, a droop when nothing matches (off for reduced motion) ----
 function foxReact(kind) {
   for (const el of document.querySelectorAll('.topbar .brand img, .top .mascot')) { el.classList.remove('fox-happy', 'fox-spin', 'fox-sad'); void el.offsetWidth; el.classList.add(`fox-${kind}`); setTimeout(() => el.classList.remove(`fox-${kind}`), 1200); }
+}
+// ---- Call-outs: rest the pointer on a choice (or tab to it) and a short explanation appears ----
+// One floating box for every element with data-tip; shown after a short pause, kept inside the window, hidden on
+// leave, Escape or scroll. Screen readers get the same words through aria-description.
+{
+  const tip = document.createElement('div'); tip.id = 'tip'; tip.className = 'tip'; tip.setAttribute('role', 'tooltip'); tip.hidden = true; document.body.append(tip);
+  let timer = null; let on = null;
+  const place = (el) => {
+    tip.textContent = el.dataset.tip; tip.hidden = false;
+    const r = el.getBoundingClientRect(); const w = tip.offsetWidth; const h = tip.offsetHeight;
+    const left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2));
+    const above = r.top - h - 10 >= 8; tip.classList.toggle('below', !above);
+    tip.style.left = `${left}px`; tip.style.top = `${above ? r.top - h - 10 : r.bottom + 10}px`;
+    tip.style.setProperty('--arrow', `${Math.max(12, Math.min(w - 12, r.left + r.width / 2 - left))}px`);
+  };
+  const show = (el, delay) => { clearTimeout(timer); on = el; timer = setTimeout(() => { if (on === el) place(el); }, delay); };
+  const hide = () => { clearTimeout(timer); on = null; tip.hidden = true; };
+  const canHover = matchMedia('(hover: hover)').matches;
+  document.addEventListener('mouseover', (e) => { if (!canHover) return; const el = e.target.closest('[data-tip]'); if (el && el !== on) show(el, 350); else if (!el && on) hide(); });
+  document.addEventListener('focusin', (e) => { const el = e.target.closest('[data-tip]'); if (el && el.matches(':focus-visible')) show(el, 150); });
+  document.addEventListener('focusout', hide); document.addEventListener('click', hide);
+  addEventListener('scroll', hide, { passive: true, capture: true });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
 }
 // The fox's short notes: saved, or nothing to show.
 let toastTimer = null;

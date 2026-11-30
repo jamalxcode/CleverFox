@@ -533,6 +533,11 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 
 **Why:** everything was visible but everything competed: three fonts, emojis on nearly every word, a clipped top bar, three control rows, facts repeated on each card, and borders around almost everything. The phone's first catalog listing moved up from 2,022 px to 1,593 px.
 
+### 94. Call-outs that explain each choice
+**Decision:** every "What do you need?" chip, listing-type tab, quick-start preset and toolbar button explains itself in plain words when the pointer rests on it (or keyboard focus reaches it): for example Speech, "AI that hears and speaks: it turns your voice into text, or reads text out loud"; Uncensored / abliterated, "Safety filters removed by someone other than the maker, so it answers things the original refuses. Use at your own risk, and follow the law." One floating box, shown after 0.35 s, kept inside the window, hidden on leave, Escape or scroll; screen readers get the same words. Native `title` tooltips on these controls were removed so two boxes never appear.
+
+**Why:** the owner asked for it; words like "Vision", "Search" (embeddings) or "abliterated" don't explain themselves to newcomers.
+
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.

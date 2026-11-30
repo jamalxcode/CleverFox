@@ -34,6 +34,7 @@ How CleverFox's pages look and behave. Follow these when changing `index.html`, 
 - **Setup is one folded line** with ✓/○ per choice and "✎ change"; the pickers open on tap. Returning visitors don't see the intro.
 - **Today:** one line under the catalog title: "🦊 Today's pick" (the same all day for a given setup, never random on reload) and "N new this week →" (decision 93).
 - **Quick-start presets wrap** onto new lines instead of scrolling sideways (owner's request, 30 November).
+- **Call-outs explain choices** (decision 94): resting the pointer on a task chip, a tab, a preset or a toolbar button (or tabbing to it) shows a short plain-words explanation after a pause, in one box kept on screen. Screen readers get the same words (`aria-description`). Not on touch screens, where nothing hovers. The words live in `CAP_TIPS` (`render.js`) and `data-tip` attributes.
 - **Every task chip shows its count** (what tapping it shows, with community versions grouped); the uncensored chip counts its community versions too, since turning it on unfolds them.
 - **One toolbar row:** search, sort, Filters, Cards/List icons and "?" for shortcuts; the memory slider lives in Your setup (decision 93). Cards show at most 3 chips and never repeat a fact (decision 93).
 - **Memory slider** (Models tab): the same setting as "Your device"; cards update while dragging, picks once the drag pauses.
