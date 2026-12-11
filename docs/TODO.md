@@ -135,6 +135,8 @@ Each run reads its sources, builds, checks the pages, saves the data to the `dat
 
 ## Development
 
+- [ ] **Official torrents (decision 99):** add makers' own pages that publish magnets as they appear (check each is the maker's own; never an index). Consider Mistral's official direct downloads with md5 checksums (mistral-inference README) as "official direct download", and spotting magnets in makers' official X posts once X credits are back.
+
 - [ ] **From the 30 November critique (waiting for the owner's go-ahead):**
   - shorter cards: merge the power and "stands out" lines into one line of at most 2 facts; drop the repeated verdict sentences when a card opens;
   - a one-tap country prompt at the top (from the browser's guess), then ✓/✗ for that country on every app and host card;

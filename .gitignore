@@ -10,6 +10,7 @@ node_modules/
 !/data/youtube-channels.json
 !/data/announce-feeds.json
 !/data/needs-you.json
+!/data/official-torrents.json
 /data/imported/
 /l/
 /sitemap.xml

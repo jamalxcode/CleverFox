@@ -12,6 +12,10 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-11: magnet links and TorBox
+**Asked:** can we get magnet links to the models (via torbox.app) and updates to them? Then: "yes lets do that" to official torrents only.
+**Outcome (decision 99):** official torrents from makers' own pages only (no TorBox, no indexes or re-uploads), watched every scan so new magnets show as updates; Grok-1 added with xAI's magnet. Found along the way: X has been refused since 21 November with "402: credits depleted", and recent runs were all started by GitHub's backup timer, not cron-job.org.
+
 ## 2026-11-30: docs and README brought up to date (7)
 **Asked:** update the repo with design decisions and our chat.
 **Outcome:** decisions 94–98 and their log entries were saved with each change; this pass added them to CLAUDE.md's current state and the README (Spotlight search, cards that say what makes each one special, 98 decisions), put the critique's open points in TODO, and added three lessons (describe by what distinguishes; counts and results share one test; the Pages artifact hiccup).

@@ -214,6 +214,7 @@ export function signals(r, now = Date.now()) {
   if (s.new_at) { const d = Math.max(0, Math.floor((now - new Date(s.new_at)) / 86400000)); if (d <= 7) out.push(`<span class="sig sig-new" title="Added to CleverFox ${d ? `${d} day${d > 1 ? 's' : ''} ago` : 'today'}">🆕 ${d ? `${d}d` : 'today'}</span>`); }
   if (s.trending) out.push('<span class="sig" title="Trending on Hugging Face when we found it">🔥 trending</span>');
   if (s.x) out.push(`<span class="sig" title="${s.x} recent post${s.x > 1 ? 's' : ''} on X${s.xl ? `, ${s.xl} likes` : ''}">💬 ${fmtK(s.x)}</span>`);
+  if (s.torrent) out.push('<span class="sig" title="The maker publishes an official torrent for the weights">🧲 torrent</span>');
   if (s.yt) out.push(`<span class="sig" title="${s.yt} YouTube video${s.yt > 1 ? 's' : ''} about it">▶️ ${s.yt}</span>`);
   if ((r.type === 'app' || r.type === 'host') && r.verification_status === 'verified') out.push('<span class="sig sig-ok" title="Facts checked at the official pages, with quotes">✓ verified</span>');
   return out.length ? `<span class="sigs">${out.join('')}</span>` : '';
@@ -540,7 +541,8 @@ export function detail(r) {
   let h = '<div class="detail">';
   h += shareRow(r);
   if (!view.base) h += `<div class="detail-verdicts">${verdictStrip(r)}</div>`; // the card shows short chips; here, the full sentences
-  h += view.base ? `<div id="start">${startBlock(r)}</div>` : startBlock(r); // an anchor on listing pages ("How to start →" links here)
+  h += view.base ? `<div id="start">${startBlock(r)}</div>` : startBlock(r);
+  h += torrentBlock(r); // an anchor on listing pages ("How to start →" links here)
   if (r.type === 'app' || r.type === 'host') h += usingBox(r);
   if (r.type === 'model') for (const d of (r.distributions || []).filter((x) => x.access)) h += usingBox(r, d.access, `the ${SOURCE_LABELS[d.source] || d.source}`);
   h += onlineLine(r);
@@ -761,6 +763,15 @@ export function onlineLine(r) {
 // ---- how to start: one step, for the visitor's device ----
 export const BEGINNER_APPS = [['Ollama', 'https://ollama.com/download', 'Windows, macOS, Linux; one command per model'], ['LM Studio', 'https://lmstudio.ai/', 'Windows, macOS, Linux; point and click'], ['Jan', 'https://jan.ai/', 'Windows, macOS, Linux; open source, point and click']];
 const storeLabel = (u) => /apps\.apple\.com/.test(u) ? '🍎 App Store' : /play\.google\.com/.test(u) ? '▶ Google Play' : /microsoft\.com|apps\.microsoft/.test(u) ? '🪟 Microsoft Store' : '⬇️ Download';
+// Official torrent (decision 99): the magnet link exactly as the maker's own page gives it, with its source.
+export function torrentBlock(r) {
+  const ts = r.torrents || []; if (!ts.length) return '';
+  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+  return `<div class="start torrent"><p class="ln">🧲 <strong>Official torrent</strong> <span class="muted">from ${esc(ts[0].maker || r.publisher_name || r.publisher)}'s own page</span></p>${ts.map((t) => `
+    <p class="ln"><a class="share-btn" href="${esc(t.magnet)}" rel="nofollow">Open magnet link</a> <button class="share-btn copy-btn" type="button" data-act="copy-cmd" data-text="${esc(t.magnet)}">📋 Copy</button></p>
+    <p class="ln muted">Info hash <code>${esc(t.btih)}</code> · source: <a href="${esc(t.page)}" rel="noopener" target="_blank">${esc(host(t.page))}</a> · checked ${esc(fmtDate(t.checked_at))}${t.first_seen ? ` · listed there since ${esc(fmtDate(t.first_seen))}` : ''}</p>`).join('')}
+    <p class="ln muted">Opens in a torrent client, or any download service you trust. CleverFox only lists magnet links published by the maker, never copies shared by others.</p></div>`;
+}
 export function startBlock(r) {
   if (r.type === 'app') {
     const btns = [];

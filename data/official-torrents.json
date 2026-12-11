@@ -1,0 +1,12 @@
+{
+ "_about": "Official torrents (decision 99): makers' own pages that publish magnet links for their model weights. tools/torrents.mjs reads each page every scan and keeps the magnets it finds there. Add a page only when it is the maker's own (their GitHub organisation, website or docs), never a torrent index or a re-upload. Third-party magnets are never listed.",
+ "watch": [
+  {
+   "model": "cf:model:xai/grok-1",
+   "maker": "xAI",
+   "url": "https://raw.githubusercontent.com/xai-org/grok-1/main/README.md",
+   "page": "https://github.com/xai-org/grok-1",
+   "added": "2026-12-11"
+  }
+ ]
+}

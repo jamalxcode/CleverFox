@@ -578,6 +578,16 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 
 **Why:** the owner asked for Laserdot+'s search box: choices that can be added and removed in one place, with every option visible and counted.
 
+### 99. Official torrents only
+**Situation:** the owner asked for magnet links to the models, with updates, mentioning TorBox (a paid debrid / cloud-download service whose search draws on public trackers).
+**Decision:** CleverFox lists magnet links only when the maker publishes them on its own page (its GitHub organisation, website or docs), exactly as given there, with the page as the source, the info hash and the date checked. Never torrents from indexes, trackers or re-uploads, and no link to or dependence on TorBox or any paid service.
+- `data/official-torrents.json` lists the makers' pages to watch, each tied to one listing. `tools/torrents.mjs` reads them every scan into `data/imported/torrents.json`; a failing page keeps its last magnets; a new magnet is dated (that's how updates show). Tested by `tools/test-torrents.mjs`.
+- Listings show "🧲 Official torrent from <maker>'s own page" (Open magnet link, Copy, info hash, source, checked) in Details and on listing pages; cards get a 🧲 signal. The status page has an "Official torrents" row that flags a failing page.
+- First entry: xAI's Grok-1 (github.com/xai-org/grok-1), added as a hand-entered listing with its facts from that page (314B, 8 experts / 2 per token, 8K context, Apache 2.0).
+- Mistral publishes direct downloads with md5 checksums (not torrents) in its archived mistral-inference README; its docs site wasn't reachable from the session. Not added yet.
+
+**Why:** stranger-made torrents can carry altered weights or malware, and re-shares of gated models break their licences, which would make CleverFox a guide around makers' terms. Official torrents are safe to list, and the maker's page is the evidence.
+
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.

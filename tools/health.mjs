@@ -37,6 +37,7 @@ export function measure({ disc = {}, importState = {}, xState = {}, models = [],
     'Replicate': { count: len(d('replicate').models), at: at(d('replicate').checked_at), every: 'scan', skipped: d('replicate').skipped },
     'Auto-research': { count: Object.values(research.apps || {}).filter((s) => s.record).length, at: at(research.checked_at), every: 'scan' },
     'Quarantined records': { count: len(quarantine.records), at: at(quarantine.checked_at), every: 'scan', bad: len(quarantine.records) > 0, note: (quarantine.records || []).slice(0, 5).map((q) => q.id).join(', ') },
+    'Official torrents': (() => { const t = read('torrents.json') || {}; const pages = Object.values(t.pages || {}); const bad = pages.filter((p) => !p.ok); return { count: Object.values(t.models || {}).flat().length, at: t.checked_at || null, every: 'scan', bad: bad.length > 0, note: `${pages.length} official page(s)${bad.length ? `; ${bad.length} failed: ${bad.map((p) => p.error).join(', ')}` : ''}` }; })(),
     'Catalog': { count: Object.values(meta.counts || {}).reduce((a, b) => a + b, 0), at: at(meta.generated_at), every: 'scan' },
   };
 }
@@ -50,7 +51,7 @@ export function flags(now, row, history, name) {
   if (!row.quiet && median != null && median >= RULES.minMedian && row.count < median * RULES.dropBelow) out.push(`dropped to ${row.count} (usually about ${median})`);
   const hours = row.at ? (now - new Date(row.at)) / 3600000 : Infinity;
   if (hours > RULES.staleHours[row.every === 'daily' ? 'daily' : 'scan']) out.push(row.at ? `not refreshed for ${Math.round(hours)} h` : 'never refreshed');
-  if (row.bad) out.push(`${row.count} record(s) left out by validation`);
+  if (row.bad) out.push(name === 'Official torrents' ? 'an official page failed (last magnets kept)' : `${row.count} record(s) left out by validation`);
   return out;
 }
 
