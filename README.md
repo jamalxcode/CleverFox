@@ -47,7 +47,7 @@ No more forty cards that all read "Turns speech into text". Each card says what 
 |---|---|
 | 🎯 **Good for** | chat, writing, coding, reasoning, images, speech, video, translation, search… |
 | 💻 **Runs locally?** | formats, runtimes, and 🪟 Windows · 🍎 macOS · 🐧 Linux · 📱 phone · ☁️ cloud |
-| 🖥️ **Hardware** | memory needed and recommended, and whether it fits *your* device |
+| 🖥️ **Hardware** | memory needed and recommended, and whether it fits *your* computer: fast on your graphics card, or slower from memory |
 | 🆓 **Free?** | free, free tier, trial or paid, with the limits |
 | 💳 **How to pay** | every official way to pay, including Google Play's methods in your country |
 | 🧠 **How smart** | independent benchmarks (Epoch AI), never mixed up with makers' own claims |

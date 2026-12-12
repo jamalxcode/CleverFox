@@ -10,12 +10,9 @@ What's still to do, as of 15 November 2026. Decisions behind each item are in [D
 
 - [x] **YouTube key:** added 16 November; it powers both official channels (the RSS feeds answered 404) and keyword search.
 
-- [ ] **cron-job.org timer:**
-  - make a fine-grained GitHub token for CleverFox (Actions: read and write);
-  - make one cron-job.org job: minute 41, hours 3, 11 and 19 UTC, `POST https://api.github.com/repos/jamalxcode/CleverFox/actions/workflows/pages.yml/dispatches`, body `{"ref":"main"}`, with the `Authorization`, `Accept`, `X-GitHub-Api-Version` and `Content-Type` headers;
-  - test it: the answer should be 204. Steps are in [WORKFLOW.md](WORKFLOW.md) section 1.
-- [ ] **Renew that GitHub token** in the cron-job.org job before it expires.
-- [ ] **X credits ran out (11 December):** X answers "402: credits depleted" since 21 November, so no announcements or reactions are read. Add credit in the X developer console (console.x.com); the status page clears "Fix X access" on the next good scan.
+- [x] **cron-job.org timer:** done 12 December (below). Steps are in [WORKFLOW.md](WORKFLOW.md) section 1.
+- [ ] **Renew the "cleverfox cron" GitHub token** in the cron-job.org job before it expires.
+- [x] **X credits ran out (11 December):** X answered "402: credits depleted" from 21 November; the owner added credit and X was read again at 07:44 UTC on 12 December.
 - [x] **cron-job.org job created (12 December):** "CleverFox scan", 03:41, 11:41 and 19:41 UTC, with its own fine-grained token "cleverfox cron" (CleverFox only, Actions read and write); the test run answered 204 and started a scan. Renew the token before it expires.
 - [ ] **X credits** are shared with another project:
   - set a billing cycle cap in the X developer portal;
@@ -66,7 +63,7 @@ Each run reads its sources, builds, checks the pages, saves the data to the `dat
 | Official pages, store listings (manual workflow) | text for verification reviews | | | `tools/fetch-pages.mjs` |
 
 **To do:**
-- [ ] **Owner:** set up the cron-job.org job (TODO above) and check that the first three runs in a day show "full", "x", "x".
+- [x] **Owner:** set up the cron-job.org job (12 December). Still to check: the first three runs in a day show "full", "x", "x".
 - [ ] Check the first run on GitHub of each new source:
   - llm-releases.com layout and robots.txt;
   - GitHub releases with the workflow token;
@@ -150,7 +147,8 @@ Each run reads its sources, builds, checks the pages, saves the data to the `dat
   - one primary button in the Find pane (fold Compare and Share);
   - translate the text added since decision 92 (chips, call-outs, power and "stands out" lines, Today, setup, bands) in `i18n.js`;
   - fill size and task from model cards' config for the 590 models without a size and 69 without a task; a quality bar for task-less, little-downloaded uploads;
-  - slim `models.json` (1.76 MB raw) and `apps.json`; a tap-friendly ⓘ for call-outs on phones.
+  - slim `models.json` (1.76 MB raw) and `apps.json`; a tap-friendly ⓘ for call-outs on phones;
+  - Your computer: suggest it from the browser where it can be read (system from the user agent; graphics card name via WebGL is often hidden, so ask, don't guess); a "how do I find my graphics card memory?" help line per system.
 
 - [ ] **YouTube channels:** all 8 handles resolved on the first run. Add regional AI makers' official channels (Qwen, DeepSeek, Mistral, Sarvam, G42 and others) once their handles are confirmed on their own websites.
 

@@ -12,6 +12,10 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-12: docs and README brought up to date (9)
+**Asked:** update the repo with design decisions and our chat.
+**Outcome:** decision 103 and its log entry were saved with the change; this pass brought the spec's hardware section, DESIGN-IDEAS, the README's hardware row and TODO up to date (cron-job.org job done and X credit back, both 12 December; ideas for suggesting Your computer from the browser). Also from this session, owner-side: the cron-job.org job's first test answered 403 (wrong token), then 204 with the new "cleverfox cron" token; Dubai map token renewal steps (another project); `cleverfox.sala.company` offered, not yet answered.
+
 ## 2026-12-12: your computer, and a faster page
 **Asked:** "Runs on my computer" doesn't know what the computer is, so it can't point to the best models; the page is slow, and setup asks only about memory.
 **Outcome:** decision 103: Your computer (system, memory, graphics card and its memory) drives "Runs on my computer", the fit verdicts on cards ("fits your 8 GB graphics card (fast)") and the picks. The language chips' test was rebuilt per listing on every redraw; now kept, so first cards take 0.3 s (was about 7 s) and taps 20–30 ms.

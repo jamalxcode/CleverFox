@@ -10,12 +10,12 @@ A catalog of AI you can actually use where you live. Every model, app and host c
 
 - **Advisor, not just a list** (decision 62): "Find what to use" picks with reasons, how to start (commands and app buttons), use it online (providers with prices), compare, guides and a glossary.
 - **Answers people ask** (45, 47, 49, 50, 52): good for, runs locally, platforms, hardware estimates, free, pay without a card, independent benchmarks, barriers, uncensored variants.
-- **Fit for you** (54): device memory, country and language pickers that sort and highlight what suits you.
+- **Fit for you** (54, 103): Your computer (system, memory, graphics card and its memory), country and language pickers that sort and highlight what suits you; cards say whether a model runs fast on your graphics card or slower from memory.
 - **Trust signals** (60, 64, 66, 67): verified versus not yet verified, a daily re-check of access pages, an App Store check, Google Play payments per country, and a freshness line.
 - **Discovery** (55, 65, 68, 70, 71, 75, 83): X 3 times a day, Hugging Face new releases, llm-releases.com, GitHub new projects and releases, YouTube, Replicate (waiting on its token). With no sign-up: OpenRouter's new models, AI makers' news feeds, Hugging Face Daily Papers, Hacker News launches, Bluesky, App Store searches in 20 countries (a research queue), and Ollama's newest in quick scans.
 - **Pipeline safety and health** (86): listings never dropped, bad imported records quarantined, a status page, the X re-check, makers' news on listings, community versions grouped.
 - **A sleeker, calmer page** (93): one typeface, fewer emojis, a More menu, one toolbar row, one Today line, no repeated facts, picks as tabs, shadows instead of borders.
-- **Denser cards, List view and daily extras** (92): short verdict chips, maker monograms, signals, Cards/List, a folded setup line, Today's pick, newest arrivals, a memory slider, keyboard shortcuts and fox reactions.
+- **Denser cards, List view and daily extras** (92): short verdict chips, maker monograms, signals, Cards/List, a folded setup line, Today's pick, newest arrivals, a memory slider (replaced by Your computer, 103), keyboard shortcuts and fox reactions.
 - **"Needs you" on the status page** (90): what's waiting on the owner, with what to do. To become an admin-only page with the custom domain.
 - **Two panes and a top bar** (89): Find on the left, Browse on the right on wide screens, and a bar to every section.
 - **Layout pass** (88): compact picks, clear card actions, sticky bar and sort, presets, Surprise me, the fox's tips.
