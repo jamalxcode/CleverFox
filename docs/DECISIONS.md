@@ -608,6 +608,16 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 
 **Why:** a source that's only read to decorate existing listings misses what it's best at, finding models CleverFox doesn't have yet.
 
+### 102. Hosting providers found automatically, Asia, MENA and China first
+**Situation:** the 40 hosting providers were all hand-researched; nothing added new ones. The owner asked for an automatic source, especially for Asia, the Middle East and North Africa, and China.
+**Decision:** `tools/hostresearch.mjs` runs every scan, researching up to 10 candidates a run (watch list first, each re-read every 14 days), by rules only like apps (decision 85):
+- **Candidates:** `data/host-watch.json`, a regional watch list of providers' own sites (29 to start: China, e.g. Huawei Cloud, SiliconFlow, Volcano Engine, BytePlus, Baidu AI Cloud; Asia, e.g. Sakura Internet, NAVER Cloud, Yotta Shakti Cloud, E2E Networks, Biznet Gio; MENA, e.g. Core42, HUMAIN, Moro Hub, stc, Ooredoo); OpenRouter's public list of API providers; and hosting launches spotted on X.
+- **Facts read from the provider's own pages, each with a quote:** GPU types; data-center cities (only near words like "region" or "data center"; Gulf, North African, South and East Asian and Chinese cities included); kind (GPU cloud, bare metal, VMs, per-token API); free tier or trial; ways to pay, with regional methods (mada, KNET, Benefit, Meeza, RuPay, UnionPay as local cards; STC Pay, Fawry, Paytm, GCash, GoPay, OVO, DANA, MoMo as wallets).
+- **Listed only when the pages show AI hosting** (GPU types or per-token pricing), as "not yet verified (collected automatically from official pages)", kept out of picks and guides until reviewed. Providers already listed are skipped; robots.txt is respected.
+- The status page has a "Host research" row.
+
+**Why:** hosting was the one part of the catalog with no automatic source, and regional providers (where CleverFox's users are) are the hardest to find by hand. The watch list is only a starting point: nothing is published without the provider's own page showing it.
+
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.

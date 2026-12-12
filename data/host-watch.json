@@ -1,0 +1,179 @@
+{
+ "_about": "Hosting providers to research automatically (decision 102), with Asia, the Middle East and North Africa, and China first. Each entry is only a starting point: tools/hostresearch.mjs reads the site itself and lists it only if its pages show AI hosting (GPU types or per-token API pricing), with a quote for every fact. Add a provider's own website here; never a reseller or a directory. A site that can't be read is skipped and logged.",
+ "watch": [
+  {
+   "name": "Huawei Cloud",
+   "publisher": "Huawei",
+   "site": "https://www.huaweicloud.com/intl/en-us/",
+   "region": "China"
+  },
+  {
+   "name": "SiliconFlow",
+   "publisher": "SiliconFlow",
+   "site": "https://www.siliconflow.com/",
+   "region": "China"
+  },
+  {
+   "name": "Volcano Engine",
+   "publisher": "ByteDance",
+   "site": "https://www.volcengine.com/",
+   "region": "China"
+  },
+  {
+   "name": "BytePlus",
+   "publisher": "ByteDance",
+   "site": "https://www.byteplus.com/en",
+   "region": "China / Asia"
+  },
+  {
+   "name": "Baidu AI Cloud",
+   "publisher": "Baidu",
+   "site": "https://intl.cloud.baidu.com/",
+   "region": "China"
+  },
+  {
+   "name": "Kingsoft Cloud",
+   "publisher": "Kingsoft",
+   "site": "https://en.ksyun.com/",
+   "region": "China"
+  },
+  {
+   "name": "UCloud",
+   "publisher": "UCloud",
+   "site": "https://www.ucloud-global.com/en",
+   "region": "China"
+  },
+  {
+   "name": "JD Cloud",
+   "publisher": "JD.com",
+   "site": "https://www.jdcloud.com/",
+   "region": "China"
+  },
+  {
+   "name": "AutoDL",
+   "publisher": "AutoDL",
+   "site": "https://www.autodl.com/",
+   "region": "China"
+  },
+  {
+   "name": "Zhipu BigModel",
+   "publisher": "Zhipu AI",
+   "site": "https://bigmodel.cn/",
+   "region": "China"
+  },
+  {
+   "name": "Moonshot AI Platform",
+   "publisher": "Moonshot AI",
+   "site": "https://platform.moonshot.ai/",
+   "region": "China"
+  },
+  {
+   "name": "Novita AI",
+   "publisher": "Novita AI",
+   "site": "https://novita.ai/",
+   "region": "Asia"
+  },
+  {
+   "name": "Sakura Internet",
+   "publisher": "Sakura Internet",
+   "site": "https://www.sakura.ad.jp/",
+   "region": "Japan"
+  },
+  {
+   "name": "NAVER Cloud",
+   "publisher": "NAVER Cloud",
+   "site": "https://www.ncloud.com/",
+   "region": "South Korea"
+  },
+  {
+   "name": "KT Cloud",
+   "publisher": "KT",
+   "site": "https://cloud.kt.com/",
+   "region": "South Korea"
+  },
+  {
+   "name": "Yotta Shakti Cloud",
+   "publisher": "Yotta Data Services",
+   "site": "https://shakticloud.ai/",
+   "region": "India"
+  },
+  {
+   "name": "E2E Networks",
+   "publisher": "E2E Networks",
+   "site": "https://www.e2enetworks.com/",
+   "region": "India"
+  },
+  {
+   "name": "Jarvislabs",
+   "publisher": "Jarvislabs",
+   "site": "https://jarvislabs.ai/",
+   "region": "India"
+  },
+  {
+   "name": "Krutrim Cloud",
+   "publisher": "Ola Krutrim",
+   "site": "https://cloud.olakrutrim.com/",
+   "region": "India"
+  },
+  {
+   "name": "Biznet Gio",
+   "publisher": "Biznet",
+   "site": "https://www.biznetgio.com/",
+   "region": "Indonesia"
+  },
+  {
+   "name": "Viettel IDC",
+   "publisher": "Viettel",
+   "site": "https://viettelidc.com.vn/",
+   "region": "Vietnam"
+  },
+  {
+   "name": "Singtel RE:AI",
+   "publisher": "Singtel",
+   "site": "https://www.singtel.com/business/products-services/reai",
+   "region": "Singapore"
+  },
+  {
+   "name": "Core42",
+   "publisher": "Core42 (G42)",
+   "site": "https://www.core42.ai/",
+   "region": "UAE"
+  },
+  {
+   "name": "HUMAIN",
+   "publisher": "HUMAIN",
+   "site": "https://www.humain.com/",
+   "region": "Saudi Arabia"
+  },
+  {
+   "name": "Moro Hub",
+   "publisher": "Moro Hub",
+   "site": "https://www.morohub.com/",
+   "region": "UAE"
+  },
+  {
+   "name": "stc cloud",
+   "publisher": "stc",
+   "site": "https://www.stc.com.sa/",
+   "region": "Saudi Arabia"
+  },
+  {
+   "name": "Ooredoo Cloud",
+   "publisher": "Ooredoo",
+   "site": "https://www.ooredoo.qa/",
+   "region": "Qatar"
+  },
+  {
+   "name": "Khazna",
+   "publisher": "Khazna Data Centers",
+   "site": "https://www.khazna.ae/",
+   "region": "UAE"
+  },
+  {
+   "name": "Orange Business",
+   "publisher": "Orange",
+   "site": "https://www.orange-business.com/",
+   "region": "Africa / MENA"
+  }
+ ]
+}

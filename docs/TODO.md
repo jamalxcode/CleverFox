@@ -137,6 +137,7 @@ Each run reads its sources, builds, checks the pages, saves the data to the `dat
 
 ## Development
 
+- [ ] **Host research (decision 102):** review the first researched hosts (and verify them, decision 67); grow `data/host-watch.json` with more North African providers (Egypt, Morocco, Tunisia, Algeria) and Gulf telcos' GPU clouds once their official pages are confirmed.
 - [ ] **Mirrors (decision 100):** OpenFace's 49 datasets aren't matched yet (CleverFox's dataset ids need mapping); OpenFace models not in CleverFox are now imported 25 a scan when their licence is open (decision 101).
 - [ ] **Official torrents (decision 99):** add makers' own pages that publish magnets as they appear (check each is the maker's own; never an index). Consider Mistral's official direct downloads with md5 checksums (mistral-inference README) as "official direct download", and spotting magnets in makers' official X posts once X credits are back.
 

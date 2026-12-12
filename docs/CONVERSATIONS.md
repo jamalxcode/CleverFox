@@ -12,6 +12,10 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-12: scans review, X back, hosting sources
+**Asked:** how the scans are going (collected and missed); GoatCounter on the page (already on every page); the X billing link; "x is fixed, try now"; where hosting info comes from; then an automatic source for hosting providers, especially Asia, MENA and China.
+**Outcome:** scans healthy (catalog 2,447 → 2,526 in a day; 160 verified mirrors); OpenFace's import queue had stalled at a top-100 cap (fixed). X read again at 07:44 UTC after the owner added credit. Decision 102: hosting providers researched automatically from a regional watch list, OpenRouter's providers and X launches, by rules with quotes.
+
 ## 2026-12-12: docs and README brought up to date (8)
 **Asked:** update the repo with design decisions and our chat.
 **Outcome:** decisions 99–101 and their log entries were saved with each change; this pass updated CLAUDE.md's current state (about 2,450 listings; torrents and mirrors), the README (a "Download by torrent, safely" section, 101 decisions), TODO (X credits ran out on 21 November; cron-job.org seems stopped), and three lessons (wire sources into the importer; verify third-party copies against the original; use the environment allowlist).

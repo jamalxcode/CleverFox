@@ -88,7 +88,7 @@ function noCardNeeded(a) {
 const importDir = join(root, 'data', 'imported');
 const sourceFiles = [
   ...readdirSync(seedDir).filter((f) => f.endsWith('.json')).sort().map((f) => join(seedDir, f)),
-  ...(existsSync(importDir) ? readdirSync(importDir).filter((f) => ['models.json', 'datasets.json', 'apps-researched.json'].includes(f)).sort().map((f) => join(importDir, f)) : []),
+  ...(existsSync(importDir) ? readdirSync(importDir).filter((f) => ['models.json', 'datasets.json', 'apps-researched.json', 'hosts-researched.json'].includes(f)).sort().map((f) => join(importDir, f)) : []),
 ];
 // Imported records are remembered, so a bad one can be quarantined instead of stopping every deploy (decision 86).
 const importedRecs = new Set();
