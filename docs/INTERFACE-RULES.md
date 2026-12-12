@@ -39,8 +39,9 @@ How CleverFox's pages look and behave. Follow these when changing `index.html`, 
 - **Official torrents (decision 99):** a "🧲 Official torrent" block after How to start: Open magnet link, Copy, info hash, source page, date checked, and a line that only makers' own magnets are listed. A 🧲 signal on the card.
 - **Spotlight search (decision 98):** chosen choices are pills inside the search box (family colour, ✕, Backspace removes the last, Clear removes all); suggestions appear as you type; choice bands below by family with live counts; several in a family = any of them. Compact shows four families plus any in use; "More choices" shows all.
 - **Every task chip shows its count** (what tapping it shows, with community versions grouped); the uncensored chip counts its community versions too, since turning it on unfolds them.
-- **One toolbar row:** search, sort, Filters, Cards/List icons and "?" for shortcuts; the memory slider lives in Your setup (decision 93). Cards show at most 3 chips and never repeat a fact (decision 93).
-- **Memory slider** (Models tab): the same setting as "Your device"; cards update while dragging, picks once the drag pauses.
+- **One toolbar row:** search, sort, Filters, Cards/List icons and "?" for shortcuts; Your computer lives in Your setup (decisions 93, 103). Cards show at most 3 chips and never repeat a fact (decision 93).
+- **Your computer** (decision 103): Your setup asks for system, memory, graphics card and its memory (shown only for NVIDIA or AMD). "Runs on my computer" uses all of it; with nothing set, the band offers "Tell CleverFox your computer →". Fit verdicts name what does the work ("your 8 GB graphics card (fast)", "runs slower from your memory"). No memory slider.
+- **Speed:** a choice tap redraws in well under 100 ms; anything worked out per listing (languages, names) is kept, never rebuilt on every redraw.
 - **Keyboard:** / search, j/k next/previous, o open, s save, r Surprise me, v Cards/List, ? help (a dialog). Ignored while typing in a field.
 - **The fox reacts** to save, Surprise me and empty results (CSS only, off for reduced motion). No sounds, no counters.
 - **Empty X or YouTube panels are one line** with their links, never a big empty box.

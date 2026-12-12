@@ -13,7 +13,7 @@ const fitsTask = (r, task) => (r.answers?.good_for || []).includes(task);
 const isEst = (r) => r.hardware?.estimate ?? (r.hardware?.options?.length && r.hardware.options.every((o) => /^parameter/i.test(o.basis || '')));
 // How picks are ordered, shown on the page (keep in step with the scores below).
 export const ORDERING = {
-  local: 'Run it yourself: models that claim the task and fit your memory (rough estimates need twice the room), ordered by independent benchmark score, then downloads, then how much of your memory they use.',
+  local: 'Run it yourself: models that claim the task and fit your memory (rough estimates need twice the room) and your system, ordered by independent benchmark score, then downloads, then how much of your memory they use; with an NVIDIA or AMD graphics card, the ones that fit its memory come first (they run fast).',
   offline: 'Offline on your phone: checked apps that run models on the phone, free ones first.',
   apps: 'Apps: checked apps that claim the task and aren\'t unavailable in your country, ordered by available in your country, made there, free, pay without a card, App Store rating and your language.',
   online: 'Use it online: models that claim the task with API providers, ordered by independent benchmark score, free online, a provider that takes payment without a card, then popularity.',
@@ -28,15 +28,17 @@ function top(list, n = 3) {
 const benchReason = (e) => e ? (e.id === 'epoch_eci' ? `🧠 ECI ${e.n} (Epoch AI)` : `🧠 AA index ${e.n}`) : '📊 no independent score yet';
 const benchScore = (e) => e ? Math.max(0, (e.n - 100) / 8) : 0;
 
-export function pickModelsLocal(models, { task, mem, ulang }) {
+export function pickModelsLocal(models, { task, mem, vram, ulang }) {
   const m = mem || 8;
   // Figures from the download size must fit in 80% of memory; rough estimates from the parameter count in 50%.
   const c = models.filter((r) => okModel(r) && r.local_ready && r.hardware && fitsTask(r, task) && r.hardware.min_memory_gb <= m * (isEst(r) ? 0.5 : 0.8));
   return top(c.map((r) => {
     const e = eciOf(r); const need = r.hardware.min_memory_gb;
-    const reasons = [isEst(r) ? `≈ needs about ${need} GB (rough estimate from its size)` : `✓ fits ${mem ? `your ${m} GB` : `${m} GB`} (needs ~${need} GB)`, benchReason(e), popularity(r) ? `↓ ${fmtNum(Math.round(popularity(r)))} downloads / pulls` : null, r.answers?.free === 'free_download' && '🆓 free download', langReason(r, ulang)].filter(Boolean);
+    // With a graphics card (NVIDIA or AMD), a model that fits its memory runs fast; one that doesn't runs slower from memory.
+    const onGpu = vram ? need <= vram * 0.9 : null;
+    const reasons = [isEst(r) ? `≈ needs about ${need} GB (rough estimate from its size)` : `✓ fits ${mem ? `your ${m} GB` : `${m} GB`} (needs ~${need} GB)`, onGpu === true && `⚡ fits your ${vram} GB graphics card (fast)`, onGpu === false && `slower: too big for your ${vram} GB graphics card`, benchReason(e), popularity(r) ? `↓ ${fmtNum(Math.round(popularity(r)))} downloads / pulls` : null, r.answers?.free === 'free_download' && '🆓 free download', langReason(r, ulang)].filter(Boolean);
     // Using more of the available memory usually means a stronger model (not counted for rough estimates).
-    const score = benchScore(e) * 1.5 + pop(r) + (isEst(r) ? 0 : (need / m) * 2) + langBonus(r, ulang);
+    const score = benchScore(e) * 1.5 + pop(r) + (isEst(r) ? 0 : (need / m) * 2) + (onGpu ? 2 : 0) + langBonus(r, ulang);
     return { r, score, reasons, key: famKey(r) };
   }));
 }

@@ -12,6 +12,11 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-12: your computer, and a faster page
+**Asked:** "Runs on my computer" doesn't know what the computer is, so it can't point to the best models; the page is slow, and setup asks only about memory.
+**Outcome:** decision 103: Your computer (system, memory, graphics card and its memory) drives "Runs on my computer", the fit verdicts on cards ("fits your 8 GB graphics card (fast)") and the picks. The language chips' test was rebuilt per listing on every redraw; now kept, so first cards take 0.3 s (was about 7 s) and taps 20–30 ms.
+**Open:** nothing new.
+
 ## 2026-12-12: scans review, X back, hosting sources
 **Asked:** how the scans are going (collected and missed); GoatCounter on the page (already on every page); the X billing link; "x is fixed, try now"; where hosting info comes from; then an automatic source for hosting providers, especially Asia, MENA and China.
 **Outcome:** scans healthy (catalog 2,447 → 2,526 in a day; 160 verified mirrors); OpenFace's import queue had stalled at a top-100 cap (fixed). X read again at 07:44 UTC after the owner added credit. Decision 102: hosting providers researched automatically from a regional watch list, OpenRouter's providers and X launches, by rules with quotes.

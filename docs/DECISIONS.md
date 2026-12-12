@@ -618,6 +618,17 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 
 **Why:** hosting was the one part of the catalog with no automatic source, and regional providers (where CleverFox's users are) are the hardest to find by hand. The watch list is only a starting point: nothing is published without the provider's own page showing it.
 
+### 103. Tell CleverFox your computer, and a faster page
+**Situation:** "Runs on my computer" didn't know what the computer was: Your setup asked only for memory, so a Windows laptop with an 8 GB graphics card got the same advice as a 16 GB Mac. The page was also slow (first cards about 7 s, every choice tap several seconds).
+**Decision:**
+- **Your computer** in Your setup: system (Windows, Mac with an Apple chip, Linux), memory, graphics card (none, NVIDIA, AMD, Apple chip, not sure) and, for NVIDIA or AMD, the card's memory (4–80 GB). Stored in the browser only (`os`, `mem`, `gpu`, `vram`). Choosing an Apple chip sets the system to Mac. The memory slider is gone; the summary line reads "Windows, 16 GB memory, NVIDIA 8 GB".
+- **One "Runs on my computer" choice** that uses all of it: models you can run yourself that fit the larger of memory and graphics-card memory (on a Mac, the shared memory), on your system when the listing says which systems it runs on. The separate "Fits my device" and system chips are folded into it (saved views carry over). With no computer set, the band shows "Tell CleverFox your computer →", which opens Your setup.
+- **Fit in plain words on every card:** "Fits your 8 GB graphics card (fast)", "Fits your Mac's 16 GB (fast)", "Too big for your graphics card; runs slower from your 16 GB memory", "Fits your 16 GB (runs on the processor, slower)", "Tight on…", "Needs ~X GB, more than your N GB".
+- **Picks:** with an NVIDIA or AMD card, models that fit its memory rank first (+2) and say "⚡ fits your N GB graphics card (fast)"; bigger ones say they'll be slower. Run-it-yourself picks keep to the chosen system.
+- **Speed:** the language test behind the language chips rebuilt every language name for every listing on every redraw (6.5 s of a profile). The languages of each listing and each language's name are now worked out once and kept. First cards now show in about 0.3 s, and a choice tap takes 20–30 ms.
+
+**Why:** "runs on my computer" is only useful when it knows the computer, and the graphics card decides whether a model is fast or crawls. Memory alone hid that.
+
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.

@@ -89,3 +89,5 @@ Host research skipped SiliconFlow and Baidu AI Cloud because their company domai
 ## Hover call-outs need more than one way to close (12 December)
 A call-out for the Models tab stayed on screen after the owner moved on: it closed only when the pointer moved onto something without a call-out, so a quick move, leaving the window or a redraw after a click left it stuck. Now it also closes on leaving its choice, leaving the window, any press, the tab going to the background, and a half-second check that its choice is still there and still pointed at. Lesson: anything that opens on hover needs every exit path, plus a safety net.
 
+## A small helper inside a filter can slow the whole page (12 December)
+The page took about 7 s to show cards and seconds per tap. A profile showed 6.5 s in the language test: for each language chip and each of 1,756 models it rebuilt the listing's languages and asked the browser for every language's name. Keeping each listing's languages and each name once made first cards 0.3 s and taps 20–30 ms. Lesson: anything a filter or count calls per listing must be cheap or kept; profile before guessing.

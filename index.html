@@ -61,12 +61,16 @@
     </div>
     <details class="setup" id="setup"><summary id="setup-sum">Your setup</summary>
     <div class="start-you">
-      <label class="pick" id="pick-mem"><span data-i18n="device">Your device</span> <select id="mem" aria-label="Your device memory (RAM, or graphics card memory)"><option value="0" data-i18n="memory">Memory…</option></select></label>
+      <fieldset class="pick pick-hw" id="pick-mem"><legend><span>Your computer</span></legend>
+        <label>System <select id="hw-os" aria-label="Your computer's system"><option value="">Any system</option><option value="windows">Windows</option><option value="macos">Mac (Apple chip)</option><option value="linux">Linux</option></select></label>
+        <label>Memory <select id="mem" aria-label="Your computer's memory (RAM)"><option value="0">Memory…</option></select></label>
+        <label>Graphics card <select id="hw-gpu" aria-label="Your graphics card"><option value="">Not sure</option><option value="none">None (built-in graphics)</option><option value="nvidia">NVIDIA</option><option value="amd">AMD</option><option value="apple">Apple chip (uses its memory)</option></select></label>
+        <label id="hw-vram-l" hidden>Graphics memory <select id="hw-vram" aria-label="Your graphics card's memory"><option value="0">Not sure</option><option value="4">4 GB</option><option value="6">6 GB</option><option value="8">8 GB</option><option value="10">10 GB</option><option value="12">12 GB</option><option value="16">16 GB</option><option value="20">20 GB</option><option value="24">24 GB</option><option value="32">32 GB</option><option value="48">48 GB</option><option value="80">80 GB</option></select></label>
+      </fieldset>
       <label class="pick" id="pick-country"><span data-i18n="country">Your country</span> <select id="country" aria-label="Your country"><option value="" data-i18n="choose">Choose…</option></select></label>
       <span id="country-guess"></span>
       <label class="pick" id="pick-ulang"><span data-i18n="aispeaks">AI that speaks</span> <select id="ulang" aria-label="The language you want AI to speak"><option value="" data-i18n="anylang">Any language</option></select></label>
     </div>
-    <label class="memslide" id="memslide"><span>Memory</span> <input type="range" id="mem-range" min="0" max="1" step="1" value="0" aria-describedby="mem-out"> <output id="mem-out">not set</output></label>
     </details>
     <div id="picks" aria-live="polite"></div>
   </section>

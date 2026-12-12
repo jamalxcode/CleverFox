@@ -36,9 +36,10 @@ cron-job.org starts the workflow 3 times a day, and `tools/mode.mjs` picks a ful
 - return visits: a setup line, picks remembered, one next step, saved and recently viewed, "new for you", similar listings, and help for empty results (decision 77);
 - answers at a glance: a verdict strip on every card and listing page, one question bar, picks first, folded filters, "Using it in [country]" with country-aware ways to pay, and labelled facts (decision 79);
 - two titled sections on the main page, "Find what to use" and "Browse the catalog" (decision 87), side by side on wide screens under a top bar to every section (decision 89); three looks, Dark, In between and Light (decisions 80–82); community versions grouped under their originals (decision 86);
-- cards with short verdict chips, maker monograms and signals (new, trending, X, YouTube), a Cards / List switch, Today's pick, a memory slider, keyboard shortcuts and fox reactions (decision 92), in a calm layout: one typeface, emojis only where they mean something, a More menu, one toolbar row, picks as tabs, shadows instead of borders (decision 93);
+- cards with short verdict chips, maker monograms and signals (new, trending, X, YouTube), a Cards / List switch, Today's pick, keyboard shortcuts and fox reactions (decision 92), in a calm layout: one typeface, emojis only where they mean something, a More menu, one toolbar row, picks as tabs, shadows instead of borders (decision 93);
 - a Spotlight-like search: chosen choices as pills in the search box, suggestions as you type, and choice bands by family with live counts (decision 98, after the owner's Laserdot+ app); call-outs that explain each choice (decision 94);
 - cards that say what each listing is for and what sets it apart (languages, translation pairs, download rank for its task, what its name says it is, what it's built on, size; decisions 95 and 97), and how capable it is (an independent Epoch AI score in plain words, or a size class labelled as a rough guide; decision 96);
+- "Your computer" in Your setup (system, memory, graphics card and its memory), which drives "Runs on my computer", the fit verdicts and the picks (decision 103);
 - a freshness line;
 - an interface in 6 languages (text added since decision 92 is English only for now).
 

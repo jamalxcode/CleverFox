@@ -817,3 +817,10 @@ body::before { display: none; } /* no scanlines */
 .band-more { font-size: .85rem; align-self: center; }
 .bands-foot { margin: 2px 0 0; font-size: .88rem; }
 @media (max-width: 700px) { .band { flex-direction: column; gap: 4px; } .band-lbl { flex: none; padding-top: 0; } .search-row .spot { flex: 1 1 100%; } }
+
+/* Your computer: system, memory, graphics card (decision 103) */
+.pick-hw { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.pick-hw legend { padding: 0; margin-bottom: 4px; color: var(--muted); }
+.pick-hw label { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; color: var(--text); }
+.pick-hw select { max-width: 11rem; }
+.band-setup { align-self: center; font-size: .88rem; }

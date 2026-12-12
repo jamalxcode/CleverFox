@@ -15,7 +15,8 @@ export const KIND_LABELS = { gpu_cloud: 'GPU cloud', vm: 'Virtual machines', bar
 export const AVAIL_LABELS = { downloadable: 'Downloadable', gated: 'Gated download', api_only: 'API only', announced: 'Announced only', withdrawn: 'Withdrawn' };
 export const SOURCE_LABELS = { huggingface: 'Hugging Face', ollama: 'Ollama', api: 'Official API', aggregator: 'API aggregator', github: 'GitHub', kaggle: 'Kaggle', modelscope: 'ModelScope', replicate: 'Replicate' };
 export const langNames = (() => { try { return new Intl.DisplayNames(['en'], { type: 'language' }); } catch { return null; } })();
-export const langName = (c) => { try { return langNames?.of(c) || c; } catch { return c; } };
+const langNameCache = new Map();
+export const langName = (c) => { if (langNameCache.has(c)) return langNameCache.get(c); let n; try { n = langNames?.of(c) || c; } catch { n = c; } langNameCache.set(c, n); return n; };
 export const countryName = (c) => countryNames.get(c) || c;
 export const flag = (c) => /^[A-Z]{2}$/.test(c || '') ? String.fromCodePoint(...[...c].map((x) => 0x1f1a5 + x.charCodeAt(0))) : '';
 export const fmtDate = (ts) => { try { return new Date(ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return ts; } };
@@ -115,6 +116,18 @@ export function goodForLine(r) {
 const V = (state, text, title = '') => ({ state, text, title });
 // Above this, a model needs server hardware: no home computer or laptop has that much memory (the biggest desktops have 128 GB+).
 export const HOME_MAX_GB = 128;
+// How a model would run on the visitor's computer: on the graphics card (fast), on a Mac's shared memory (fast), or
+// from ordinary memory on the processor (slower). From Your setup: memory, graphics card and its memory, system.
+export function fitVerdict(need, est) {
+  const ram = view.ram || view.mem; const gpu = view.gpu || ''; const mac = view.os === 'macos' || gpu === 'apple';
+  const fast = mac ? ram : (gpu === 'nvidia' || gpu === 'amd') ? (view.vram || 0) : 0;
+  const most = Math.max(ram, fast);
+  if (need > most) return V('no', `Needs ~${need} GB, more than your ${most} GB`);
+  if (est) return V('maybe', `May fit your ${most} GB (rough estimate)`);
+  if (fast && need <= fast * 0.9) return V('yes', mac ? `Fits your Mac's ${ram} GB (fast)` : `Fits your ${view.vram} GB graphics card (fast)`);
+  if (need <= ram * 0.8) return (gpu === 'nvidia' || gpu === 'amd') ? V('maybe', `Too big for your graphics card; runs slower from your ${ram} GB memory`) : gpu === 'none' ? V('yes', `Fits your ${ram} GB (runs on the processor, slower)`) : V('yes', `Fits your ${ram} GB`);
+  return V('maybe', `Tight on your ${most} GB`);
+}
 // A payment method whose note names other countries, but not the chosen one, doesn't count for that country
 // ("Pix · Brazil" isn't a way to pay in Kenya). Without a chosen country, or with no country in the note, it counts.
 const EEA = ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO'];
@@ -134,7 +147,7 @@ export function verdicts(r) {
     const h = r.hardware; const f = onlineFrom(r);
     if (h) {
       const need = h.min_memory_gb; const est = isEstimate(h);
-      if (view.mem) out.push(need > view.mem ? V('no', `Needs ~${need} GB, more than your ${view.mem} GB`) : est ? V('maybe', `May fit your ${view.mem} GB (rough estimate)`) : need <= view.mem * 0.8 ? V('yes', `Fits your ${view.mem} GB`) : V('maybe', `Tight on your ${view.mem} GB`));
+      if (view.mem) out.push(fitVerdict(need, est));
       else if (need > HOME_MAX_GB) out.push(V('no', `Too big to run at home: needs ~${need} GB (server hardware)${est ? ', estimate' : ''}`));
       else out.push(V('info', `Runs on your own device, ${h.recommended_gb || need} GB memory or more${est ? ' (estimate)' : ''}`));
     } else if (r.local_ready) out.push(V('yes', 'Runs on your own device'));
@@ -185,7 +198,7 @@ export function memBar(r) {
 // $ / $$ / $$$ for online prices (per million output tokens): up to $0.50, up to $3, more.
 export const priceScale = (f) => !Number.isFinite(f) || f <= 0 ? '' : f <= 0.5 ? '$' : f <= 3 ? '$$' : '$$$';
 const SHORT = [
-  [/^Fits your (\d+) GB$/, 'Fits $1 GB'], [/^Needs ~([\d.]+) GB, more than your .*/, 'Needs $1 GB'], [/^May fit your .*/, 'May fit'], [/^Tight on your .*/, 'Tight fit'],
+  [/^Fits your (\d+) GB$/, 'Fits $1 GB'], [/^Fits your Mac's (\d+) GB.*/, 'Fits your Mac'], [/^Fits your (\d+) GB graphics card.*/, 'Fits GPU (fast)'], [/^Fits your (\d+) GB \(runs on the processor.*/, 'Fits $1 GB (slow)'], [/^Too big for your graphics card.*/, 'Slow: not on GPU'], [/^Needs ~([\d.]+) GB, more than your .*/, 'Needs $1 GB'], [/^May fit your .*/, 'May fit'], [/^Tight on your .*/, 'Tight fit'],
   [/^Too big to run at home: needs ~([\d.]+) GB.*/, 'Server only ($1 GB)'], [/^Runs on your own device, ([\d.]+) GB memory or more.*/, 'Runs at home, $1 GB+'], [/^Runs on your own device$/, 'Runs at home'],
   [/^Online only: no download$/, 'Online only'], [/^Runs on a computer with Python.*/, 'Python setup'], [/^Downloadable, but needs.*/, 'Needs setup'], [/^No version to run yourself found$/, 'No download'],
   [/^(?:Also )?[Ff]ree online$/, 'Free online'], [/^(?:Also online|Online) from \$[\d.]+ per million tokens \((\$+)\)$/, 'Online $1'], [/^(?:Also online|Online)$/, 'Online'],

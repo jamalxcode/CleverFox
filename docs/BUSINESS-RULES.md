@@ -112,6 +112,8 @@ In `tools/build.mjs` (`hardware`) and `render.js`. All values are labeled as rou
   - ⚠ tight when it's between 80% and 100%;
   - ✗ too big when it's over.
   - The "Fits my device" filter uses the smallest size.
+- **Your computer (decision 103):** system, memory, graphics card and graphics-card memory. The memory a model can use is the larger of memory and graphics-card memory (NVIDIA or AMD); on a Mac (or Apple chip) it's the shared memory. "Runs on my computer" = runs locally, fits that, and (when the listing names its systems) runs on the chosen system.
+- **Fit wording with a graphics card or a Mac:** fast when the need is at most 90% of the card's memory (or the Mac's memory); otherwise, if it's at most 80% of memory, "runs slower from your memory" (NVIDIA/AMD) or "runs on the processor, slower" (no graphics card); otherwise tight, or too big when it's over the larger of the two. Rough estimates say "May fit".
 - **Device classes** (by recommended memory):
   - up to 4 GB: 📱 phone / Pi;
   - 8 GB: 💻 laptop;
@@ -241,7 +243,7 @@ From each runtime's documented platform support (`RUNTIMES` in `tools/build.mjs`
 ## 10f. Find what to use (top picks, `picks.js`)
 
 "I want to <task> on <my computer | my phone | the web>", with memory and country from the pickers. Up to 3 picks per column, at most one per model family; every pick shows its reasons. Uncensored models and listings with a warning are never picked. **Only listings that claim the task count for it** (no "general chat model counts for coding"). **Apps and hosts must be verified** (official page read); candidates stay off picks and guides. **Praise on X isn't part of the ordering** until its word rules are tested against hand-labelled posts. The page shows the ordering in plain words ("How picks are ordered", `ORDERING` in `picks.js`).
-- **💻 Run it yourself** (computer): local models that claim the task and fit: a memory figure from the download size must need at most 80% of the visitor's memory, a rough estimate from the parameter count at most 50% (8 GB assumed if none chosen). Score: independent benchmark (ECI or AA index above 100, ×1.5 per 8 points), log of downloads and pulls, +2 × share of memory used (not for rough estimates), +3 your language.
+- **💻 Run it yourself** (computer): local models that claim the task and fit: a memory figure from the download size must need at most 80% of the visitor's memory, a rough estimate from the parameter count at most 50% (8 GB assumed if none chosen). Score: independent benchmark (ECI or AA index above 100, ×1.5 per 8 points), log of downloads and pulls, +2 × share of memory used (not for rough estimates), +2 when it fits the NVIDIA or AMD graphics card's memory (at most 90%), +3 your language. Only models for the chosen system (when the listing names its systems).
 - **📱 Offline on your phone** (phone): verified on-device apps that claim the task. Score: free +3, free tier +2, open source +0.5.
 - **📲 Apps**: verified apps that claim the task and aren't unavailable in the visitor's country (on phone: with a store link or on-device). Score: available there +3, made there +2, free +2.5, free tier +2, pay without a card (own or through Google Play) +1.5, local prices +0.5, App Store rating ÷ 2.5, on-device on phone +1.5, log of App Store ratings × 0.3, your language +3.
 - **☁️ Use it online**: models that claim the task with API providers. Score: benchmark as above, log of popularity × 0.6, free online +2, a provider that takes payment without a card +1.5, providers (up to 6) × 0.3, your language +3.

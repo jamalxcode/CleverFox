@@ -19,9 +19,12 @@ const TYPES = ['model', 'dataset', 'app', 'host'];
 const MEMORY_CHOICES = [4, 8, 16, 24, 32, 48, 64, 128];
 const TYPE_WORDS = { model: 'models', dataset: 'datasets', app: 'apps', host: 'hosting providers' };
 const PAGE = 50;
-const state = { type: 'model', q: '', caps: [], sort: '', layout: '', mem: +(store.get('mem') || 0), country: store.get('country') || '', ulang: store.get('ulang') || '', limit: PAGE, f: { model: {}, dataset: {}, app: {}, host: {} } };
+const state = { type: 'model', q: '', caps: [], sort: '', layout: '', mem: +(store.get('mem') || 0), os: store.get('os') || '', gpu: store.get('gpu') || '', vram: +(store.get('vram') || 0), country: store.get('country') || '', ulang: store.get('ulang') || '', limit: PAGE, f: { model: {}, dataset: {}, app: {}, host: {} } };
 const loaded = {}; // type -> records
-const syncView = () => { view.country = state.country; view.mem = state.mem; view.ulang = state.ulang; };
+// The memory a model can use on this computer: a Mac's memory serves its chip; an NVIDIA or AMD card has its own.
+const effMem = () => (state.os === 'macos' || state.gpu === 'apple') ? state.mem : Math.max(state.mem, ['nvidia', 'amd'].includes(state.gpu) ? state.vram : 0);
+const syncView = () => { view.country = state.country; view.mem = effMem(); view.ram = state.mem; view.vram = state.vram; view.gpu = state.gpu; view.os = state.os; view.ulang = state.ulang; };
+const OS_NAMES = { windows: 'Windows', macos: 'Mac', linux: 'Linux' };
 syncView();
 const recordsOf = (t) => loaded[t] || [];
 
@@ -32,7 +35,8 @@ function options(values, labeler = (v) => v) {
 // Languages: one entry per language (several codes, such as ay/aym/ayr, name the same one), only codes the
 // browser can name (bare codes like "atj" are left out), with how many listings have it. The value is the name.
 const langOf = (c) => { const n = langName(c); return n && !/^[a-z]{2,3}([-_][a-z0-9]+)*$/i.test(n) ? n : null; };
-const langsOf = (r) => new Set((Array.isArray(r.languages?.value) ? r.languages.value : []).map(langOf).filter(Boolean));
+const langCache = new WeakMap(); // each listing's language names, worked out once (recomputing them per choice made taps take seconds)
+const langsOf = (r) => { let s = langCache.get(r); if (!s) { s = new Set((Array.isArray(r.languages?.value) ? r.languages.value : []).map(langOf).filter(Boolean)); langCache.set(r, s); } return s; };
 function langOptions(recs) {
   const n = {};
   for (const r of recs) for (const l of langsOf(r)) n[l] = (n[l] || 0) + 1;
@@ -94,7 +98,8 @@ const PRED = {
   cat: (r, v) => (r.categories || []).includes(v), method: (r, v) => hasMethodOf(r, v),
   dc: (r, v) => (Array.isArray(r.data_centers?.value) ? r.data_centers.value.map((d) => d.country) : []).includes(v === '__mine' ? state.country : v),
   gpu: (r, v) => Array.isArray(r.gpu_types?.value) && r.gpu_types.value.includes(v), kind: (r, v) => (r.kinds || []).includes(v),
-  local: (r) => !!r.local_ready, fits: (r) => !state.mem || !!(r.hardware && r.hardware.min_memory_gb <= state.mem),
+  local: (r) => !!r.local_ready && (!effMem() || !r.hardware || r.hardware.min_memory_gb <= effMem()) && (!state.os || !r.platforms || !!r.platforms[state.os]),
+  fits: (r) => !effMem() || !!(r.hardware && r.hardware.min_memory_gb <= effMem()),
   free: (r) => (r.type === 'app' ? anyFree(r) : ['free_download', 'free', 'free_tier'].includes(r.answers?.free)),
   nobar: (r) => !!r.answers?.no_barriers, xp: (r) => !!r.answers?.x_praised, online: (r) => !!r.answers?.online, offline: (r) => !!r.on_device,
   uncensored: (r) => !!r.answers?.uncensored, bench: (r) => !!(r.answers?.benchmarks || r.answers?.independent),
@@ -102,7 +107,7 @@ const PRED = {
   here: (r) => availableIn(r.access, state.country) === 'yes', versions: () => true,
 };
 const chosenOf = (key) => (key === 'cap' ? state.caps : vals(state.f[state.type][key]));
-const isOn = (it) => (it.val === undefined ? !!state.f[state.type][it.key] : chosenOf(it.key).includes(it.val));
+const isOn = (it) => it.special ? false : (it.val === undefined ? !!state.f[state.type][it.key] : chosenOf(it.key).includes(it.val));
 const stripCount = (l) => noEmoji(String(l).replace(/\s*\(\d[\d,]*\)$/, ''));
 // The families each tab offers: a label, an icon and a colour (fam-0…7), and their choices.
 function families(type) {
@@ -115,7 +120,8 @@ function families(type) {
   const F = (label, icon, items, extra = {}) => ({ label, icon, items: items.filter(Boolean), ...extra });
   const fams = type === 'model' ? [
     F('What it does', '🎯', caps, { all: true }),
-    F('Where it runs', '💻', [tog('local', 'Runs on my computer'), tog('fits', 'Fits my device'), tog('online', 'Use it online'), ...sel('os')]),
+    F('Where it runs', '💻', [tog('local', state.mem ? `Runs on my computer (fits ${effMem()} GB${state.os ? `, ${OS_NAMES[state.os]}` : ''})` : 'Runs on my computer', { tip: state.mem ? 'Models you can run yourself that fit your computer (memory, graphics card and system from Your setup).' : 'Models you can run yourself. Tell CleverFox your computer to see only the ones that fit.' }),
+      state.mem ? null : { key: '__setup', label: 'Tell CleverFox your computer', special: true }, tog('online', 'Use it online')]),
     F('Cost and openness', '🆓', [tog('free', 'Free'), tog('nobar', 'No sign-up, open license')]),
     F('Language', '🗣️', sel('lang')), F('Maker country', '🌍', sel('region')), F('Availability', '📦', sel('avail')), F('Model type', '🧩', sel('task')),
     F('More', '✨', [tog('bench', 'Has benchmarks'), tog('xp', 'Praised on X'), tog('uncensored', 'Uncensored / abliterated', { tip: CAP_TIPS.uncensored, warn: true }), tog('versions', 'Show community versions', { nocount: true })]),
@@ -134,6 +140,7 @@ function families(type) {
 function countChoices(type, fams) {
   const all = recordsOf(type); const base = new Map();
   for (const f of fams) for (const it of f.items) {
+    if (it.special) { it.n = null; continue; }
     if (it.nocount || (it.needsMem && !state.mem) || (it.needsCountry && !state.country)) { it.n = null; if (it.needsMem && !state.mem) it.tip = 'Set your device memory in Your setup first.'; if (it.needsCountry && !state.country) it.tip = 'Choose your country in Your setup first.'; continue; }
     if (!base.has(it.key)) base.set(it.key, all.filter((r) => matches(r, it.key)));
     const pred = PRED[it.key]; it.n = base.get(it.key).filter((r) => pred(r, it.val)).length;
@@ -142,7 +149,7 @@ function countChoices(type, fams) {
 let showAll = false; let famsNow = [];
 function renderFilters() {
   const type = state.type; famsNow = families(type); countChoices(type, famsNow);
-  const chip = (f, it) => `<button type="button" class="bchip fam-${f.color}${it.warn ? ' bchip-warn' : ''}" data-k="${esc(it.key)}"${it.val !== undefined ? ` data-v="${esc(it.val)}"` : ''} aria-pressed="${isOn(it)}"${it.tip ? ` data-tip="${esc(it.tip)}" aria-description="${esc(it.tip)}"` : ''}>${esc(it.label)}${it.n != null ? ` <span class="count">${it.n}</span>` : ''}</button>`;
+  const chip = (f, it) => it.special ? `<button type="button" class="linkish band-setup" data-setup>${esc(it.label)} →</button>` : `<button type="button" class="bchip fam-${f.color}${it.warn ? ' bchip-warn' : ''}" data-k="${esc(it.key)}"${it.val !== undefined ? ` data-v="${esc(it.val)}"` : ''} aria-pressed="${isOn(it)}"${it.tip ? ` data-tip="${esc(it.tip)}" aria-description="${esc(it.tip)}"` : ''}>${esc(it.label)}${it.n != null ? ` <span class="count">${it.n}</span>` : ''}</button>`;
   // Compact: the first four families, plus any family with a choice in use; More choices shows every family and value.
   const bands = famsNow.map((f, fi) => {
     const items = f.items.filter((it) => isOn(it) || it.n == null || it.n > 0).sort((a, b) => (isOn(b) - isOn(a)) || (f.all ? 0 : ((a.val === undefined ? 0 : 1) - (b.val === undefined ? 0 : 1)) || (b.n ?? 0) - (a.n ?? 0)));
@@ -161,17 +168,20 @@ function renderPills() {
   $('#spot-pills').innerHTML = pills.map(({ f, it }) => `<span class="pill fam-${f.color}" title="${esc(f.label)}">${esc(it.label)}<button type="button" class="pill-x" data-k="${esc(it.key)}"${it.val !== undefined ? ` data-v="${esc(it.val)}"` : ''} aria-label="Remove ${esc(it.label)}">✕</button></span>`).join('');
   $('#spot-clear').hidden = !pills.length && !state.q;
 }
+function openSetup() { $('#setup').open = true; $('#setup').scrollIntoView({ block: 'center' }); $('#hw-os').focus({ preventScroll: true }); }
 function toggleChoice(key, val) {
   const f = state.f[state.type];
   const def = famsNow.flatMap((x) => x.items).find((x) => x.key === key && x.val === val);
-  if (def?.needsMem && !state.mem && !isOn(def)) { $('#setup').open = true; $('#mem').focus(); toast('Choose your device memory first.'); return; }
+  if (def?.needsMem && !state.mem && !isOn(def)) { $('#setup').open = true; $('#mem').focus(); toast('Tell CleverFox your computer first: its memory, and its graphics card if it has one.'); return; }
   if (def?.needsCountry && !state.country && !isOn(def)) { $('#setup').open = true; $('#country').focus(); toast('Choose your country first.'); return; }
   if (val === undefined) { if (f[key]) delete f[key]; else f[key] = true; }
   else if (key === 'cap') state.caps = state.caps.includes(val) ? state.caps.filter((x) => x !== val) : [...state.caps, val];
   else { const cur = vals(f[key]); const next = cur.includes(val) ? cur.filter((x) => x !== val) : [...cur, val]; if (next.length) f[key] = next; else delete f[key]; }
+  if (key === 'local' && !state.mem && state.f[state.type].local) toast('Tip: tell CleverFox your computer in Your setup, to see only what fits.');
   state.limit = PAGE; renderFilters(); render();
 }
 $('#bands').addEventListener('click', (e) => {
+  if (e.target.closest('[data-setup]')) { openSetup(); return; }
   if (e.target.closest('[data-more]')) { showAll = !showAll; renderFilters(); return; }
   const b = e.target.closest('[data-k]'); if (b) toggleChoice(b.dataset.k, b.dataset.v);
 });
@@ -251,7 +261,7 @@ function render() {
   if (!recs.length) foxReact('sad');
   renderToday(all);
   for (const b of $('#layout').querySelectorAll('[data-layout]')) b.setAttribute('aria-pressed', String(b.dataset.layout === state.layout));
-  $('#memslide').hidden = state.type !== 'model';
+  const ms = $('#memslide'); if (ms) ms.hidden = state.type !== 'model';
   // The tab and the filters in use, never the words typed.
   if (!recs.length && (state.q || Object.values(state.f[state.type]).some(Boolean))) trackEmpty(`search-empty/${state.type}/${Object.entries(state.f[state.type]).filter(([, v]) => v).map(([k]) => k).sort().join('+') || 'text'}${state.caps.length ? '/' + state.caps.join('+') : ''}`);
   $('#more-btn').hidden = recs.length <= state.limit;
@@ -355,6 +365,13 @@ async function fullRecord(rec) {
   if (!fullCache.has(rec.id)) fullCache.set(rec.id, fetch(`${listingPath(rec)}record.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => rec));
   return fullCache.get(rec.id);
 }
+for (const [sel, key] of [['#hw-os', 'os'], ['#hw-gpu', 'gpu'], ['#hw-vram', 'vram']]) $(sel).addEventListener('change', (e) => {
+  state[key] = key === 'vram' ? +e.target.value : e.target.value; store.set(key, key === 'vram' && !state.vram ? '' : String(state[key]));
+  if (key === 'gpu' && state.gpu === 'apple' && !state.os) { state.os = 'macos'; store.set('os', 'macos'); $('#hw-os').value = 'macos'; }
+  $('#hw-vram-l').hidden = !['nvidia', 'amd'].includes(state.gpu);
+  syncView(); renderFilters(); render(); renderSetup(); if ($('#picks').childElementCount) showPicks(false);
+});
+$('#hw-os').value = state.os; $('#hw-gpu').value = state.gpu; $('#hw-vram').value = String(state.vram || 0); $('#hw-vram-l').hidden = !['nvidia', 'amd'].includes(state.gpu);
 $('#mem').addEventListener('change', (e) => { state.mem = +e.target.value; syncView(); store.set('mem', e.target.value === '0' ? '' : e.target.value); renderFilters(); render(); renderSetup(); if ($('#picks').childElementCount) showPicks(false); });
 $('#ulang').addEventListener('change', (e) => { state.ulang = e.target.value; syncView(); store.set('ulang', state.ulang); render(); renderSetup(); if ($('#picks').childElementCount) showPicks(false); });
 $('#country').addEventListener('change', (e) => { state.country = e.target.value; syncView(); store.set('country', state.country); renderFilters(); render(); renderSetup(); if ($('#picks').childElementCount) showPicks(false); });
@@ -465,14 +482,14 @@ applyLang($('#lang').value); renderTasks();
 $('#lang').addEventListener('change', (e) => { store.set('lang', e.target.value); applyLang(e.target.value); renderTasks(); if ($('#picks').childElementCount) showPicks(false); });
 
 async function showPicks(share = true) {
-  const s = { task: $('#s-task').value, device: $('#s-device').value, mem: state.mem, country: state.country, ulang: state.ulang };
+  const s = { task: $('#s-task').value, device: $('#s-device').value, mem: effMem(), vram: ['nvidia', 'amd'].includes(state.gpu) ? state.vram : 0, country: state.country, ulang: state.ulang };
   $('#picks').innerHTML = `<p class="muted">${esc(t('finding'))}</p>`;
   await Promise.all([ensureLoaded('model'), ensureLoaded('app')]);
   const models = loaded.model || []; const apps = loaded.app || [];
   // Lanes in the order that suits the device: run it yourself first on a computer, apps first on a phone or the web;
   // the API lane ("For developers") always last, since it needs code.
   const cols = [];
-  if (s.device === 'computer') cols.push([t('runself'), pickModelsLocal(models, s), `${t('runNote')} ${s.mem ? `≤ ${s.mem} GB` : '(8 GB)'}`]);
+  if (s.device === 'computer') cols.push([t('runself'), pickModelsLocal(state.os ? models.filter((r) => !r.platforms || r.platforms[state.os]) : models, s), `${t('runNote')} ${s.mem ? `≤ ${s.mem} GB` : '(8 GB)'}`]);
   cols.push([t('appsCol'), pickApps(apps, s), t('appsNote')]);
   if (s.device === 'phone') cols.push([t('offline'), pickOffline(apps, s), t('offNote')]);
   cols.push([t('online'), pickModelsOnline(models, s), t('onlineNote')]);
@@ -561,7 +578,8 @@ function renderSetup() {
   $('#pick-country').classList.toggle('set', !!state.country);
   $('#pick-ulang').classList.toggle('set', !!state.ulang);
   // "Your setup: 8 GB · 🇰🇪 Kenya · Swahili ✎", folded once everything is set; open while something is missing.
-  const bits = [state.mem ? `${state.mem === 128 ? '128 GB+' : `${state.mem} GB`} memory` : '○ memory', state.country ? `${flag(state.country)} ${esc(countryName(state.country))}` : '○ country', state.ulang ? `speaks ${esc(langName(state.ulang))}` : '○ any language'];
+  const gpuWords = state.gpu === 'nvidia' || state.gpu === 'amd' ? `${state.gpu === 'nvidia' ? 'NVIDIA' : 'AMD'}${state.vram ? ` ${state.vram} GB` : ''}` : state.gpu === 'apple' ? 'Apple chip' : state.gpu === 'none' ? 'no graphics card' : '';
+  const bits = [state.mem ? [OS_NAMES[state.os], `${state.mem === 128 ? '128 GB+' : `${state.mem} GB`} memory`, gpuWords].filter(Boolean).join(', ') : '○ your computer', state.country ? `${flag(state.country)} ${esc(countryName(state.country))}` : '○ country', state.ulang ? `speaks ${esc(langName(state.ulang))}` : '○ any language'];
   $('#setup-sum').innerHTML = `<span class="setup-lbl">Your setup:</span> ${bits.join(' · ')} <span class="setup-edit">Change</span>`;
   syncMemSlider();
   $('#country-guess').innerHTML = !state.country && known2 ? `<button type="button" class="linkish" data-set-country="${known2}">${flag(known2)} ${esc(countryName(known2))}?</button>` : '';
@@ -656,9 +674,9 @@ function renderToday(all) {
 $('#layout').addEventListener('click', (e) => { const b = e.target.closest('[data-layout]'); if (!b) return; state.layout = b.dataset.layout; render(); });
 // ---- the live memory slider: drag it and every card's memory bar and fit updates (same setting as "Your device") ----
 const memSteps = [0, ...MEMORY_CHOICES];
-function syncMemSlider() { const r = $('#mem-range'); r.max = String(memSteps.length - 1); r.value = String(Math.max(0, memSteps.indexOf(state.mem))); $('#mem-out').textContent = state.mem ? (state.mem === 128 ? '128 GB+' : `${state.mem} GB`) : 'not set'; }
+function syncMemSlider() { const r = $('#mem-range'); if (!r) return; r.max = String(memSteps.length - 1); r.value = String(Math.max(0, memSteps.indexOf(state.mem))); $('#mem-out').textContent = state.mem ? (state.mem === 128 ? '128 GB+' : `${state.mem} GB`) : 'not set'; }
 let memTimer = null;
-$('#mem-range').addEventListener('input', (e) => {
+$('#mem-range')?.addEventListener('input', (e) => {
   const g = memSteps[+e.target.value] || 0; $('#mem-out').textContent = g ? (g === 128 ? '128 GB+' : `${g} GB`) : 'not set';
   state.mem = g; syncView(); render(); // cards follow at once; the picks and stored setting follow when the drag pauses
   clearTimeout(memTimer); memTimer = setTimeout(() => { $('#mem').value = String(g); $('#mem').dispatchEvent(new Event('change')); }, 250);
@@ -729,6 +747,7 @@ if (!location.hash && youData.view) {
   if (TYPES.includes(v.type)) state.type = v.type;
   state.q = String(v.q || ''); $('#q').value = state.q; state.caps = Array.isArray(v.caps) ? v.caps.filter((c) => CAPS[c]) : v.cap && CAPS[v.cap] ? [v.cap] : []; state.sort = ['popular', 'new', 'free'].includes(v.sort) ? v.sort : ''; $('#sort').value = state.sort; state.layout = v.layout === 'list' ? 'list' : '';
   for (const t of TYPES) if (v.f?.[t] && typeof v.f[t] === 'object') state.f[t] = v.f[t];
+  if (state.f.model.fits) { state.f.model.local = true; delete state.f.model.fits; } delete state.f.model.os; // folded into "Runs on my computer"
 }
 renderSetup();
 $('#setup').addEventListener('toggle', () => { setupTouched = true; });
