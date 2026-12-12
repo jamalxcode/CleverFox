@@ -12,6 +12,10 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-12: docs and README brought up to date (8)
+**Asked:** update the repo with design decisions and our chat.
+**Outcome:** decisions 99–101 and their log entries were saved with each change; this pass updated CLAUDE.md's current state (about 2,450 listings; torrents and mirrors), the README (a "Download by torrent, safely" section, 101 decisions), TODO (X credits ran out on 21 November; cron-job.org seems stopped), and three lessons (wire sources into the importer; verify third-party copies against the original; use the environment allowlist).
+
 ## 2026-12-12: sources checked regularly, and adding from them
 **Asked:** have the sources regularly checked so CleverFox can add from them; then, about OpenFace's 279 unlisted models being ignored: "why is this happening? it shouldn't, fix it".
 **Why it happened:** the mirror step was built only to attach mirrors to models already listed, and wasn't connected to the importer.

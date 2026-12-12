@@ -71,3 +71,12 @@ The Spotlight search shows a live count on every choice. Writing the count logic
 ## The Pages "artifact not found" hiccup came back (30 November)
 A deploy failed again with "No artifacts named github-pages were found" right after a successful upload. Re-running the whole run (not the failed job) fixed it, as before (`gh api -X POST repos/jamalxcode/CleverFox/actions/runs/<id>/rerun`).
 
+## A source wired only to decorate misses its best part (12 December)
+OpenFace's mirror step was built to attach mirrors to models already listed, so its 279 models CleverFox didn't have were ignored until the owner asked why. Lesson: when a new source arrives, ask both "what does it add to existing listings?" and "what can it add to the catalog?", and wire it into the importer's queue as well.
+
+## Third-party copies can be made safe by checking them against the original (12 December)
+Decision 99 kept third-party torrents out for safety and licences. OpenFace publishes each file's SHA-256 and the exact Hugging Face revision, and Hugging Face publishes its own SHA-256 for large files, so a copy can be proved identical to the maker's. Lesson: before turning a source away as untrusted, check whether it can be verified against a trusted original; keep the licence and gating rules regardless.
+
+## Reaching a new site needs the environment's allowlist, not workarounds (12 December)
+x.com, X's embed service, news sites and openface.co were all unreachable or blocked from the session. Adding openface.co to the environment's allowed hosts (owner approved) fixed it in seconds. Lesson: for a site the work needs, propose the allowlist change; for X, the API with credit is the reliable route.
+

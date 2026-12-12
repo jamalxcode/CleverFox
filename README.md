@@ -7,7 +7,7 @@
 
 Most AI directories assume you live in San Francisco, own a Visa card and a big graphics card, and speak English. CleverFox doesn't.
 
-Tell the fox what you want to do, what you're using, and where you are. It sniffs through about **2,000 AI models, datasets, apps and hosting providers** and tells you what works for *you*:
+Tell the fox what you want to do, what you're using, and where you are. It sniffs through about **2,400 AI models, datasets, apps and hosting providers** and tells you what works for *you*:
 
 - 🌍 Is it available in my country?
 - 💳 Can I pay without a Visa or Mastercard? (mobile money, UPI, Pix, crypto, app stores, phone bill…)
@@ -28,6 +28,10 @@ I want to [ code ▾ ]  on  [ my computer ▾ ]   ▶ SHOW MY PICKS
 The fox gives you three picks in each lane: **run it yourself**, **apps**, and **use it online**. Every pick comes with the reasons it was picked: "fits 8 GB", "pay without a card", "🗣️ Swahili", "ECI 151 (Epoch AI)". There's no secret score, so you can see why.
 
 Then it gives you **one clear next step**, "How to start with qwen2.5-coder →", with the exact command for your memory, or the app download buttons.
+
+## 🧲 Download by torrent, safely
+
+Some makers publish their own magnet links (xAI's Grok-1 is one): CleverFox shows them as **official torrents**, straight from the maker's page. It also lists **community mirrors** from [OpenFace](https://openface.co/)'s open-model archive, but only after checking every file against the maker's original on Hugging Face, and only for openly licensed, ungated models. A mirror that doesn't match exactly simply isn't shown. Old PyTorch `.bin` files, which can run code when loaded, get a warning. Torrents from strangers never appear. Both sources are re-read three times a day, and new open models OpenFace archives are added to CleverFox as they arrive.
 
 ## 🔎 Search like Spotlight
 
@@ -126,7 +130,7 @@ npm run serve                  # then open http://localhost:8000
 | [Business rules](docs/BUSINESS-RULES.md) | every rule and number the code applies |
 | [Interface rules](docs/INTERFACE-RULES.md) | how the pages look and behave |
 | [Workflow](docs/WORKFLOW.md) | the daily pipeline and how changes are made |
-| [Decisions](docs/DECISIONS.md) | 98 numbered decisions, each with the why |
+| [Decisions](docs/DECISIONS.md) | 101 numbered decisions, each with the why |
 | [Design ideas](docs/DESIGN-IDEAS.md) | built, planned, still open, and turned down (with reasons) |
 | [Lessons learned](docs/LESSONS.md) | what broke or surprised us, so it doesn't happen twice |
 | [Conversation log](docs/CONVERSATIONS.md) | notes from every design session |
