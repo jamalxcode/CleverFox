@@ -83,3 +83,6 @@ x.com, X's embed service, news sites and openface.co were all unreachable or blo
 ## A capped queue with a "try again later" rule can stall (12 December)
 OpenFace candidates were capped at the 100 most-seeded. Models the import turned away waited 30 days but stayed in that top 100, so after a day every slot was spent and the ~180 others never got a turn. Lesson: with retry-later rules, filter out the waiting items before taking the next batch, or don't cap the candidate list.
 
+## "Same site" is too loose across kinds of listing (12 December)
+Host research skipped SiliconFlow and Baidu AI Cloud because their company domains matched apps already listed (Baidu's ERNIE Bot). A company's cloud and its chat app share a domain but aren't the same listing. Lesson: compare like with like (hosts with hosts by domain), and apps only by exact host name. Also: many Chinese clouds build pages with JavaScript, so plain page reading finds nothing; they need their docs or pricing pages in the watch list instead of the home page.
+

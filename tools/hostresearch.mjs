@@ -138,13 +138,17 @@ export function queueFrom({ watch = [], openrouter = [], x = [] }) {
   return q;
 }
 const siteOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, '').split('.').slice(-2).join('.'); } catch { return null; } };
+// Already listed: a hosting provider by its name or site (registrable domain); an app only by its exact host name,
+// so a company's cloud (intl.cloud.baidu.com) isn't mistaken for its chat app (yiyan.baidu.com).
+const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return null; } };
 export function knownCheck(dir = join(root, 'data')) {
-  const sites = new Set(); const names = new Set();
+  const hostSites = new Set(); const appHosts = new Set(); const names = new Set();
   for (const f of readdirSync(join(dir, 'seed')).filter((x) => x.endsWith('.json'))) for (const r of JSON.parse(readFileSync(join(dir, 'seed', f), 'utf8'))) {
-    if (r.type !== 'host' && r.type !== 'app') continue; names.add(String(r.name).toLowerCase());
-    for (const u of [r.url, r.launch_url, ...(r.official_urls || [])]) { const s = siteOf(u); if (s && !/^(github|apple|google)\.com$/.test(s)) sites.add(s); }
+    const urls = [r.url, r.launch_url, ...(r.official_urls || [])];
+    if (r.type === 'host') { names.add(String(r.name).toLowerCase()); for (const u of urls) { const s = siteOf(u); if (s && !/^(github|apple|google)\.com$/.test(s)) hostSites.add(s); } }
+    else if (r.type === 'app') for (const u of urls) { const h = hostOf(u); if (h) appHosts.add(h); }
   }
-  return (c) => (c.name && names.has(String(c.name).toLowerCase())) || sites.has(siteOf(c.site));
+  return (c) => (c.name && names.has(String(c.name).toLowerCase())) || hostSites.has(siteOf(c.site)) || appHosts.has(hostOf(c.site));
 }
 
 async function main() {

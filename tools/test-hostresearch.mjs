@@ -29,4 +29,13 @@ const fetchImpl = async (u) => (u.endsWith('/robots.txt') ? new Response('') : h
 const out = await research({ queue: q, known: (c) => c.site === 'https://new.example/', fetchImpl, now: '2026-12-12T00:00:00Z', log: () => {} });
 assert.equal(out.records.length, 1); assert.equal(out.records[0].data_centers.value[0].country, 'IN');
 assert.equal(out.state.hosts['openrouter:p'].skipped, 'no AI hosting found on its pages');
+// Already listed: hosts by site, apps only by exact host name.
+{ const { mkdtempSync, mkdirSync, writeFileSync } = await import('node:fs'); const { join } = await import('node:path'); const { tmpdir } = await import('node:os');
+  const { knownCheck } = await import('./hostresearch.mjs');
+  const d = mkdtempSync(join(tmpdir(), 'hr-')); mkdirSync(join(d, 'seed'));
+  writeFileSync(join(d, 'seed', 'x.json'), JSON.stringify([{ type: 'app', name: 'ERNIE Bot', url: 'https://yiyan.baidu.com/' }, { type: 'host', name: 'Alibaba Cloud', official_urls: ['https://www.alibabacloud.com/'] }]));
+  const k = knownCheck(d);
+  assert.equal(k({ name: 'Baidu AI Cloud', site: 'https://intl.cloud.baidu.com/' }), false, 'a cloud on the same company domain as an app is not known');
+  assert.equal(k({ name: 'x', site: 'https://yiyan.baidu.com/' }), true);
+  assert.equal(k({ name: 'Alibaba Model Studio', site: 'https://www.alibabacloud.com/product/' }), true, 'a listed host by its site'); }
 console.log('Host research tests passed.');
