@@ -1,0 +1,23 @@
+{
+ "checked_at": "2026-12-12T11:41:55.172Z",
+ "models": {
+  "cf:model:xai/grok-1": [
+   {
+    "magnet": "magnet:?xt=urn:btih:5f96d43576e3d386c9ba65b883210a393b68210e&tr=https%3A%2F%2Facademictorrents.com%2Fannounce.php&tr=udp%3A%2F%2Ftracker.coppersurfer.tk%3A6969&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce",
+    "btih": "5f96d43576e3d386c9ba65b883210a393b68210e",
+    "name": null,
+    "page": "https://github.com/xai-org/grok-1",
+    "maker": "xAI",
+    "checked_at": "2026-12-12T11:41:55.172Z",
+    "first_seen": "2026-12-11T15:44:06.246Z"
+   }
+  ]
+ },
+ "pages": {
+  "https://raw.githubusercontent.com/xai-org/grok-1/main/README.md": {
+   "ok": true,
+   "at": "2026-12-12T11:41:55.172Z",
+   "found": 1
+  }
+ }
+}

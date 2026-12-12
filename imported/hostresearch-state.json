@@ -1,0 +1,583 @@
+{
+ "checked_at": "2026-12-12T11:43:52.403Z",
+ "hosts": {
+  "watch:https://www.huaweicloud.com/intl/en-us/": {
+   "at": "2026-12-12T08:19:22.023Z",
+   "v": 1,
+   "skipped": "no AI hosting found on its pages"
+  },
+  "watch:https://www.volcengine.com/": {
+   "at": "2026-12-12T08:19:22.023Z",
+   "v": 1,
+   "id": "cf:host:volcengine-com",
+   "record": {
+    "schema_version": 1,
+    "id": "cf:host:volcengine-com",
+    "type": "host",
+    "name": "Volcano Engine",
+    "description": "AI hosting from volcengine.com. API priced per token.",
+    "publisher": "ByteDance",
+    "publisher_region": {
+     "value": "unknown",
+     "source_url": null,
+     "source_type": null,
+     "observed_at": "2026-12-12T00:00:00Z"
+    },
+    "official_urls": [
+     "https://www.volcengine.com/"
+    ],
+    "documentation_urls": [],
+    "evidence_urls": [
+     "https://www.volcengine.com/"
+    ],
+    "verification_status": "candidate",
+    "warning": "none",
+    "first_seen_at": "2026-12-12T00:00:00Z",
+    "last_content_change_at": "2026-12-12T00:00:00Z",
+    "relations": [],
+    "provider_region": {
+     "value": "unknown",
+     "source_url": null,
+     "source_type": null,
+     "observed_at": "2026-12-12T00:00:00Z"
+    },
+    "kinds": [
+     "inference_endpoint"
+    ],
+    "data_centers": {
+     "value": "unknown",
+     "source_url": null,
+     "source_type": null,
+     "observed_at": "2026-12-12T00:00:00Z"
+    },
+    "gpu_types": {
+     "value": "unknown",
+     "source_url": null,
+     "source_type": null,
+     "observed_at": "2026-12-12T00:00:00Z"
+    },
+    "data_residency": {
+     "value": "unknown",
+     "source_url": null,
+     "source_type": null,
+     "observed_at": "2026-12-12T00:00:00Z"
+    },
+    "launch_url": "https://www.volcengine.com/",
+    "access": {
+     "free": {
+      "value": "unknown",
+      "source_url": null,
+      "source_type": null,
+      "observed_at": "2026-12-12T00:00:00Z"
+     },
+     "free_limits": null,
+     "payment_methods": {
+      "value": "unknown",
+      "source_url": null,
+      "source_type": null,
+      "observed_at": "2026-12-12T00:00:00Z"
+     },
+     "countries_available": {
+      "value": "unknown",
+      "source_url": null,
+      "source_type": null,
+      "observed_at": "2026-12-12T00:00:00Z"
+     },
+     "countries_unavailable": {
+      "value": "unknown",
+      "source_url": null,
+      "source_type": null,
+      "observed_at": "2026-12-12T00:00:00Z"
+     },
+     "signup_requirements": {
+      "value": "unknown",
+      "source_url": null,
+      "source_type": null,
+      "observed_at": "2026-12-12T00:00:00Z"
+     },
+     "local_currency_pricing": {
+      "value": "unknown",
+      "source_url": null,
+      "source_type": null,
+      "observed_at": "2026-12-12T00:00:00Z"
+     }
+    },
+    "research": {
+     "method": "rules",
+     "at": "2026-12-12T08:19:22.023Z",
+     "from": "host-watch",
+     "pages": [
+      "https://www.volcengine.com/"
+     ],
+     "quotes": []
+    },
+    "discovered_via": {
+     "source": "host-watch",
+     "url": "https://www.volcengine.com/",
+     "created_at": "2026-12-12T08:19:22.023Z"
+    }
+   }
+  },
+  "watch:https://www.byteplus.com/en": {
+   "at": "2026-12-12T08:19:22.023Z",
+   "v": 1,
+   "id": "cf:host:byteplus-com",
+   "record": {
+    "schema_version": 1,
+    "id": "cf:host:byteplus-com",
+    "type": "host",
+    "name": "BytePlus",
+    "description": "AI hosting from byteplus.com. API priced per token.",
+    "publisher": "ByteDance",
+    "publisher_region": {
+     "value": "unknown",
+     "source_url": null,
+     "source_type": null,
+     "observed_at": "2026-12-12T00:00:00Z"
+    },
+    "official_urls": [
+     "https://www.byteplus.com/en"
+    ],
+    "documentation_urls": [
+     "https://www.byteplus.com/en/product/gpu",
+     "https://www.byteplus.com/en/pricing",
+     "https://www.byteplus.com/en/product/ecs"
+    ],
+    "evidence_urls": [
+     "https://www.byteplus.com/en",
+     "https://www.byteplus.com/en/product/gpu",
+     "https://www.byteplus.com/en/pricing",
+     "https://www.byteplus.com/en/product/ecs"
+    ],
+    "verification_status": "candidate",
+    "warning": "none",
+    "first_seen_at": "2026-12-12T00:00:00Z",
+    "last_content_change_at": "2026-12-12T00:00:00Z",
+    "relations": [],
+    "provider_region": {
+     "value": "unknown",
+     "source_url": null,
+     "source_type": null,
+     "observed_at": "2026-12-12T00:00:00Z"
+    },
+    "kinds": [
+     "inference_endpoint"
+    ],
+    "data_centers": {
+     "value": "unknown",
+     "source_url": null,
+     "source_type": null,
+     "observed_at": "2026-12-12T00:00:00Z"
+    },
+    "gpu_types": {
+     "value": "unknown",
+     "source_url": null,
+     "source_type": null,
+     "observed_at": "2026-12-12T00:00:00Z"
+    },
+    "data_residency": {
+     "value": "unknown",
+     "source_url": null,
+     "source_type": null,
+     "observed_at": "2026-12-12T00:00:00Z"
+    },
+    "launch_url": "https://www.byteplus.com/en",
+    "access": {
+     "free": {
+      "value": "free_tier",
+      "source_url": "https://www.byteplus.com/en",
+      "source_type": "official",
+      "observed_at": "2026-12-12T00:00:00Z"
+     },
+     "free_limits": "\"Start for free Products and solutions See all products Pricing Developers Documentation API Explorer SDK BytePlus Discord Community Learn and build BytePlus Free Tier AI Startups Accelerator BytePlus\"",
+     "payment_methods": {
+      "value": "unknown",
+      "source_url": null,
+      "source_type": null,
+      "observed_at": "2026-12-12T00:00:00Z"
+     },
+     "countries_available": {
+      "value": "unknown",
+      "source_url": null,
+      "source_type": null,
+      "observed_at": "2026-12-12T00:00:00Z"
+     },
+     "countries_unavailable": {
+      "value": "unknown",
+      "source_url": null,
+      "source_type": null,
+      "observed_at": "2026-12-12T00:00:00Z"
+     },
+     "signup_requirements": {
+      "value": "unknown",
+      "source_url": null,
+      "source_type": null,
+      "observed_at": "2026-12-12T00:00:00Z"
+     },
+     "local_currency_pricing": {
+      "value": "unknown",
+      "source_url": null,
+      "source_type": null,
+      "observed_at": "2026-12-12T00:00:00Z"
+     }
+    },
+    "research": {
+     "method": "rules",
+     "at": "2026-12-12T08:19:22.023Z",
+     "from": "host-watch",
+     "pages": [
+      "https://www.byteplus.com/en",
+      "https://www.byteplus.com/en/product/gpu",
+      "https://www.byteplus.com/en/pricing",
+      "https://www.byteplus.com/en/product/ecs"
+     ],
+     "quotes": [
+      {
+       "field": "free",
+       "quote": "Start for free Products and solutions See all products Pricing Developers Documentation API Explorer SDK BytePlus Discord Community Learn and build BytePlus Free Tier AI Startups Accelerator BytePlus",
+       "url": "https://www.byteplus.com/en"
+      }
+     ]
+    },
+    "discovered_via": {
+     "source": "host-watch",
+     "url": "https://www.byteplus.com/en",
+     "created_at": "2026-12-12T08:19:22.023Z"
+    }
+   }
+  },
+  "watch:https://en.ksyun.com/": {
+   "at": "2026-12-12T08:19:22.023Z",
+   "v": 1,
+   "id": "cf:host:en-ksyun-com",
+   "record": {
+    "schema_version": 1,
+    "id": "cf:host:en-ksyun-com",
+    "type": "host",
+    "name": "Kingsoft Cloud",
+    "description": "AI hosting from en.ksyun.com. GPUs: T4, V100.",
+    "publisher": "Kingsoft",
+    "publisher_region": {
+     "value": "unknown",
+     "source_url": null,
+     "source_type": null,
+     "observed_at": "2026-12-12T00:00:00Z"
+    },
+    "official_urls": [
+     "https://en.ksyun.com/"
+    ],
+    "documentation_urls": [
+     "https://en.ksyun.com/nv/product/KEC",
+     "https://en.ksyun.com/nv/product/GPUVM.html",
+     "https://en.ksyun.com/nv/product/KEC.html"
+    ],
+    "evidence_urls": [
+     "https://en.ksyun.com/",
+     "https://en.ksyun.com/nv/product/KEC",
+     "https://en.ksyun.com/nv/product/GPUVM.html",
+     "https://en.ksyun.com/nv/product/KEC.html"
+    ],
+    "verification_status": "candidate",
+    "warning": "none",
+    "first_seen_at": "2026-12-12T00:00:00Z",
+    "last_content_change_at": "2026-12-12T00:00:00Z",
+    "relations": [],
+    "provider_region": {
+     "value": "unknown",
+     "source_url": null,
+     "source_type": null,
+     "observed_at": "2026-12-12T00:00:00Z"
+    },
+    "kinds": [
+     "gpu_cloud"
+    ],
+    "data_centers": {
+     "value": "unknown",
+     "source_url": null,
+     "source_type": null,
+     "observed_at": "2026-12-12T00:00:00Z"
+    },
+    "gpu_types": {
+     "value": [
+      "T4",
+      "V100"
+     ],
+     "source_url": "https://en.ksyun.com/nv/product/GPUVM.html",
+     "source_type": "official",
+     "observed_at": "2026-12-12T00:00:00Z"
+    },
+    "data_residency": {
+     "value": "unknown",
+     "source_url": null,
+     "source_type": null,
+     "observed_at": "2026-12-12T00:00:00Z"
+    },
+    "launch_url": "https://en.ksyun.com/",
+    "access": {
+     "free": {
+      "value": "unknown",
+      "source_url": null,
+      "source_type": null,
+      "observed_at": "2026-12-12T00:00:00Z"
+     },
+     "free_limits": null,
+     "payment_methods": {
+      "value": "unknown",
+      "source_url": null,
+      "source_type": null,
+      "observed_at": "2026-12-12T00:00:00Z"
+     },
+     "countries_available": {
+      "value": "unknown",
+      "source_url": null,
+      "source_type": null,
+      "observed_at": "2026-12-12T00:00:00Z"
+     },
+     "countries_unavailable": {
+      "value": "unknown",
+      "source_url": null,
+      "source_type": null,
+      "observed_at": "2026-12-12T00:00:00Z"
+     },
+     "signup_requirements": {
+      "value": "unknown",
+      "source_url": null,
+      "source_type": null,
+      "observed_at": "2026-12-12T00:00:00Z"
+     },
+     "local_currency_pricing": {
+      "value": "unknown",
+      "source_url": null,
+      "source_type": null,
+      "observed_at": "2026-12-12T00:00:00Z"
+     }
+    },
+    "research": {
+     "method": "rules",
+     "at": "2026-12-12T08:19:22.023Z",
+     "from": "host-watch",
+     "pages": [
+      "https://en.ksyun.com/",
+      "https://en.ksyun.com/nv/product/KEC",
+      "https://en.ksyun.com/nv/product/GPUVM.html",
+      "https://en.ksyun.com/nv/product/KEC.html"
+     ],
+     "quotes": [
+      {
+       "field": "gpu_types",
+       "quote": "&#xe847; 2019-03-21 New Features 3 Tesla T4 Adopted Tesla T4-based GEC instance types are released.",
+       "url": "https://en.ksyun.com/nv/product/GPUVM.html"
+      },
+      {
+       "field": "gpu_types",
+       "quote": "Product Updates &#xe83d; &#xe83d; 1 Tesla V100 Adopted Tesla V100-based high-end GEC is released.",
+       "url": "https://en.ksyun.com/nv/product/GPUVM.html"
+      }
+     ]
+    },
+    "discovered_via": {
+     "source": "host-watch",
+     "url": "https://en.ksyun.com/",
+     "created_at": "2026-12-12T08:19:22.023Z"
+    }
+   }
+  },
+  "watch:https://www.ucloud-global.com/en": {
+   "at": "2026-12-12T08:19:22.023Z",
+   "v": 1,
+   "skipped": "no AI hosting found on its pages"
+  },
+  "watch:https://www.jdcloud.com/": {
+   "at": "2026-12-12T08:19:22.023Z",
+   "v": 1,
+   "skipped": "failed: fetch failed"
+  },
+  "watch:https://www.autodl.com/": {
+   "at": "2026-12-12T08:19:22.023Z",
+   "v": 1,
+   "skipped": "no AI hosting found on its pages"
+  },
+  "watch:https://bigmodel.cn/": {
+   "at": "2026-12-12T08:19:22.023Z",
+   "v": 1,
+   "skipped": "no AI hosting found on its pages"
+  },
+  "watch:https://platform.moonshot.ai/": {
+   "at": "2026-12-12T08:19:22.023Z",
+   "v": 1,
+   "skipped": "no AI hosting found on its pages"
+  },
+  "watch:https://novita.ai/": {
+   "at": "2026-12-12T08:19:22.023Z",
+   "v": 1,
+   "id": "cf:host:novita-ai",
+   "record": {
+    "schema_version": 1,
+    "id": "cf:host:novita-ai",
+    "type": "host",
+    "name": "Novita AI",
+    "description": "AI hosting from novita.ai. API priced per token.",
+    "publisher": "Novita AI",
+    "publisher_region": {
+     "value": "unknown",
+     "source_url": null,
+     "source_type": null,
+     "observed_at": "2026-12-12T00:00:00Z"
+    },
+    "official_urls": [
+     "https://novita.ai/"
+    ],
+    "documentation_urls": [
+     "https://novita.ai/pricing"
+    ],
+    "evidence_urls": [
+     "https://novita.ai/",
+     "https://novita.ai/pricing"
+    ],
+    "verification_status": "candidate",
+    "warning": "none",
+    "first_seen_at": "2026-12-12T00:00:00Z",
+    "last_content_change_at": "2026-12-12T00:00:00Z",
+    "relations": [],
+    "provider_region": {
+     "value": "unknown",
+     "source_url": null,
+     "source_type": null,
+     "observed_at": "2026-12-12T00:00:00Z"
+    },
+    "kinds": [
+     "inference_endpoint"
+    ],
+    "data_centers": {
+     "value": "unknown",
+     "source_url": null,
+     "source_type": null,
+     "observed_at": "2026-12-12T00:00:00Z"
+    },
+    "gpu_types": {
+     "value": "unknown",
+     "source_url": null,
+     "source_type": null,
+     "observed_at": "2026-12-12T00:00:00Z"
+    },
+    "data_residency": {
+     "value": "unknown",
+     "source_url": null,
+     "source_type": null,
+     "observed_at": "2026-12-12T00:00:00Z"
+    },
+    "launch_url": "https://novita.ai/",
+    "access": {
+     "free": {
+      "value": "trial",
+      "source_url": "https://novita.ai/pricing",
+      "source_type": "official",
+      "observed_at": "2026-12-12T00:00:00Z"
+     },
+     "free_limits": "\"If your account has eligible trial credits, they can cover usage according to the offer terms.\"",
+     "payment_methods": {
+      "value": "unknown",
+      "source_url": null,
+      "source_type": null,
+      "observed_at": "2026-12-12T00:00:00Z"
+     },
+     "countries_available": {
+      "value": "unknown",
+      "source_url": null,
+      "source_type": null,
+      "observed_at": "2026-12-12T00:00:00Z"
+     },
+     "countries_unavailable": {
+      "value": "unknown",
+      "source_url": null,
+      "source_type": null,
+      "observed_at": "2026-12-12T00:00:00Z"
+     },
+     "signup_requirements": {
+      "value": "unknown",
+      "source_url": null,
+      "source_type": null,
+      "observed_at": "2026-12-12T00:00:00Z"
+     },
+     "local_currency_pricing": {
+      "value": "unknown",
+      "source_url": null,
+      "source_type": null,
+      "observed_at": "2026-12-12T00:00:00Z"
+     }
+    },
+    "research": {
+     "method": "rules",
+     "at": "2026-12-12T08:19:22.023Z",
+     "from": "host-watch",
+     "pages": [
+      "https://novita.ai/",
+      "https://novita.ai/pricing"
+     ],
+     "quotes": [
+      {
+       "field": "free",
+       "quote": "If your account has eligible trial credits, they can cover usage according to the offer terms.",
+       "url": "https://novita.ai/pricing"
+      }
+     ]
+    },
+    "discovered_via": {
+     "source": "host-watch",
+     "url": "https://novita.ai/",
+     "created_at": "2026-12-12T08:19:22.023Z"
+    }
+   }
+  },
+  "watch:https://intl.cloud.baidu.com/": {
+   "at": "2026-12-12T11:43:52.403Z",
+   "v": 1,
+   "skipped": "no AI hosting found on its pages"
+  },
+  "watch:https://www.sakura.ad.jp/": {
+   "at": "2026-12-12T11:43:52.403Z",
+   "v": 1,
+   "skipped": "no AI hosting found on its pages"
+  },
+  "watch:https://www.ncloud.com/": {
+   "at": "2026-12-12T11:43:52.403Z",
+   "v": 1,
+   "skipped": "no AI hosting found on its pages"
+  },
+  "watch:https://cloud.kt.com/": {
+   "at": "2026-12-12T11:43:52.403Z",
+   "v": 1,
+   "skipped": "failed: fetch failed"
+  },
+  "watch:https://www.singtel.com/business/products-services/reai": {
+   "at": "2026-12-12T11:43:52.403Z",
+   "v": 1,
+   "skipped": "HTTP 404"
+  },
+  "watch:https://www.morohub.com/": {
+   "at": "2026-12-12T11:43:52.403Z",
+   "v": 1,
+   "skipped": "no AI hosting found on its pages"
+  },
+  "watch:https://www.stc.com.sa/": {
+   "at": "2026-12-12T11:43:52.403Z",
+   "v": 1,
+   "skipped": "no AI hosting found on its pages"
+  },
+  "watch:https://www.ooredoo.qa/": {
+   "at": "2026-12-12T11:43:52.403Z",
+   "v": 1,
+   "skipped": "no AI hosting found on its pages"
+  },
+  "watch:https://www.khazna.ae/": {
+   "at": "2026-12-12T11:43:52.403Z",
+   "v": 1,
+   "skipped": "no AI hosting found on its pages"
+  },
+  "watch:https://www.orange-business.com/": {
+   "at": "2026-12-12T11:43:52.403Z",
+   "v": 1,
+   "skipped": "no AI hosting found on its pages"
+  }
+ }
+}

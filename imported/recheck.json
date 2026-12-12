@@ -1,0 +1,2602 @@
+{
+ "checked_at": "2026-12-12T04:17:39Z",
+ "urls": {
+  "https://help.openai.com/en/articles/10421635-which-payment-methods-are-supported-for-chatgpt": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "hash": "467b79239e97e0eb",
+   "length": 5468,
+   "terms": [
+    "mobile_money",
+    "upi",
+    "pix",
+    "app_store_billing",
+    "prepaid_or_gift_card",
+    "card_international",
+    "card_local"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://help.openai.com/en/articles/9275245-what-is-chatgpt-free": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "hash": "5112525077d614b8",
+   "length": 4764,
+   "terms": [
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://www.anthropic.com/legal/supported-regions": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "8326522c65fb4b05",
+   "length": 3588,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": []
+  },
+  "https://claude.com/pricing": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "877358dfd0cf9d5a",
+   "length": 25316,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "bank_transfer",
+    "app_store_billing",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://support.google.com/gemini/answer/16275805?hl=en": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "c30f43748b79aa42",
+   "length": 12344,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:17:39Z",
+   "terms": []
+  },
+  "https://support.google.com/googleplay/answer/2651410?hl=en": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "e959ebe6c82d37a4",
+   "length": 6924,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:17:39Z",
+   "terms": [
+    "paypal",
+    "bank_transfer",
+    "app_store_billing",
+    "prepaid_or_gift_card",
+    "card_international",
+    "card_local"
+   ]
+  },
+  "https://support.google.com/gemini/answer/13575153?hl=en": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "d0dacef9a4b108c0",
+   "length": 6253,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:17:39Z",
+   "terms": []
+  },
+  "https://support.google.com/gemini/answer/14579026?hl=en": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "1de95f1a9b51aae5",
+   "length": 9659,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:17:39Z",
+   "terms": [
+    "app_store_billing"
+   ]
+  },
+  "https://support.microsoft.com/en-us/topic/26de43a1-c176-4908-bef7-29c8c37ac7ce": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "33479596ef8847fb",
+   "length": 7148,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "free"
+   ],
+   "changed_at": "2026-11-26T15:00:51Z"
+  },
+  "https://mistral.ai/pricing": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "7b054e4bcc36060d",
+   "length": 11028,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "free"
+   ],
+   "changed_at": "2026-12-11T06:42:28Z"
+  },
+  "https://intercom.help/perplexity-ai/en/articles/10353002-billing-for-perplexity-pro-on-stripe": {
+   "checked_at": "2026-11-15T11:33:01Z",
+   "fails": 4,
+   "status": 404
+  },
+  "https://elevenlabs.io/pricing/api": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "ae51470b76547ad2",
+   "length": 16763,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "upi",
+    "prepaid_or_gift_card",
+    "card_international",
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://www.microsoft.com/en-us/microsoft-copilot/for-individuals": {
+   "checked_at": "2026-11-15T11:33:01Z",
+   "hash": "df039b3b5988dd1f",
+   "length": 27086,
+   "ok_at": "2026-11-15T11:33:01Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "free"
+   ]
+  },
+  "https://help.mistral.ai/en/articles/455205-how-can-i-upgrade-or-cancel-my-subscription": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "95e385c22be854ae",
+   "length": 4570,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "app_store_billing",
+    "carrier_billing",
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://help.suno.com/en/articles/2421185": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "bd996ed50c201194",
+   "length": 1123,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "paypal",
+    "crypto",
+    "upi",
+    "app_store_billing",
+    "card_international",
+    "card_local"
+   ]
+  },
+  "https://about.getcoai.com/news/google-launches-ai-edge-gallery-for-offline-android-ai": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "3d69df800189e6aa",
+   "length": 6163,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "app_store_billing",
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://github.com/off-grid-ai/OGAM": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "4e8895403bbd2c1c",
+   "length": 12821,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "app_store_billing",
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://github.com/a-ghorbani/pocketpal-ai": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "d097e11e534c2c52",
+   "length": 17957,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:01:23Z",
+   "terms": [
+    "bank_transfer",
+    "app_store_billing",
+    "free"
+   ]
+  },
+  "https://privatellm.app/faq": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "db0b1a36648d580d",
+   "length": 26604,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "app_store_billing",
+    "free"
+   ],
+   "changed_at": "2026-11-24T05:22:59Z"
+  },
+  "https://apps.apple.com/us/app/id6456886656": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "2cc897d99095fdfc",
+   "length": 50419,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "app_store_billing",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:17:39Z"
+  },
+  "https://apps.apple.com/app/id6476614556": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "b807b9894aeca998",
+   "length": 21329,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-11T06:42:28Z",
+   "terms": [
+    "app_store_billing",
+    "free"
+   ]
+  },
+  "https://apps.apple.com/app/private-llm/id6448106860": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "cd5e9d530acff395",
+   "length": 40847,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:17:39Z",
+   "terms": [
+    "app_store_billing",
+    "free"
+   ]
+  },
+  "https://www.scriptbyai.com/offline-ai-chat-iphone-locally": {
+   "checked_at": "2026-11-15T11:33:01Z",
+   "hash": "5e6cc6ad9a59bfa7",
+   "length": 8951,
+   "ok_at": "2026-11-15T11:33:01Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "app_store_billing",
+    "card_international",
+    "card_local",
+    "free"
+   ]
+  },
+  "https://apps.apple.com/app/locally-ai-private-ai-chat/id6741426692": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "ab9922fae66e10df",
+   "length": 23737,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "app_store_billing",
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:17:39Z"
+  },
+  "https://github.com/niedev/RTranslator": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "dbd0262759788c3c",
+   "length": 14592,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "app_store_billing",
+    "free"
+   ],
+   "changed_at": "2026-12-08T07:14:51Z"
+  },
+  "https://apps.apple.com/us/app/khaya/id1549294522": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "55b610cdb5d9990d",
+   "length": 11074,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "app_store_billing",
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://www.khaya.ai/terms-and-conditions": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "56839690a7537106",
+   "length": 43340,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "mobile_money",
+    "app_store_billing",
+    "prepaid_or_gift_card",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "changed_at": "2026-11-23T01:37:35Z"
+  },
+  "https://chat.pawa-ai.com/pricing": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "e5e4cfabe60fdd1d",
+   "length": 4845,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "free"
+   ]
+  },
+  "https://dicta.org.il/?lang=en": {
+   "checked_at": "2026-11-15T11:33:01Z",
+   "ok_at": "2026-11-15T11:33:01Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://ulesson.com/subscription": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "http://addisassistant.com/en/blogs/addis-ai-the-smart-voice-assistant-for-amharic-afan-oromo-how-it-works/": {
+   "checked_at": "2026-11-15T11:33:01Z",
+   "fails": 4,
+   "status": 404
+  },
+  "https://apps.apple.com/us/app/k2-think/id6744862356": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "ac5827fadf3fcbb8",
+   "length": 6512,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "app_store_billing",
+    "free"
+   ],
+   "changed_at": "2026-12-11T06:42:28Z"
+  },
+  "https://www.munsit.com/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "23a7d311c16b817d",
+   "length": 9265,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "changed_at": "2026-12-11T06:42:28Z"
+  },
+  "https://www.tii.ae/insights/uae-built-arabic-ai-model-outperforms-systems-twice-its-size": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "cec0f8f856b9e9ca",
+   "length": 5282,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "crypto"
+   ]
+  },
+  "https://apps.apple.com/ae/app/munsitai/id6749622996": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "80fc1e3a1c90041d",
+   "length": 13913,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:01:23Z",
+   "terms": [
+    "app_store_billing",
+    "free"
+   ]
+  },
+  "https://ulesson.com/blog/ulesson-frequently-asked-questions/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "cb55fe8c65c7cddd",
+   "length": 9663,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "mobile_money",
+    "bank_transfer",
+    "app_store_billing",
+    "card_international",
+    "card_local",
+    "free"
+   ]
+  },
+  "https://api.ivira.ai/partai/avanegar": {
+   "checked_at": "2026-11-15T11:33:01Z",
+   "ok_at": "2026-11-15T11:33:01Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://english.ahram.org.eg/NewsContentP/1/574904/Egypt/Egypt-launches-free-%E2%80%98BelMasry%E2%80%99-AI-platform-support.aspx": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "fails": 29,
+   "status": 403
+  },
+  "https://ivira.ai/chatbot/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "f0642bb2b4149585",
+   "length": 10897,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": []
+  },
+  "https://ivira.ai/blog/vira-web-service-guide/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "6699930b44df4e49",
+   "length": 24462,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:17:39Z",
+   "terms": []
+  },
+  "https://app.klingai.com/global/membership/membership-plan": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://hailuoai.video/doc/payment-policy.html": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "06a3df4fdb2f4bb9",
+   "length": 9618,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "free"
+   ],
+   "error": "timeout"
+  },
+  "https://app.klingai.com/global/docs/payment-policy": {
+   "checked_at": "2026-11-15T11:33:01Z",
+   "hash": "74f9725ea5720888",
+   "length": 69457,
+   "ok_at": "2026-11-15T11:33:01Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "bank_transfer",
+    "app_store_billing",
+    "prepaid_or_gift_card",
+    "carrier_billing",
+    "card_international",
+    "card_local",
+    "free"
+   ]
+  },
+  "https://chat.z.ai/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://home.baidu.com/home/index/news_detail/id/18020": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "93c02e39dd6d37a8",
+   "length": 1911,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "free"
+   ]
+  },
+  "https://2025-update.wrtn.ai/": {
+   "checked_at": "2026-11-15T11:33:01Z",
+   "fails": 4,
+   "status": 0,
+   "error": "fetch failed"
+  },
+  "https://login.wrtn.ai/policy/service": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "7f98c86cde05b6a7",
+   "length": 21144,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "card_local",
+    "free"
+   ]
+  },
+  "https://liner.com/pricing": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "c26a1a010fbd652f",
+   "length": 10992,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://cloud.tencent.com/developer/news/2175374": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "9a72bf100d5eee48",
+   "length": 2422,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "app_store_billing",
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://felo.ai/blog/felo-search-pro-vs-free-plan-differences/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "af316161e90dbf57",
+   "length": 5592,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://felo.ai/en/faq/felo-search-pro": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "196c372d722d036e",
+   "length": 2268,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "card_international",
+    "card_local",
+    "free"
+   ]
+  },
+  "https://felo.ai/blog/pricing/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "83fcc5fffa25665f",
+   "length": 4542,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://zapia.com/app": {
+   "checked_at": "2026-11-15T11:33:01Z",
+   "hash": "da75998f62b40f52",
+   "length": 680,
+   "ok_at": "2026-11-15T11:33:01Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "app_store_billing",
+    "free"
+   ]
+  },
+  "https://mate.kanana.ai/welcome": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "2f520144da3db26a",
+   "length": 1397,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [],
+   "error": "fetch failed"
+  },
+  "https://www.luzia.com/en/new/terms": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "3a2bb246190bdc4f",
+   "length": 23796,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "app_store_billing",
+    "free"
+   ]
+  },
+  "https://chat.luzia.com/en": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "6b2f41d90853c72c",
+   "length": 1314,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "free"
+   ],
+   "changed_at": "2026-11-30T16:50:56Z"
+  },
+  "https://www.ilmu.ai/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "299718908771d594",
+   "length": 5908,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "free"
+   ],
+   "changed_at": "2026-12-11T06:42:28Z"
+  },
+  "https://policy.vbee.vn/chinh-sach-va-dieu-khoan/chinh-sach-thanh-toan": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "98f0927ca0764009",
+   "length": 19924,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "mobile_money",
+    "bank_transfer",
+    "app_store_billing",
+    "prepaid_or_gift_card",
+    "card_local"
+   ],
+   "changed_at": "2026-12-11T06:42:28Z"
+  },
+  "https://help.vbee.vn/huong-dan-su-dung/tai-khoan/giao-dien-may-tinh/dang-ky": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "a3a4a3454b7b8de1",
+   "length": 1505,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [],
+   "changed_at": "2026-12-02T11:51:29Z"
+  },
+  "https://vbee.vn/blog/chuyen-van-ban-thanh-giong-noi/san-pham-vbee-aivoice/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "73fc5acf86cf42fc",
+   "length": 20674,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "paypal",
+    "mobile_money",
+    "bank_transfer",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "changed_at": "2026-11-24T05:22:59Z"
+  },
+  "https://help.vbee.vn/docs/faq": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "c2f669b4c48bc3b0",
+   "length": 29856,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "bank_transfer",
+    "card_local",
+    "free"
+   ],
+   "changed_at": "2026-12-11T06:42:28Z"
+  },
+  "https://voice.botnoi.ai/payment": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://voice.botnoi.ai/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://www.deepseek.com/en/download/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "f64ac6fa0e927f4a",
+   "length": 665,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "free"
+   ]
+  },
+  "https://chat.deepseek.com/sign-in": {
+   "checked_at": "2026-11-15T11:33:01Z",
+   "fails": 4,
+   "status": 403
+  },
+  "https://voice.botnoi.ai/payment/quote": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://www.aic.gov.eg/news/43/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "fails": 29,
+   "status": 0,
+   "error": "fetch failed"
+  },
+  "https://qwen.ai/qwenchat": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://qwen.ai/termsservice": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://belmasry.aic.gov.eg/login": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "fails": 29,
+   "status": 0,
+   "error": "fetch failed"
+  },
+  "https://www.kimi.com/user/agreement/en/paidServiceAgreement": {
+   "checked_at": "2026-11-15T11:33:01Z",
+   "hash": "48febdb967598c2b",
+   "length": 6031,
+   "ok_at": "2026-11-15T11:33:01Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "alipay",
+    "wechat_pay",
+    "app_store_billing"
+   ]
+  },
+  "https://www.kimi.com/user/agreement/en/kimiClawPrivacy": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "102fc3c6f8e17079",
+   "length": 27087,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "app_store_billing",
+    "card_international",
+    "card_local"
+   ]
+  },
+  "https://www.kimi.com/resources/kimi-2-7-pricing": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "6440c1e90ba05bc7",
+   "length": 13050,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://www.kimi.com/help/membership/membership-pricing": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "406351f97264420d",
+   "length": 4091,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://www.doubao.com/legal/privacy": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "dca11f8d93dc1f22",
+   "length": 20618,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "app_store_billing"
+   ],
+   "changed_at": "2026-12-04T21:37:22Z"
+  },
+  "https://www.doubao.com/legal/ey01": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "ac0ecb8331a239d4",
+   "length": 16542,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "alipay",
+    "wechat_pay",
+    "app_store_billing",
+    "free"
+   ],
+   "error": "timeout"
+  },
+  "https://giga.chat/help/articles/faq": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "2f59e8059d0e4ae2",
+   "length": 5976,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": []
+  },
+  "https://giga.chat/help/articles/gigachat-for-content": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "0f8b27679d48f8cf",
+   "length": 17271,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "bank_transfer",
+    "free"
+   ]
+  },
+  "https://www.humain.com/en/news/humain-chat-launch.html": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "fails": 29,
+   "status": 403
+  },
+  "https://chat.humain.com/login": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "fails": 4,
+   "status": 503,
+   "ok_at": "2026-12-08T07:14:51Z"
+  },
+  "https://openrouter.ai/pricing": {
+   "checked_at": "2026-11-15T11:33:01Z",
+   "hash": "f80ae38e408d643b",
+   "length": 10738,
+   "ok_at": "2026-11-15T11:33:01Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "crypto",
+    "alipay",
+    "prepaid_or_gift_card",
+    "card_international",
+    "card_local",
+    "free"
+   ]
+  },
+  "https://openrouter.ai/terms": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "d784240f0c663b15",
+   "length": 57062,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "crypto",
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://openrouter.ai/docs/api/reference/limits": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "f1359d78bc15cf93",
+   "length": 233031,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "prepaid_or_gift_card",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://alice.yandex.ru/support/ru/assistant/chat/text": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "84ef6e192b214616",
+   "length": 16412,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "bank_transfer",
+    "free"
+   ],
+   "changed_at": "2026-12-03T15:58:23Z",
+   "error": "fetch failed"
+  },
+  "https://huggingface.co/docs/inference-providers/pricing": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "bec94af3d6f79ff8",
+   "length": 10651,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "free"
+   ],
+   "changed_at": "2026-12-08T07:14:51Z"
+  },
+  "https://huggingface.co/docs/hub/billing": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "b4d5a669fae1f5d2",
+   "length": 15220,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "changed_at": "2026-12-09T18:57:03Z"
+  },
+  "https://yandex.ru/legal/alice_chat/ru/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "ff96b69fec69347c",
+   "length": 36130,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "bank_transfer"
+   ],
+   "changed_at": "2026-11-30T16:50:56Z"
+  },
+  "https://api-docs.deepseek.com/faq": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "ebfffe8c4de98920",
+   "length": 521,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": []
+  },
+  "https://console.groq.com/settings/billing": {
+   "checked_at": "2026-11-15T11:33:01Z",
+   "ok_at": "2026-11-15T11:33:01Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://console.groq.com/docs/billing-faqs": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "2e88700245893948",
+   "length": 9891,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "bank_transfer",
+    "card_international",
+    "card_local",
+    "free"
+   ]
+  },
+  "https://www.alibabacloud.com/help/en/model-studio/new-free-quota": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "75aa85be5d7d9b11",
+   "length": 22226,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://inference-docs.cerebras.ai/console/account-billing": {
+   "checked_at": "2026-11-15T11:33:01Z",
+   "hash": "64acfb4d632500e8",
+   "length": 55850,
+   "ok_at": "2026-11-15T11:33:01Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "card_international",
+    "card_local",
+    "free"
+   ]
+  },
+  "https://www.hyperbolic.ai/blog/pay-for-gpu-and-ai-inference-models-with-crypto": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "fails": 29,
+   "status": 500
+  },
+  "https://inference-docs.cerebras.ai/support/pricing": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "58fb0b0c1e200967",
+   "length": 2458,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://www.hyperbolic.ai/docs/general/billing-payments": {
+   "checked_at": "2026-11-15T11:33:01Z",
+   "hash": "c476b1c7c83ed9a1",
+   "length": 49239,
+   "ok_at": "2026-11-15T11:33:01Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "card_international",
+    "card_local",
+    "free"
+   ]
+  },
+  "https://api-docs.deepseek.com/quick_start/pricing": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "32d510431fb30447",
+   "length": 3950,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "free"
+   ],
+   "changed_at": "2026-11-24T05:22:59Z"
+  },
+  "https://www.alibabacloud.com/help/en/user-center/payment-via-bank-transfer": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "280e04440b9358d2",
+   "length": 21211,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "paypal",
+    "crypto",
+    "alipay",
+    "bank_transfer",
+    "prepaid_or_gift_card",
+    "card_international",
+    "card_local"
+   ]
+  },
+  "https://platform.kimi.ai/docs/pricing/limits": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "c0d967b8b6a6c0ef",
+   "length": 141989,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "prepaid_or_gift_card",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://docs.z.ai/guides/overview/pricing": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "c489019af8f508bc",
+   "length": 39743,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://docs.z.ai/help/faq": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "0c8194634f49e55e",
+   "length": 20988,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://docs.z.ai/guides/overview/quick-start": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "7de2d4c3b24f60b6",
+   "length": 95420,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "card_international",
+    "card_local"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://docs.siliconflow.cn/docs/legals/recharge-policy": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "2e86e6599f702834",
+   "length": 3467,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "alipay",
+    "wechat_pay"
+   ]
+  },
+  "https://platform.kimi.ai/docs/guide/account-and-payments": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "32e2b4d4864c4b4b",
+   "length": 141502,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "alipay",
+    "wechat_pay",
+    "bank_transfer",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://docs.sarvam.ai/api/platform/billing": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "62902be4b1cee367",
+   "length": 8086,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "prepaid_or_gift_card",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://docs.sarvam.ai/api/getting-started/pricing": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "d2592bfda4951b48",
+   "length": 18577,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://www.sarvam.ai/api-pricing": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "d8b35649075a8110",
+   "length": 8234,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "free"
+   ],
+   "changed_at": "2026-12-08T07:14:51Z"
+  },
+  "https://docs.cloud.olakrutrim.com/basics/ai-studio/billing-for-ai-studio": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "e479041418218b44",
+   "length": 4203,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://docs.siliconflow.cn/en/faqs/misc_finance": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "fails": 29,
+   "status": 404
+  },
+  "https://docs.lelapa.ai/overview/plans": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "8f36015515a8202c",
+   "length": 2794,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "changed_at": "2026-12-11T06:42:28Z"
+  },
+  "https://ai.google.dev/gemini-api/docs/billing": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://www.vultr.com/coupons/": {
+   "checked_at": "2026-11-15T11:33:01Z",
+   "fails": 4,
+   "status": 403
+  },
+  "https://docs.cloud.olakrutrim.com/basics/usage-and-transactions/adding-credits": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "927aef5a5c8e4c1a",
+   "length": 1644,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "upi",
+    "card_international",
+    "card_local"
+   ],
+   "changed_at": "2026-12-04T21:37:22Z"
+  },
+  "https://docs.vultr.com/platform/billing/make-account-payments": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "3c1976709a06cd45",
+   "length": 5829,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "paypal",
+    "crypto",
+    "alipay",
+    "bank_transfer",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "changed_at": "2026-12-11T06:42:28Z"
+  },
+  "https://docs.vultr.com/platform/create-an-account": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "03c7aaf0ea2050d1",
+   "length": 3193,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "changed_at": "2026-12-11T06:42:28Z"
+  },
+  "https://ai-docs.fptcloud.com/account/billing/tutorials/top-up-credits": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "3f86a1d11f3e16e8",
+   "length": 2515,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "paypal",
+    "prepaid_or_gift_card",
+    "card_international",
+    "card_local"
+   ],
+   "changed_at": "2026-12-09T18:57:03Z"
+  },
+  "https://www.tencentcloud.com/document/product/555/7425": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "324ea11e2d763f30",
+   "length": 7167,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "paypal",
+    "bank_transfer",
+    "prepaid_or_gift_card",
+    "card_international",
+    "card_local"
+   ],
+   "changed_at": "2026-12-12T04:17:39Z"
+  },
+  "https://aifactory.fptcloud.com/100-credit/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "805a503c37209e61",
+   "length": 7846,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "prepaid_or_gift_card",
+    "card_international",
+    "card_local",
+    "free"
+   ]
+  },
+  "https://speedcloud.nxtgen.com/terms-n-conditions.html": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "37fb1cdc8e719e64",
+   "length": 38926,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "carrier_billing",
+    "free"
+   ]
+  },
+  "https://jarvislabs.ai/in": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "3e9cf8c96008eea7",
+   "length": 18865,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "upi",
+    "bank_transfer",
+    "card_international",
+    "card_local",
+    "free"
+   ]
+  },
+  "https://viettelidc.com.vn/tin-tuc/cac-hinh-thuc-thanh-toan-tai-viettel-idc": {
+   "checked_at": "2026-11-15T11:33:01Z",
+   "ok_at": "2026-11-15T11:33:01Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://www.linode.com/docs/products/platform/billing/guides/payment-methods/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "2f5a65747a84aa63",
+   "length": 17143,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "paypal",
+    "bank_transfer",
+    "app_store_billing",
+    "card_international",
+    "card_local"
+   ],
+   "changed_at": "2026-12-09T18:57:03Z"
+  },
+  "https://kb.biznetgio.com/id_ID/billing/metode-pembayaran-neo-cloud": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "3fe301d5ba7bb852",
+   "length": 6291,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "bank_transfer",
+    "card_international",
+    "card_local"
+   ]
+  },
+  "https://docs.cloudeka.id/billing/balance": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "47d36124cf85018e",
+   "length": 1298,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "prepaid_or_gift_card",
+    "card_international",
+    "card_local"
+   ],
+   "changed_at": "2026-11-27T14:59:01Z"
+  },
+  "https://www.ytlaicloud.com/gsc-pricing/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "6fb3b94559b40565",
+   "length": 1943,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "free"
+   ]
+  },
+  "https://docs.latitude.sh/docs/payment-methods": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "838636da4f02f50f",
+   "length": 34208,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "crypto",
+    "pix",
+    "alipay",
+    "wechat_pay",
+    "bank_transfer",
+    "card_international",
+    "card_local"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://www.cloud4u.com/blog/ai-ml-providers-ranking/": {
+   "checked_at": "2026-11-15T11:33:01Z",
+   "hash": "7205d031d7a2cd3c",
+   "length": 28613,
+   "ok_at": "2026-11-15T11:33:01Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "card_international",
+    "card_local",
+    "free"
+   ]
+  },
+  "https://docs.hetzner.com/general/billing-and-account-management/billing-at-hetzner/payment-overview": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "17cd780e5ace43d7",
+   "length": 10355,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "paypal",
+    "crypto",
+    "bank_transfer",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "error": "fetch failed",
+   "changed_at": "2026-11-27T14:59:01Z"
+  },
+  "https://docs.hetzner.com/general/security-and-identify/fraud-prevention-faq/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "8fa7d86c03a6ebfc",
+   "length": 4350,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "card_international",
+    "card_local",
+    "free"
+   ]
+  },
+  "https://www.lintasarta.net/en/deka-gpu": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "b14734fb7383e4e2",
+   "length": 9215,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:17:39Z",
+   "terms": [
+    "prepaid_or_gift_card",
+    "card_international",
+    "card_local"
+   ]
+  },
+  "https://www.ovhcloud.com/en/public-cloud/gpu/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "94f2890bf27a8f05",
+   "length": 48992,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "crypto",
+    "prepaid_or_gift_card",
+    "free"
+   ],
+   "changed_at": "2026-12-08T07:14:51Z",
+   "error": "fetch failed"
+  },
+  "https://www.ovhcloud.com/en-gb/terms-and-conditions/payment/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "b9a606c456b051be",
+   "length": 36953,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "paypal",
+    "crypto",
+    "bank_transfer",
+    "prepaid_or_gift_card",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "changed_at": "2026-12-08T07:14:51Z",
+   "error": "fetch failed"
+  },
+  "https://www.scaleway.com/en/docs/billing/quickstart/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "2e2456957e2983d9",
+   "length": 44341,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "crypto",
+    "bank_transfer",
+    "prepaid_or_gift_card",
+    "card_international",
+    "card_local"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://www.scaleway.com/en/docs/billing/faq/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "173a3b64739292ae",
+   "length": 59074,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "crypto",
+    "bank_transfer",
+    "prepaid_or_gift_card",
+    "card_international",
+    "card_local"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://nebius.com/prices": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "1cfc72001e29b7d8",
+   "length": 6832,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "bank_transfer",
+    "card_international",
+    "card_local",
+    "free"
+   ]
+  },
+  "https://www.e2enetworks.com/gpus/nvidia-h100.md": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "eab24f6a74078466",
+   "length": 4917,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "card_international",
+    "card_local"
+   ],
+   "changed_at": "2026-12-11T06:42:28Z"
+  },
+  "https://cloudafrica.net/gpu": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "0ded5d3558f4e5b7",
+   "length": 7912,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "changed_at": "2026-11-28T14:09:37Z"
+  },
+  "https://docs.runpod.io/accounts-billing/billing": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "ab10d9ddfa4bdd3f",
+   "length": 63328,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "crypto",
+    "bank_transfer",
+    "prepaid_or_gift_card",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://www.biznetgio.com/en/product/neo-gpu": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "1fe84bd2ccf65f4d",
+   "length": 4809,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "free"
+   ]
+  },
+  "https://docs.vast.ai/guides/reference/billing": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "ac3cef207c4f58de",
+   "length": 61586,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "crypto",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://vast.ai/terms": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "eb67f0efd5959024",
+   "length": 50651,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "crypto",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "changed_at": "2026-12-02T11:51:29Z"
+  },
+  "https://help.openai.com/en/articles/8264644-how-can-i-set-up-prepaid-billing": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "hash": "7b0c8a50e742ac2e",
+   "length": 5377,
+   "terms": [
+    "prepaid_or_gift_card",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://shakticloud.ai/?p=2249": {
+   "checked_at": "2026-11-15T11:33:01Z",
+   "fails": 4,
+   "status": 404
+  },
+  "https://support.claude.com/en/articles/9402418-why-was-my-card-declined": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "451edd461645969f",
+   "length": 3655,
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "paypal",
+    "bank_transfer",
+    "card_international",
+    "card_local"
+   ],
+   "changed_at": "2026-12-02T11:51:29Z"
+  },
+  "https://docs.e2enetworks.com/docs/tir/Billing_and_Usage/payNow/": {
+   "checked_at": "2026-11-15T11:33:01Z",
+   "hash": "ca8544cbfacaed94",
+   "length": 5949,
+   "ok_at": "2026-11-15T11:33:01Z",
+   "fails": 0,
+   "status": 200,
+   "terms": [
+    "upi",
+    "prepaid_or_gift_card",
+    "card_international",
+    "card_local"
+   ]
+  },
+  "https://claude.ai": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "fails": 27,
+   "status": 403
+  },
+  "https://chatgpt.com": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "83f12b43fb5389dc",
+   "length": 1542,
+   "terms": [
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://gemini.google.com": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "fails": 27,
+   "status": 0,
+   "error": "fetch failed"
+  },
+  "https://copilot.microsoft.com": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "814817b284c266e8",
+   "length": 13475,
+   "terms": [
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:17:39Z"
+  },
+  "https://www.perplexity.ai": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://chat.mistral.ai": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "fails": 27,
+   "status": 403
+  },
+  "https://elevenlabs.io": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "e5d346b9bd6d7af5",
+   "length": 12060,
+   "terms": [
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://pocketpal.dev/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "fails": 27,
+   "status": 403
+  },
+  "https://suno.com": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "3de7537a7a2a3b66",
+   "length": 6143,
+   "terms": [
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:17:39Z"
+  },
+  "https://getoffgridai.co/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "75976a8db4ec74b7",
+   "length": 21141,
+   "terms": [
+    "app_store_billing",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://ai.google.dev/edge": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "3f578844c285049e",
+   "length": 3637,
+   "terms": [
+    "app_store_billing"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-09T18:57:03Z"
+  },
+  "https://www.layla-network.ai/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "8ae3e7d940d49ae2",
+   "length": 9382,
+   "terms": [
+    "app_store_billing",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-08T07:14:51Z"
+  },
+  "https://privatellm.app/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "d7fee1c679c84663",
+   "length": 6710,
+   "terms": [
+    "app_store_billing"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://enclaveai.app/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "9fdf98dfbe452961",
+   "length": 6127,
+   "terms": [
+    "app_store_billing",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://locallyai.app/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "7fb42ca6f1427558",
+   "length": 6042,
+   "terms": [
+    "app_store_billing"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-11-24T05:22:59Z"
+  },
+  "https://play.google.com/store/apps/details?id=io.shubham0204.smollmandroid": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "afa92bda8e58d94b",
+   "length": 4516,
+   "terms": [
+    "app_store_billing",
+    "prepaid_or_gift_card"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://www.khaya.ai/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "b6863e942e9fc92f",
+   "length": 5954,
+   "terms": [
+    "app_store_billing",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-11-23T01:37:35Z"
+  },
+  "https://chat.pawa-ai.com/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "0af465ab55f137a2",
+   "length": 7005,
+   "terms": [
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://addisassistant.com/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "c07d58fd4b8e3b20",
+   "length": 8151,
+   "terms": [
+    "bank_transfer",
+    "app_store_billing",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-11-27T14:59:01Z"
+  },
+  "https://ulesson.com/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "http://www.mnn.zone": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://dicta.org.il/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://www.k2think.ai/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "ok_at": "2026-12-12T04:17:39Z"
+  },
+  "https://chat.falconllm.tii.ae/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://abena.mobobi.com/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "d9d8e80be3e7bace",
+   "length": 5322,
+   "terms": [
+    "mobile_money",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-06T02:22:43Z"
+  },
+  "https://ivira.ai/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "7fb645919ffe81fa",
+   "length": 8640,
+   "terms": [],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-11T06:42:28Z"
+  },
+  "https://karnak.aic.gov.eg/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "fails": 27,
+   "status": 0,
+   "error": "fetch failed"
+  },
+  "https://belmasry.aic.gov.eg/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "fails": 27,
+   "status": 0,
+   "error": "fetch failed"
+  },
+  "https://app.klingai.com/global": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://hailuoai.video/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "018503dae891f394",
+   "length": 824,
+   "terms": [
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://wrtn.ai/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://yuanbao.tencent.com/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://liner.com/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "18837e5de7f98209",
+   "length": 6358,
+   "terms": [
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://felo.ai/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "bbcb4de34e3c7630",
+   "length": 407,
+   "terms": [
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://www.luzia.com/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "95bf82b1a5a2ba2e",
+   "length": 1780,
+   "terms": [
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://zapia.com/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "7856e921c46dde68",
+   "length": 7255,
+   "terms": [
+    "app_store_billing",
+    "carrier_billing",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-08T07:14:51Z"
+  },
+  "https://yiyan.baidu.com/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://vbee.vn/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "6a8b0ca180fc7d3b",
+   "length": 7762,
+   "terms": [
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://chat.deepseek.com/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "fails": 27,
+   "status": 403
+  },
+  "https://bhashini.gov.in/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://chat.qwen.ai/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "hash": "3031a4d51c0203a1",
+   "length": 415,
+   "terms": []
+  },
+  "https://www.kimi.com/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://giga.chat/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://www.doubao.com/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://indus.sarvam.ai/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "fails": 27,
+   "status": 403
+  },
+  "https://chat.humain.com/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "fails": 27,
+   "status": 403
+  },
+  "https://alice.yandex.ru/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "39f10522b368744c",
+   "length": 670578,
+   "terms": [
+    "bank_transfer",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:17:39Z"
+  },
+  "https://www.jaischat.ai/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://sahabat-ai.com/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://perplexity.ai/help-center/en/articles/11187416-which-perplexity-subscription-plan-is-right-for-you": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "a6295b46cbfc60e4",
+   "length": 84840,
+   "terms": [
+    "paypal",
+    "app_store_billing",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:17:39Z"
+  },
+  "https://elevenlabs.io/docs/overview/administration/billing": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "fce43606c8b2bb7b",
+   "length": 29066,
+   "terms": [
+    "upi",
+    "app_store_billing",
+    "prepaid_or_gift_card",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-11T06:42:28Z"
+  },
+  "https://apps.apple.com/us/app/addis-ai/id6748835704": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "6bfb76dd032e7a07",
+   "length": 5896,
+   "terms": [
+    "app_store_billing",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-08T07:14:51Z"
+  },
+  "https://play.google.com/store/apps/details?id=com.mobobi.abena": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "a41130ddabb8c06a",
+   "length": 7467,
+   "terms": [
+    "mobile_money",
+    "app_store_billing",
+    "prepaid_or_gift_card",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:17:39Z"
+  },
+  "https://hailuoai.video/doc/terms-of-service.html": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "7e96fddd687771cd",
+   "length": 33566,
+   "terms": [
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://chat.z.ai/legal-agreement/terms-of-service": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "7fb43bb90c10caad",
+   "length": 52336,
+   "terms": [
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://docs.z.ai/legal-agreement/privacy-policy": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "444d09c3fa67c41e",
+   "length": 91620,
+   "terms": [
+    "carrier_billing",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://zapia.com/es/terms": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "78f5346d617b8dd4",
+   "length": 43159,
+   "terms": [
+    "bank_transfer",
+    "app_store_billing",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-08T07:14:51Z"
+  },
+  "https://www.ilmu.ai/ilmuchat/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "f1300140e7a3607b",
+   "length": 7523,
+   "terms": [
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-11T06:42:28Z"
+  },
+  "https://dala.gebeya.com/business": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "c9e47b92e2ed19c8",
+   "length": 2968,
+   "terms": [
+    "mobile_money",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://dala.gebeya.com/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "543f1a47d463332f",
+   "length": 840,
+   "terms": [
+    "mobile_money"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://api-docs.deepseek.com/news/news250115/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "9a33683c9fd7516c",
+   "length": 1969,
+   "terms": [
+    "app_store_billing",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://www.kimi.com/en/help/membership/membership-payment-issues": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "152d5abcfbaf3839",
+   "length": 5599,
+   "terms": [
+    "alipay",
+    "app_store_billing",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-11T06:42:28Z"
+  },
+  "https://servercore.com/solutions/healthcare/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "77ab2b3116d85bba",
+   "length": 30938,
+   "terms": [
+    "mobile_money",
+    "bank_transfer",
+    "prepaid_or_gift_card",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://servercore.com/services/cloud-based-gpu-servers/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "50b9a507782dbc11",
+   "length": 35621,
+   "terms": [
+    "mobile_money",
+    "bank_transfer",
+    "prepaid_or_gift_card",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://openrouter.ai/docs/faq": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "c459131b52510f1e",
+   "length": 92077,
+   "terms": [
+    "paypal",
+    "crypto",
+    "alipay",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://www.hostafrica.com/how-to-pay/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "df9f1afd20362ad4",
+   "length": 9086,
+   "terms": [
+    "paypal",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-11T06:42:28Z",
+   "error": "fetch failed"
+  },
+  "https://www.hostafrica.ng/servers/gpu-servers/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "f2e716ad54ef7d2a",
+   "length": 13594,
+   "terms": [
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-11T06:42:28Z",
+   "error": "fetch failed"
+  },
+  "https://www.hyperbolic.ai/docs/general/account-management": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "447b591d6733b060",
+   "length": 72275,
+   "terms": [
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:01:23Z"
+  },
+  "https://ai.google.dev/gemini-api/docs/available-regions": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://www.tencentcloud.com/document/product/555/11319": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "e2273e8aeed7a1e9",
+   "length": 15088,
+   "terms": [
+    "wechat_pay",
+    "bank_transfer",
+    "prepaid_or_gift_card",
+    "card_international",
+    "card_local"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-09T18:57:03Z"
+  },
+  "https://techdocs.akamai.com/cloud-computing/docs/gpu-compute-instances": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "9b44573b59e5514c",
+   "length": 25040,
+   "terms": [
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-09T18:57:03Z"
+  },
+  "https://viettelidc.com.vn/tin-tuc/huong-dan-nap-tien-vao-so-du-tai-khoan-tai-website-viettel-idc": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "6f3324ffdfbdd73f",
+   "length": 17658,
+   "terms": [
+    "bank_transfer",
+    "card_international",
+    "card_local"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:01:23Z",
+   "error": "fetch failed"
+  },
+  "https://jarvislabs.ai/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "39bce28d4cd0b03d",
+   "length": 11501,
+   "terms": [
+    "paypal",
+    "upi",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://docs.jarvislabs.ai/faqs/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "6a4421877469836e",
+   "length": 5965,
+   "terms": [
+    "paypal",
+    "crypto",
+    "upi",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-03T15:58:23Z"
+  },
+  "https://www.linode.com/docs/products/platform/billing/faqs/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "2f7ee62546347a7d",
+   "length": 19393,
+   "terms": [
+    "paypal",
+    "card_international",
+    "card_local"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-09T18:57:03Z"
+  },
+  "https://www.cloud4u.com/cloud-hosting/gpu/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "dbcc36031de7df06",
+   "length": 26506,
+   "terms": [
+    "crypto",
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-04T21:37:22Z"
+  },
+  "https://www.cloud4u.com/news/cloud4u-launches-data-center-in-turkey/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "c92da702b50a5b61",
+   "length": 16308,
+   "terms": [
+    "card_international",
+    "card_local",
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200
+  },
+  "https://docs.e2enetworks.com/docs/myaccount/billing/payment_method/": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "419c41859f72dea8",
+   "length": 3975,
+   "terms": [
+    "upi",
+    "bank_transfer",
+    "prepaid_or_gift_card",
+    "card_international",
+    "card_local"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-02T11:51:29Z"
+  },
+  "https://shakticloud.ai/shakti-bare-metal": {
+   "checked_at": "2026-12-12T04:17:39Z",
+   "hash": "2cd89a4aa4805e47",
+   "length": 12703,
+   "terms": [
+    "free"
+   ],
+   "ok_at": "2026-12-12T04:17:39Z",
+   "fails": 0,
+   "status": 200,
+   "changed_at": "2026-12-12T04:01:23Z"
+  }
+ }
+}
