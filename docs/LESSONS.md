@@ -80,3 +80,6 @@ Decision 99 kept third-party torrents out for safety and licences. OpenFace publ
 ## Reaching a new site needs the environment's allowlist, not workarounds (12 December)
 x.com, X's embed service, news sites and openface.co were all unreachable or blocked from the session. Adding openface.co to the environment's allowed hosts (owner approved) fixed it in seconds. Lesson: for a site the work needs, propose the allowlist change; for X, the API with credit is the reliable route.
 
+## A capped queue with a "try again later" rule can stall (12 December)
+OpenFace candidates were capped at the 100 most-seeded. Models the import turned away waited 30 days but stayed in that top 100, so after a day every slot was spent and the ~180 others never got a turn. Lesson: with retry-later rules, filter out the waiting items before taking the next batch, or don't cap the candidate list.
+

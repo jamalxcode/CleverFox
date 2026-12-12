@@ -12,7 +12,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'data', 'imported', 'mirrors.json');
 export const SOURCE = { name: 'OpenFace', catalog: 'https://openface.co/api/v1/snapshot/catalog.jsonl', site: 'https://openface.co/' };
 export const OPEN = new Set(['apache-2.0', 'mit', 'bsd-2-clause', 'bsd-3-clause', 'cc0-1.0', 'cc-by-4.0', 'cc-by-sa-4.0', 'unlicense', 'isc', 'zlib']);
-export const RULES = { recheckDays: 7, maxChecksPerRun: 150, candidates: 100 };
+export const RULES = { recheckDays: 7, maxChecksPerRun: 150, candidates: 2000 }; // candidates: all of them, so models the import turns away (and that wait 30 days) never block the rest of the queue
 const HF = 'https://huggingface.co';
 const HF_HEADERS = process.env.HF_TOKEN ? { Authorization: `Bearer ${process.env.HF_TOKEN}` } : {};
 
