@@ -27,4 +27,6 @@ const again = await run({ catalogText, listings, prev: out, fetchTree, now: new 
 assert.equal(calls, 1, 'same revision within a week: not re-checked'); assert.ok(again.models['cf:model:a/b']);
 const bad = await run({ catalogText, listings, fetchTree: async () => [{ type: 'file', path: 'model.safetensors', size: 100, lfs: { oid: 'zz' } }], now });
 assert.equal(bad.models['cf:model:a/b'], undefined); assert.equal(bad.skipped['files differ from the original'], 1);
+const cand = await run({ catalogText: [JSON.stringify(E()), JSON.stringify(E({ repo_id: 'new/one' })), JSON.stringify(E({ repo_id: 'new/two', license: 'other' }))].join('\n'), listings, fetchTree, now });
+assert.deepEqual(cand.candidates.map((c) => c.repo_id), ['new/one'], 'open-licence models not yet listed become candidates');
 console.log('Mirror tests passed.');

@@ -38,11 +38,11 @@ jobs:
       - name: Discover - Hugging Face, llm-releases.com, GitHub, YouTube, Replicate, OpenRouter, makers' news, papers, Hacker News, App Store, Product Hunt
         if: steps.mode.outputs.mode != 'none'
         env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}", GH_TOKEN: "${{ github.token }}", YOUTUBE_API_KEY: "${{ secrets.YOUTUBE_API_KEY }}", REPLICATE_API_TOKEN: "${{ secrets.REPLICATE_API_TOKEN }}", PRODUCT_HUNT_TOKEN: "${{ secrets.PRODUCT_HUNT_TOKEN }}" }
-        run: node tools/discover.mjs && node tools/torrents.mjs
+        run: node tools/discover.mjs && node tools/torrents.mjs && node tools/mirrors.mjs
       - name: Quick scan - fill in models and datasets announced on X or newly released
         if: steps.mode.outputs.mode == 'x'
         env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
-        run: node tools/import.mjs --x-only && node tools/providers.mjs && node tools/autoresearch.mjs
+        run: node tools/import.mjs --x-only && node tools/providers.mjs && node tools/autoresearch.mjs && node tools/mirrors.mjs
       - name: Full refresh - import from Hugging Face and the Ollama library, benchmarks, providers, App Store, re-check
         if: steps.mode.outputs.mode == 'full'
         env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}", AA_API_KEY: "${{ secrets.AA_API_KEY }}" }

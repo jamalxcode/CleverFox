@@ -12,6 +12,11 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-12: sources checked regularly, and adding from them
+**Asked:** have the sources regularly checked so CleverFox can add from them; then, about OpenFace's 279 unlisted models being ignored: "why is this happening? it shouldn't, fix it".
+**Why it happened:** the mirror step was built only to attach mirrors to models already listed, and wasn't connected to the importer.
+**Outcome (decision 101):** torrents and mirrors run every scan; OpenFace's open-licence models become import candidates (25 a scan, through the usual Hugging Face rules), and their mirrors are attached in the same run. 118 mirrors live after the second full refresh; the local test added 10 models.
+
 ## 2026-12-12: X magnet search, a mirror post, and OpenFace
 **Asked:** review X for published magnet links of AI repos; then extract mirror links from an X post (@fmontes) and update the model list; then read them from openface.co, and "do what needs to be done to make it allowed".
 **Outcome:** X couldn't be searched (X API "402: credits depleted"; x.com and X's embed service blocked). Mistral's 2023–24 magnet posts (Mistral 7B, Mixtral 8x7B, Mixtral 8x22B) were identified but not added without their exact text. openface.co was added to the environment's allowed hosts (owner approved). Decision 100: verified community mirrors from OpenFace, each checked file by file against the maker's Hugging Face original, open licences only; 117 added.

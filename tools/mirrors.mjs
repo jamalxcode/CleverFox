@@ -12,7 +12,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'data', 'imported', 'mirrors.json');
 export const SOURCE = { name: 'OpenFace', catalog: 'https://openface.co/api/v1/snapshot/catalog.jsonl', site: 'https://openface.co/' };
 export const OPEN = new Set(['apache-2.0', 'mit', 'bsd-2-clause', 'bsd-3-clause', 'cc0-1.0', 'cc-by-4.0', 'cc-by-sa-4.0', 'unlicense', 'isc', 'zlib']);
-export const RULES = { recheckDays: 7, maxChecksPerRun: 150 };
+export const RULES = { recheckDays: 7, maxChecksPerRun: 150, candidates: 100 };
 const HF = 'https://huggingface.co';
 const HF_HEADERS = process.env.HF_TOKEN ? { Authorization: `Bearer ${process.env.HF_TOKEN}` } : {};
 
@@ -44,7 +44,12 @@ export function eligible(entry, listing) {
 }
 export async function run({ catalogText, listings, prev = {}, fetchTree, now = new Date(), max = RULES.maxChecksPerRun }) {
   const entries = parseCatalog(catalogText);
-  const out = { checked_at: now.toISOString(), source: SOURCE, models: {}, skipped: {}, counts: { mirror_entries: entries.length } };
+  const out = { checked_at: now.toISOString(), source: SOURCE, models: {}, skipped: {}, candidates: [], counts: { mirror_entries: entries.length } };
+  // Models OpenFace archives that CleverFox doesn't list yet, with an open licence: tools/import.mjs adds them from
+  // Hugging Face (with its usual checks), and the next mirror check attaches their verified mirror (decision 101).
+  out.candidates = entries.filter((e) => e.manifest.repo_type === 'model' && !listings.has(e.manifest.repo_id.toLowerCase()) && OPEN.has(lic(e.manifest.license)))
+    .sort((a, b) => (b.seeder_count || 0) - (a.seeder_count || 0)).slice(0, RULES.candidates)
+    .map((e) => ({ repo_id: e.manifest.repo_id, upstream_url: e.manifest.upstream_url, license: e.manifest.license, archived_at: e.manifest.created_at || null }));
   let checks = 0;
   for (const e of entries) {
     const m = e.manifest; const listing = listings.get(m.repo_id.toLowerCase());
@@ -66,7 +71,7 @@ export async function run({ catalogText, listings, prev = {}, fetchTree, now = n
       pickle: !!m.security?.has_pickle_files, check: verdict, verified_at: fresh ? before.verified_at : now.toISOString(),
     };
   }
-  out.counts.listed = Object.keys(out.models).length; out.counts.checked_this_run = checks;
+  out.counts.listed = Object.keys(out.models).length; out.counts.checked_this_run = checks; out.counts.candidates = out.candidates.length;
   return out;
 }
 function listingsByHf() {
@@ -85,6 +90,6 @@ async function main() {
   const fetchTree = async (id, rev) => { const r = await fetch(`${HF}/api/models/${id}/tree/${rev}?recursive=true`, { headers: HF_HEADERS }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); };
   const out = await run({ catalogText, listings: listingsByHf(), prev, fetchTree, max });
   writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n');
-  console.log(`Mirrors (OpenFace): ${out.counts.listed} verified on CleverFox listings, ${out.counts.checked_this_run} checked this run; skipped: ${Object.entries(out.skipped).map(([k, n]) => `${n} ${k}`).join('; ') || 'none'}`);
+  console.log(`Mirrors (OpenFace): ${out.counts.listed} verified on CleverFox listings, ${out.counts.checked_this_run} checked this run, ${out.counts.candidates} open-licence models to add; skipped: ${Object.entries(out.skipped).map(([k, n]) => `${n} ${k}`).join('; ') || 'none'}`);
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) main();

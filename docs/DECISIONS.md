@@ -599,6 +599,15 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 
 **Why:** the safety and licence reasons behind decision 99 are met by checking each copy against the maker's own files and keeping restricted licences out, while people get a second, permanent way to download. Official torrents from makers stay first.
 
+### 101. Sources are checked every scan, and CleverFox adds from them
+**Situation:** the owner wants the sources checked regularly so CleverFox adds from them; OpenFace's models that CleverFox didn't list were being ignored, and mirrors were only checked once a day.
+**Decision:**
+- **Every scan (3 a day):** official torrents (`tools/torrents.mjs`) and OpenFace mirrors (`tools/mirrors.mjs`) run in the discovery step, and the mirror check runs again after the import, so a model added in that run gets its verified mirror at once. Only new or changed mirror revisions are re-checked against Hugging Face (up to 150 a run).
+- **OpenFace adds models:** open-licence models in OpenFace's archive that CleverFox doesn't list become candidates (up to 100, most seeded first). The importer takes up to 25 a run from Hugging Face with its usual rules (supported task, not a plain quantized copy…), marked "found in OpenFace's open-model archive". Each one tried is remembered for 30 days (`openface-tried.json`), so ones the rules turn away don't take the slots every run.
+- First test run: 10 models added (Hermes-4.3-36B, Olmo-3-32B-Think-SFT, DeepSeek-R1-Distill-Qwen-7B, LLaDA-8B-Instruct, Qwen2.5-Coder-7B-Instruct and others), 127 verified mirrors.
+
+**Why:** a source that's only read to decorate existing listings misses what it's best at, finding models CleverFox doesn't have yet.
+
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.
