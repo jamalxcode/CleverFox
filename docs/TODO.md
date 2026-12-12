@@ -16,7 +16,7 @@ What's still to do, as of 15 November 2026. Decisions behind each item are in [D
   - test it: the answer should be 204. Steps are in [WORKFLOW.md](WORKFLOW.md) section 1.
 - [ ] **Renew that GitHub token** in the cron-job.org job before it expires.
 - [ ] **X credits ran out (11 December):** X answers "402: credits depleted" since 21 November, so no announcements or reactions are read. Add credit in the X developer console (console.x.com); the status page clears "Fix X access" on the next good scan.
-- [ ] **cron-job.org seems stopped (11 December):** recent runs were all started by GitHub's backup timer. Check the job is enabled and its GitHub token hasn't expired (the steps above).
+- [x] **cron-job.org job created (12 December):** "CleverFox scan", 03:41, 11:41 and 19:41 UTC, with its own fine-grained token "cleverfox cron" (CleverFox only, Actions read and write); the test run answered 204 and started a scan. Renew the token before it expires.
 - [ ] **X credits** are shared with another project:
   - set a billing cycle cap in the X developer portal;
   - decide on auto-recharge. The balance was about $81 with roughly $10 a day of spend on 15 November.
