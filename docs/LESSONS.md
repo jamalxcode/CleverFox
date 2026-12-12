@@ -86,3 +86,6 @@ OpenFace candidates were capped at the 100 most-seeded. Models the import turned
 ## "Same site" is too loose across kinds of listing (12 December)
 Host research skipped SiliconFlow and Baidu AI Cloud because their company domains matched apps already listed (Baidu's ERNIE Bot). A company's cloud and its chat app share a domain but aren't the same listing. Lesson: compare like with like (hosts with hosts by domain), and apps only by exact host name. Also: many Chinese clouds build pages with JavaScript, so plain page reading finds nothing; they need their docs or pricing pages in the watch list instead of the home page.
 
+## Hover call-outs need more than one way to close (12 December)
+A call-out for the Models tab stayed on screen after the owner moved on: it closed only when the pointer moved onto something without a call-out, so a quick move, leaving the window or a redraw after a click left it stuck. Now it also closes on leaving its choice, leaving the window, any press, the tab going to the background, and a half-second check that its choice is still there and still pointed at. Lesson: anything that opens on hover needs every exit path, plus a safety net.
+

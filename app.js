@@ -697,10 +697,19 @@ function foxReact(kind) {
     tip.style.left = `${left}px`; tip.style.top = `${above ? r.top - h - 10 : r.bottom + 10}px`;
     tip.style.setProperty('--arrow', `${Math.max(12, Math.min(w - 12, r.left + r.width / 2 - left))}px`);
   };
-  const show = (el, delay) => { clearTimeout(timer); on = el; timer = setTimeout(() => { if (on === el) place(el); }, delay); };
+  // Shown only while the pointer is still on the choice (or it has keyboard focus) and the choice is still on the page.
+  const stillThere = (el) => el.isConnected && (el.matches(':hover') || el.matches(':focus-visible'));
+  const show = (el, delay) => { clearTimeout(timer); on = el; timer = setTimeout(() => { if (on === el && stillThere(el)) place(el); }, delay); };
   const hide = () => { clearTimeout(timer); on = null; tip.hidden = true; };
   const canHover = matchMedia('(hover: hover)').matches;
   document.addEventListener('mouseover', (e) => { if (!canHover) return; const el = e.target.closest('[data-tip]'); if (el && el !== on) show(el, 350); else if (!el && on) hide(); });
+  // Leaving the choice, the window or the tab always hides it; so does pressing on anything.
+  document.addEventListener('mouseout', (e) => { if (on && e.target.closest('[data-tip]') === on && !on.contains(e.relatedTarget)) hide(); });
+  document.documentElement.addEventListener('mouseleave', hide);
+  addEventListener('blur', hide); document.addEventListener('pointerdown', hide);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) hide(); });
+  // A safety net: if the choice it belongs to is gone or no longer pointed at, the call-out goes.
+  setInterval(() => { if (!tip.hidden && (!on || !stillThere(on))) hide(); }, 500);
   document.addEventListener('focusin', (e) => { const el = e.target.closest('[data-tip]'); if (el && el.matches(':focus-visible')) show(el, 150); });
   document.addEventListener('focusout', hide); document.addEventListener('click', hide);
   addEventListener('scroll', hide, { passive: true, capture: true });
