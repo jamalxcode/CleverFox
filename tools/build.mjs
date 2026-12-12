@@ -398,6 +398,9 @@ if (BENCH.models && Object.keys(BENCH.models).length) console.log(`Independent b
 const xFile = join(importDir, 'x.json');
 const XDATA = existsSync(xFile) ? JSON.parse(readFileSync(xFile, 'utf8')) : { buzz: {} };
 let xMatched = 0;
+// Verified community mirrors (decision 100): OpenFace torrents whose files CleverFox checked against the maker's original.
+{ const mj = (() => { try { return JSON.parse(readFileSync(join(root, 'data', 'imported', 'mirrors.json'), 'utf8')); } catch { return {}; } })();
+  for (const r of published) { const m = mj.models?.[r.id]; if (m?.check?.ok) r.mirror = { ...m, source: mj.source?.name || 'OpenFace', source_url: mj.source?.site || null }; } }
 // Official torrents (decision 99): magnet links from the maker's own page, attached to that listing.
 { const tj = (() => { try { return JSON.parse(readFileSync(join(root, 'data', 'imported', 'torrents.json'), 'utf8')); } catch { return {}; } })();
   for (const r of published) { const t = tj.models?.[r.id]; if (t?.length) r.torrents = t.map((x) => ({ magnet: x.magnet, btih: x.btih, name: x.name, page: x.page, maker: x.maker, first_seen: x.first_seen, checked_at: x.checked_at })); } }
@@ -685,7 +688,7 @@ if (!checkOnly) {
     for (const r of published) {
       const yt = (r.yt_reviews?.videos?.length || 0) + (r.yt_videos?.length || 0);
       const s = { new_at: r.first_seen_at && r.first_seen_at.slice(0, 10) !== start ? r.first_seen_at : undefined, trending: r.discovered_via?.why === 'trending' || undefined,
-        x: r.x_buzz?.posts || undefined, torrent: r.torrents?.length ? 1 : undefined, xl: (r.x_buzz?.total_likes ?? r.x_buzz?.likes) || undefined, yt: yt || undefined };
+        x: r.x_buzz?.posts || undefined, torrent: r.torrents?.length ? 1 : r.mirror ? 2 : undefined, xl: (r.x_buzz?.total_likes ?? r.x_buzz?.likes) || undefined, yt: yt || undefined };
       const clean = JSON.parse(JSON.stringify(s)); if (Object.keys(clean).length) r.signals = clean; else delete r.signals;
     } }
   for (const t of VOCAB.type) writeFileSync(join(root, 'data', `${t}s.json`), JSON.stringify(published.filter((r) => r.type === t).map(slim)));

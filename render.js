@@ -214,7 +214,8 @@ export function signals(r, now = Date.now()) {
   if (s.new_at) { const d = Math.max(0, Math.floor((now - new Date(s.new_at)) / 86400000)); if (d <= 7) out.push(`<span class="sig sig-new" title="Added to CleverFox ${d ? `${d} day${d > 1 ? 's' : ''} ago` : 'today'}">🆕 ${d ? `${d}d` : 'today'}</span>`); }
   if (s.trending) out.push('<span class="sig" title="Trending on Hugging Face when we found it">🔥 trending</span>');
   if (s.x) out.push(`<span class="sig" title="${s.x} recent post${s.x > 1 ? 's' : ''} on X${s.xl ? `, ${s.xl} likes` : ''}">💬 ${fmtK(s.x)}</span>`);
-  if (s.torrent) out.push('<span class="sig" title="The maker publishes an official torrent for the weights">🧲 torrent</span>');
+  if (s.torrent === 1) out.push('<span class="sig" title="The maker publishes an official torrent for the weights">🧲 torrent</span>');
+  else if (s.torrent === 2) out.push('<span class="sig" title="A community torrent mirror whose files CleverFox checked against the maker\'s original">🧲 mirror</span>');
   if (s.yt) out.push(`<span class="sig" title="${s.yt} YouTube video${s.yt > 1 ? 's' : ''} about it">▶️ ${s.yt}</span>`);
   if ((r.type === 'app' || r.type === 'host') && r.verification_status === 'verified') out.push('<span class="sig sig-ok" title="Facts checked at the official pages, with quotes">✓ verified</span>');
   return out.length ? `<span class="sigs">${out.join('')}</span>` : '';
@@ -542,7 +543,8 @@ export function detail(r) {
   h += shareRow(r);
   if (!view.base) h += `<div class="detail-verdicts">${verdictStrip(r)}</div>`; // the card shows short chips; here, the full sentences
   h += view.base ? `<div id="start">${startBlock(r)}</div>` : startBlock(r);
-  h += torrentBlock(r); // an anchor on listing pages ("How to start →" links here)
+  h += torrentBlock(r);
+  h += mirrorBlock(r); // an anchor on listing pages ("How to start →" links here)
   if (r.type === 'app' || r.type === 'host') h += usingBox(r);
   if (r.type === 'model') for (const d of (r.distributions || []).filter((x) => x.access)) h += usingBox(r, d.access, `the ${SOURCE_LABELS[d.source] || d.source}`);
   h += onlineLine(r);
@@ -771,6 +773,16 @@ export function torrentBlock(r) {
     <p class="ln"><a class="share-btn" href="${esc(t.magnet)}" rel="nofollow">Open magnet link</a> <button class="share-btn copy-btn" type="button" data-act="copy-cmd" data-text="${esc(t.magnet)}">📋 Copy</button></p>
     <p class="ln muted">Info hash <code>${esc(t.btih)}</code> · source: <a href="${esc(t.page)}" rel="noopener" target="_blank">${esc(host(t.page))}</a> · checked ${esc(fmtDate(t.checked_at))}${t.first_seen ? ` · listed there since ${esc(fmtDate(t.first_seen))}` : ''}</p>`).join('')}
     <p class="ln muted">Opens in a torrent client, or any download service you trust. CleverFox only lists magnet links published by the maker, never copies shared by others.</p></div>`;
+}
+// Verified community mirror (decision 100): not from the maker; shown with what CleverFox checked.
+export function mirrorBlock(r) {
+  const m = r.mirror; if (!m?.check?.ok) return '';
+  const gb = m.size_bytes ? `${(m.size_bytes / 1e9).toFixed(m.size_bytes >= 1e10 ? 0 : 1)} GB` : '';
+  return `<div class="start torrent mirror"><p class="ln">🧲 <strong>Community torrent mirror</strong> <span class="muted">kept by <a href="${esc(m.source_url || 'https://openface.co/')}" rel="noopener" target="_blank">${esc(m.source)}</a>, not by the maker</span></p>
+    <p class="ln">✓ CleverFox checked that its ${m.check.files} files match the maker's original on Hugging Face${m.check.large_files_checked ? ` (${m.check.large_files_checked} large file${m.check.large_files_checked > 1 ? 's' : ''} by SHA-256)` : ''}, at revision <code>${esc(String(m.revision).slice(0, 10))}</code>.</p>
+    <p class="ln"><a class="share-btn" href="${esc(m.magnet)}" rel="nofollow">Open magnet link</a> <button class="share-btn copy-btn" type="button" data-act="copy-cmd" data-text="${esc(m.magnet)}">📋 Copy</button></p>
+    <p class="ln muted">${[gb, m.seeders != null ? `${m.seeders} seeders` : '', m.license, `checked ${fmtDate(m.verified_at)}`].filter(Boolean).map(esc).join(' · ')}. Its magnet also downloads straight from Hugging Face when no one is seeding. It may be an older version than the newest on Hugging Face.</p>
+    ${m.pickle ? '<p class="ln warn-ln">⚠️ Includes older PyTorch <code>.bin</code> files, which can run code when loaded. Use the <code>.safetensors</code> files where there are both.</p>' : ''}</div>`;
 }
 export function startBlock(r) {
   if (r.type === 'app') {

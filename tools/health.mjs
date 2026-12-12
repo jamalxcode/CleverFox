@@ -38,6 +38,7 @@ export function measure({ disc = {}, importState = {}, xState = {}, models = [],
     'Auto-research': { count: Object.values(research.apps || {}).filter((s) => s.record).length, at: at(research.checked_at), every: 'scan' },
     'Quarantined records': { count: len(quarantine.records), at: at(quarantine.checked_at), every: 'scan', bad: len(quarantine.records) > 0, note: (quarantine.records || []).slice(0, 5).map((q) => q.id).join(', ') },
     'Official torrents': (() => { const t = read('torrents.json') || {}; const pages = Object.values(t.pages || {}); const bad = pages.filter((p) => !p.ok); return { count: Object.values(t.models || {}).flat().length, at: t.checked_at || null, every: 'scan', bad: bad.length > 0, note: `${pages.length} official page(s)${bad.length ? `; ${bad.length} failed: ${bad.map((p) => p.error).join(', ')}` : ''}` }; })(),
+    'Verified mirrors (OpenFace)': (() => { const m = read('mirrors.json') || {}; return { count: m.counts?.listed || 0, at: m.error ? null : m.checked_at || null, every: 'daily', note: m.error ? `last error: ${m.error.message}` : `${m.counts?.checked_this_run ?? 0} checked this run` }; })(),
     'Catalog': { count: Object.values(meta.counts || {}).reduce((a, b) => a + b, 0), at: at(meta.generated_at), every: 'scan' },
   };
 }

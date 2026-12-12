@@ -135,6 +135,7 @@ Each run reads its sources, builds, checks the pages, saves the data to the `dat
 
 ## Development
 
+- [ ] **Mirrors (decision 100):** OpenFace's 49 datasets aren't matched yet (CleverFox's dataset ids need mapping); 279 OpenFace models aren't in CleverFox (consider importing open-licence ones).
 - [ ] **Official torrents (decision 99):** add makers' own pages that publish magnets as they appear (check each is the maker's own; never an index). Consider Mistral's official direct downloads with md5 checksums (mistral-inference README) as "official direct download", and spotting magnets in makers' official X posts once X credits are back.
 
 - [ ] **From the 30 November critique (waiting for the owner's go-ahead):**

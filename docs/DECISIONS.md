@@ -588,6 +588,17 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 
 **Why:** stranger-made torrents can carry altered weights or malware, and re-shares of gated models break their licences, which would make CleverFox a guide around makers' terms. Official torrents are safe to list, and the maker's page is the evidence.
 
+### 100. Verified community mirrors (amends 99)
+**Situation:** the owner asked to add the mirror links from OpenFace (openface.co, a torrent archive of open models and datasets, run as an open-source project; its terms say it hosts no weights itself, only hashes and pointers). Decision 99 allowed only makers' own magnets.
+**Decision:** community torrent mirrors are listed too, but only when CleverFox checks them itself (`tools/mirrors.mjs`, daily in the full refresh):
+- **Open licence** on both the mirror and the listing (Apache-2.0, MIT, BSD, CC0, CC-BY, CC-BY-SA, Unlicense, ISC, zlib); "other", non-commercial, RAIL and custom licences are skipped.
+- **Not gated** by its maker.
+- **Same files as the maker's original:** every file in the mirror exists on Hugging Face at the mirror's exact revision, every large (LFS) file has the same SHA-256 and size, small files the same size, and no large file is missing. Re-checked when the revision changes, and weekly.
+- **Shown apart from official torrents:** "🧲 Community torrent mirror kept by OpenFace, not by the maker", with what was checked, the revision, size, seeders, licence, the date checked, a note that the magnet also downloads from Hugging Face when no one seeds, and OpenFace's own warning when a copy includes older PyTorch `.bin` (pickle) files. Cards show "🧲 mirror".
+- First run: 117 OpenFace mirrors verified on CleverFox models (all files matched); 25 skipped for their licence; the rest aren't models CleverFox lists, or are datasets (not yet handled).
+
+**Why:** the safety and licence reasons behind decision 99 are met by checking each copy against the maker's own files and keeping restricted licences out, while people get a second, permanent way to download. Official torrents from makers stay first.
+
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.

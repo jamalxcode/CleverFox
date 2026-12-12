@@ -12,6 +12,10 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-12: X magnet search, a mirror post, and OpenFace
+**Asked:** review X for published magnet links of AI repos; then extract mirror links from an X post (@fmontes) and update the model list; then read them from openface.co, and "do what needs to be done to make it allowed".
+**Outcome:** X couldn't be searched (X API "402: credits depleted"; x.com and X's embed service blocked). Mistral's 2023–24 magnet posts (Mistral 7B, Mixtral 8x7B, Mixtral 8x22B) were identified but not added without their exact text. openface.co was added to the environment's allowed hosts (owner approved). Decision 100: verified community mirrors from OpenFace, each checked file by file against the maker's Hugging Face original, open licences only; 117 added.
+
 ## 2026-12-11: magnet links and TorBox
 **Asked:** can we get magnet links to the models (via torbox.app) and updates to them? Then: "yes lets do that" to official torrents only.
 **Outcome (decision 99):** official torrents from makers' own pages only (no TorBox, no indexes or re-uploads), watched every scan so new magnets show as updates; Grok-1 added with xAI's magnet. Found along the way: X has been refused since 21 November with "402: credits depleted", and recent runs were all started by GitHub's backup timer, not cron-job.org.
