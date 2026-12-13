@@ -8,6 +8,7 @@ A catalog of AI you can actually use where you live. Every model, app and host c
 
 ## Built
 
+- **Regional hosting from product pages** (106): the host watch list names each provider's GPU or AI pricing pages, so clouds and telecoms that hide AI hosting below their home page get listed (Baidu, UCloud, Sakura, NAVER, Zhipu in the first scan).
 - **Other places to download** (105): ModelScope as a full source (downloads on listings, new Chinese models first), a labelled Pirate Face link, and a "From mainland China" fold with ModelScope's China site and hf-mirror.com.
 - **Weekly data snapshots** (104): a GitHub release a week with the catalog and imports, for trends later.
 - **Advisor, not just a list** (decision 62): "Find what to use" picks with reasons, how to start (commands and app buttons), use it online (providers with prices), compare, guides and a glossary.

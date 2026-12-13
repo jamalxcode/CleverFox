@@ -78,6 +78,8 @@ Work happens in Claude Code sessions and is pushed straight to `main`, which dep
    Note each removal in the record's `research_notes`.
 3. Records are `verified` only when the official page was actually read; otherwise they're `candidate`. The daily re-check then watches their source pages.
 
+**Adding a hosting provider to automatic research** (decisions 102 and 106): add its own site to `data/host-watch.json`, and in `pages` its GPU server, AI cloud or API pricing pages (found by searching its site, never a reseller or news story). The next scan reads them; check `hostresearch-state.json` on the `data` branch for why a provider was skipped (not readable, no GPU names or per-token prices found). A page drawn by scripts reads as empty, so pick a plain product or docs page where there is one.
+
 **Verifying listings** (decision 67):
 1. Start **Fetch pages for verification** in GitHub Actions. It renders JavaScript-only pages in a headless browser, never gets around sites that refuse bots, and saves what it has after 35 minutes. (tick "all" to include verified listings for a re-check). It saves each listing's official pages as readable text to the `pages-cache` branch.
 2. Bring them into the session: `git fetch origin pages-cache` and `git archive FETCH_HEAD | tar -x -C <dir>`.
