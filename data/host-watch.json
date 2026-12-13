@@ -1,11 +1,14 @@
 {
- "_about": "Hosting providers to research automatically (decision 102), with Asia, the Middle East and North Africa, and China first. Each entry is only a starting point: tools/hostresearch.mjs reads the site itself and lists it only if its pages show AI hosting (GPU types or per-token API pricing), with a quote for every fact. Add a provider's own website here; never a reseller or a directory. A site that can't be read is skipped and logged.",
+ "_about": "Hosting providers to research automatically (decision 102), with Asia, the Middle East and North Africa, and China first. Each entry is only a starting point: tools/hostresearch.mjs reads the site itself and lists it only if its pages show AI hosting (GPU types or per-token API pricing), with a quote for every fact. Add a provider's own website here; never a reseller or a directory. A site that can't be read is skipped and logged. Big clouds and telecoms rarely show AI hosting on their home page, so an entry can name its GPU or pricing pages in `pages`; they are read first (decision 106).",
  "watch": [
   {
    "name": "Huawei Cloud",
    "publisher": "Huawei",
    "site": "https://www.huaweicloud.com/intl/en-us/",
-   "region": "China"
+   "region": "China",
+   "pages": [
+    "https://www.huaweicloud.com/intl/en-us/product/gpu.html"
+   ]
   },
   {
    "name": "SiliconFlow",
@@ -29,7 +32,10 @@
    "name": "Baidu AI Cloud",
    "publisher": "Baidu",
    "site": "https://intl.cloud.baidu.com/",
-   "region": "China"
+   "region": "China",
+   "pages": [
+    "https://intl.cloud.baidu.com/doc/GPU/s/Tjwvxmkme-en"
+   ]
   },
   {
    "name": "Kingsoft Cloud",
@@ -41,7 +47,11 @@
    "name": "UCloud",
    "publisher": "UCloud",
    "site": "https://www.ucloud-global.com/en",
-   "region": "China"
+   "region": "China",
+   "pages": [
+    "https://www.ucloud-global.com/en/product/gpu_uhost",
+    "https://www.ucloud-global.com/en/promotion/gpu"
+   ]
   },
   {
    "name": "JD Cloud",
@@ -53,19 +63,28 @@
    "name": "AutoDL",
    "publisher": "AutoDL",
    "site": "https://www.autodl.com/",
-   "region": "China"
+   "region": "China",
+   "pages": [
+    "https://www.autodl.com/docs/price/"
+   ]
   },
   {
    "name": "Zhipu BigModel",
    "publisher": "Zhipu AI",
    "site": "https://bigmodel.cn/",
-   "region": "China"
+   "region": "China",
+   "pages": [
+    "https://docs.z.ai/guides/overview/pricing"
+   ]
   },
   {
    "name": "Moonshot AI Platform",
    "publisher": "Moonshot AI",
    "site": "https://platform.moonshot.ai/",
-   "region": "China"
+   "region": "China",
+   "pages": [
+    "https://platform.moonshot.ai/docs/pricing/chat"
+   ]
   },
   {
    "name": "Novita AI",
@@ -77,13 +96,19 @@
    "name": "Sakura Internet",
    "publisher": "Sakura Internet",
    "site": "https://www.sakura.ad.jp/",
-   "region": "Japan"
+   "region": "Japan",
+   "pages": [
+    "https://ai.sakura.ad.jp/gpu/koukaryoku-phy/en/"
+   ]
   },
   {
    "name": "NAVER Cloud",
    "publisher": "NAVER Cloud",
    "site": "https://www.ncloud.com/",
-   "region": "South Korea"
+   "region": "South Korea",
+   "pages": [
+    "https://www.ncloud.com/product/compute/gpuServer"
+   ]
   },
   {
    "name": "KT Cloud",
@@ -130,7 +155,7 @@
   {
    "name": "Singtel RE:AI",
    "publisher": "Singtel",
-   "site": "https://www.singtel.com/business/products-services/reai",
+   "site": "https://www.singtel.com/digital-infraco",
    "region": "Singapore"
   },
   {
@@ -161,19 +186,19 @@
    "name": "Ooredoo Cloud",
    "publisher": "Ooredoo",
    "site": "https://www.ooredoo.qa/",
-   "region": "Qatar"
-  },
-  {
-   "name": "Khazna",
-   "publisher": "Khazna Data Centers",
-   "site": "https://www.khazna.ae/",
-   "region": "UAE"
+   "region": "Qatar",
+   "pages": [
+    "https://www.ooredoo.qa/web/en/business/ict-solutions/nvidia/"
+   ]
   },
   {
    "name": "Orange Business",
    "publisher": "Orange",
    "site": "https://www.orange-business.com/",
-   "region": "Africa / MENA"
+   "region": "Africa / MENA",
+   "pages": [
+    "https://cloud.orange-business.com/en/offres/infrastructure-iaas/cloud-avenue/wiki-cloud-avenue/services/bare-metal-server-gpu"
+   ]
   }
  ]
 }

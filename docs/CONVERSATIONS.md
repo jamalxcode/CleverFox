@@ -12,6 +12,11 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-13: scan review and the regional hosting list
+**Asked:** how the scans are going, what was collected and missed; then "fix the regional hosting list".
+**Outcome:** every source was healthy; the biggest gap was host research skipping 16 of the 29 regional providers because their home pages don't show AI hosting. Decision 106: watch-list entries can name product pages, read first; 10 providers got their GPU or pricing pages, Singtel's moved page was fixed, Khazna removed.
+**Open:** Moro Hub, stc, JD Cloud and KT Cloud need a confirmed product page; more North African providers.
+
 ## 2026-12-13: docs and README brought up to date (10)
 **Asked:** update the repo with design decisions and our chat.
 **Outcome:** decisions 104 (weekly snapshots) and 105 (ModelScope, Pirate Face, hf-mirror.com) and their log entries were saved with each change; this pass updated WORKFLOW (new steps, data flow, weekly releases), the spec's source table, DESIGN-IDEAS (both built; ModelScope out of "more sources") and CLAUDE.md's counts. The first scan on GitHub with the new sources (03:04 UTC) worked: ModelScope 1,659 models read, Pirate Face 1,089 CleverFox models there and 59 open-licence ones with a magnet, catalog 2,624 listings.

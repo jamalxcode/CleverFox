@@ -649,6 +649,15 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 
 **Why:** ModelScope is where several of the most important open models appear first, and mainland China can't reach Hugging Face: both fit "access from anywhere". The sites' own rules set the depth: a full source where invited, a labelled link where reading is closed, and nothing read where reading is forbidden. Unverified copies are never presented like checked ones.
 
+### 106. Regional hosting: read product pages, not just home pages
+**Situation:** the first scans with host research (decision 102) skipped 16 of the 29 regional providers on the watch list. Most were not failures of the rules: big clouds and telecoms (Huawei Cloud, NAVER Cloud, Sakura Internet, Ooredoo, Orange Business and others) don't mention GPUs or per-token prices on their home page, and the links from it rarely lead straight to the AI product. Singtel's page had moved (404), and Khazna turned out to build data centres, not rent AI hosting.
+**Decision:**
+- A watch-list entry may name its AI product pages in `pages` (GPU server, AI cloud or API pricing pages, found on the provider's own site). They are read first, before the links found on the home page, and every fact still needs a quote from the provider's own pages.
+- Adding or changing an entry's pages changes its key, so a skipped provider is read again on the next scan instead of waiting 14 days.
+- Product pages added for Huawei Cloud, Baidu AI Cloud, UCloud, AutoDL, Zhipu (Z.ai pricing), Moonshot (API pricing), Sakura Internet, NAVER Cloud, Ooredoo (Sovereign AI Cloud) and Orange Business (GPU bare metal). Singtel RE:AI now starts from its Digital InfraCo page. Khazna was removed (a data-centre builder, not a host). Moro Hub, stc, JD Cloud and KT Cloud have no product page that could be confirmed yet and stay as they are.
+
+**Why:** the watch list exists to find hosting in Asia, the Middle East and Africa; skipping a provider because its home page talks about phone plans misses exactly the listings CleverFox is for. Pointing at the provider's own product page keeps the "facts only from the official site" rule.
+
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.

@@ -94,3 +94,6 @@ The page took about 7 s to show cards and seconds per tap. A profile showed 6.5 
 
 ## Read each site's robots.txt before planning a source (13 December)
 The owner asked for three sources at once, and robots.txt set a different depth for each: ModelScope invites programs to its public API (a full source); Pirate Face allows its pages but closes the `/api` holding the magnets and checksums (a labelled link, no magnets, no claim of checking); hf-mirror.com forbids everything (linked, never read). Also, a site can answer with an empty page shell when it's limiting: Pirate Face did after 150 quick reads. Lesson: check robots.txt first and fit the source to it; read slowly, and treat an empty page as "busy", not as "nothing there".
+
+## Big companies hide their AI hosting below the home page (13 December)
+Host research read each regional provider's home page and found no GPUs on 13 of them, though most do rent GPUs. A telecom's home page is about phone plans, and its AI cloud sits three clicks down under "business". Point the watch list at the product page itself (`pages`), and check why something was skipped before deciding the rules are wrong (decision 106).

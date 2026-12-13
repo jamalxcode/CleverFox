@@ -117,7 +117,9 @@ export async function research({ queue, known, prev = {}, fetchImpl = fetch, now
     const home = await fetchPage(c.site, fetchImpl, robots);
     if (!home.html) { state[c.key] = { at: now, v: RULES.version, skipped: home.skipped || 'not readable' }; continue; }
     const pages = [{ url: home.url, text: visibleText(home.html), billing: /pric|billing|pay/i.test(home.url) }];
-    for (const l of hostLinks(home.html, home.url)) { const p = await fetchPage(l, fetchImpl, robots); if (p.html) pages.push({ url: p.url, text: visibleText(p.html), billing: true }); }
+    // Product pages named in the watch list come first: big clouds and telcos rarely show AI hosting on their home page.
+    const extra = [...(c.pages || []), ...hostLinks(home.html, home.url)].filter((u, i, a) => a.indexOf(u) === i).slice(0, RULES.pagesPerHost - 1 + (c.pages || []).length);
+    for (const l of extra) { const p = await fetchPage(l, fetchImpl, robots); if (p.html) pages.push({ url: p.url, text: visibleText(p.html), billing: true }); }
     const f = hostFacts(pages);
     if (!isHosting(f)) { state[c.key] = { at: now, v: RULES.version, skipped: 'no AI hosting found on its pages' }; continue; }
     const rec = hostRecord({ cand: c, site: home.url, pages, f, now });
@@ -132,7 +134,7 @@ export async function research({ queue, known, prev = {}, fetchImpl = fetch, now
 // The queue: the regional watch list, OpenRouter's API providers, and hosting launches spotted on X.
 export function queueFrom({ watch = [], openrouter = [], x = [] }) {
   const q = [];
-  for (const w of watch) q.push({ key: `watch:${w.site}`, from: 'host-watch', name: w.name, publisher: w.publisher, site: w.site, region: w.region });
+  for (const w of watch) q.push({ key: `watch:${w.site}${w.pages?.length ? '|' + w.pages.join(',') : ''}`, from: 'host-watch', name: w.name, publisher: w.publisher, site: w.site, pages: w.pages || [], region: w.region });
   for (const p of openrouter) { const u = p.website || p.privacy_policy_url || p.terms_of_service_url; if (!u) continue; let site; try { site = new URL(u).origin + '/'; } catch { continue; } q.push({ key: `openrouter:${p.slug || p.name}`, from: 'openrouter', name: p.name, site, source_url: 'https://openrouter.ai/' }); }
   for (const a of x) for (const h of a.links?.sites || []) q.push({ key: `x:${h}`, from: 'x', name: null, site: `https://${h}/`, source_url: a.url, created_at: a.created_at });
   return q;

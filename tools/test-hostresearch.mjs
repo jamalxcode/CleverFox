@@ -38,4 +38,11 @@ assert.equal(out.state.hosts['openrouter:p'].skipped, 'no AI hosting found on it
   assert.equal(k({ name: 'Baidu AI Cloud', site: 'https://intl.cloud.baidu.com/' }), false, 'a cloud on the same company domain as an app is not known');
   assert.equal(k({ name: 'x', site: 'https://yiyan.baidu.com/' }), true);
   assert.equal(k({ name: 'Alibaba Model Studio', site: 'https://www.alibabacloud.com/product/' }), true, 'a listed host by its site'); }
+// Product pages in the watch list are read even when the home page shows nothing; adding them changes the key so the host is read again at once.
+{ const q2 = queueFrom({ watch: [{ name: 'T', site: 'https://t.example/', pages: ['https://t.example/business/gpu/'] }] });
+  assert.equal(q2[0].key, 'watch:https://t.example/|https://t.example/business/gpu/');
+  const h2 = { 'https://t.example/': 'Mobile plans and broadband.', 'https://t.example/business/gpu/': 'Sovereign AI cloud on NVIDIA H100 GPUs in our Doha data center.' };
+  const f2 = async (u) => (u.endsWith('/robots.txt') ? new Response('') : h2[u] ? new Response(h2[u], { status: 200 }) : new Response('no', { status: 404 }));
+  const o2 = await research({ queue: q2, known: () => false, fetchImpl: f2, now: '2026-12-12T00:00:00Z', log: () => {} });
+  assert.equal(o2.records.length, 1, 'listed from its product page'); assert.ok(o2.records[0].research.pages.includes('https://t.example/business/gpu/')); }
 console.log('Host research tests passed.');
