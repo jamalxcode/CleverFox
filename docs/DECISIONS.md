@@ -658,6 +658,15 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 
 **Why:** the watch list exists to find hosting in Asia, the Middle East and Africa; skipping a provider because its home page talks about phone plans misses exactly the listings CleverFox is for. Pointing at the provider's own product page keeps the "facts only from the official site" rule.
 
+### 107. Hosts that say they rent GPUs without naming them
+**Situation:** after decision 106, five watch-list providers were still skipped. Reading their pages showed why: Huawei Cloud ("GPU and Ascend", M60), Singtel RE:AI ("GPU-as-a-Service") and Ooredoo ("Nvidia GPUaaS") say they rent GPUs but name no model the rules knew; AutoDL's GPU list is on its "GPU选型" page, not the price page (which says to check the site's live prices); Moonshot moved to platform.kimi.ai and writes prices "per MTok".
+**Decision:**
+- A watch-list provider whose own pages state a GPU rental service (GPU-as-a-Service, GPUaaS, GPU cloud servers, cloud GPUs, GPU instances, GPU租用 / GPU云服务器) is listed as a GPU cloud with GPU types "unknown" and the description "Rents GPUs (models not named on its pages)", keeping the quote. This counts only for the hand-picked watch list; for sites found through OpenRouter or X, named GPUs or per-token prices are still required, since "cloud GPUs" is often just a phrase in a blog post.
+- New names the rules know: Ascend (the family, when no number is given), M60, P100, P40. "per MTok" counts as per-token pricing.
+- AutoDL reads its GPU page; Moonshot starts from platform.kimi.ai. The rules' version went to 2, so every researched host is read again (10 a scan, watch list first).
+
+**Why:** a telecom saying in its own words that it sells GPU-as-a-Service is an official fact; leaving it out hid exactly the regional hosting the watch list exists for. Not naming the GPUs stays visible as "unknown" rather than guessed.
+
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.

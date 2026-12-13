@@ -65,6 +65,7 @@
    "site": "https://www.autodl.com/",
    "region": "China",
    "pages": [
+    "https://www.autodl.com/docs/gpu/",
     "https://www.autodl.com/docs/price/"
    ]
   },
@@ -80,10 +81,10 @@
   {
    "name": "Moonshot AI Platform",
    "publisher": "Moonshot AI",
-   "site": "https://platform.moonshot.ai/",
+   "site": "https://platform.kimi.ai/",
    "region": "China",
    "pages": [
-    "https://platform.moonshot.ai/docs/pricing/chat"
+    "https://platform.kimi.ai/docs/pricing/chat"
    ]
   },
   {

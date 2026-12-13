@@ -12,6 +12,10 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-13: the five hosts still skipped
+**Asked:** fix the five hosts that still get skipped (Huawei Cloud, AutoDL, Moonshot, Singtel, Ooredoo).
+**Outcome:** decision 107: watch-list providers that state a GPU rental service are listed with GPU types unknown; "per MTok" and Ascend/M60/P100/P40 recognised; AutoDL reads its GPU page, Moonshot moved to platform.kimi.ai. The session's network now allows the five sites and platform.kimi.ai for checks.
+
 ## 2026-12-13: docs brought up to date (11)
 **Asked:** update the repo with design decisions and our chat.
 **Outcome:** decision 106 and its log entry were already saved with the change; this pass added the regional hosting result to DESIGN-IDEAS (built) and a "how to add a hosting provider" step to WORKFLOW.
@@ -19,7 +23,7 @@ Entry format:
 ## 2026-12-13: scan review and the regional hosting list
 **Asked:** how the scans are going, what was collected and missed; then "fix the regional hosting list".
 **Outcome:** every source was healthy; the biggest gap was host research skipping 16 of the 29 regional providers because their home pages don't show AI hosting. Decision 106: watch-list entries can name product pages, read first; 10 providers got their GPU or pricing pages, Singtel's moved page was fixed, Khazna removed. The next scan listed 5 more: Baidu AI Cloud, UCloud, Zhipu BigModel, Sakura Internet and NAVER Cloud; still skipped from their product pages: Huawei Cloud, AutoDL, Moonshot, Singtel and Ooredoo (pages likely drawn by scripts, or no GPU names on them); Orange Business is read next scan.
-**Open:** why the five still skip; Moro Hub, stc, JD Cloud and KT Cloud need a confirmed product page; more North African providers.
+**Open:** why the five still skip (answered by decision 107); Moro Hub, stc, JD Cloud and KT Cloud need a confirmed product page; more North African providers.
 
 ## 2026-12-13: docs and README brought up to date (10)
 **Asked:** update the repo with design decisions and our chat.

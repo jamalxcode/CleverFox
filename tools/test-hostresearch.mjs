@@ -45,4 +45,13 @@ assert.equal(out.state.hosts['openrouter:p'].skipped, 'no AI hosting found on it
   const f2 = async (u) => (u.endsWith('/robots.txt') ? new Response('') : h2[u] ? new Response(h2[u], { status: 200 }) : new Response('no', { status: 404 }));
   const o2 = await research({ queue: q2, known: () => false, fetchImpl: f2, now: '2026-12-12T00:00:00Z', log: () => {} });
   assert.equal(o2.records.length, 1, 'listed from its product page'); assert.ok(o2.records[0].research.pages.includes('https://t.example/business/gpu/')); }
+// Decision 107: a stated GPU rental service lists a watch-list provider (GPU models unknown), but not a site found elsewhere; "per MTok" is per-token pricing.
+{ const svc = hostFacts([{ url: 'https://t.example/ai', text: 'RE:AI: a sovereign AI cloud with GPU-as-a-Service offerings.', billing: false }]);
+  assert.ok(svc.gpuService && svc.gpus.length === 0);
+  assert.equal(isHosting(svc, { from: 'host-watch' }), true); assert.equal(isHosting(svc, { from: 'x' }), false);
+  const r2 = hostRecord({ cand: { name: 'T', from: 'host-watch' }, site: 'https://t.example/', pages: [{ url: 'https://t.example/ai', text: '' }], f: svc, now: '2026-12-13T00:00:00Z' });
+  assert.equal(r2.gpu_types.value, 'unknown'); assert.ok(r2.kinds.includes('gpu_cloud')); assert.match(r2.description, /models not named/);
+  assert.ok(r2.research.quotes.some((q) => /GPU-as-a-Service/.test(q.quote)));
+  assert.ok(hostFacts([{ url: 'u', text: 'Kimi K3: $2.50 input. All prices above are per MTok consumed.' }]).kinds.has('inference_endpoint'));
+  assert.equal(hostFacts([{ url: 'u', text: 'Professional Hardware Data center-class M60 GPUs and Ascend' }]).gpus.map((g) => g.name).join(), 'Ascend,M60'); }
 console.log('Host research tests passed.');

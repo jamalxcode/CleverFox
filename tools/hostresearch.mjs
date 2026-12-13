@@ -17,11 +17,11 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'data', 'imported');
 const OUT = join(outDir, 'hosts-researched.json');
 const STATE = join(outDir, 'hostresearch-state.json');
-export const RULES = { version: 1, newPerRun: 10, refreshDays: 14, pagesPerHost: 4 };
+export const RULES = { version: 2, newPerRun: 10, refreshDays: 14, pagesPerHost: 4 };
 
 // GPU and accelerator names, longest first so "RTX PRO 6000" wins over "RTX 6000".
 export const GPUS = ['GB300', 'GB200', 'B300', 'B200', 'H200', 'H100', 'H800', 'H20', 'A800', 'A100', 'A40', 'A30', 'A10G', 'A10', 'L40S', 'L40', 'L20', 'L4', 'T4', 'V100',
-  'RTX PRO 6000', 'RTX 6000 Ada', 'RTX A6000', 'RTX 5090', 'RTX 4090', 'RTX 3090', 'MI355X', 'MI325X', 'MI300X', 'MI250', 'Ascend 910C', 'Ascend 910B', 'Ascend 910', 'Gaudi 3', 'Gaudi 2', 'TPU v5e', 'TPU v6e', 'Trainium2', 'Inferentia2'];
+  'RTX PRO 6000', 'RTX 6000 Ada', 'RTX A6000', 'RTX 5090', 'RTX 4090', 'RTX 3090', 'MI355X', 'MI325X', 'MI300X', 'MI250', 'Ascend 910C', 'Ascend 910B', 'Ascend 910', 'Ascend', 'M60', 'P100', 'P40', 'Gaudi 3', 'Gaudi 2', 'TPU v5e', 'TPU v6e', 'Trainium2', 'Inferentia2'];
 const gpuRe = (g) => new RegExp(`(^|[^A-Za-z0-9])${g.replace(/ /g, '[ -]?')}([^A-Za-z0-9]|$)`, 'i');
 // Data-center cities -> country (ISO). Asia, MENA and China first, then the usual cloud hubs.
 export const CITIES = {
@@ -37,19 +37,22 @@ export const CITIES = {
 const DC_CONTEXT = /\b(region|regions|data ?cent(er|re)s?|availability zones?|located in|locations?|nodes? in|zones?|机房|数据中心|地域|区域)\b/i;
 // Regional ways to pay, on top of the app research's list (methods in CleverFox's vocabulary).
 export const PAY_MORE = { card_local: ['mada', 'knet', 'benefit pay', 'benefitpay', 'meeza', 'rupay', 'unionpay', '银联'], mobile_money: ['stc pay', 'stcpay', 'fawry', 'paytm', 'gcash', 'gopay', 'ovo', 'dana', 'momo'] };
+// The provider says in its own words that it rents GPUs, even without naming a model (decision 107).
+export const GPU_SERVICE = /\b(GPU[- ]as[- ]a[- ]Service|GPUaaS|GPU[- ](accelerated )?cloud servers?|cloud GPUs?|GPU instances?|GPU servers? (rental|for rent))\b|GPU ?(租用|云服务器|云主机)|租GPU/i;
 const FREE_TIER = /\b(free tier|free credits?|free plan|start for free|free trial|\$\d+ (in )?free credits?|trial credits?)\b/i;
 
 const esc = (s) => s.replace(/[$.*+?^{}()|[\]\\]/g, '\\$&');
 const wordRe = (w) => (/^[a-z]/i.test(w) && w.length <= 5) ? new RegExp(`(^|[^a-z0-9])${esc(w)}([^a-z0-9]|$)`, 'i') : new RegExp(esc(w), 'i');
 
 export function hostFacts(pages) {
-  const f = { gpus: [], dcs: [], kinds: new Set(), free: null, payment_methods: [], quotes: [] };
+  const f = { gpus: [], gpuService: null, dcs: [], kinds: new Set(), free: null, payment_methods: [], quotes: [] };
   for (const p of pages) {
     const t = p.text;
     for (const g of GPUS) {
       if (f.gpus.some((x) => x.name === g || x.name.startsWith(g))) continue;
       const q = quoteAround(t, gpuRe(g)); if (q) { f.gpus.push({ name: g, quote: q, url: p.url }); }
     }
+    if (!f.gpuService) { const q = quoteAround(t, GPU_SERVICE); if (q) f.gpuService = { quote: q, url: p.url }; }
     for (const [city, cc] of Object.entries(CITIES)) {
       if (f.dcs.some((d) => d.city_or_region === city)) continue;
       const re = new RegExp(`(^|[^A-Za-z])${esc(city)}([^A-Za-z]|$)`); const m = re.exec(t); if (!m) continue;
@@ -57,8 +60,9 @@ export function hostFacts(pages) {
       if (DC_CONTEXT.test(around)) f.dcs.push({ country: cc, city_or_region: city, quote: quoteAround(t, re), url: p.url });
     }
     if (/per (gpu[- ])?hour|\/ ?(gpu[- ])?h(ou)?r\b|\/hr\b|按小时|每小时/i.test(t) && f.gpus.length) f.kinds.add('gpu_cloud');
+    if (f.gpuService) f.kinds.add('gpu_cloud');
     if (/bare[- ]metal/i.test(t)) f.kinds.add('bare_metal');
-    if (/per (1m|1 ?million|million) (input |output )?tokens|\/ ?(1m|m) tokens|tokens? per million|百万tokens|千tokens/i.test(t)) f.kinds.add('inference_endpoint');
+    if (/per (1m|1 ?million|million) (input |output )?tokens|\/ ?(1m|m) tokens|per mtok|\/ ?mtok|tokens? per million|百万tokens|千tokens/i.test(t)) f.kinds.add('inference_endpoint');
     if (/virtual machines?|cloud servers?|\bvps\b/i.test(t) && f.gpus.length) f.kinds.add('vm');
     if (!f.free) { const q = quoteAround(t, FREE_TIER); if (q) f.free = { value: /trial/i.test(q) ? 'trial' : 'free_tier', quote: q, url: p.url }; }
     if (p.billing) for (const [method, words] of Object.entries({ ...PAY_TERMS, ...Object.fromEntries(Object.entries(PAY_MORE).map(([k, v]) => [k, [...(PAY_TERMS[k] || []), ...v]])) })) {
@@ -68,8 +72,9 @@ export function hostFacts(pages) {
   }
   return f;
 }
-// Is this AI hosting? GPU types named, or API prices per token.
-export const isHosting = (f) => f.gpus.length > 0 || f.kinds.has('inference_endpoint');
+// Is this AI hosting? GPU types named, or API prices per token. A stated GPU rental service without named models counts
+// only for the hand-picked watch list: elsewhere "cloud GPUs" is too often just a phrase in a blog post (decision 107).
+export const isHosting = (f, c = {}) => f.gpus.length > 0 || f.kinds.has('inference_endpoint') || (!!f.gpuService && c.from === 'host-watch');
 
 // Same-site links to pricing, GPU, regions, products and docs pages.
 export function hostLinks(html, base) {
@@ -89,7 +94,7 @@ const claim = (value, url, at, type = 'official') => (value === 'unknown' || val
 export function hostRecord({ cand, site, pages, f, now }) {
   const at = day(now); let host = ''; try { host = new URL(site).hostname.replace(/^www\./, ''); } catch {}
   const name = cand.name || host; const kinds = [...f.kinds]; if (!kinds.length) kinds.push(f.gpus.length ? 'gpu_cloud' : 'inference_endpoint');
-  const what = [f.gpus.length ? `GPUs: ${f.gpus.slice(0, 4).map((g) => g.name).join(', ')}` : '', f.kinds.has('inference_endpoint') ? 'API priced per token' : '', f.dcs.length ? `data centers: ${[...new Set(f.dcs.map((d) => d.city_or_region))].slice(0, 4).join(', ')}` : ''].filter(Boolean).join('; ');
+  const what = [f.gpus.length ? `GPUs: ${f.gpus.slice(0, 4).map((g) => g.name).join(', ')}` : f.gpuService ? 'Rents GPUs (models not named on its pages)' : '', f.kinds.has('inference_endpoint') ? 'API priced per token' : '', f.dcs.length ? `data centers: ${[...new Set(f.dcs.map((d) => d.city_or_region))].slice(0, 4).join(', ')}` : ''].filter(Boolean).join('; ');
   return {
     schema_version: 1, id: `cf:host:${slug(host || name).replace(/\./g, '-')}`, type: 'host', name,
     description: `AI hosting from ${host || name}${what ? `. ${what}` : ''}.`, publisher: cand.publisher || name, publisher_region: claim('unknown', null, at),
@@ -104,7 +109,7 @@ export function hostRecord({ cand, site, pages, f, now }) {
       payment_methods: f.payment_methods.length ? claim(f.payment_methods.map(({ method, note }) => ({ method, note })), f.payment_methods[0].url, at) : claim('unknown', null, at),
       countries_available: claim('unknown', null, at), countries_unavailable: claim('unknown', null, at), signup_requirements: claim('unknown', null, at), local_currency_pricing: claim('unknown', null, at),
     },
-    research: { method: 'rules', at: now, from: cand.from, pages: pages.map((p) => p.url), quotes: [...f.gpus.map((g) => ({ field: 'gpu_types', quote: g.quote, url: g.url })), ...f.dcs.map((d) => ({ field: 'data_centers', quote: d.quote, url: d.url })), f.free && { field: 'free', quote: f.free.quote, url: f.free.url }, ...f.payment_methods.map((m) => ({ field: 'payment_methods', quote: m.note, url: m.url }))].filter(Boolean) },
+    research: { method: 'rules', at: now, from: cand.from, pages: pages.map((p) => p.url), quotes: [...f.gpus.map((g) => ({ field: 'gpu_types', quote: g.quote, url: g.url })), f.gpuService && { field: 'kinds', quote: f.gpuService.quote, url: f.gpuService.url }, ...f.dcs.map((d) => ({ field: 'data_centers', quote: d.quote, url: d.url })), f.free && { field: 'free', quote: f.free.quote, url: f.free.url }, ...f.payment_methods.map((m) => ({ field: 'payment_methods', quote: m.note, url: m.url }))].filter(Boolean) },
     discovered_via: { source: cand.from, url: cand.source_url || site, created_at: cand.created_at || now },
   };
 }
@@ -121,7 +126,7 @@ export async function research({ queue, known, prev = {}, fetchImpl = fetch, now
     const extra = [...(c.pages || []), ...hostLinks(home.html, home.url)].filter((u, i, a) => a.indexOf(u) === i).slice(0, RULES.pagesPerHost - 1 + (c.pages || []).length);
     for (const l of extra) { const p = await fetchPage(l, fetchImpl, robots); if (p.html) pages.push({ url: p.url, text: visibleText(p.html), billing: true }); }
     const f = hostFacts(pages);
-    if (!isHosting(f)) { state[c.key] = { at: now, v: RULES.version, skipped: 'no AI hosting found on its pages' }; continue; }
+    if (!isHosting(f, c)) { state[c.key] = { at: now, v: RULES.version, skipped: 'no AI hosting found on its pages' }; continue; }
     const rec = hostRecord({ cand: c, site: home.url, pages, f, now });
     state[c.key] = { at: now, v: RULES.version, id: rec.id, record: rec };
   }
