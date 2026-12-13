@@ -148,6 +148,7 @@ Each run reads its sources, builds, checks the pages, saves the data to the `dat
   - translate the text added since decision 92 (chips, call-outs, power and "stands out" lines, Today, setup, bands) in `i18n.js`;
   - fill size and task from model cards' config for the 590 models without a size and 69 without a task; a quality bar for task-less, little-downloaded uploads;
   - slim `models.json` (1.76 MB raw) and `apps.json`; a tap-friendly ⓘ for call-outs on phones;
+  - Pirate Face: ask its owners whether CleverFox may read `/api` (file lists and checksums); then check its copies like OpenFace's and show them as verified mirrors (decision 105);
   - trends from the weekly snapshots (decision 104): "grew fastest this month", read in the pipeline (DuckDB or plain Node), once a few weeks exist;
   - Your computer: suggest it from the browser where it can be read (system from the user agent; graphics card name via WebGL is often hidden, so ask, don't guess); a "how do I find my graphics card memory?" help line per system.
 

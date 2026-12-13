@@ -91,3 +91,6 @@ A call-out for the Models tab stayed on screen after the owner moved on: it clos
 
 ## A small helper inside a filter can slow the whole page (12 December)
 The page took about 7 s to show cards and seconds per tap. A profile showed 6.5 s in the language test: for each language chip and each of 1,756 models it rebuilt the listing's languages and asked the browser for every language's name. Keeping each listing's languages and each name once made first cards 0.3 s and taps 20–30 ms. Lesson: anything a filter or count calls per listing must be cheap or kept; profile before guessing.
+
+## Read each site's robots.txt before planning a source (13 December)
+The owner asked for three sources at once, and robots.txt set a different depth for each: ModelScope invites programs to its public API (a full source); Pirate Face allows its pages but closes the `/api` holding the magnets and checksums (a labelled link, no magnets, no claim of checking); hf-mirror.com forbids everything (linked, never read). Also, a site can answer with an empty page shell when it's limiting: Pirate Face did after 150 quick reads. Lesson: check robots.txt first and fit the source to it; read slowly, and treat an empty page as "busy", not as "nothing there".

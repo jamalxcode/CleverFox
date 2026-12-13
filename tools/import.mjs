@@ -11,6 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { candidates as msCandidates, hfIdsFor, msUrl, API as MS_API } from './modelscope.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'data', 'imported');
@@ -660,6 +661,90 @@ function replicateRecords(existing, seed) {
   return out;
 }
 
+// ---- ModelScope (decision 105): models CleverFox doesn't list yet, up to 25 a run ----
+// Each candidate (tools/modelscope.mjs: supported task, not a copy or training snapshot, some downloads) is looked up
+// on Hugging Face first, under its own id and the maker's Hugging Face account names: if it's there, it's listed from
+// Hugging Face like any other model (with the usual checks); if not, it's listed from ModelScope itself.
+// Each one tried is remembered for 30 days (modelscope-tried.json), so ones turned away don't take the slots every run.
+export function modelscopeRecord(m) {
+  const page = msUrl(m.id);
+  const api = `${MS_API}/models/${m.id}`;
+  const fmts = m.formats || [];
+  return {
+    schema_version: 1,
+    id: `cf:model:${ownerSlug(m.owner)}/${slug(m.name)}`,
+    type: 'model',
+    name: m.name,
+    description: `${TASK_WORDS[m.task] || TASK_WORDS_MORE[m.task] || 'AI'} model published by ${m.owner} on ModelScope (Alibaba's model hub), not on Hugging Face.`,
+    publisher: m.owner,
+    publisher_region: claim('unknown'),
+    official_urls: [page],
+    documentation_urls: [],
+    paper_urls: [],
+    evidence_urls: [api],
+    verification_status: 'verified',
+    warning: 'none',
+    first_seen_at: TODAY,
+    last_content_change_at: TODAY,
+    relations: [],
+    family: null,
+    distributions: [{ source: 'modelscope', native_id: m.id, url: page, availability: m.gated ? 'gated' : 'downloadable', formats: fmts, file_size_bytes: m.file_size || null, access: null, observed_at: TODAY }],
+    tasks: [m.task],
+    modalities: MODALITIES[m.task] || MODALITIES_MORE[m.task] || [],
+    languages: claim('unknown'),
+    formats: fmts,
+    local_runtimes: [fmts.includes('gguf') && 'llama.cpp', fmts.includes('mlx') && 'mlx', fmts.includes('onnx') && 'onnx-runtime'].filter(Boolean),
+    local_ready: fmts.some((f) => ['gguf', 'mlx', 'onnx'].includes(f)),
+    official: true,
+    license: m.license && m.license !== 'unknown' ? claim(m.license, page, 'official') : claim('unknown'),
+    availability: claim(m.gated ? 'gated' : 'downloadable', page),
+    parameters: claim(fmtParams(m.params), m.params ? api : null),
+    released_at: claim('unknown'),
+    first_published: claim(m.created_at ? m.created_at.slice(0, 10) : 'unknown', api),
+    announced_at: null,
+    benchmarks: [],
+    gate: gateOf(m.gated),
+    uncensored: isUncensored(m.name, []),
+    tags_seen: [],
+    popularity: [{ source: 'modelscope', downloads_total: m.downloads ?? null, likes: m.likes ?? null, observed_at: TODAY }],
+    import_source: 'modelscope',
+  };
+}
+async function modelscopeAdds(existing, seed) {
+  const p = join(outDir, 'modelscope.json'); if (!existsSync(p)) return [];
+  const ms = JSON.parse(readFileSync(p, 'utf8')).models || [];
+  const tp = join(outDir, 'modelscope-tried.json'); const tried = existsSync(tp) ? JSON.parse(readFileSync(tp, 'utf8')) : {};
+  existing = [...seedRecords().filter((r) => r.type === 'model'), ...existing];
+  const byHf = new Map(); const haveMs = new Set(); const ids = new Set(existing.map((r) => r.id));
+  for (const r of existing) for (const d of r.distributions || []) { if (d.source === 'huggingface') byHf.set(String(d.native_id).toLowerCase(), r); if (d.source === 'modelscope') haveMs.add(String(d.native_id).toLowerCase()); }
+  const picks = msCandidates(ms.filter((m) => !haveMs.has(m.id.toLowerCase())), byHf, { tried });
+  const idByHf = new Map([...byHf].map(([k, r]) => [k, r.id]));
+  const out = []; let fromHf = 0;
+  for (const m of picks) {
+    tried[m.id] = NOW;
+    let rec = null; let skip = false;
+    for (const id of hfIdsFor(m)) {
+      if (seed.has(`huggingface:${id.toLowerCase()}`)) { skip = true; break; }
+      const h = await get(`${HF}/api/models/${id}?${MODEL_EXPAND}`, { headers: HF_HEADERS, tries: 2 }).catch(() => null);
+      if (!h?.id) continue;
+      if (byHf.has(h.id.toLowerCase()) || !TASKS.includes(h.pipeline_tag) || QUANTIZERS.test(h.author || '') || (isQuantization(h) && !isUncensored(h.id, h.tags))) { skip = true; break; }
+      const readme = await get(`${HF}/${h.id}/raw/main/README.md`, { json: false, headers: HF_HEADERS, tries: 2 }).catch(() => null);
+      rec = modelRecord(h, readme); fromHf++;
+      rec.relations = rec.relations.map((x) => (x.target_hf ? { type: x.type, target: idByHf.get(x.target_hf.toLowerCase()) || `${HF}/${x.target_hf}` } : x));
+      break;
+    }
+    if (skip) continue;
+    if (!rec) rec = modelscopeRecord(m);
+    if (ids.has(rec.id) || out.some((x) => x.id === rec.id)) continue;
+    rec.discovered_via = { source: 'modelscope', url: msUrl(m.id), created_at: m.created_at };
+    rec.capabilities = capabilitiesOf(rec, rec.tags_seen || []); rec.highlights = highlightsOf(rec); applyPublisher(rec);
+    out.push(rec);
+  }
+  if (picks.length) writeFileSync(tp, JSON.stringify(tried, null, 1) + '\n');
+  console.log(`ModelScope: ${out.length} new models (${fromHf} from Hugging Face, ${out.length - fromHf} only on ModelScope): ${out.map((r) => r.name).join(', ') || 'none'}`);
+  return out;
+}
+
 // ---- Never silently lost (decision 86): listings that leave the top lists are kept, re-checked, and marked ----
 // A listing not fetched this run stays, marked "not_in_top_lists". Up to 100 a run are re-checked at their source
 // (Hugging Face API, or the Ollama library page); a 404 marks it withdrawn ("removed at its source"), never deleted.
@@ -675,7 +760,7 @@ export async function carryForward(file, fresh, { inSeed = () => false, getImpl 
   // A listing whose downloads now belong to a current listing was merged into it (for example an Ollama model now
   // linked to its Hugging Face original): that's not a loss, so it isn't kept as a duplicate.
   const dists = new Set(fresh.flatMap((r) => (r.distributions || []).map((d) => `${d.source}:${String(d.native_id).toLowerCase()}`)));
-  const candidates = prev.filter((r) => !ids.has(r.id) && !inSeed(r) && ['huggingface', 'ollama'].includes(r.import_source));
+  const candidates = prev.filter((r) => !ids.has(r.id) && !inSeed(r) && ['huggingface', 'ollama', 'modelscope'].includes(r.import_source));
   const merged = candidates.filter((r) => (r.distributions || []).some((d) => dists.has(`${d.source}:${String(d.native_id).toLowerCase()}`)));
   const kept = candidates.filter((r) => !merged.includes(r));
   if (merged.length) console.log(`${file}: ${merged.length} earlier listings merged into current ones (${merged.slice(0, 6).map((r) => r.name).join(', ')})`);
@@ -685,7 +770,7 @@ export async function carryForward(file, fresh, { inSeed = () => false, getImpl 
     if (r.listing_status.value === 'removed_at_source' || checked >= KEEP.recheckPerRun) continue;
     if (r.listing_status.checked_at && (Date.parse(today) - Date.parse(r.listing_status.checked_at)) / 86400000 < KEEP.recheckDays) continue;
     const d = (r.distributions || [])[0];
-    const url = r.import_source === 'ollama' ? `https://ollama.com/library/${r.ollama?.family || r.name}` : d?.native_id ? `${HF}/api/${r.type === 'dataset' ? 'datasets' : 'models'}/${d.native_id}` : null;
+    const url = r.import_source === 'ollama' ? `https://ollama.com/library/${r.ollama?.family || r.name}` : r.import_source === 'modelscope' && d?.native_id ? `${MS_API}/models/${d.native_id}` : d?.native_id ? `${HF}/api/${r.type === 'dataset' ? 'datasets' : 'models'}/${d.native_id}` : null;
     if (!url) continue;
     checked++;
     const res = await getImpl(url, { json: r.import_source !== 'ollama', headers: HF_HEADERS, tries: 2 }).catch(() => undefined);
@@ -693,7 +778,7 @@ export async function carryForward(file, fresh, { inSeed = () => false, getImpl 
     r.listing_status.checked_at = today;
     if (res === null) { // 404: gone at its source
       r.listing_status.value = 'removed_at_source'; removed++;
-      r.availability = claim('withdrawn', url.replace('/api/', '/'), 'official');
+      r.availability = claim('withdrawn', r.import_source === 'modelscope' ? msUrl(d.native_id) : url.replace('/api/', '/'), 'official');
       for (const x of r.distributions || []) x.availability = 'withdrawn';
     }
   }
@@ -784,6 +869,7 @@ async function main() {
     const newOr = openrouterRecords([...all, ...keptRep, ...newRep], seed);
     { const dj = existsSync(join(outDir, 'discover.json')) ? JSON.parse(readFileSync(join(outDir, 'discover.json'), 'utf8')) : {}; const g = refreshOpenrouter(keptRep, dj.openrouter?.all); if (g) console.log(`OpenRouter: ${g} listings no longer on OpenRouter, marked withdrawn`); }
     all.push(...keptRep, ...newRep, ...newOr);
+    try { all.push(...await modelscopeAdds(all, seed)); } catch (e) { console.warn(`ModelScope adds failed: ${e.message}`); }
     console.log(`OpenRouter: ${newOr.length} new API-only listings (${newOr.map((r) => r.name).join(', ') || 'none'})`);
     console.log(`Replicate: ${keptRep.length} listings kept, ${newRep.length} new (${newRep.map((r) => r.name).join(', ') || 'none'})`);
     // de-duplicate ids
@@ -837,6 +923,7 @@ async function xOnly() {
   }
   newM.push(...replicateRecords([...models, ...newM], seed));
   newM.push(...openrouterRecords([...models, ...newM], seed));
+  try { newM.push(...await modelscopeAdds([...models, ...newM], seed)); } catch (e) { console.warn(`ModelScope adds failed: ${e.message}`); }
   // Ollama's newest models, so local models arrive within hours instead of once a day (decision 83).
   let ollamaChanged = false;
   try {

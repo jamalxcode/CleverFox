@@ -33,6 +33,8 @@ Then it gives you **one clear next step**, "How to start with qwen2.5-coder →"
 
 Some makers publish their own magnet links (xAI's Grok-1 is one): CleverFox shows them as **official torrents**, straight from the maker's page. It also lists **community mirrors** from [OpenFace](https://openface.co/)'s open-model archive, but only after checking every file against the maker's original on Hugging Face, and only for openly licensed, ungated models. A mirror that doesn't match exactly simply isn't shown. Old PyTorch `.bin` files, which can run code when loaded, get a warning. Torrents from strangers never appear. Both sources are re-read three times a day, and new open models OpenFace archives are added to CleverFox as they arrive.
 
+**Other places to download.** Many models are also on [ModelScope](https://www.modelscope.ai/), Alibaba's model hub, where Chinese makers like Qwen, DeepSeek and GLM often publish first: CleverFox reads it three times a day, adds the new models, and shows a ModelScope download on listings. For mainland China, where Hugging Face is blocked, each listing also gives ModelScope's China site and the hf-mirror.com community mirror. [Pirate Face](https://pirateface.co/), another torrent index, appears as a clearly labelled link where it has an openly licensed model; CleverFox can't check its copies, so it never shows them as checked.
+
 ## 🔎 Search like Spotlight
 
 One search box does it all. Type words, or tap choices underneath: what it does, where it runs, cost, language, maker country and more, each with a live count. Every choice you make becomes a coloured pill in the box: ✕ to drop it, Backspace to drop the last, Clear to start over. Start typing "swa" and the fox suggests Swahili. Rest the pointer on any choice and it explains itself ("Speech: AI that hears and speaks").
@@ -130,7 +132,7 @@ npm run serve                  # then open http://localhost:8000
 | [Business rules](docs/BUSINESS-RULES.md) | every rule and number the code applies |
 | [Interface rules](docs/INTERFACE-RULES.md) | how the pages look and behave |
 | [Workflow](docs/WORKFLOW.md) | the daily pipeline and how changes are made |
-| [Decisions](docs/DECISIONS.md) | 104 numbered decisions, each with the why |
+| [Decisions](docs/DECISIONS.md) | 105 numbered decisions, each with the why |
 | [Design ideas](docs/DESIGN-IDEAS.md) | built, planned, still open, and turned down (with reasons) |
 | [Lessons learned](docs/LESSONS.md) | what broke or surprised us, so it doesn't happen twice |
 | [Conversation log](docs/CONVERSATIONS.md) | notes from every design session |

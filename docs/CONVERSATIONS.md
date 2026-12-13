@@ -12,6 +12,11 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-13: what sources, and three new ones
+**Asked:** which sources CleverFox reads now (about 20, all working at the last scan); then add ModelScope, Pirate Face (pirateface.co) and hf-mirror.com.
+**Outcome:** the three hosts were allowed in the session's environment with the owner's approval. Decision 105: ModelScope as a full source (public API; downloads on 228 listings, 19 new models in the first run); Pirate Face as a labelled link only (its robots.txt closes the `/api` with the magnets and checksums); hf-mirror.com linked for mainland China, never read (its robots.txt disallows all).
+**Open:** the owner could ask Pirate Face for permission to read its `/api`; with its file lists, its copies could be checked like OpenFace's and shown as verified mirrors.
+
 ## 2026-12-13: where the data lives, DuckDB, weekly snapshots
 **Asked:** where the data is stored (seed on `main`, scans on the `data` branch, the built catalog on the site); explained again in simple numbered points; whether DuckDB would help; then "set up weekly snapshots".
 **Outcome:** DuckDB not now (small data, too heavy for the page; maybe later in the pipeline for trends). Decision 104: a weekly GitHub release with the compressed catalog, imports and meta.json, about 2 MB a week.

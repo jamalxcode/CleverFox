@@ -1,5 +1,6 @@
 // Validates the hand-entered seed records and writes the catalog the page loads.
 // Usage: node tools/build.mjs [--check]   (--check validates without writing)
+import { matchListing as msMatch, WATCH as MS_WATCH } from './modelscope.mjs';
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 
 // The live site's address. Change it when the custom domain (cleverfox.sala.company) is set.
@@ -401,6 +402,24 @@ let xMatched = 0;
 // Verified community mirrors (decision 100): OpenFace torrents whose files CleverFox checked against the maker's original.
 { const mj = (() => { try { return JSON.parse(readFileSync(join(root, 'data', 'imported', 'mirrors.json'), 'utf8')); } catch { return {}; } })();
   for (const r of published) { const m = mj.models?.[r.id]; if (m?.check?.ok) r.mirror = { ...m, source: mj.source?.name || 'OpenFace', source_url: mj.source?.site || null }; } }
+// ModelScope (decision 105): the same model on ModelScope, attached as another download (matched by its Hugging Face
+// id or the maker's Hugging Face account names; data/modelscope-watch.json). Copy uploaders are marked as such.
+{ const mj = (() => { try { return JSON.parse(readFileSync(join(root, 'data', 'imported', 'modelscope.json'), 'utf8')); } catch { return {}; } })();
+  const lc = (x) => String(x || '').toLowerCase();
+  const byHf = new Map(); const taken = new Set();
+  for (const r of published) for (const d of r.distributions || []) { if (d.source === 'huggingface') byHf.set(lc(d.native_id), r); if (d.source === 'modelscope') taken.add(lc(d.native_id)); }
+  const copies = new Set(MS_WATCH.filter((o) => o.copies).map((o) => lc(o.owner)));
+  const day = (mj.checked_at || new Date().toISOString()).slice(0, 10) + 'T00:00:00Z';
+  for (const m of mj.models || []) {
+    if (taken.has(lc(m.id))) { const r = published.find((x) => (x.distributions || []).some((d) => d.source === 'modelscope' && lc(d.native_id) === lc(m.id))); if (r) r.modelscope = { id: m.id, owner: m.owner, downloads: m.downloads ?? null, official: true }; continue; }
+    const r = msMatch(m, byHf); if (!r || (r.distributions || []).some((d) => d.source === 'modelscope')) continue;
+    r.distributions.push({ source: 'modelscope', native_id: m.id, url: `https://www.modelscope.ai/models/${m.id}`, availability: m.gated ? 'gated' : 'downloadable', formats: m.formats || [], file_size_bytes: m.file_size || null, access: null, observed_at: day });
+    r.modelscope = { id: m.id, owner: m.owner, downloads: m.downloads ?? null, official: !copies.has(lc(m.owner)) };
+    taken.add(lc(m.id));
+  } }
+// Pirate Face (decision 105): a link to its page where it lists a magnet, open-licence ungated models only.
+{ const pj = (() => { try { return JSON.parse(readFileSync(join(root, 'data', 'imported', 'pirateface.json'), 'utf8')); } catch { return {}; } })();
+  for (const r of published) { const p = pj.models?.[r.id]; if (p?.status === 'magnet') r.pirateface = { url: p.url, size: p.size || null, seeders: p.seeders ?? null, license: p.license || null, checked_at: p.checked_at }; } }
 // Official torrents (decision 99): magnet links from the maker's own page, attached to that listing.
 { const tj = (() => { try { return JSON.parse(readFileSync(join(root, 'data', 'imported', 'torrents.json'), 'utf8')); } catch { return {}; } })();
   for (const r of published) { const t = tj.models?.[r.id]; if (t?.length) r.torrents = t.map((x) => ({ magnet: x.magnet, btih: x.btih, name: x.name, page: x.page, maker: x.maker, first_seen: x.first_seen, checked_at: x.checked_at })); } }

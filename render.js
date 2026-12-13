@@ -558,6 +558,7 @@ export function detail(r) {
   h += view.base ? `<div id="start">${startBlock(r)}</div>` : startBlock(r);
   h += torrentBlock(r);
   h += mirrorBlock(r); // an anchor on listing pages ("How to start →" links here)
+  h += moreDownloads(r);
   if (r.type === 'app' || r.type === 'host') h += usingBox(r);
   if (r.type === 'model') for (const d of (r.distributions || []).filter((x) => x.access)) h += usingBox(r, d.access, `the ${SOURCE_LABELS[d.source] || d.source}`);
   h += onlineLine(r);
@@ -796,6 +797,28 @@ export function mirrorBlock(r) {
     <p class="ln"><a class="share-btn" href="${esc(m.magnet)}" rel="nofollow">Open magnet link</a> <button class="share-btn copy-btn" type="button" data-act="copy-cmd" data-text="${esc(m.magnet)}">📋 Copy</button></p>
     <p class="ln muted">${[gb, m.seeders != null ? `${m.seeders} seeders` : '', m.license, `checked ${fmtDate(m.verified_at)}`].filter(Boolean).map(esc).join(' · ')}. Its magnet also downloads straight from Hugging Face when no one is seeding. It may be an older version than the newest on Hugging Face.</p>
     ${m.pickle ? '<p class="ln warn-ln">⚠️ Includes older PyTorch <code>.bin</code> files, which can run code when loaded. Use the <code>.safetensors</code> files where there are both.</p>' : ''}</div>`;
+}
+// Other places to download (decision 105): ModelScope (Alibaba's model hub, the maker's own upload there), and for
+// mainland China, where Hugging Face is blocked, ModelScope's .cn site and hf-mirror.com (a community mirror).
+// Pirate Face (a community torrent index) only as a labelled link: CleverFox can't check its copies itself.
+const msPage = (id, cn) => `https://www.modelscope.${cn ? 'cn' : 'ai'}/models/${id}`;
+const cmdLine = (c) => `<p class="ln cmd-ln"><code class="cmd">${esc(c)}</code> <button class="share-btn copy-btn" type="button" data-act="copy-cmd" data-text="${esc(c)}">📋 Copy</button></p>`;
+export function moreDownloads(r) {
+  if (r.type !== 'model') return '';
+  const dists = r.distributions || [];
+  const ms = dists.find((d) => d.source === 'modelscope' && d.availability !== 'withdrawn');
+  const hf = dists.find((d) => d.source === 'huggingface' && d.availability === 'downloadable');
+  const pf = r.pirateface;
+  if (!ms && !hf && !pf) return '';
+  const cn = view.country === 'CN';
+  let h = '';
+  if (ms) h += `<p class="ln">📦 <strong>On ModelScope</strong> <span class="muted">(Alibaba's model hub${r.modelscope?.official === false ? `, uploaded by ${esc(r.modelscope.owner)}` : ''})</span>: <a href="${esc(msPage(ms.native_id, cn))}" rel="noopener" target="_blank">${esc(ms.native_id)}</a>${r.modelscope?.downloads ? ` <span class="muted">· ${fmtNum(r.modelscope.downloads)} downloads there</span>` : ''}</p>${cmdLine(`modelscope download --model ${ms.native_id}`)}<p class="ln muted">Needs Python: <code>pip install modelscope</code> first.</p>`;
+  if (pf) h += `<p class="ln">🧲 <strong>Also on Pirate Face</strong> <span class="muted">(a community torrent index, not the maker)</span>: <a href="${esc(pf.url)}" rel="noopener nofollow" target="_blank">open its page</a>${[pf.size, pf.seeders != null ? `${pf.seeders} seeder${pf.seeders === 1 ? '' : 's'}` : ''].filter(Boolean).length ? ` <span class="muted">· ${[pf.size, pf.seeders != null ? `${pf.seeders} seeder${pf.seeders === 1 ? '' : 's'}` : ''].filter(Boolean).map(esc).join(' · ')}</span>` : ''}</p><p class="ln muted">It lists the original's SHA-256 checksums so you can check your download; CleverFox hasn't checked this copy itself.</p>`;
+  if (hf || ms) {
+    const inner = `${ms ? `<p class="ln">ModelScope's China site: <a href="${esc(msPage(ms.native_id, true))}" rel="noopener" target="_blank">modelscope.cn</a> (the command above works there too).</p>` : ''}${hf ? `<p class="ln"><a href="https://hf-mirror.com/${esc(hf.native_id)}" rel="noopener nofollow" target="_blank">hf-mirror.com</a>, a community mirror of Hugging Face run independently in China (not by Hugging Face):</p>${cmdLine(`HF_ENDPOINT=https://hf-mirror.com huggingface-cli download ${hf.native_id}`)}<p class="ln muted">Same files as Hugging Face when it works; CleverFox doesn't check the mirror.</p>` : ''}`;
+    h += `<details class="cn-dl"${cn ? ' open' : ''}><summary>From mainland China</summary>${inner}</details>`;
+  }
+  return `<div class="start more-dl"><p class="ln">⬇️ <strong>Other places to download</strong></p>${h}</div>`;
 }
 export function startBlock(r) {
   if (r.type === 'app') {

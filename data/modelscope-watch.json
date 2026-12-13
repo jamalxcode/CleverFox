@@ -1,0 +1,122 @@
+{
+ "about": "ModelScope (modelscope.cn / modelscope.ai, Alibaba's model hub) accounts read every scan, newest first (decision 105). Chinese open-weight makers often publish here first. aliases: the same maker's account names on Hugging Face, so a model is matched to its listing instead of listed twice. copies: true for accounts that upload quantized copies of others' models; they're attached to listings as a ModelScope download but never become listings of their own.",
+ "owners": [
+  {
+   "owner": "Qwen",
+   "aliases": [
+    "Qwen"
+   ]
+  },
+  {
+   "owner": "deepseek-ai",
+   "aliases": [
+    "deepseek-ai"
+   ]
+  },
+  {
+   "owner": "ZhipuAI",
+   "aliases": [
+    "zai-org",
+    "THUDM"
+   ]
+  },
+  {
+   "owner": "moonshotai",
+   "aliases": [
+    "moonshotai"
+   ]
+  },
+  {
+   "owner": "MiniMax",
+   "aliases": [
+    "MiniMaxAI"
+   ]
+  },
+  {
+   "owner": "stepfun-ai",
+   "aliases": [
+    "stepfun-ai"
+   ]
+  },
+  {
+   "owner": "Shanghai_AI_Laboratory",
+   "aliases": [
+    "internlm",
+    "OpenGVLab"
+   ]
+  },
+  {
+   "owner": "OpenBMB",
+   "aliases": [
+    "openbmb"
+   ]
+  },
+  {
+   "owner": "baichuan-inc",
+   "aliases": [
+    "baichuan-inc"
+   ]
+  },
+  {
+   "owner": "Tencent-Hunyuan",
+   "aliases": [
+    "tencent"
+   ]
+  },
+  {
+   "owner": "XiaomiMiMo",
+   "aliases": [
+    "XiaomiMiMo"
+   ]
+  },
+  {
+   "owner": "inclusionAI",
+   "aliases": [
+    "inclusionAI"
+   ]
+  },
+  {
+   "owner": "Wan-AI",
+   "aliases": [
+    "Wan-AI"
+   ]
+  },
+  {
+   "owner": "BAAI",
+   "aliases": [
+    "BAAI"
+   ]
+  },
+  {
+   "owner": "iic",
+   "aliases": []
+  },
+  {
+   "owner": "FunAudioLLM",
+   "aliases": [
+    "FunAudioLLM"
+   ]
+  },
+  {
+   "owner": "Comfy-Org",
+   "aliases": [
+    "Comfy-Org"
+   ],
+   "copies": true
+  },
+  {
+   "owner": "AMD",
+   "aliases": [
+    "amd"
+   ],
+   "copies": true
+  },
+  {
+   "owner": "unsloth",
+   "aliases": [
+    "unsloth"
+   ],
+   "copies": true
+  }
+ ]
+}
