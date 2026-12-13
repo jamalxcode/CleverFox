@@ -147,7 +147,8 @@ export async function china({ fetchImpl = fetch, prev = {}, now = new Date(), pd
       const d = await get(`https://itunes.apple.com/search?term=${encodeURIComponent(c.name)}&country=cn&entity=software&limit=10`, { fetchImpl });
       const first = (t) => String(t || '').split(/\s*[-–—:：|｜(（]\s*/)[0].trim().toLowerCase();
       // Filings come from companies: an app sold by a person ("Jakub Drozd", "文吉 李") is someone else's app.
-      const hit = (d.results || []).find((a) => first(a.trackName) === c.name.toLowerCase() && COMPANY.test(a.sellerName || a.artistName || ''));
+      // The app must also say AI in its name or description: a filed name can be an ordinary word (日日新 is also a health app).
+      const hit = (d.results || []).find((a) => first(a.trackName) === c.name.toLowerCase() && COMPANY.test(a.sellerName || a.artistName || '') && (AI_NAME.test(a.trackName) || /AI|人工智能|大模型|大语言模型|智能/.test(String(a.description || '').slice(0, 600))));
       state.tried[c.k] = { at: now.toISOString(), found: hit ? appleCand('cac', hit, { country: 'cn', company: c.company, filed_name: c.name, region: c.region, source_url: CAC_PAGE }) : null };
     } catch { state.tried[c.k] = { at: now.toISOString(), found: null, failed: true }; }
     if (pause) await sleep(pause);

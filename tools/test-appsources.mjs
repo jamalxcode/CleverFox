@@ -38,12 +38,12 @@ assert.ok(sellerMatches('Moonshot AI Ltd', 'Moonshot AI')); assert.ok(!sellerMat
 
 // China: an App Store app counts only when its name is the filed name and a company sells it.
 { const html = '<a href="/cms/pub/interact/downloadfile.jsp?filepath=A&amp;fText=x">x</a>';
-  const prev = { files: { 'https://www.cac.gov.cn/cms/pub/interact/downloadfile.jsp?filepath=A&fText=x': { at: '2026-12-01T00:00:00Z', rows: [['智谱清言（ChatGLM）', '北京智谱华章科技有限公司', '北京市'], ['Moonshot', '北京月之暗面科技有限公司', '北京市'], ['AI', 'x', 'y']] } } };
-  const store = { '智谱清言': [{ trackId: 7, trackName: '智谱清言 - 一站式解放AI生产力', sellerName: 'Beijing Knowledge Atlas Technology Joint Stock Company Limited', trackViewUrl: 'https://apps.apple.com/cn/app/id7' }], Moonshot: [{ trackId: 8, trackName: 'Moonshot', sellerName: 'Jakub Drozd' }] };
+  const prev = { files: { 'https://www.cac.gov.cn/cms/pub/interact/downloadfile.jsp?filepath=A&fText=x': { at: '2026-12-01T00:00:00Z', rows: [['智谱清言（ChatGLM）', '北京智谱华章科技有限公司', '北京市'], ['Moonshot', '北京月之暗面科技有限公司', '北京市'], ['日日新', '上海商汤科技开发有限公司', '上海市'], ['AI', 'x', 'y']] } } };
+  const store = { '智谱清言': [{ trackId: 7, trackName: '智谱清言 - 一站式解放AI生产力', sellerName: 'Beijing Knowledge Atlas Technology Joint Stock Company Limited', trackViewUrl: 'https://apps.apple.com/cn/app/id7' }], Moonshot: [{ trackId: 8, trackName: 'Moonshot', sellerName: 'Jakub Drozd' }], 日日新: [{ trackId: 9, trackName: '日日新', sellerName: 'Hangzhou Jieqi Health Management Co.,Ltd', description: '戒欺本草-日日新APP是一款专为爱好中医的用户打造的应用' }] };
   const fetchImpl = async (u) => (u.includes('cac.gov.cn/2024') ? new Response(html) : new Response(JSON.stringify({ results: store[new URL(u).searchParams.get('term')] || [] })));
   const r = await china({ prev, fetchImpl, pause: 0, now: new Date('2026-12-13T00:00:00Z') });
   assert.equal(r.candidates.length, 1); assert.equal(r.candidates[0].apple_id, '7'); assert.equal(r.candidates[0].country, 'cn'); assert.equal(r.candidates[0].from, 'cac');
-  assert.equal(r.looked_up, 2, 'a generic name ("AI") is not looked up'); }
+  assert.equal(r.looked_up, 3, 'a generic name ("AI") is not looked up'); }
 
 // Homebrew: casks whose description says AI, with their homepage.
 { const casks = [{ token: 'anythingllm', name: ['AnythingLLM'], desc: 'Private desktop AI chat application', homepage: 'https://anythingllm.com/' }, { token: 'rectangle', name: ['Rectangle'], desc: 'Move and resize windows', homepage: 'https://rectangleapp.com/' }];
