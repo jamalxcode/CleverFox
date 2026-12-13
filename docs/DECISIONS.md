@@ -667,6 +667,18 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 
 **Why:** a telecom saying in its own words that it sells GPU-as-a-Service is an official fact; leaving it out hid exactly the regional hosting the watch list exists for. Not naming the GPUs stays visible as "unknown" rather than guessed.
 
+### 108. Nine more ways to find AI apps
+**Situation:** the catalog had 96 apps. Auto-research read only 8 queued apps a scan, and 197 of the 252 it had tried were stuck as "website not readable": all were Product Hunt launches whose website the API gives only as a Product Hunt `/r/` redirect, which Product Hunt's robots.txt closes. The owner asked for all ten suggested ways of finding more apps.
+**Decision:**
+- Auto-research reads 25 apps a scan, taking them in turn from each source, and no longer queues Product Hunt launches that give only a redirect link (the stuck ones were dropped; none had been listed).
+- Nine new sources (`tools/appsources.mjs`) feed the same queue: the App Store's top charts in 20 countries; China's official register of generative AI services (CAC), matched to China App Store apps by exact name and a company seller; model makers' own apps; other AI apps by developers already listed; popular Hugging Face Spaces; Homebrew's Mac apps; F-Droid; Wikidata chatbots; and four hand-picked "awesome" lists on GitHub. BUSINESS-RULES gives every filter.
+- Nothing is listed from a source alone. Every candidate is researched from its official pages as before and stays "not yet verified" (decision 67). An app without an App Store listing is listed only when its own pages say AI; an app found by two sources is listed once.
+- Each listing says where it was found ("on China's official register of generative AI services…", "a popular Hugging Face Space", "in F-Droid…"), and New this week labels them. The status page has an "App sources" row.
+- Matching China's register on the company didn't work: Apple shows Chinese sellers in English ("Beijing Knowledge Atlas Technology…" for 北京智谱华章科技有限公司), so the match is on the exact service name, and apps sold by a person are refused (a "Moonshot" app by an individual developer isn't Moonshot AI's).
+- Not done: Microsoft's winget catalog (no list that can be searched without reading the whole repository; many Windows AI apps are also in Homebrew). AI directory sites (There's An AI For That, Futurepedia) stay out: their terms forbid copying and their entries are paid.
+
+**Why:** apps are half of "AI you can actually use where you live", and regional ones (China, the Gulf, Africa, South Asia) are the hardest to find from the US-centred sources. Official registers, store charts and open catalogs are sources CleverFox may read; the research step keeps every fact quoted from the app's own pages.
+
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.

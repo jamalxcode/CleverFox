@@ -12,6 +12,11 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-13: more AI apps, ten ways
+**Asked:** the apps count can be higher: suggest 10 ways of finding more AI apps; then "do 1 2 3 4 5 6 7 8 9 10".
+**Outcome:** decision 108. Auto-research 8 -> 25 a scan (and the 197 Product Hunt launches stuck behind its redirect links dropped); nine new sources in `tools/appsources.mjs`: App Store charts (20 countries), China's CAC register of generative AI services (about 2,200 filed services, matched to China App Store apps by exact name), makers' own apps, same developer, Hugging Face Spaces, Homebrew, F-Droid, Wikidata chatbots, four awesome lists. Every app is still researched from its own pages and stays "not yet verified". winget was left out (no searchable list).
+**Open:** review the first auto-researched apps from the new sources; verify them (decision 67).
+
 ## 2026-12-13: docs brought up to date (12)
 **Asked:** update the repo with design decisions and our chat.
 **Outcome:** decision 107 and its log were saved with the change; this pass added the scan's results, DESIGN-IDEAS, WORKFLOW and a TODO to check MiniMax's GPU.

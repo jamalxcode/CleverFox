@@ -18,7 +18,7 @@ const OUT = join(outDir, 'apps-researched.json');
 const STATE = join(outDir, 'autoresearch-state.json');
 const UA = 'CleverFox/1.0 (+https://jamalxcode.github.io/CleverFox/)';
 // version: bump when the rules change, so apps researched under older rules are researched again.
-export const RULES = { version: 3, newPerRun: 8, refreshDays: 14, pagesPerApp: 3, timeoutMs: 20000, quoteChars: 200 };
+export const RULES = { version: 3, newPerRun: 25, refreshDays: 14, pagesPerApp: 3, timeoutMs: 20000, quoteChars: 200 };
 
 // Ways to pay, by words that only mean payment (stricter than the re-check's lists: no bare "card", "wire" or
 // "app store", which also appear as download badges and in unrelated text).
@@ -96,13 +96,18 @@ export const CATEGORY_RULES = [['chat', /\b(chat|chatbot|assistant|ask anything|
 export const categoriesOf = (text) => { const c = CATEGORY_RULES.filter(([, re]) => re.test(text)).map(([k]) => k); return c.length ? c.slice(0, 4) : ['other']; };
 
 // One listing from what was read. Only stated facts; the rest stays unknown.
+// Where a queued app came from -> discovered_via.source (shown on the listing and on New this week).
+export const SAYS_AI = /(^|[^A-Za-z])(AI|LLMs?|GPT|GenAI)([^A-Za-z]|$)|artificial intelligence|machine learning|language models?|neural|人工智能|大模型|ذكاء اصطناعي/;
+export const SOURCE_TAG = { app_store: 'app-store', product_hunt: 'product-hunt', app_store_charts: 'app-store-charts', cac: 'cac', model_maker: 'model-maker', same_developer: 'same-developer', hf_spaces: 'hf-spaces', homebrew: 'homebrew', fdroid: 'fdroid', wikidata: 'wikidata', awesome_list: 'awesome-list' };
 export function appRecord({ app, store, site, pages, facts, now }) {
   const at = day(now);
   const name = String(store?.trackName || app.name).replace(/\s*[-–:|].*$/, '').trim() || app.name;
   // Without a stated seller (a Product Hunt launch with no App Store listing), the app is named by its own website.
   let host = null; try { host = site ? new URL(site).hostname.replace(/^www\./, '') : null; } catch {}
-  const seller = store?.sellerName || app.seller || app.maker || host || 'unknown';
-  const by = store?.sellerName || app.seller || app.maker ? `by ${seller}` : `from ${seller}`;
+  // A website on GitHub or GitLab names its owner, not the code host.
+  const owner = /^(github\.com|gitlab\.com|codeberg\.org)$/.test(host || '') ? (() => { try { return new URL(site).pathname.split('/')[1] || null; } catch { return null; } })() : null;
+  const seller = store?.sellerName || app.seller || app.maker || owner || host || 'unknown';
+  const by = store?.sellerName || app.seller || app.maker || owner ? `by ${seller}` : `from ${seller}`;
   const about = app.tagline || String(store?.description || '').split(/(?<=[.!?])\s/)[0];
   const pm = facts.payment_methods.map((m) => ({ method: m.method, note: m.note }));
   const pmUrl = facts.payment_methods[0]?.url;
@@ -125,7 +130,7 @@ export function appRecord({ app, store, site, pages, facts, now }) {
     },
     store_price: store ? { free_download: store.price === 0, price: store.formattedPrice || null, source_url: store.lookup, observed_at: at } : undefined,
     research: { method: 'rules', at: now, from: app.from, pages: pages.map((p) => p.url), quotes: [facts.free && { field: 'free', quote: facts.free.quote, url: facts.free.url }, facts.signup && { field: 'signup_requirements', quote: facts.signup.value, url: facts.signup.url }, ...facts.payment_methods.map((m) => ({ field: `payment:${m.method}`, quote: m.note.slice(1, -1), url: m.url }))].filter(Boolean) },
-    discovered_via: { source: app.from === 'product_hunt' ? 'product-hunt' : 'app-store', url: app.source_url, created_at: app.created_at || now },
+    discovered_via: { source: SOURCE_TAG[app.from] || 'app-store', url: app.source_url, created_at: app.created_at || now, ...(app.from === 'cac' ? { filed_name: app.filed_name, company: app.company } : {}) },
   };
 }
 
@@ -147,18 +152,25 @@ export async function research({ queue, known, prev = {}, fetchImpl = fetch, now
   const robotsCache = {};
   const due = queue.filter((a) => !known(a) && (!state[a.key] || state[a.key].v !== RULES.version || (Date.parse(now) - Date.parse(state[a.key].at)) / 86400000 >= RULES.refreshDays)).slice(0, RULES.newPerRun);
   // App Store details for the ones with an id, in one lookup.
-  const ids = due.map((a) => a.apple_id).filter(Boolean);
+  // App Store details for the ones with an id, one lookup per storefront (apps found in China's store may be China-only).
   const store = {};
-  if (ids.length) {
+  const byCountry = {}; for (const a of due) if (a.apple_id) (byCountry[a.country || 'us'] ||= []).push(a.apple_id);
+  for (const [cc, ids] of Object.entries(byCountry)) {
     try {
-      const lookup = `https://itunes.apple.com/lookup?id=${ids.join(',')}&country=us&entity=software`;
+      const lookup = `https://itunes.apple.com/lookup?id=${ids.join(',')}&country=${cc}&entity=software`;
       const res = await fetchImpl(lookup, { headers: { 'user-agent': UA } });
-      if (res.ok) for (const x of (await res.json()).results || []) store[String(x.trackId)] = { trackName: x.trackName, sellerName: x.sellerName || x.artistName, url: String(x.trackViewUrl || '').split('?')[0], website: x.sellerUrl || null, price: x.price ?? null, formattedPrice: x.formattedPrice || null, description: x.description || '', languages: (x.languageCodesISO2A || []).map((l) => String(l).toLowerCase()), lookup: `https://itunes.apple.com/lookup?id=${x.trackId}` };
+      if (res.ok) for (const x of (await res.json()).results || []) store[String(x.trackId)] = { trackName: x.trackName, sellerName: x.sellerName || x.artistName, url: String(x.trackViewUrl || '').split('?')[0], website: x.sellerUrl || null, price: x.price ?? null, formattedPrice: x.formattedPrice || null, description: x.description || '', languages: (x.languageCodesISO2A || []).map((l) => String(l).toLowerCase()), lookup: `https://itunes.apple.com/lookup?id=${x.trackId}${cc === 'us' ? '' : `&country=${cc}`}` };
     } catch (e) { log(`Auto-research: App Store lookup failed (${e.message})`); }
   }
+  // The same app can come from several sources: one listing per App Store id and per website.
+  const done = Object.values(state).filter((s) => s.record);
+  const haveIds = new Set(done.flatMap((s) => (s.record.app_store_urls || []).map((u) => String(u).match(/id(\d{6,})/)?.[1]).filter(Boolean)));
+  const haveSites = new Set(done.map((s) => s.site && s.site.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')).filter(Boolean));
   for (const app of due) {
+    if (app.apple_id && haveIds.has(String(app.apple_id))) { state[app.key] = { at: now, v: RULES.version, skipped: 'already researched from another source' }; continue; }
     const st = app.apple_id ? store[String(app.apple_id)] : null;
     let site = st?.website || app.website || null;
+    if (site && haveSites.has(site.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))) { state[app.key] = { at: now, v: RULES.version, skipped: 'already researched from another source' }; continue; }
     if (site && known.site?.(site)) { state[app.key] = { at: now, v: RULES.version, skipped: 'already listed (same website)' }; continue; }
     const pages = [];
     if (site) {
@@ -171,6 +183,8 @@ export async function research({ queue, known, prev = {}, fetchImpl = fetch, now
       }
     }
     if (!st && !pages.length) { state[app.key] = { at: now, v: RULES.version, skipped: site ? 'website not readable' : 'no website' }; continue; }
+    // Without an App Store listing, the app's own pages must say it is an AI app (lists and registers can be wide).
+    if (!st && !SAYS_AI.test(pages.map((p) => p.text.slice(0, 20000)).join(' '))) { state[app.key] = { at: now, v: RULES.version, skipped: 'its pages don\'t say AI' }; continue; }
     const facts = extractFacts(pages);
     // Apple's app page (official): in-app purchases mean paying through the App Store.
     if (st?.url) {
@@ -180,6 +194,7 @@ export async function research({ queue, known, prev = {}, fetchImpl = fetch, now
       if (iap?.items.length) facts.iap = iap.items;
     }
     const rec = appRecord({ app, store: st, site: pages[0]?.url || site, pages, facts, now });
+    if (st?.url) haveIds.add(String(app.apple_id)); if (site) haveSites.add(site.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''));
     state[app.key] = { at: now, v: RULES.version, id: rec.id, pages_read: pages.length, site, record: rec };
   }
   const records = Object.values(state).map((s) => s.record).filter(Boolean);
@@ -189,11 +204,17 @@ export async function research({ queue, known, prev = {}, fetchImpl = fetch, now
   return { state: { checked_at: now, apps: state }, records };
 }
 
-// The queue: popular App Store apps not yet listed, and Product Hunt launches.
-export function queueFrom(disc) {
-  const q = [];
-  for (const a of disc.app_store?.apps || []) q.push({ key: `apple:${a.id}`, from: 'app_store', apple_id: a.id, name: a.name, seller: a.seller, source_url: a.url, created_at: disc.app_store.checked_at });
-  for (const l of disc.product_hunt?.launches || []) if (l.website) q.push({ key: `ph:${l.url}`, from: 'product_hunt', name: l.name, tagline: l.tagline, website: l.website, source_url: l.url, created_at: l.created_at });
+// The queue: popular App Store apps not yet listed, Product Hunt launches, and the nine app sources of decision 108
+// (tools/appsources.mjs), taken in turn from each source so no single source fills a run.
+export const PH_REDIRECT = /^https?:\/\/(www\.)?producthunt\.com\/r\//;
+export function queueFrom(disc, sources = {}) {
+  const lists = [];
+  lists.push((disc.app_store?.apps || []).map((a) => ({ key: `apple:${a.id}`, from: 'app_store', apple_id: a.id, name: a.name, seller: a.seller, source_url: a.url, created_at: disc.app_store.checked_at })));
+  // Product Hunt gives websites only as its own /r/ redirect links, which its robots.txt closes: those can't be read.
+  lists.push((disc.product_hunt?.launches || []).filter((l) => l.website && !PH_REDIRECT.test(l.website)).map((l) => ({ key: `ph:${l.url}`, from: 'product_hunt', name: l.name, tagline: l.tagline, website: l.website, source_url: l.url, created_at: l.created_at })));
+  for (const s of Object.values(sources.sources || {})) lists.push((s.candidates || []).map((c) => ({ ...c, created_at: c.created_at || s.checked_at })));
+  const q = []; const seen = new Set();
+  for (let i = 0; lists.some((l) => i < l.length); i++) for (const l of lists) { const c = l[i]; if (c && !seen.has(c.key)) { seen.add(c.key); q.push(c); } }
   return q;
 }
 // Already listed (hand-researched): by App Store id or name.
@@ -203,7 +224,7 @@ export function knownCheck(dir = join(root, 'data')) {
   for (const f of readdirSync(join(dir, 'seed')).filter((x) => x.endsWith('.json'))) for (const r of JSON.parse(readFileSync(join(dir, 'seed', f), 'utf8'))) {
     if (r.type !== 'app') continue; names.add(String(r.name).toLowerCase().replace(/\s*\(.*?\)/g, '').trim());
     for (const u of r.app_store_urls || []) { const id = String(u).match(/id(\d{6,})/)?.[1]; if (id) ids.add(id); }
-    for (const u of [r.url, ...(r.official_urls || [])]) { const s = siteOf(u); if (s && !/^(apple|github)\.com$/.test(s)) sites.add(s); }
+    for (const u of [r.url, ...(r.official_urls || [])]) { const s = siteOf(u); if (s && !/^(apple|github|gitlab|huggingface|google)\.com$|^huggingface\.co$/.test(s)) sites.add(s); }
   }
   const check = (a) => (a.apple_id && ids.has(String(a.apple_id))) || names.has(String(a.name).toLowerCase().replace(/\s*\(.*?\)/g, '').trim());
   check.site = (u) => { const s = siteOf(u); return !!s && sites.has(s); };
@@ -214,7 +235,11 @@ async function main() {
   mkdirSync(outDir, { recursive: true });
   const disc = existsSync(join(outDir, 'discover.json')) ? JSON.parse(readFileSync(join(outDir, 'discover.json'), 'utf8')) : {};
   const prev = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : {};
-  const { state, records } = await research({ queue: queueFrom(disc), known: knownCheck(), prev });
+  const sources = existsSync(join(outDir, 'app-sources.json')) ? JSON.parse(readFileSync(join(outDir, 'app-sources.json'), 'utf8')) : {};
+  const queue = queueFrom(disc, sources);
+  // Product Hunt launches whose website was only a redirect were never listed: forget them (they weren't apps we had).
+  for (const [k, s] of Object.entries(prev.apps || {})) if (k.startsWith('ph:') && !s.record && s.skipped === 'website not readable') delete prev.apps[k];
+  const { state, records } = await research({ queue, known: knownCheck(), prev });
   // Records are never silently lost: earlier listings stay unless researched again.
   writeFileSync(STATE, JSON.stringify(state, null, 1) + '\n');
   writeFileSync(OUT, JSON.stringify(records, null, 1) + '\n');

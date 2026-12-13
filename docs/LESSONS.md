@@ -95,6 +95,12 @@ The page took about 7 s to show cards and seconds per tap. A profile showed 6.5 
 ## Read each site's robots.txt before planning a source (13 December)
 The owner asked for three sources at once, and robots.txt set a different depth for each: ModelScope invites programs to its public API (a full source); Pirate Face allows its pages but closes the `/api` holding the magnets and checksums (a labelled link, no magnets, no claim of checking); hf-mirror.com forbids everything (linked, never read). Also, a site can answer with an empty page shell when it's limiting: Pirate Face did after 150 quick reads. Lesson: check robots.txt first and fit the source to it; read slowly, and treat an empty page as "busy", not as "nothing there".
 
+## A stuck queue can look like a slow one (13 December)
+The app queue seemed to hold 195 apps waiting for research. In fact 197 Product Hunt launches had already been tried and failed, all for one reason: the API gives each website as a Product Hunt redirect that its robots.txt closes. Count why items were skipped before raising a rate (decision 108).
+
+## Chinese companies have English names in the App Store (13 December)
+Matching China's AI register to App Store apps by company name found nothing: Apple shows "Beijing Knowledge Atlas Technology" where the register says 北京智谱华章科技有限公司. Matching on the exact service name, and refusing apps sold by a person, worked (decision 108).
+
 ## Read the skipped page before changing the rules (13 December)
 Five providers still skipped after pointing at their product pages. Reading the pages showed five different reasons: no GPU model named, prices on another page, a moved site, and "per MTok" instead of "per million tokens". Each fix was small once the page was read; guessing would have widened the rules for every site (decision 107).
 

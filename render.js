@@ -40,6 +40,8 @@ export const CAP_TIPS = {
   uncensored: 'Safety filters removed by someone other than the maker, so it answers things the original refuses. Use at your own risk, and follow the law.',
 };
 // "73M", "7b", "1.5B", "8x7B" → a number of parameters (the first size listed), for size classes.
+// Decision 108: where automatically researched apps were found.
+const FOUND_APP = {"app-store-charts": "from the App Store's top charts", "cac": "on China's official register of generative AI services, then found in the App Store", "model-maker": "its maker's own app, found in the App Store", "same-developer": "by the developer of an app already listed, found in the App Store", "hf-spaces": "a popular Hugging Face Space", "homebrew": "in Homebrew's list of Mac apps", "fdroid": "in F-Droid, the open-source Android app store", "wikidata": "classed as a chatbot on Wikidata", "awesome-list": "in a hand-picked list of AI tools on GitHub"};
 export function paramsNum(p) { const m = String(p || '').match(/(?:(\d+)x)?([\d.]+)\s*([kmbt])/i); if (!m) return NaN; return (+m[1] || 1) * +m[2] * { k: 1e3, m: 1e6, b: 1e9, t: 1e12 }[m[3].toLowerCase()]; }
 // The power line (decision 96): an independent score in plain words, or a size class said to be a rough guide.
 const TIER = { light: ['Light', 'quick, best for simple tasks'], mid: ['Mid-size', 'good for everyday tasks'], large: ['Large', 'handles harder tasks; needs a strong computer'], xl: ['Very large', 'for the hardest tasks; usually runs on servers'] };
@@ -508,7 +510,8 @@ export function factsTable(r) {
     : dv?.source === 'bluesky' ? `on Bluesky ${esc(fmtDate(dv.created_at))} <a href="${esc(dv.url)}" rel="noopener" target="_blank">post ↗</a>`
     : dv?.source === 'app-store' ? `researched automatically from the <a href="${esc(dv.url)}" rel="noopener" target="_blank">App Store</a>`
     : dv?.source === 'product-hunt' ? `researched automatically after its <a href="${esc(dv.url)}" rel="noopener" target="_blank">Product Hunt launch</a>`
-    : dv?.source === 'ollama-new' ? `new in the <a href="${esc(dv.url)}" rel="noopener" target="_blank">Ollama library</a>` : '';
+    : dv?.source === 'ollama-new' ? `new in the <a href="${esc(dv.url)}" rel="noopener" target="_blank">Ollama library</a>`
+    : FOUND_APP[dv?.source] ? `researched automatically: ${FOUND_APP[dv.source]} <a href="${esc(dv.url)}" rel="noopener" target="_blank">source ↗</a>` : '';
   if (found) rows.push(row('Found', found));
   return `<h3 class="dh">📋 The facts</h3><dl class="facts">${rows.join('')}</dl>${unknown.length ? `<p class="ln muted">❓ Not stated anywhere we checked: ${esc(unknown.join(', '))}</p>` : ''}`;
 }

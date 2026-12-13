@@ -8,6 +8,7 @@ A catalog of AI you can actually use where you live. Every model, app and host c
 
 ## Built
 
+- **More AI apps** (108): auto-research 25 a scan and nine new places apps are found (App Store charts in 20 countries, China's official register of generative AI services, makers' own apps, same developer, Hugging Face Spaces, Homebrew, F-Droid, Wikidata, awesome lists).
 - **Regional hosting from product pages** (106): the host watch list names each provider's GPU or AI pricing pages, so clouds and telecoms that hide AI hosting below their home page get listed (Baidu, UCloud, Sakura, NAVER, Zhipu in the first scan); and providers that say in their own words that they rent GPUs are listed with the GPU models "unknown" (107: Huawei Cloud, Singtel, Ooredoo).
 - **Other places to download** (105): ModelScope as a full source (downloads on listings, new Chinese models first), a labelled Pirate Face link, and a "From mainland China" fold with ModelScope's China site and hf-mirror.com.
 - **Weekly data snapshots** (104): a GitHub release a week with the catalog and imports, for trends later.
