@@ -8,6 +8,8 @@ A catalog of AI you can actually use where you live. Every model, app and host c
 
 ## Built
 
+- **Other places to download** (105): ModelScope as a full source (downloads on listings, new Chinese models first), a labelled Pirate Face link, and a "From mainland China" fold with ModelScope's China site and hf-mirror.com.
+- **Weekly data snapshots** (104): a GitHub release a week with the catalog and imports, for trends later.
 - **Advisor, not just a list** (decision 62): "Find what to use" picks with reasons, how to start (commands and app buttons), use it online (providers with prices), compare, guides and a glossary.
 - **Answers people ask** (45, 47, 49, 50, 52): good for, runs locally, platforms, hardware estimates, free, pay without a card, independent benchmarks, barriers, uncensored variants.
 - **Fit for you** (54, 103): Your computer (system, memory, graphics card and its memory), country and language pickers that sort and highlight what suits you; cards say whether a model runs fast on your graphics card or slower from memory.
@@ -34,7 +36,7 @@ A catalog of AI you can actually use where you live. Every model, app and host c
 - **Tone test set:** about 200 hand-labelled posts, to measure the praise and criticism word rules before praise counts in picks.
 - **App Store payment methods per country,** read from Apple's own page.
 - **More regional coverage:** mobile-money services (Paystack and Flutterwave checkouts), GPU hosts in Nigeria, Kenya, Egypt, Morocco and South Africa, and regional AI makers' YouTube channels.
-- **More sources:** ModelScope (check its public API first), Kaggle (free key), more makers' news feeds (DeepSeek, Cohere, xAI, Sarvam, G42, regional labs), and other API providers' public model lists.
+- **More sources:** Kaggle (free key), more makers' news feeds (DeepSeek, Cohere, xAI, Sarvam, G42, regional labs), and other API providers' public model lists.
 - **Work through the research queues** on New this week: popular App Store apps and Hacker News launches.
 - **Translations:** review the 6 interface languages with native speakers, then translate the return-visit text, listing details, reasons and filters.
 - **Prices:** more amounts from official pages (Gemini, ChatGPT, RunPod, Vast, regional apps), as dated observations.

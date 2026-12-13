@@ -1,6 +1,6 @@
 # CleverFox: specification
 
-**Status:** prototype live, revised 15 November 2026. The rules and numbers the code applies are in [BUSINESS-RULES.md](BUSINESS-RULES.md); how the pipeline runs and how changes are made is in [WORKFLOW.md](WORKFLOW.md); dated data snapshots are in `data/snapshots/`.
+**Status:** prototype live, revised 15 November 2026. The rules and numbers the code applies are in [BUSINESS-RULES.md](BUSINESS-RULES.md); how the pipeline runs and how changes are made is in [WORKFLOW.md](WORKFLOW.md); dated data snapshots are in `data/snapshots/` and, weekly, in the repo's GitHub releases.
 **Site:** https://jamalxcode.github.io/CleverFox/ (custom domain https://cleverfox.sala.company planned, waiting on DNS) · **Repo:** `jamalxcode/cleverfox`
 **History:** the original proposal is kept unchanged in [archive/SPECIFICATION-2026-11-14.txt](archive/SPECIFICATION-2026-11-14.txt). Why each choice was made is in [DECISIONS.md](DECISIONS.md).
 
@@ -79,7 +79,8 @@ Rule shape:
 | Hugging Face Hub API | open models, card metadata, `base_model`, file lists and sizes, downloads/likes | authoritative for HF-hosted models |
 | Ollama library | local-ready model tags and sizes | authoritative for its own listings |
 | Provider model docs / APIs (OpenAI, Anthropic, Google, …) | API-only models, availability, supported-country lists | authoritative for API-only models |
-| GitHub, Kaggle Models, ModelScope, regional hubs and labs (phase 1.5) | more models, non-US and language-specific models | authoritative for their own listings |
+| ModelScope (read since 13 December 2026, decision 105) | Chinese makers' models, often published there first; downloads that work in mainland China | authoritative for its own listings |
+| GitHub, Kaggle Models, regional hubs and labs (phase 1.5) | more models, non-US and language-specific models | authoritative for their own listings |
 | Official app sites, pricing, help and FAQ pages, app-store listings | apps, free tiers, payment methods, country availability | authoritative for each app's own facts |
 | Hosting provider sites, region lists, provider APIs | providers, data centers, GPU types, payment methods | authoritative for each provider's own facts |
 | Public reports (section 9): replies and quotes on X, Reddit, forums, app-store reviews, news, security advisories | access and payment experiences, problems, scam warnings | labeled `web_reported`, linked to each post, never official |

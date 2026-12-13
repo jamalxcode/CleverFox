@@ -12,6 +12,10 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-13: docs and README brought up to date (10)
+**Asked:** update the repo with design decisions and our chat.
+**Outcome:** decisions 104 (weekly snapshots) and 105 (ModelScope, Pirate Face, hf-mirror.com) and their log entries were saved with each change; this pass updated WORKFLOW (new steps, data flow, weekly releases), the spec's source table, DESIGN-IDEAS (both built; ModelScope out of "more sources") and CLAUDE.md's counts. The first scan on GitHub with the new sources (03:04 UTC) worked: ModelScope 1,659 models read, Pirate Face 1,089 CleverFox models there and 59 open-licence ones with a magnet, catalog 2,624 listings.
+
 ## 2026-12-13: what sources, and three new ones
 **Asked:** which sources CleverFox reads now (about 20, all working at the last scan); then add ModelScope, Pirate Face (pirateface.co) and hf-mirror.com.
 **Outcome:** the three hosts were allowed in the session's environment with the owner's approval. Decision 105: ModelScope as a full source (public API; downloads on 228 listings, 19 new models in the first run); Pirate Face as a labelled link only (its robots.txt closes the `/api` with the magnets and checksums); hf-mirror.com linked for mainland China, never read (its robots.txt disallows all).

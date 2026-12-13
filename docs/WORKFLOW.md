@@ -6,7 +6,7 @@ How the data flows, what runs when, and how changes are made. Rules and numbers 
 
 `.github/workflows/pages.yml` ("Import and deploy") runs **three times a day**. cron-job.org starts it at 03:41, 11:41 and 19:41 UTC through GitHub's API, as Flattery does: `POST https://api.github.com/repos/jamalxcode/CleverFox/actions/workflows/pages.yml/dispatches`, body `{"ref":"main"}`, with a fine-grained token limited to this repo (*Actions: read and write*). GitHub's own schedule (05:07, 13:07, 21:07) is a late backup.
 
-Every scan (quick and full) also runs `tools/discover.mjs`: Hugging Face new releases, llm-releases.com, GitHub new projects and watchlist releases (with the workflow's own GitHub token), and YouTube (official channels' uploads and keyword search, both through the Data API with `YOUTUBE_API_KEY`, since the channels' RSS feeds answered 404). With no sign-up, it also reads OpenRouter's new models, AI makers' news feeds, Hugging Face Daily Papers, Hacker News launches and, once a day, App Store searches in 20 countries (decision 83). Quick scans add Ollama's newest models. After the build, `tools/health.mjs` records what each source brought and flags problems, on the status page and in the run's summary. Imported records that fail validation are quarantined rather than stopping the deploy, and listings that leave the top lists are kept and re-checked (decision 86). After discovery, `tools/autoresearch.mjs` turns up to 8 queued apps a run into "not yet verified" listings with quoted facts from their App Store listing and their own website (decision 85). In full refreshes it runs before the App Store check, which then adds their countries. With `REPLICATE_API_TOKEN`, it also reads Replicate's public model list and collections; new official or used models become candidate listings (`tools/import.mjs`), and listings of the same model get Replicate under "Use it online" (decision 75). The build then attaches up to 3 of those videos to each listing whose name they mention (`yt_videos`, official channels first; decision 73).
+Every scan (quick and full) also runs `tools/discover.mjs`: Hugging Face new releases, llm-releases.com, GitHub new projects and watchlist releases (with the workflow's own GitHub token), and YouTube (official channels' uploads and keyword search, both through the Data API with `YOUTUBE_API_KEY`, since the channels' RSS feeds answered 404). With no sign-up, it also reads OpenRouter's new models, AI makers' news feeds, Hugging Face Daily Papers, Hacker News launches and, once a day, App Store searches in 20 countries (decision 83). Quick scans add Ollama's newest models. After the build, `tools/health.mjs` records what each source brought and flags problems, on the status page and in the run's summary. Imported records that fail validation are quarantined rather than stopping the deploy, and listings that leave the top lists are kept and re-checked (decision 86). After discovery, `tools/autoresearch.mjs` turns up to 8 queued apps a run into "not yet verified" listings with quoted facts from their App Store listing and their own website (decision 85). In full refreshes it runs before the App Store check, which then adds their countries. With `REPLICATE_API_TOKEN`, it also reads Replicate's public model list and collections; new official or used models become candidate listings (`tools/import.mjs`), and listings of the same model get Replicate under "Use it online" (decision 75). Every scan also reads ModelScope (`tools/modelscope.mjs`, before the import: its most downloaded models and the newest from watched makers; decision 105) and, after the import, Pirate Face's sitemaps and model pages (`tools/pirateface.mjs`). The build then attaches up to 3 of those videos to each listing whose name they mention (`yt_videos`, official channels first; decision 73).
 
 `tools/mode.mjs` decides each run's mode:
 - **full:** the first run 20 or more hours after the last full refresh. It does every step below.
@@ -17,7 +17,7 @@ In order:
 
 1. **Restore** the last imports from the `data` branch into `data/imported/`.
 2. **X scan** (`tools/x.mjs`, needs the `X_BEARER_TOKEN` secret; the read budget is the `X_MONTHLY_READS` variable). It finds announcement posts linking to Hugging Face or Ollama, and reads posts about a rotating batch of listings (tone, likes, "praised"). Output: `x.json`, `x-state.json`.
-3. **Import** (`tools/import.mjs`). Hugging Face models and datasets and the Ollama library, with the inclusion, gap and quality rules. New models announced on X can come in too. Output: `models.json`, `datasets.json`.
+3. **Import** (`tools/import.mjs`). Hugging Face models and datasets and the Ollama library, with the inclusion, gap and quality rules. New models announced on X, archived by OpenFace or published on ModelScope can come in too (25 a run each; ModelScope ones from Hugging Face when they're there). Output: `models.json`, `datasets.json`.
 4. **Benchmarks** (`tools/benchmarks.mjs`): Epoch AI, plus Artificial Analysis if `AA_API_KEY` is set. Output: `benchmarks.json`.
 5. **Use it online** (`tools/providers.mjs`): which API providers serve each model, with prices, from Hugging Face's provider mapping and OpenRouter's model list. Output: `providers.json`.
 6. **App Store check** (`tools/appstore.mjs`): confirms official App Store ids by seller, checks which countries' App Stores carry them (rotating), and counts look-alike apps. Output: `appstore.json`.
@@ -28,7 +28,7 @@ In order:
    - attach benchmarks, X buzz and re-check results;
    - derive answers and hardware;
    - write the slim list files, `catalog.json`, a page and `record.json` per listing, the sitemap, and pages for grouped or hidden listings.
-9. **Save** `data/imported/*.json` to the `data` branch as one overwritten commit, so daily changes don't grow the history.
+9. **Save** `data/imported/*.json` to the `data` branch as one overwritten commit, so daily changes don't grow the history. Once a week (the first run of each ISO week) `tools/snapshot.sh` also saves the catalog, imports and meta as a GitHub release tagged `data-YYYY-Www` (decision 104).
 10. **Assemble and deploy** the public files only (`data/seed/` stays private because it holds research notes), with `__BUILD__` replaced by the commit id.
 
 **Safety rules:**
@@ -39,7 +39,9 @@ In order:
 ## 2. Data flow
 
 ```
-Hugging Face, Ollama ─┐
+Hugging Face, Ollama,─┐
+ModelScope, OpenFace, │
+Pirate Face           │
 X (posts) ────────────┼─> data/imported/*.json ─┐
 Epoch / AA ───────────┤   (data branch)         │
 source pages ─────────┘                         ├─> tools/build.mjs ─> data/*.json, l/**, sitemap ─> GitHub Pages
@@ -90,7 +92,7 @@ Work happens in Claude Code sessions and is pushed straight to `main`, which dep
 
 Its old page then explains where it went.
 
-**Saving the data on request:** copy the current catalog, imports and benchmarks into `data/snapshots/<date>/`.
+**Saving the data on request:** copy the current catalog, imports and benchmarks into `data/snapshots/<date>/`. Weekly copies are automatic, as GitHub releases (decision 104).
 
 ## 4. Settings
 
