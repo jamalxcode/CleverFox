@@ -14,8 +14,8 @@ Entry format:
 
 ## 2026-12-13: scan review and the regional hosting list
 **Asked:** how the scans are going, what was collected and missed; then "fix the regional hosting list".
-**Outcome:** every source was healthy; the biggest gap was host research skipping 16 of the 29 regional providers because their home pages don't show AI hosting. Decision 106: watch-list entries can name product pages, read first; 10 providers got their GPU or pricing pages, Singtel's moved page was fixed, Khazna removed.
-**Open:** Moro Hub, stc, JD Cloud and KT Cloud need a confirmed product page; more North African providers.
+**Outcome:** every source was healthy; the biggest gap was host research skipping 16 of the 29 regional providers because their home pages don't show AI hosting. Decision 106: watch-list entries can name product pages, read first; 10 providers got their GPU or pricing pages, Singtel's moved page was fixed, Khazna removed. The next scan listed 5 more: Baidu AI Cloud, UCloud, Zhipu BigModel, Sakura Internet and NAVER Cloud; still skipped from their product pages: Huawei Cloud, AutoDL, Moonshot, Singtel and Ooredoo (pages likely drawn by scripts, or no GPU names on them); Orange Business is read next scan.
+**Open:** why the five still skip; Moro Hub, stc, JD Cloud and KT Cloud need a confirmed product page; more North African providers.
 
 ## 2026-12-13: docs and README brought up to date (10)
 **Asked:** update the repo with design decisions and our chat.
