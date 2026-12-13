@@ -12,6 +12,11 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-13: where the data lives, DuckDB, weekly snapshots
+**Asked:** where the data is stored (seed on `main`, scans on the `data` branch, the built catalog on the site); explained again in simple numbered points; whether DuckDB would help; then "set up weekly snapshots".
+**Outcome:** DuckDB not now (small data, too heavy for the page; maybe later in the pipeline for trends). Decision 104: a weekly GitHub release with the compressed catalog, imports and meta.json, about 2 MB a week.
+**Open:** a trends feature from the weekly history, if wanted.
+
 ## 2026-12-12: docs and README brought up to date (9)
 **Asked:** update the repo with design decisions and our chat.
 **Outcome:** decision 103 and its log entry were saved with the change; this pass brought the spec's hardware section, DESIGN-IDEAS, the README's hardware row and TODO up to date (cron-job.org job done and X credit back, both 12 December; ideas for suggesting Your computer from the browser). Also from this session, owner-side: the cron-job.org job's first test answered 403 (wrong token), then 204 with the new "cleverfox cron" token; Dubai map token renewal steps (another project); `cleverfox.sala.company` offered, not yet answered.

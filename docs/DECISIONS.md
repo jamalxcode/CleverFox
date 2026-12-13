@@ -629,6 +629,16 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 
 **Why:** "runs on my computer" is only useful when it knows the computer, and the graphics card decides whether a model is fast or crawls. Memory alone hid that.
 
+### 104. Weekly data snapshots as GitHub releases
+**Situation:** the `data` branch keeps only the latest scan, so earlier data is gone after each run; the two snapshots in `data/snapshots/` (14 and 15 November) were made by hand. The owner asked whether DuckDB would help (not now: 2,500 listings fit plain files, and it would be several MB on the page) and then for weekly snapshots, so history exists for trends later.
+**Decision:**
+- The first workflow run of each ISO week (any run on `main`, scan or deploy) saves a GitHub release tagged `data-YYYY-Www` (`tools/snapshot.sh`) with `catalog-<week>.json.gz` (the full published catalog), `imported-<week>.tar.gz` (everything the scans collected) and `meta-<week>.json` (counts, freshness, sources). Later runs that week see the tag and skip.
+- Release files, not commits: about 2 MB a week compressed, outside the git history, so clones stay small. Seed records (with research notes) are left out, as on the site.
+- The step can't block a deploy (`continue-on-error`). The hand-made folders in `data/snapshots/` stay as they are; nothing reads snapshots in the build (except the one-time recovery, decision 86).
+- Later, if trends are wanted ("which models grew fastest this month?"), the weekly files can be read into DuckDB or Parquet in the pipeline, never on the page.
+
+**Why:** history can't be rebuilt after the fact, and it's cheap to keep. Releases keep it beside the repo without making every clone carry it.
+
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.

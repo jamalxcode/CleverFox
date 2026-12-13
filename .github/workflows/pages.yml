@@ -66,6 +66,11 @@ jobs:
       - name: Save imports to the data branch (one commit, overwritten)
         if: steps.mode.outputs.mode != 'none'
         run: bash tools/save-data.sh "Imported data"
+      - name: Weekly data snapshot (one GitHub release per week; skipped if this week's exists)
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+        run: bash tools/snapshot.sh
       - name: Assemble the public site
         # Only public files: data/seed/ keeps internal research notes and is never published.
         run: |

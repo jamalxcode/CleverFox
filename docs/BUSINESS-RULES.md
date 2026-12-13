@@ -179,7 +179,7 @@ From each runtime's documented platform support (`RUNTIMES` in `tools/build.mjs`
 - **Storage:**
   - imports live on the `data` branch as a single commit, overwritten each time, so daily changes don't grow history;
   - generated files (`data/*.json`, `l/`, `sitemap.xml`) are built at deploy time and not committed;
-  - dated snapshots are kept in `data/snapshots/`.
+  - dated snapshots are kept in `data/snapshots/` (hand-made, November) and, weekly from 13 December, as GitHub releases tagged `data-YYYY-Www` with the catalog, the imports and meta.json, compressed (decision 104; first run of each ISO week).
 - **Commit only on content change:** `first_seen_at` is kept across runs, and `last_content_change_at` moves only when a record's content changes. Popularity and dates are ignored for that comparison.
 - **Published only:** the page, the listing pages, the catalog data and images. Seed research notes and `img/source/` are never deployed.
 - **Respect the sources:** rate limits with backoff on HTTP 429, honest User-Agent strings, attribution where required. Secrets live only in workflow secrets.

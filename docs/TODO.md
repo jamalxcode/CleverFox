@@ -148,6 +148,7 @@ Each run reads its sources, builds, checks the pages, saves the data to the `dat
   - translate the text added since decision 92 (chips, call-outs, power and "stands out" lines, Today, setup, bands) in `i18n.js`;
   - fill size and task from model cards' config for the 590 models without a size and 69 without a task; a quality bar for task-less, little-downloaded uploads;
   - slim `models.json` (1.76 MB raw) and `apps.json`; a tap-friendly ⓘ for call-outs on phones;
+  - trends from the weekly snapshots (decision 104): "grew fastest this month", read in the pipeline (DuckDB or plain Node), once a few weeks exist;
   - Your computer: suggest it from the browser where it can be read (system from the user agent; graphics card name via WebGL is often hidden, so ask, don't guess); a "how do I find my graphics card memory?" help line per system.
 
 - [ ] **YouTube channels:** all 8 handles resolved on the first run. Add regional AI makers' official channels (Qwen, DeepSeek, Mistral, Sarvam, G42 and others) once their handles are confirmed on their own websites.
