@@ -12,9 +12,14 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-13: docs brought up to date (12)
+**Asked:** update the repo with design decisions and our chat.
+**Outcome:** decision 107 and its log were saved with the change; this pass added the scan's results, DESIGN-IDEAS, WORKFLOW and a TODO to check MiniMax's GPU.
+
 ## 2026-12-13: the five hosts still skipped
 **Asked:** fix the five hosts that still get skipped (Huawei Cloud, AutoDL, Moonshot, Singtel, Ooredoo).
-**Outcome:** decision 107: watch-list providers that state a GPU rental service are listed with GPU types unknown; "per MTok" and Ascend/M60/P100/P40 recognised; AutoDL reads its GPU page, Moonshot moved to platform.kimi.ai. The session's network now allows the five sites and platform.kimi.ai for checks.
+**Outcome:** decision 107: watch-list providers that state a GPU rental service are listed with GPU types unknown; "per MTok" and Ascend/M60/P100/P40 recognised; AutoDL reads its GPU page, Moonshot moved to platform.kimi.ai. The session's network now allows the five sites and platform.kimi.ai for checks. A local run listed all five; GitHub's next scan listed Huawei Cloud (Ascend, M60; Riyadh, Istanbul, Cairo, Johannesburg), AutoDL (H800, H20, A800, A100) and Orange Business (H200, H100, L40S); Moonshot, Singtel and Ooredoo follow in later scans (10 hosts a scan, and the rules' new version re-reads every host).
+**Open:** MiniMax (from OpenRouter) was listed with a GB300, probably from a news line on its site; check it when verifying hosts.
 
 ## 2026-12-13: docs brought up to date (11)
 **Asked:** update the repo with design decisions and our chat.
