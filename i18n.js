@@ -15,7 +15,7 @@ const S = {
     newweek: '🆕 New this week', runself: '💻 Run it yourself', offline: '📱 Offline on your phone', appsCol: '📲 Apps', online: '🧑‍💻 For developers (API)',
     runNote: 'Free, private, works offline.', offNote: 'Runs on the phone itself once a model is downloaded.', appsNote: 'Not shown if unavailable in your country.', onlineNote: 'Used from code or developer apps, with no download: pay per use through an API provider.',
     nothing: 'Nothing matches yet. Try another task or device.', share: '🔗 Share these picks', finding: 'Finding picks…', draft: '',
-    t_chat: 'chat', t_writing: 'write', t_coding: 'code', t_reasoning: 'reason through problems', t_math: 'do maths', t_analytics: 'analyse data', t_images: 'make images', t_vision: 'understand images', t_speech: 'work with speech', t_video: 'make video', t_translation: 'translate', t_search: 'search', t_tools: 'build agents and tools',
+    t_chat: 'chat', t_writing: 'write', t_coding: 'code', t_reasoning: 'reason through problems', t_math: 'do maths', t_analytics: 'analyse data', t_images: 'make images', t_music: 'make music', t_movies: 'make films', t_vision: 'understand images', t_speech: 'work with speech', t_video: 'make video', t_translation: 'translate', t_search: 'search', t_tools: 'build agents and tools',
   },
   ar: {
     ulang: 'لغتك', aispeaks: 'ذكاء اصطناعي يتحدث', look_dark: 'داكن', browse: 'تصفّح الدليل', taglineShort: 'ذكاء اصطناعي يمكنك استخدامه فعلاً، أينما كنت.', mbFind: 'ابحث عمّا يناسبك', mbBrowse: 'تصفّح', mbSaved: 'المحفوظة', mbSearch: 'بحث', mbNew: 'جديد هذا الأسبوع', mbGuides: 'أدلة', mbGlossary: 'المصطلحات', mbStatus: 'الحالة', look_dim: 'بين بين', look_light: 'فاتح', anylang: 'أي لغة',

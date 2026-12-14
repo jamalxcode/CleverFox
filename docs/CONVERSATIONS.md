@@ -12,6 +12,11 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-14: Music and Movies choices
+**Asked:** categories like the capability chips, plus music and song AI and movie AI, for models too.
+**Outcome:** decision 110: 🎵 Music (18 listings at first: Suno, Gebeya Dala Studio, Lyria, ACE-Step, MiniMax Music, MOSS-Music and others) and 🎞️ Movies (10: Kling, Hailuo, Wan, DreamActor, Grok Imagine Video and others), by rules on each listing's own words; the import reads text-to-audio and image-to-video models; App Store searches for "AI music" and "AI movie"; Music and Entertainment charts.
+**Open:** Music and Movies aren't in the picks' task list yet, and their labels are English only.
+
 ## 2026-12-14: NostrFace added as a source
 **Asked:** read nostrface.co and add it to the sources for AI and other information; then "add it to our regular updates".
 **Outcome:** decision 109. `tools/nostrface.mjs` reads its signed catalog every scan (all three daily runs), checks torrents exactly like OpenFace's (open licence, ungated, files against the Hugging Face original, now for datasets too), and turns its open-licence models and datasets CleverFox lacks into import candidates. First local run: 1,343 archives, 374 checked on CleverFox listings (26 OpenFace doesn't have, 25 of them datasets), 446 to add.

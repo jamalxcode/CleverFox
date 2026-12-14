@@ -248,7 +248,7 @@ function render() {
   const recs = all.filter(matches);
   const weight = (r) => (r.warning === 'dont_touch' ? 2 : 0) + (r.verification_status === 'verified' ? 0 : 1);
   // With nothing narrowed, everyday models (chat, writing, coding, images, speech…) come before building blocks such as embeddings.
-  const EVERYDAY = ['chat', 'writing', 'coding', 'images', 'speech', 'video', 'translation', 'vision'];
+  const EVERYDAY = ['chat', 'writing', 'coding', 'images', 'speech', 'video', 'music', 'movies', 'translation', 'vision'];
   // Ready to run comes first: everyday models you can run yourself, then everyday models used online, then the rest.
   const plain = (r) => (state.caps.length || state.q || r.type !== 'model') ? 0 : !(r.answers?.good_for || []).some((c) => EVERYDAY.includes(c)) ? 2 : r.local_ready ? 0 : 1;
   const isFree = (r) => ['free_download', 'free', 'free_tier'].includes(r.answers?.free) || ['free', 'free_tier'].includes(r.access?.free?.value) ? 0 : 1;
@@ -660,7 +660,7 @@ function renderToday(all) {
   const el = $('#today'); if (!all?.length) { el.innerHTML = ''; return; }
   const ok = (r) => r.warning === 'none' && !r.copy_of && !r.answers?.uncensored && !/uncensor|abliterat/i.test(r.name) && r.listing_status?.value !== 'removed_at_source';
   // Everyday, ready-to-use listings only (an embedding model is no "pick of the day"), from the 60 most popular that qualify.
-  const EVERYDAY = ['chat', 'writing', 'coding', 'images', 'speech', 'video', 'translation', 'vision'];
+  const EVERYDAY = ['chat', 'writing', 'coding', 'images', 'speech', 'video', 'music', 'movies', 'translation', 'vision'];
   const good = (r) => r.type === 'model' ? r.local_ready && (r.answers?.good_for || []).some((c) => EVERYDAY.includes(c)) : r.type === 'dataset' ? r.answers?.license_kind === 'open' : r.verification_status === 'verified';
   const pool = all.filter((r) => ok(r) && good(r) && (!(view.mem || view.country) || suits(r) === 0)).sort((a, b) => popularity(b) - popularity(a)).slice(0, 60).sort((a, b) => a.id.localeCompare(b.id));
   const day = new Date().toISOString().slice(0, 10);

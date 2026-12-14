@@ -273,8 +273,13 @@ console.log(`Curation: ${CURATED.folded.length} re-uploads grouped under their o
 
 // ---- answers to what people look for (spec section 12) ----
 // Each answer is derived from stated fields; nothing here is a quality score.
-const APP_CAPS = { chat: ['chat', 'writing'], writing: ['writing'], coding: ['coding'], image: ['images'], video: ['video'], audio: ['speech'], music: ['speech'], search: ['search'], research: ['search', 'reasoning'], productivity: ['writing'], translation: ['translation'], analytics: ['analytics'], agents: ['tools'] };
+const APP_CAPS = { chat: ['chat', 'writing'], writing: ['writing'], coding: ['coding'], image: ['images'], video: ['video'], audio: ['speech'], music: [], movies: [], search: ['search'], research: ['search', 'reasoning'], productivity: ['writing'], translation: ['translation'], analytics: ['analytics'], agents: ['tools'] };
 const TASK_CAPS = { 'text-generation': ['chat', 'writing'], 'image-text-to-text': ['vision', 'chat'], 'text-to-image': ['images'], 'automatic-speech-recognition': ['speech'], 'text-to-speech': ['speech'], 'feature-extraction': ['search'], 'sentence-similarity': ['search'], translation: ['translation'], 'text-to-video': ['video'], summarization: ['writing'] };
+const MUSIC_WORDS = /\b(music|musical|songs?|singing|singer|lyrics|melod(y|ies)|musicgen|ace[- ]?step|riffusion|stable[- ]audio|diffrhythm|songbloom)\b|音乐|歌曲|موسيقى|أغني/i;
+// Apps: music in the name, or making music in their own words (an assistant that "plays music" isn't music AI).
+const MUSIC_APP = /\b(make|makes|making|create|creates|generat\w*|compos\w*|write|writes|produce\w*)\W+(\w+\W+){0,3}(music|songs?|beats|melod(y|ies))\b|\b(music|songs?)\s+(from|with)\s+(prompts?|text|a description|lyrics)\b|\bAI (music|songs?)\b/i;
+const MUSIC_MODEL = /music|song|lyria|ace[- ]?step|riffusion|diffrhythm/i;
+const MOVIE_WORDS = /\b(movies?|films?|filmmak\w*|cinema|cinematic|animat(ion|ed|e)|anime|cartoons?|storyboards?|screenplays?|screenwrit\w*|trailers?)\b|电影|动画|فيلم|أفلام/i;
 const PERMISSIVE = new Set(['mit', 'apache-2.0', 'bsd-3-clause', 'bsd-2-clause', 'cc-by-4.0', 'cc0-1.0', 'unlicense', 'openrail', 'cc-by-sa-4.0', 'odc-by', 'gpl-3.0', 'lgpl-3.0', 'agpl-3.0', 'mpl-2.0']);
 const licenseKind = (v) => !v || v === 'unknown' ? 'unknown' : String(v).split(' / ').every((x) => PERMISSIVE.has(x)) ? 'open' : /nc|non-commercial|research/i.test(v) ? 'non_commercial' : 'restricted';
 function answers(r) {
@@ -285,6 +290,13 @@ function answers(r) {
     for (const c of r.categories || []) for (const x of APP_CAPS[c] || [c]) set.add(x);
     if (r.type === 'model' && /coder|code/i.test(r.name)) set.add('coding');
     goodFor = [...set].sort();
+  }
+  // Music and movies (decision 110): from the listing's own name, description and tasks, for models and apps alike.
+  if (r.type === 'model' || r.type === 'app') {
+    const text = `${r.name} ${r.description || ''}`; const extra = [];
+    if (r.type === 'app' ? /music|song/i.test(r.name) || MUSIC_APP.test(text) : MUSIC_WORDS.test(text) && ((r.tasks || []).some((t) => /audio|any-to-any/.test(t)) || MUSIC_MODEL.test(r.name))) extra.push('music');
+    if (MOVIE_WORDS.test(text) && (r.type === 'app' || (r.tasks || []).some((t) => /video|image|any-to-any/.test(t)))) extra.push('movies');
+    if (extra.length) goodFor = [...new Set([...goodFor, ...extra])].sort();
   }
   const access = r.access || (r.distributions || []).map((d) => d.access).find(Boolean) || null;
   const downloadable = (r.distributions || []).some((d) => ['downloadable', 'gated'].includes(d.availability)) || ['downloadable', 'gated'].includes(r.availability?.value);

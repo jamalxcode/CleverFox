@@ -34,7 +34,7 @@ assert.ok(sellerMatches('Moonshot AI Ltd', 'Moonshot AI')); assert.ok(!sellerMat
 // Charts: AI apps from the top charts, with where they chart.
 { const feed = { feed: { entry: [{ 'im:name': { label: 'Claude by Anthropic' }, id: { label: 'https://apps.apple.com/sa/app/id1?uo=2', attributes: { 'im:id': '1' } }, 'im:artist': { label: 'Anthropic PBC' } }, { 'im:name': { label: 'Calculator' }, id: { attributes: { 'im:id': '2' } } }] } };
   const c = await charts({ countries: ['SA'], pause: 0, fetchImpl: async () => new Response(JSON.stringify(feed)) });
-  assert.equal(c.length, 1); assert.equal(c[0].apple_id, '1'); assert.equal(c[0].from, 'app_store_charts'); assert.equal(c[0].charts.length, 4); }
+  assert.equal(c.length, 1); assert.equal(c[0].apple_id, '1'); assert.equal(c[0].from, 'app_store_charts'); assert.equal(c[0].charts.length, 6); }
 
 // China: an App Store app counts only when its name is the filed name and a company sells it.
 { const html = '<a href="/cms/pub/interact/downloadfile.jsp?filepath=A&amp;fText=x">x</a>';

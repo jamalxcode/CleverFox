@@ -21,7 +21,7 @@ export const countryName = (c) => countryNames.get(c) || c;
 export const flag = (c) => /^[A-Z]{2}$/.test(c || '') ? String.fromCodePoint(...[...c].map((x) => 0x1f1a5 + x.charCodeAt(0))) : '';
 export const fmtDate = (ts) => { try { return new Date(ts).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return ts; } };
 export const known = (c) => c && c.value !== 'unknown' && c.value !== null && c.value !== undefined;
-export const CAPS = { chat: '💬 Chat', writing: '✍️ Writing', coding: '💻 Coding', reasoning: '🧠 Reasoning', math: '➗ Math', analytics: '📊 Analytics', images: '🎨 Images', vision: '👁️ Vision', speech: '🎙️ Speech', video: '🎬 Video', translation: '🌐 Translation', search: '🔎 Search', tools: '🛠️ Tools & agents' };
+export const CAPS = { chat: '💬 Chat', writing: '✍️ Writing', coding: '💻 Coding', reasoning: '🧠 Reasoning', math: '➗ Math', analytics: '📊 Analytics', images: '🎨 Images', vision: '👁️ Vision', speech: '🎙️ Speech', video: '🎬 Video', music: '🎵 Music', movies: '🎞️ Movies', translation: '🌐 Translation', search: '🔎 Search', tools: '🛠️ Tools & agents' };
 // What each "What do you need?" choice means, in plain words: shown as a call-out when the pointer rests on a chip.
 export const CAP_TIPS = {
   chat: 'Talk with an AI assistant: ask questions, get help, have a conversation.',
@@ -34,6 +34,8 @@ export const CAP_TIPS = {
   vision: 'AI that can see: it describes photos and reads screenshots and documents.',
   speech: 'AI that hears and speaks: it turns your voice into text, or reads text out loud.',
   video: 'AI that makes or edits short videos from a description or a picture.',
+  music: 'AI that makes songs and music from a description or lyrics, or works with music you have (stems, covers, transcription).',
+  movies: 'AI for films and animation: cinematic scenes, animated characters, storyboards and scripts, or help finding a movie to watch.',
   translation: 'AI that translates text from one language to another.',
   search: 'Building blocks for search tools: they find text with similar meaning (embeddings and rerankers). Mostly for developers.',
   tools: 'AI that can use tools and take actions for you: call apps, browse and carry out steps (agents).',

@@ -27,7 +27,7 @@ const UA = 'CleverFox/1.0 (+https://jamalxcode.github.io/CleverFox/)';
 export const RULES = { newDays: 14, hfMinLikes: 10, githubDays: 14, keepDays: 30, releaseDays: 30, videoDays: 14, replicatePages: 10, replicateMinRuns: 500, replicateCollections: 20, reviewsPerScan: 15, reviewDays: 7, reviewModels: 80, papersTop: 15, hnMinPoints: 30, hnDays: 3, bskyMinLikes: 25, appStoreHours: 20, appStoreMinRatings: 1000 };
 // App Store searches per country (popular AI apps that aren't listed yet).
 export const APP_COUNTRIES = ['KE', 'NG', 'GH', 'ET', 'ZA', 'EG', 'MA', 'IN', 'PK', 'BD', 'ID', 'PH', 'VN', 'TR', 'SA', 'AE', 'BR', 'MX', 'AR', 'CO'];
-export const APP_TERMS = ['AI chat', 'AI assistant'];
+export const APP_TERMS = ['AI chat', 'AI assistant', 'AI music', 'AI movie']; // music and movies: decision 110
 // Replicate collections (by slug) -> the task they stand for. Collections not matched here are ignored.
 export const REPLICATE_TASKS = [
   [/image-to-video/, 'image-to-video'], [/text-to-video|video-gen|generate-videos/, 'text-to-video'],

@@ -690,6 +690,16 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 
 **Why:** more downloads for people who can't reach Hugging Face well, and CleverFox's first torrents for datasets, at no cost to safety: nothing is shown unless its files are the maker's own, byte for byte where it matters.
 
+### 110. Music and Movies as "What do you need?" choices
+**Situation:** the owner asked for categories like the capability chips (Chat, Writing, Coding, Reasoning, Images, Speech, Video, Translation, Search), "in addition to music and song AI and movie AI", for models as well as apps. Music apps were counted under Speech, and the import didn't read Hugging Face's text-to-audio or image-to-video models at all.
+**Decision:**
+- Two new choices, 🎵 Music and 🎞️ Movies, for apps and models, with call-outs and their own RSS feeds like the others.
+- Music: models whose name or description says music or songs (or names a music model family: Lyria, ACE-Step, MusicGen, Riffusion, DiffRhythm) and that work with audio; apps with music or song in the name, or that say in their own words that they make music or songs. An assistant that only "plays music" is not music AI, and the App Store category word alone no longer counts.
+- Movies: models and apps whose name or description says films, movies, cinematic, animation, anime, cartoons, storyboards, screenplays or trailers (models only when they work with video or images). Video stays for any video work.
+- More to find: the import now reads Hugging Face's text-to-audio and image-to-video tasks (music generators are filed under text-to-audio); App Store searches add "AI music" and "AI movie" in all 20 countries; App Store charts add the Music and Entertainment genres. Everything is still researched and checked as before.
+
+**Why:** music and film are among the most asked-for kinds of AI and were invisible in the filters. Words from the listing's own text keep the choices honest; a loose rule had tagged companion chat apps as music.
+
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.

@@ -28,7 +28,7 @@ const RULES = QUICK ? { topModels: 20, likedModels: 10, trendingModels: 10, perL
 const MIN_DOWNLOADS_GAP = 200; // gap rule: models/datasets for underrepresented languages need only this many downloads
 const UNCENSORED_TERMS = ['abliterated', 'uncensored', 'heretic'];
 const MIN_DOWNLOADS_UNCENSORED = 500; // uncensored rule: minimum downloads
-const TASKS = ['text-generation', 'image-text-to-text', 'text-to-image', 'automatic-speech-recognition', 'text-to-speech', 'feature-extraction', 'sentence-similarity', 'translation', 'image-to-text', 'text-to-video', 'image-to-image', 'audio-text-to-text', 'any-to-any', 'summarization', 'text-classification'];
+const TASKS = ['text-generation', 'image-text-to-text', 'text-to-image', 'automatic-speech-recognition', 'text-to-speech', 'feature-extraction', 'sentence-similarity', 'translation', 'image-to-text', 'text-to-video', 'image-to-image', 'audio-text-to-text', 'any-to-any', 'summarization', 'text-classification', 'text-to-audio', 'image-to-video'];
 // Gap languages: non-English languages with fewer models (spec focus: beyond the USA).
 const GAP_LANGUAGES = ['ar', 'fa', 'ur', 'hi', 'bn', 'ta', 'te', 'mr', 'gu', 'kn', 'ml', 'pa', 'sw', 'yo', 'ha', 'ig', 'am', 'zu', 'xh', 'so', 'id', 'ms', 'tl', 'vi', 'th', 'my', 'km', 'tr', 'kk', 'uz', 'he', 'ne', 'si', 'pt', 'es', 'fr', 'ru', 'uk', 'pl', 'ja', 'ko', 'zh'];
 const MODALITIES = { 'text-generation': ['text'], 'image-text-to-text': ['text', 'image'], 'text-to-image': ['text', 'image'], 'automatic-speech-recognition': ['audio', 'text'], 'text-to-speech': ['text', 'audio'], 'feature-extraction': ['text'], 'sentence-similarity': ['text'], translation: ['text'], 'image-to-text': ['image', 'text'], 'text-to-video': ['text', 'video'], 'image-to-image': ['image'], 'audio-text-to-text': ['audio', 'text'], 'any-to-any': ['text', 'image', 'audio'], summarization: ['text'], 'text-classification': ['text'] };
@@ -365,7 +365,8 @@ export function capabilitiesOf(r, tags = []) {
   if (/\b(r1|reason|reasoning|think|thinking|qwq)\b/.test(name.replace(/[-_]/g, ' ')) || has('reasoning') || r.ollama?.capabilities?.includes('thinking')) caps.add('reasoning');
   if (has('text-to-image', 'image-to-image')) caps.add('images');
   if (has('image-text-to-text', 'image-to-text', 'visual-question-answering') || r.ollama?.capabilities?.includes('vision') || (r.modalities || []).includes('image') && has('text-generation')) caps.add('vision');
-  if (has('automatic-speech-recognition', 'text-to-speech', 'audio-text-to-text', 'text-to-audio')) caps.add('speech');
+  if (has('automatic-speech-recognition', 'text-to-speech', 'audio-text-to-text')) caps.add('speech');
+  if (has('text-to-audio')) caps.add(/music|song|lyria|ace.?step|riffusion|diffrhythm/i.test(name) ? 'music' : 'speech'); // decision 110
   if (has('text-to-video', 'image-to-video')) caps.add('video');
   if (has('translation')) caps.add('translation');
   if (has('feature-extraction', 'sentence-similarity') || r.ollama?.capabilities?.includes('embedding')) caps.add('search');

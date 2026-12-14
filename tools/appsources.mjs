@@ -27,7 +27,7 @@ const OUT = join(root, 'data', 'imported', 'app-sources.json');
 const UA = 'CleverFox/1.0 (+https://jamalxcode.github.io/CleverFox/)';
 export const RULES = {
   everyHours: { charts: 20, china: 20, makers: 70, developers: 70, spaces: 20, homebrew: 70, fdroid: 160, wikidata: 160, awesome: 160 },
-  chartGenres: { 6007: 'Productivity', 6002: 'Utilities', 6017: 'Education', 6008: 'Photo & Video' },
+  chartGenres: { 6007: 'Productivity', 6002: 'Utilities', 6017: 'Education', 6008: 'Photo & Video', 6011: 'Music', 6016: 'Entertainment' },
   chinaLookupsPerRun: 60, chinaRetryDays: 60, makersTop: 40, developersPerRun: 40, spacesMinLikes: 300, perSource: 150, pause: 1500,
 };
 export const AWESOME = [
