@@ -41,6 +41,7 @@ In order:
 ```
 Hugging Face, Ollama,─┐
 ModelScope, OpenFace, │
+NostrFace,            │
 Pirate Face           │
 X (posts) ────────────┼─> data/imported/*.json ─┐
 Epoch / AA ───────────┤   (data branch)         │

@@ -109,3 +109,6 @@ Five providers still skipped after pointing at their product pages. Reading the 
 
 ## Big companies hide their AI hosting below the home page (13 December)
 Host research read each regional provider's home page and found no GPUs on 13 of them, though most do rent GPUs. A telecom's home page is about phone plans, and its AI cloud sits three clicks down under "business". Point the watch list at the product page itself (`pages`), and check why something was skipped before deciding the rules are wrong (decision 106).
+
+## A new torrent index was mostly an old one
+NostrFace looked like a second archive, but 401 of the 406 OpenFace torrents CleverFox had checked were the same info hashes there. Lesson: compare a new source's identifiers with what's already held before building on it; reuse the earlier checks (keyed by info hash and revision) and show the overlap as "also indexed", so the new code does new work only on what's really new (here: datasets and Pirate Face's archives).

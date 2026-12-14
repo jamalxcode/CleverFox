@@ -679,6 +679,17 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 
 **Why:** apps are half of "AI you can actually use where you live", and regional ones (China, the Gulf, Africa, South Asia) are the hardest to find from the US-centred sources. Official registers, store charts and open catalogs are sources CleverFox may read; the research step keeps every fact quoted from the app's own pages.
 
+### 109. NostrFace: a second checked source of torrents, models and datasets
+**Situation:** the owner asked to add nostrface.co to CleverFox's sources. NostrFace is an open index (MIT code, robots.txt allows everything) of 1,343 torrent archives of Hugging Face models (1,220) and datasets (123), each a signed Nostr kind:2003 record with the Hugging Face revision, every file's size and SHA-256, the licence, trackers and seeders. It has a documented catalog (`/api/catalog.json`, with tracker counts as kind:2005 records). Most archives are OpenFace's own torrents (401 of the 406 OpenFace has share the same info hash); it adds datasets, about 70 Pirate Face archives (with the file checksums Pirate Face's own site doesn't let programs read) and a few of its own. It also carries "abliterated" (uncensored) variants.
+**Decision:**
+- `tools/nostrface.mjs` reads the catalog every scan (in the same three steps as the OpenFace check) and applies decision 100's rules unchanged: open licence on both sides, not gated, and every file compared with the maker's Hugging Face original at the archive's revision. Datasets are checked the same way against the dataset's Hugging Face tree. A record whose id doesn't match its content (changed after it was made) is refused. A torrent OpenFace already has, already checked, is not fetched again.
+- A listing with an OpenFace mirror keeps it and says the torrent is also indexed on NostrFace (or that another checked copy is); a listing OpenFace doesn't cover shows the NostrFace torrent, "indexed by NostrFace in a signed public record, not by the maker". Its magnet keeps only Hugging Face web seeds.
+- Open-licence models and datasets on NostrFace that CleverFox lacks are import candidates, 25 of each a run, tried again after 30 days (as decision 101). The import's usual rules apply, so uncensored variants come in marked as uncensored and stay out of picks and laptop guides.
+- The status page has a "Verified mirrors (NostrFace)" row; New this week labels its additions.
+- Not used: the Nostr relays (the HTTPS catalog has the same records), the `nf` program, and the Schnorr signature itself (Node has no BIP-340; the file check against Hugging Face is what CleverFox relies on).
+
+**Why:** more downloads for people who can't reach Hugging Face well, and CleverFox's first torrents for datasets, at no cost to safety: nothing is shown unless its files are the maker's own, byte for byte where it matters.
+
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.

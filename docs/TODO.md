@@ -136,7 +136,7 @@ Each run reads its sources, builds, checks the pages, saves the data to the `dat
 
 - [ ] **New app sources (decision 108):** review the first apps researched from the nine new sources (China register matches, Spaces, Homebrew, F-Droid, awesome lists) and verify them (decision 67); consider winget if a searchable list appears.
 - [ ] **Host research (decision 102):** review the first researched hosts (and verify them, decision 67); check MiniMax's researched listing (GB300 probably comes from a news line, not a GPU it rents); find confirmed AI product pages for Moro Hub, stc, JD Cloud and KT Cloud (decision 106: add them as `pages`); grow `data/host-watch.json` with more North African providers (Egypt, Morocco, Tunisia, Algeria) and Gulf telcos' GPU clouds once their official pages are confirmed.
-- [ ] **Mirrors (decision 100):** OpenFace's 49 datasets aren't matched yet (CleverFox's dataset ids need mapping); OpenFace models not in CleverFox are now imported 25 a scan when their licence is open (decision 101).
+- [ ] **Mirrors (decision 100):** OpenFace's datasets now reach listings through NostrFace's index, which carries them (decision 109, matched by Hugging Face page); OpenFace models not in CleverFox are now imported 25 a scan when their licence is open (decision 101).
 - [ ] **Official torrents (decision 99):** add makers' own pages that publish magnets as they appear (check each is the maker's own; never an index). Consider Mistral's official direct downloads with md5 checksums (mistral-inference README) as "official direct download", and spotting magnets in makers' official X posts once X credits are back.
 
 - [ ] **From the 30 November critique (waiting for the owner's go-ahead):**
@@ -149,7 +149,7 @@ Each run reads its sources, builds, checks the pages, saves the data to the `dat
   - translate the text added since decision 92 (chips, call-outs, power and "stands out" lines, Today, setup, bands) in `i18n.js`;
   - fill size and task from model cards' config for the 590 models without a size and 69 without a task; a quality bar for task-less, little-downloaded uploads;
   - slim `models.json` (1.76 MB raw) and `apps.json`; a tap-friendly ⓘ for call-outs on phones;
-  - Pirate Face: ask its owners whether CleverFox may read `/api` (file lists and checksums); then check its copies like OpenFace's and show them as verified mirrors (decision 105);
+  - Pirate Face: about 70 of its archives now reach CleverFox checked, through NostrFace's index (decision 109). For the rest, ask its owners whether CleverFox may read `/api` (file lists and checksums); then check its copies like OpenFace's and show them as verified mirrors (decision 105);
   - trends from the weekly snapshots (decision 104): "grew fastest this month", read in the pipeline (DuckDB or plain Node), once a few weeks exist;
   - Your computer: suggest it from the browser where it can be read (system from the user agent; graphics card name via WebGL is often hidden, so ask, don't guess); a "how do I find my graphics card memory?" help line per system.
 

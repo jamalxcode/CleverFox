@@ -481,6 +481,13 @@ function xAnnouncements(kind) {
         const fresh = (JSON.parse(readFileSync(mp, 'utf8')).candidates || []).filter((c) => !tried[c.repo_id] || (now - new Date(tried[c.repo_id])) / 86400000 > 30).slice(0, 25);
         for (const c of fresh) { if (!out.has(c.repo_id)) out.set(c.repo_id, { source: 'openface', url: c.upstream_url || `${HF}/${c.repo_id}`, created_at: c.archived_at }); tried[c.repo_id] = new Date(now).toISOString(); }
         if (fresh.length) writeFileSync(tp, JSON.stringify(tried, null, 1) + '\n'); } }
+    // NostrFace's index (decision 109): open-licence models and datasets CleverFox doesn't list yet, up to 25 of each a run,
+    // remembered in nostrface-tried.json in the same way.
+    { const np = join(outDir, 'nostrface.json'); const tp = join(outDir, 'nostrface-tried.json');
+      if (existsSync(np)) { const tried = existsSync(tp) ? JSON.parse(readFileSync(tp, 'utf8')) : {}; const now = Date.now(); const type = kind === 'models' ? 'model' : 'dataset';
+        const fresh = (JSON.parse(readFileSync(np, 'utf8')).candidates || []).filter((c) => c.type === type && !out.has(c.repo_id) && (!tried[c.repo_id] || (now - new Date(tried[c.repo_id])) / 86400000 > 30)).slice(0, 25);
+        for (const c of fresh) { out.set(c.repo_id, { source: 'nostrface', url: c.upstream_url, created_at: c.archived_at }); tried[c.repo_id] = new Date(now).toISOString(); }
+        if (fresh.length) writeFileSync(tp, JSON.stringify(tried, null, 1) + '\n'); } }
     const lr = disc.llm_releases; const ids = kind === 'models' ? lr?.hf_models : lr?.hf_datasets;
     for (const id of ids || []) if (!out.has(id)) out.set(id, { source: 'llm-releases', url: lr.source_url, created_at: lr.checked_at });
     // Hugging Face links in official channels' video descriptions.

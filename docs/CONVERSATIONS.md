@@ -12,6 +12,11 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-14: NostrFace added as a source
+**Asked:** read nostrface.co and add it to the sources for AI and other information; then "add it to our regular updates".
+**Outcome:** decision 109. `tools/nostrface.mjs` reads its signed catalog every scan (all three daily runs), checks torrents exactly like OpenFace's (open licence, ungated, files against the Hugging Face original, now for datasets too), and turns its open-licence models and datasets CleverFox lacks into import candidates. First local run: 1,343 archives, 374 checked on CleverFox listings (26 OpenFace doesn't have, 25 of them datasets), 446 to add.
+**Open:** nothing new; uncensored variants it carries come in marked, as before.
+
 ## 2026-12-13: more AI apps, ten ways
 **Asked:** the apps count can be higher: suggest 10 ways of finding more AI apps; then "do 1 2 3 4 5 6 7 8 9 10".
 **Outcome:** decision 108. Auto-research 8 -> 25 a scan (and the 197 Product Hunt launches stuck behind its redirect links dropped); nine new sources in `tools/appsources.mjs`: App Store charts (20 countries), China's CAC register of generative AI services (about 2,200 filed services, matched to China App Store apps by exact name), makers' own apps, same developer, Hugging Face Spaces, Homebrew, F-Droid, Wikidata chatbots, four awesome lists. Every app is still researched from its own pages and stays "not yet verified". winget was left out (no searchable list). A local run listed 12 apps in one round (智谱清言, 360智脑, TigerBot, Tencent WorkBuddy, Alibaba Accio, Echo for Arabic and others); one China match was wrong (日日新, a health app sharing SenseTime's model name), so China matches must now also say AI.

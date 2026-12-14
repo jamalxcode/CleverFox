@@ -401,7 +401,13 @@ const XDATA = existsSync(xFile) ? JSON.parse(readFileSync(xFile, 'utf8')) : { bu
 let xMatched = 0;
 // Verified community mirrors (decision 100): OpenFace torrents whose files CleverFox checked against the maker's original.
 { const mj = (() => { try { return JSON.parse(readFileSync(join(root, 'data', 'imported', 'mirrors.json'), 'utf8')); } catch { return {}; } })();
-  for (const r of published) { const m = mj.models?.[r.id]; if (m?.check?.ok) r.mirror = { ...m, source: mj.source?.name || 'OpenFace', source_url: mj.source?.site || null }; } }
+  for (const r of published) { const m = mj.models?.[r.id]; if (m?.check?.ok) r.mirror = { ...m, source: mj.source?.name || 'OpenFace', source_url: mj.source?.site || null }; }
+  // NostrFace (decision 109): the same checks; most of its torrents are OpenFace's, so it's shown as "also indexed" there,
+  // and on its own for models and datasets OpenFace doesn't have.
+  const nj = (() => { try { return JSON.parse(readFileSync(join(root, 'data', 'imported', 'nostrface.json'), 'utf8')); } catch { return {}; } })();
+  for (const r of published) { const n = nj.listings?.[r.id]; if (!n?.check?.ok) continue;
+    if (r.mirror) r.mirror.also = { source: 'NostrFace', page: n.page, same_torrent: r.mirror.infohash_v1 === n.infohash_v1 };
+    else r.mirror = { ...n, source: 'NostrFace', source_url: nj.source?.site || 'https://nostrface.co/' }; } }
 // ModelScope (decision 105): the same model on ModelScope, attached as another download (matched by its Hugging Face
 // id or the maker's Hugging Face account names; data/modelscope-watch.json). Copy uploaders are marked as such.
 { const mj = (() => { try { return JSON.parse(readFileSync(join(root, 'data', 'imported', 'modelscope.json'), 'utf8')); } catch { return {}; } })();
@@ -886,7 +892,7 @@ async function writeNewPages(records) {
   const listedSites = new Set(records.flatMap((r) => [r.url, ...(r.official_urls || [])]).filter(Boolean).map((u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return null; } }));
   const spotted = (XDATA.announcements || []).filter((a) => a.kind === 'launch' && a.created_at >= cutoff && !a.links.sites.some((h) => listedSites.has(h)))
     .sort((a, b) => b.likes - a.likes).slice(0, 40);
-  const li = (r) => `<li><a href="../${R.listingPath(r)}"><strong>${esc(r.name)}</strong></a> <span class="muted">${esc(r.publisher_name || r.publisher)} · ${esc(R.fmtDate(r.first_seen_at))}${({ 'app-store': ' · 🆕 researched from the App Store', 'product-hunt': ' · 🆕 researched from Product Hunt', x: ' · 🆕 spotted on X', replicate: ' · 🆕 new on Replicate', openrouter: ' · 🆕 new on OpenRouter', 'maker-blog': ' · 🆕 in its maker\'s news', 'hf-papers': ' · 🆕 from a paper', hackernews: ' · 🆕 on Hacker News', 'ollama-new': ' · 🆕 new on Ollama', 'app-store-charts': ' · 🆕 from App Store charts', 'cac': " · 🆕 on China's AI register", 'model-maker': " · 🆕 its maker's own app", 'same-developer': ' · 🆕 by a listed developer', 'hf-spaces': ' · 🆕 popular on Hugging Face Spaces', 'homebrew': ' · 🆕 in Homebrew', 'fdroid': ' · 🆕 in F-Droid', 'wikidata': ' · 🆕 from Wikidata', 'awesome-list': ' · 🆕 in an awesome list' })[r.discovered_via?.source] || ''}</span><br>${esc(r.description)}</li>`;
+  const li = (r) => `<li><a href="../${R.listingPath(r)}"><strong>${esc(r.name)}</strong></a> <span class="muted">${esc(r.publisher_name || r.publisher)} · ${esc(R.fmtDate(r.first_seen_at))}${({ 'app-store': ' · 🆕 researched from the App Store', 'product-hunt': ' · 🆕 researched from Product Hunt', x: ' · 🆕 spotted on X', replicate: ' · 🆕 new on Replicate', openrouter: ' · 🆕 new on OpenRouter', 'maker-blog': ' · 🆕 in its maker\'s news', 'hf-papers': ' · 🆕 from a paper', nostrface: ' · 🆕 from NostrFace', hackernews: ' · 🆕 on Hacker News', 'ollama-new': ' · 🆕 new on Ollama', 'app-store-charts': ' · 🆕 from App Store charts', 'cac': " · 🆕 on China's AI register", 'model-maker': " · 🆕 its maker's own app", 'same-developer': ' · 🆕 by a listed developer', 'hf-spaces': ' · 🆕 popular on Hugging Face Spaces', 'homebrew': ' · 🆕 in Homebrew', 'fdroid': ' · 🆕 in F-Droid', 'wikidata': ' · 🆕 from Wikidata', 'awesome-list': ' · 🆕 in an awesome list' })[r.discovered_via?.source] || ''}</span><br>${esc(r.description)}</li>`;
   const build = (process.env.GITHUB_SHA || 'dev').slice(0, 7);
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
