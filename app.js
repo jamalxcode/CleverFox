@@ -2,7 +2,7 @@
 import { LANGS, t, pickLang, applyLang } from './i18n.js?v=__BUILD__';
 import { pickModelsLocal, pickModelsOnline, pickApps, pickOffline, TASKS, encodeStart, decodeStart, ORDERING } from './picks.js?v=__BUILD__';
 import * as you from './you.js?v=__BUILD__';
-import { verdictStrip, verdictChips, plainWhat, listRow, verdicts, shortVerdict } from './render.js?v=__BUILD__';
+import { verdictStrip, verdictChips, plainWhat, listRow, verdicts, shortVerdict, displayName } from './render.js?v=__BUILD__';
 import { CAP_TIPS } from './render.js?v=__BUILD__';
 import { view, setCountries, esc, METHOD_LABELS, KIND_LABELS, AVAIL_LABELS, langName, countryName, flag, fmtDate, known, CAPS, popularity, availableIn, methodsOf, methodFor, recordAccesses, anyNoCard, payNoCard, anyFree, card, detail, wireShare, suits, listingPath, FREE_TEXT, FREE_LABELS } from './render.js?v=__BUILD__';
 const $ = (sel) => document.querySelector(sel);
@@ -155,8 +155,10 @@ function renderFilters() {
   const bands = famsNow.map((f, fi) => {
     const items = f.items.filter((it) => isOn(it) || it.n == null || it.n > 0).sort((a, b) => (isOn(b) - isOn(a)) || (f.all ? 0 : ((a.val === undefined ? 0 : 1) - (b.val === undefined ? 0 : 1)) || (b.n ?? 0) - (a.n ?? 0)));
     if (!items.length || (!showAll && fi >= 4 && !items.some(isOn))) return '';
-    const shown = showAll || f.all ? items : items.slice(0, 5);
-    return `<div class="band"><span class="band-lbl fam-${f.color}"><span aria-hidden="true">${f.icon}</span> ${esc(f.label)}</span><div class="band-chips">${shown.map((it) => chip(f, it)).join('')}${!showAll && !f.all && items.length > shown.length ? `<button type="button" class="linkish band-more" data-more>+${items.length - shown.length} more</button>` : ''}</div></div>`;
+    // Choices with fewer than 5 listings sit behind "+N more" unless chosen (decision 113).
+    const big = items.filter((it) => isOn(it) || it.n == null || it.n >= 5 || it.special);
+    const shown = showAll ? items : f.all ? big : big.slice(0, 5);
+    return `<div class="band"><span class="band-lbl fam-${f.color}"><span aria-hidden="true">${f.icon}</span> ${esc(f.label)}</span><div class="band-chips">${shown.map((it) => chip(f, it)).join('')}${!showAll && items.length > shown.length ? `<button type="button" class="linkish band-more" data-more>+${items.length - shown.length} more</button>` : ''}</div></div>`;
   }).join('');
   $('#bands').innerHTML = bands + `<p class="bands-foot"><button type="button" class="linkish" data-more>${showAll ? 'Fewer choices' : 'More choices'}</button></p>`;
   renderPills();
@@ -218,7 +220,7 @@ function matches(r, skip) {
   // Community versions sit under their original ("+N community versions") unless asked for, or a search is typed.
   if (r.copy_of && !f.versions && !f.uncensored && !state.q && idsOf(r.type).has(r.copy_of)) return false; // uncensored copies show when asked for
   if (state.q) {
-    const hay = [r.name, r.publisher, r.description, r.family, ...(r.categories || []), ...(r.tasks || []),
+    const hay = [r.name, displayName(r), r.publisher, r.description, r.family, ...(r.categories || []), ...(r.tasks || []),
       ...(Array.isArray(r.languages?.value) ? r.languages.value.map(langName) : []),
       known(r.publisher_region) ? countryName(r.publisher_region.value) : ''].join(' ').toLowerCase();
     if (!state.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
@@ -257,7 +259,16 @@ function render() {
   const best = (a, b) => suits(a) - suits(b) || plain(a) - plain(b) || weight(a) - weight(b) || popularity(b) - popularity(a) || a.name.localeCompare(b.name);
   recs.sort((a, b) => (SORTS[state.sort]?.(a, b) || 0) || best(a, b));
   $('#list').classList.toggle('as-list', state.layout === 'list');
-  $('#list').innerHTML = recs.slice(0, state.limit).map(state.layout === 'list' ? listRow : card).join('');
+  // Facts every card in view shares are said once above the list (decision 113), not on each card.
+  const page = recs.slice(0, state.limit); view.common = []; let st = new Map();
+  if (page.length >= 6) {
+    let common = null;
+    for (const r of page) { const ts = new Set(verdicts(r).slice(0, 3).map((v) => v.text)); common = common ? common.filter((x) => ts.has(x)) : [...ts]; if (!common.length) break; }
+    st = new Map(verdicts(page[0]).map((v) => [v.text, v.state]));
+    view.common = (common || []).filter((x) => st.get(x) !== 'unk' && st.get(x) !== 'ask');
+  }
+  $('#common').innerHTML = view.common.length ? `All ${page.length} shown: ${view.common.map((x) => `${{ yes: '✓', no: '✗', maybe: '!', info: '•' }[st.get(x)] || '•'} ${esc(x)}`).join(' · ')}` : '';
+  $('#list').innerHTML = page.map(state.layout === 'list' ? listRow : card).join('');
   $('#empty').hidden = recs.length > 0;
   if (!recs.length) foxReact('sad');
   renderToday(all);
@@ -296,7 +307,7 @@ function emptyHelp() {
     + (other.length ? `<p>Or look in ${other.map(([t, n]) => `<button type="button" class="share-btn" data-goto="${t}">${esc(TYPE_WORDS[t])} (${n})</button>`).join(' ')}</p>` : '')
     + (act.length > 1 ? '<p><button type="button" class="linkish" data-clear-all>Clear all filters</button></p>' : '');
 }
-const matchesText = (r) => { const hay = [r.name, r.publisher, r.description, r.family].join(' ').toLowerCase(); return state.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w)); };
+const matchesText = (r) => { const hay = [r.name, displayName(r), r.publisher, r.description, r.family].join(' ').toLowerCase(); return state.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w)); };
 function clearFilters(key) {
   if (!key || key === 'q') { state.q = ''; $('#q').value = ''; }
   if (!key || key === 'cap') state.caps = [];
@@ -581,10 +592,47 @@ function renderSetup() {
   // "Your setup: 8 GB · 🇰🇪 Kenya · Swahili ✎", folded once everything is set; open while something is missing.
   const gpuWords = state.gpu === 'nvidia' || state.gpu === 'amd' ? `${state.gpu === 'nvidia' ? 'NVIDIA' : 'AMD'}${state.vram ? ` ${state.vram} GB` : ''}` : state.gpu === 'apple' ? 'Apple chip' : state.gpu === 'none' ? 'no graphics card' : '';
   const bits = [state.mem ? [OS_NAMES[state.os], `${state.mem === 128 ? '128 GB+' : `${state.mem} GB`} memory`, gpuWords].filter(Boolean).join(', ') : '○ your computer', state.country ? `${flag(state.country)} ${esc(countryName(state.country))}` : '○ country', state.ulang ? `speaks ${esc(langName(state.ulang))}` : '○ any language'];
-  $('#setup-sum').innerHTML = `<span class="setup-lbl">Your setup:</span> ${bits.join(' · ')} <span class="setup-edit">Change</span>`;
+  // An inviting line (decision 113): what to tell CleverFox for answers that fit, then what's set.
+  const ask = (x) => `<span class="setup-ask">+ ${x}</span>`;
+  const none = !state.mem && !state.country && !state.ulang;
+  $('#setup-sum').innerHTML = none ? `<span class="setup-lbl">For answers that fit you, tell CleverFox:</span> ${[ask('your country'), ask('your computer'), ask('your language')].join(' · ')}`
+    : `<span class="setup-lbl">Your setup:</span> ${[state.country ? `${flag(state.country)} ${esc(countryName(state.country))}` : ask('your country'), state.mem ? esc(bits[0]) : ask('your computer'), state.ulang ? bits[2] : ask('your language')].join(' · ')} <span class="setup-edit">Change</span>`;
+  renderCountryBar();
   syncMemSlider();
   $('#country-guess').innerHTML = !state.country && known2 ? `<button type="button" class="linkish" data-set-country="${known2}">${flag(known2)} ${esc(countryName(known2))}?</button>` : '';
 }
+// ---- the country bar (decision 113): a guess from the browser's time zone, then its language region; one tap to use it ----
+const TZ_CC = { 'Asia/Kuwait': 'KW', 'Asia/Riyadh': 'SA', 'Asia/Dubai': 'AE', 'Asia/Qatar': 'QA', 'Asia/Bahrain': 'BH', 'Asia/Muscat': 'OM', 'Asia/Aden': 'YE', 'Asia/Baghdad': 'IQ', 'Asia/Amman': 'JO', 'Asia/Beirut': 'LB', 'Asia/Damascus': 'SY', 'Asia/Jerusalem': 'IL', 'Asia/Gaza': 'PS', 'Asia/Hebron': 'PS', 'Asia/Tehran': 'IR', 'Europe/Istanbul': 'TR', 'Africa/Cairo': 'EG', 'Africa/Tripoli': 'LY', 'Africa/Tunis': 'TN', 'Africa/Algiers': 'DZ', 'Africa/Casablanca': 'MA', 'Africa/Khartoum': 'SD',
+  'Africa/Lagos': 'NG', 'Africa/Accra': 'GH', 'Africa/Nairobi': 'KE', 'Africa/Kampala': 'UG', 'Africa/Dar_es_Salaam': 'TZ', 'Africa/Kigali': 'RW', 'Africa/Addis_Ababa': 'ET', 'Africa/Johannesburg': 'ZA', 'Africa/Harare': 'ZW', 'Africa/Lusaka': 'ZM', 'Africa/Maputo': 'MZ', 'Africa/Luanda': 'AO', 'Africa/Kinshasa': 'CD', 'Africa/Douala': 'CM', 'Africa/Abidjan': 'CI', 'Africa/Dakar': 'SN', 'Africa/Bamako': 'ML', 'Africa/Windhoek': 'NA', 'Africa/Gaborone': 'BW', 'Africa/Mogadishu': 'SO',
+  'Asia/Kolkata': 'IN', 'Asia/Calcutta': 'IN', 'Asia/Karachi': 'PK', 'Asia/Dhaka': 'BD', 'Asia/Colombo': 'LK', 'Asia/Kathmandu': 'NP', 'Asia/Kabul': 'AF', 'Asia/Tashkent': 'UZ', 'Asia/Almaty': 'KZ', 'Asia/Baku': 'AZ', 'Asia/Tbilisi': 'GE', 'Asia/Yerevan': 'AM',
+  'Asia/Shanghai': 'CN', 'Asia/Hong_Kong': 'HK', 'Asia/Taipei': 'TW', 'Asia/Tokyo': 'JP', 'Asia/Seoul': 'KR', 'Asia/Singapore': 'SG', 'Asia/Kuala_Lumpur': 'MY', 'Asia/Jakarta': 'ID', 'Asia/Makassar': 'ID', 'Asia/Manila': 'PH', 'Asia/Bangkok': 'TH', 'Asia/Ho_Chi_Minh': 'VN', 'Asia/Saigon': 'VN', 'Asia/Phnom_Penh': 'KH', 'Asia/Yangon': 'MM', 'Asia/Ulaanbaatar': 'MN',
+  'Australia/Sydney': 'AU', 'Australia/Melbourne': 'AU', 'Australia/Brisbane': 'AU', 'Australia/Perth': 'AU', 'Australia/Adelaide': 'AU', 'Pacific/Auckland': 'NZ',
+  'Europe/London': 'GB', 'Europe/Dublin': 'IE', 'Europe/Paris': 'FR', 'Europe/Berlin': 'DE', 'Europe/Madrid': 'ES', 'Europe/Rome': 'IT', 'Europe/Amsterdam': 'NL', 'Europe/Brussels': 'BE', 'Europe/Zurich': 'CH', 'Europe/Vienna': 'AT', 'Europe/Stockholm': 'SE', 'Europe/Oslo': 'NO', 'Europe/Copenhagen': 'DK', 'Europe/Helsinki': 'FI', 'Europe/Warsaw': 'PL', 'Europe/Prague': 'CZ', 'Europe/Budapest': 'HU', 'Europe/Bucharest': 'RO', 'Europe/Sofia': 'BG', 'Europe/Athens': 'GR', 'Europe/Lisbon': 'PT', 'Europe/Kiev': 'UA', 'Europe/Kyiv': 'UA', 'Europe/Moscow': 'RU', 'Europe/Belgrade': 'RS', 'Europe/Zagreb': 'HR',
+  'America/New_York': 'US', 'America/Chicago': 'US', 'America/Denver': 'US', 'America/Los_Angeles': 'US', 'America/Phoenix': 'US', 'America/Anchorage': 'US', 'Pacific/Honolulu': 'US', 'America/Toronto': 'CA', 'America/Vancouver': 'CA', 'America/Edmonton': 'CA', 'America/Winnipeg': 'CA', 'America/Halifax': 'CA', 'America/Mexico_City': 'MX', 'America/Sao_Paulo': 'BR', 'America/Bahia': 'BR', 'America/Fortaleza': 'BR', 'America/Manaus': 'BR', 'America/Argentina/Buenos_Aires': 'AR', 'America/Buenos_Aires': 'AR', 'America/Santiago': 'CL', 'America/Bogota': 'CO', 'America/Lima': 'PE', 'America/Caracas': 'VE', 'America/Guayaquil': 'EC', 'America/La_Paz': 'BO', 'America/Montevideo': 'UY', 'America/Asuncion': 'PY', 'America/Guatemala': 'GT', 'America/Costa_Rica': 'CR', 'America/Panama': 'PA', 'America/Santo_Domingo': 'DO', 'America/Havana': 'CU', 'America/Jamaica': 'JM' };
+function guessCountry() {
+  const has = (c) => c && catalog.countries.some(([k]) => k === c) ? c : null;
+  let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { /* no Intl */ }
+  if (has(TZ_CC[tz])) return TZ_CC[tz];
+  for (const l of navigator.languages || [navigator.language || '']) { const c = has(String(l).split('-')[1]?.toUpperCase()); if (c) return c; }
+  return null;
+}
+let cbarPicking = false;
+function renderCountryBar() {
+  const box = $('#country-bar-in'); if (!box) return;
+  const g = state.country ? null : guessCountry();
+  const opts = () => `<select id="cb-select" aria-label="Choose your country"><option value="">Choose your country…</option>${catalog.countries.map(([c, n]) => `<option value="${c}"${c === state.country ? ' selected' : ''}>${flag(c)} ${esc(n)}</option>`).join('')}</select>`;
+  box.innerHTML = state.country && !cbarPicking
+    ? `<span>Answers for <strong>${flag(state.country)} ${esc(countryName(state.country))}</strong>: where each app works and how you can pay there.</span> <button type="button" data-cb-change>Change</button>`
+    : `<span>${g ? `Are you in <strong>${flag(g)} ${esc(countryName(g))}</strong>? CleverFox can show where each app works and how to pay there.` : 'Where are you? CleverFox can show where each app works and how to pay there.'}</span>${g ? ` <button type="button" class="cb-yes" data-cb-set="${g}">Yes</button>` : ''} ${opts()}${cbarPicking ? ' <button type="button" data-cb-cancel>Cancel</button>' : ''}`;
+  $('#country-bar').hidden = false;
+}
+const setCountry = (c) => { cbarPicking = false; $('#country').value = c; $('#country').dispatchEvent(new Event('change')); };
+$('#country-bar').addEventListener('click', (e) => {
+  const y = e.target.closest('[data-cb-set]'); if (y) { setCountry(y.dataset.cbSet); return; }
+  if (e.target.closest('[data-cb-change]')) { cbarPicking = true; renderCountryBar(); $('#cb-select')?.focus(); return; }
+  if (e.target.closest('[data-cb-cancel]')) { cbarPicking = false; renderCountryBar(); }
+});
+$('#country-bar').addEventListener('change', (e) => { if (e.target.id === 'cb-select' && e.target.value) setCountry(e.target.value); });
 $('#country-guess').addEventListener('click', (e) => {
   const c = e.target.closest('[data-set-country]'); if (!c) return;
   $('#country').value = c.dataset.setCountry; $('#country').dispatchEvent(new Event('change'));

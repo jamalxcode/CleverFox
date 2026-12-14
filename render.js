@@ -1,6 +1,6 @@
 // CleverFox shared rendering: used by the main page (app.js) and the build (tools/build.mjs),
 // which writes a static page for every listing. Pure string functions, no DOM.
-export const view = { country: '', mem: 0, ulang: '', site: '', base: '', runtimes: {}, storePayments: null }; // visitor's choices; site = absolute site URL; base = relative path to the site root
+export const view = { country: '', mem: 0, ulang: '', site: '', base: '', runtimes: {}, storePayments: null, common: [] }; // common: verdicts every card in view shares, said once above the list (decision 113) // visitor's choices; site = absolute site URL; base = relative path to the site root
 let countryNames = new Map();
 export const setCountries = (list) => { countryNames = new Map(list); };
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -52,7 +52,8 @@ export function powerLine(r) {
   if (p.eci) return `<p class="power" data-tip="Epoch Capabilities Index: an independent score from Epoch AI, compared with the other models here that have one." aria-description="Epoch Capabilities Index: an independent score from Epoch AI."><span class="pw-ic" aria-hidden="true">🧠</span> Smarter than ${p.pct}% of the scored models ${p.local ? 'you can run yourself' : 'here'} <span class="muted">(ECI ${esc(p.eci)}, Epoch AI)</span></p>`;
   const tip = 'Judged by its size (number of parameters): a rough guide, not a test score.';
   if (p.tier) { const [n, w] = TIER[p.tier]; return `<p class="power" data-tip="${tip}" aria-description="${tip}"><span class="pw-ic" aria-hidden="true">⚡</span> ${n}: ${w} <span class="muted">(by size)</span></p>`; }
-  return `<p class="power" data-tip="${tip}" aria-description="${tip}"><span class="pw-ic" aria-hidden="true">⚡</span> Sizes from ${TIER[p.from][0].toLowerCase()} to ${TIER[p.to][0].toLowerCase()}: small ones are quick, big ones handle harder tasks <span class="muted">(by size)</span></p>`;
+  const tip2 = `Sizes from ${TIER[p.from][0].toLowerCase()} to ${TIER[p.to][0].toLowerCase()}: small ones are quick, big ones handle harder tasks. ${tip}`;
+  return `<p class="power" data-tip="${tip2}" aria-description="${tip2}"><span class="pw-ic" aria-hidden="true">⚡</span> Several sizes, ${TIER[p.from][0].toLowerCase()} to ${TIER[p.to][0].toLowerCase()} <span class="muted">(by size)</span></p>`;
 }
 export const FREE_TEXT = { free_download: 'Free download', free: 'Free', free_tier: 'Free tier', trial: 'Free trial', paid: 'Paid', unknown: 'Price unknown' };
 export const DEVICES = [[4, 'a phone or Raspberry Pi (4 GB)'], [8, 'a basic laptop with 8 GB'], [16, 'a 16 GB laptop or Mac, or a 12–16 GB graphics card'], [24, 'a 24 GB graphics card (e.g. RTX 3090/4090) or a 32 GB Mac'], [48, 'a 48 GB graphics card or a 64 GB Mac or PC'], [96, 'a 128 GB Mac or several graphics cards'], [Infinity, 'a server with several data-center GPUs']];
@@ -61,6 +62,49 @@ export const GATE_TEXT = { none: 'No sign-in needed', login_and_terms: 'Log in a
 export const popularity = (r) => (r.popularity || []).reduce((n, p) => n + (p.downloads_30d || 0) + (p.likes || 0) * 50 + pullsNum(p.pulls) + (p.runs || 0) / 10, 0);
 export const pullsNum = (s) => { const m = String(s || '').match(/^([\d.]+)([KMB]?)$/); return m ? +m[1] * ({ K: 1e3, M: 1e6, B: 1e9 }[m[2]] || 1) : 0; };
 export const fmtNum = (n) => n >= 1e6 ? `${+(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${+(n / 1e3).toFixed(1)}K` : String(n);
+// Friendly names (decision 113): model ids that look like ids ("llama3.2", "Qwen2.5-7B-Instruct") read as names
+// ("Llama 3.2", "Qwen 2.5 7B Instruct"); the source id stays underneath. Rules only; names with spaces are left alone.
+const FAMILY = { gpt: 'GPT', llama: 'Llama', qwen: 'Qwen', gemma: 'Gemma', phi: 'Phi', mistral: 'Mistral', mixtral: 'Mixtral', deepseek: 'DeepSeek', glm: 'GLM', yi: 'Yi', falcon: 'Falcon', olmo: 'OLMo', smollm: 'SmolLM', tinyllama: 'TinyLlama', codellama: 'Code Llama', starcoder: 'StarCoder', internlm: 'InternLM', minicpm: 'MiniCPM', bert: 'BERT', roberta: 'RoBERTa', t5: 'T5', flan: 'Flan', bge: 'BGE', e5: 'E5', clip: 'CLIP', whisper: 'Whisper', llava: 'LLaVA', granite: 'Granite', command: 'Command', aya: 'Aya', jais: 'Jais', nemotron: 'Nemotron', kimi: 'Kimi', ernie: 'ERNIE', baichuan: 'Baichuan', vicuna: 'Vicuna', zephyr: 'Zephyr', hermes: 'Hermes', dolphin: 'Dolphin', openchat: 'OpenChat', stablelm: 'StableLM', sdxl: 'SDXL', flux: 'FLUX' };
+const UPPER = new Set(['it', 'gguf', 'awq', 'gptq', 'moe', 'vl', 'tts', 'asr', 'ocr', 'rag', 'sft', 'dpo', 'rlhf', 'fp8', 'fp16', 'bf16', 'int4', 'int8', 'mlx', 'onnx', 'hf', 'ai', 'llm', 'xl', 'r1', 'v2', 'v3', 'oss']);
+function nameTok(t) {
+  const l = t.toLowerCase();
+  if (FAMILY[l]) return FAMILY[l];
+  if (/^v\d/.test(l)) return l; // versions stay lowercase: v0.1
+  if (/^\d+(?:\.\d+)?[kmbt]$/i.test(t) || /^\d+x\d+(?:\.\d+)?[kmbt]$/i.test(t) || /^a\d+(?:\.\d+)?b$/i.test(t)) return t.toUpperCase().replace(/X/, 'x'); // 7B, 8x7B, A3B
+  if (UPPER.has(l)) return l.toUpperCase();
+  if (/^\d/.test(t) || /[A-Z].*[A-Z]/.test(t)) return t; // numbers and mixed-case words as given
+  return t[0].toUpperCase() + t.slice(1);
+}
+export function displayName(r) {
+  const n = String(r?.name || '');
+  if (r?.type !== 'model' || /\s/.test(n) || !/[-_.:\d]/.test(n)) return n;
+  let t = n.replace(/[-_:]+/g, ' ').replace(/\b(gpt)(\d)/i, '$1-$2');
+  t = t.replace(/(?<=\b[a-z]{2,})(?=\d)/gi, (m, off, str) => /^gpt$/i.test(str.slice(0, off).split(' ').pop()) ? '' : ' '); // llama3.2 → llama 3.2 (not bge-m3, L6, e5)
+  const out = t.split(' ').filter(Boolean).map((w) => w.includes('-') ? w.split('-').map(nameTok).join('-') : nameTok(w)).join(' ');
+  return out.length >= 2 ? out : n;
+}
+export const nameIdLine = (r) => displayName(r) !== r.name ? `<span class="rid" title="Its name at the source">${esc(r.name)}</span>` : '';
+// Jargon explained where it appears (decision 113): a short meaning on hover, and a link to the glossary.
+const TERMS = {
+  'custom license': ['open-weights', 'The maker wrote its own terms: read them before using it for work'],
+  'open license': ['open-weights', 'A standard licence that lets anyone use, change and share it'],
+  tokens: ['tokens', 'Pieces of words: 1,000 tokens is about 750 English words'],
+  parameters: ['params', 'Its size: more parameters usually means smarter, but slower and bigger to run'],
+  memory: ['memory', 'Your computer\'s RAM, or a graphics card\'s own memory'],
+  'no card': ['no-card', 'A way to pay without a credit or debit card'],
+  api: ['api', 'A way for programs to use it over the internet, usually paid per use'],
+};
+const termKey = (w) => { const l = w.toLowerCase(); return TERMS[l] ? l : l === 'parameter' ? 'parameters' : l === 'token' ? 'tokens' : null; };
+export const termTip = (w) => TERMS[termKey(w)]?.[1] || '';
+export const term = (word, key = termKey(word)) => TERMS[key] ? `<a class="term" href="${esc(view.base)}glossary/#${TERMS[key][0]}" data-tip="${esc(TERMS[key][1])}" title="${esc(TERMS[key][1])}">${esc(word)}</a>` : esc(word);
+const TERM_RE = /\b(custom license|open license|parameters?|tokens?|memory|no card|API)\b/i;
+export function withTerms(t) { // escapes the text and links its first piece of jargon
+  const s = String(t ?? ''); const m = s.match(TERM_RE); if (!m) return esc(s);
+  return esc(s.slice(0, m.index)) + term(m[0]) + esc(s.slice(m.index + m[0].length));
+}
+// Confidence marks (decision 113): ✔ checked at an official or independent source, ~ collected automatically, ? not stated.
+export const ctx = { verified: false };
+export const LEGEND = '<p class="legend muted"><span class="src-ok">✔</span> checked at an official source · <span class="src-auto">~</span> collected automatically, not yet checked by hand · <span class="unknown">?</span> not stated</p>';
 
 // ---- access logic ----
 export function availableIn(access, country) {
@@ -225,8 +269,8 @@ const SHORT = [
 ];
 export const shortVerdict = (t) => { for (const [re, s] of SHORT) if (re.test(t)) return t.replace(re, s); return t.length > 26 ? `${t.slice(0, 24).trim()}…` : t; };
 export function verdictChips(r, max = 5) {
-  const v = verdicts(r).slice(0, max);
-  return v.length ? `<ul class="vchips">${v.map((x) => `<li class="vc v-${x.state}" title="${esc(x.text)}"><span aria-hidden="true"><span class="v-ic">${V_ICON[x.state]}</span> ${esc(shortVerdict(x.text))}</span><span class="vh">${esc(x.text)}</span></li>`).join('')}</ul>` : '';
+  const v = verdicts(r).filter((x) => !view.common.includes(x.text)).slice(0, max);
+  return v.length ? `<ul class="vchips">${v.map((x) => `<li class="vc v-${x.state}" title="${esc(x.text + (termTip(x.text.match(TERM_RE)?.[0] || '') ? `: ${termTip(x.text.match(TERM_RE)[0])}` : ''))}"><span aria-hidden="true"><span class="v-ic">${V_ICON[x.state]}</span> ${esc(shortVerdict(x.text))}</span><span class="vh">${esc(x.text)}</span></li>`).join('')}</ul>` : '';
 }
 // A small coloured circle with the maker's initials, built here (no outside images), so long lists are easier to scan.
 export function monogram(r) {
@@ -250,7 +294,7 @@ export function signals(r, now = Date.now()) {
 }
 export function verdictStrip(r, max = 6) {
   const v = verdicts(r).slice(0, max);
-  return v.length ? `<ul class="verdicts">${v.map((x) => `<li class="v v-${x.state}"${x.title ? ` title="${esc(x.title)}"` : ''}><span class="v-ic" aria-hidden="true">${V_ICON[x.state]}</span> ${esc(x.text)}</li>`).join('')}</ul>` : '';
+  return v.length ? `<ul class="verdicts">${v.map((x) => `<li class="v v-${x.state}"${x.title ? ` title="${esc(x.title)}"` : ''}><span class="v-ic" aria-hidden="true">${V_ICON[x.state]}</span> ${withTerms(x.text)}</li>`).join('')}</ul>` : '';
 }
 
 // A plain sentence of what it is, for imported listings whose description is only a template ("… published by X on Hugging Face").
@@ -350,22 +394,24 @@ export function plainWhat(r, brief = false) {
 
 // Flags: warnings always, then at most a few notable positives. Everything else goes in the quiet facts line.
 export function cardBadges(r) {
-  const warn = []; const good = []; const a = r.answers || {};
-  if (r.verification_status !== 'verified') warn.push(badge(r.verification_status === 'candidate' ? (r.research ? '⚠️ Not yet verified: collected automatically from official pages' : (r.type === 'app' || r.type === 'host') ? '⚠️ Not yet verified: facts from search results' : 'Not yet verified') : '⚠️ Last check failed', 'b-warn'));
+  const warn = []; const calm = []; const good = []; const a = r.answers || {}; const ah = r.type === 'app' || r.type === 'host';
+  // Routine facts about how a listing was collected are calm notes, not warnings (decision 113); a failed check stays a warning.
+  if (r.verification_status === 'check_failed') warn.push(badge('⚠️ Last check failed', 'b-warn'));
+  else if (r.verification_status !== 'verified' && ah) calm.push(`<span class="badge b-info" title="${r.research ? 'Read automatically from its official pages, with quotes' : 'From search results'}; nobody has compared these facts with the official pages yet">${r.research ? 'Collected automatically' : 'Not yet checked by hand'}</span>`);
   if (r.warning === 'dont_touch') warn.push(badge('☠️ Don\'t touch', 'b-no'));
   else if (r.warning === 'reported') warn.push(badge('⚠️ Reported', 'b-warn'));
   if (r.possibly_discontinued) warn.push(`<span class="badge b-warn" title="${esc(r.possibly_discontinued.reason)}">⚠️ Possibly discontinued</span>`);
   if (r.listing_status?.value === 'removed_at_source') warn.push(`<span class="badge b-warn" title="Its page at the source no longer exists (checked ${esc(fmtDate(r.listing_status.checked_at))}); kept here for the record">⚠️ Removed at its source</span>`);
   if (r.lookalikes?.count) warn.push(`<span class="badge b-warn" title="${esc(`${r.lookalikes.count} App Store apps use the name ${r.lookalikes.brand} but come from other sellers. The official one is by ${r.official_store?.seller}.`)}">⚠️ ${r.lookalikes.count} look-alike apps</span>`);
-  if (r.access_check?.changed?.length) warn.push(`<span class="badge b-warn" title="A pricing, payment or availability page changed after these facts were checked">⚠️ Pricing page changed</span>`);
-  else if (r.access_check?.stale) warn.push(badge('⏳ Access facts are old', 'b-warn'));
+  if (r.access_check?.changed?.length) calm.push(`<span class="badge b-info" title="A pricing, payment or availability page changed on ${esc(fmtDate(r.access_check.changed[0].changed_at))}, after these facts were checked">Prices may have changed</span>`);
+  else if (r.access_check?.stale) calm.push(`<span class="badge b-info" title="Access facts checked ${esc(fmtDate(r.access_check.facts_checked_at))}">Facts over 6 months old</span>`);
   if (a.uncensored) warn.push(`<span class="badge b-warn" title="Changed by someone other than the maker to refuse fewer requests">✂️ Uncensored</span>`);
   const eci = (r.independent_benchmarks || []).find((x) => x.id === 'epoch_eci'); const aai = (r.independent_benchmarks || []).find((x) => x.id === 'aa_intelligence');
   if (eci && !r.power?.eci) good.push(`<span class="badge b-ok" title="Epoch Capabilities Index (Epoch AI), an independent score">🧠 ECI ${esc(eci.display)}</span>`);
   else if (aai) good.push(`<span class="badge b-ok" title="Artificial Analysis Intelligence Index, an independent score">🧠 AA ${esc(aai.display)}</span>`);
   if (a.x_praised) good.push(`<span class="badge b-ok" title="Praised on X by several accounts, with likes and reposts">📣 Praised on X</span>`);
   if ((r.type === 'app' || r.type === 'host') && r.access?.local_currency_pricing?.value === true) good.push(badge('💱 Local prices', 'b-ok'));
-  return [...warn, ...good.slice(0, Math.max(0, 3 - warn.length))].join('');
+  return [...warn, ...calm, ...good.slice(0, Math.max(0, 3 - warn.length - calm.length))].join('');
 }
 // The quiet facts line: raw details for people who want them (license once, size, downloads, platforms…).
 export function metaLine(r) {
@@ -373,10 +419,10 @@ export function metaLine(r) {
   const lic = known(r.license) ? (r.license.value === 'custom' ? 'custom license' : r.license.value) : null;
   if (r.type === 'model') {
     if (known(r.availability) && r.availability.value !== 'downloadable') m.push(AVAIL_LABELS[r.availability.value] || r.availability.value);
-    if (known(r.parameters)) m.push(r.parameters.value);
+    if (known(r.parameters)) { const ps = String(r.parameters.value).split(/\s*,\s*/).filter(Boolean).map((x) => x.replace(/(\d)([kmbt])\b/g, (m, d, u) => d + u.toUpperCase())); m.push(ps.length > 4 ? `${ps.length} sizes: ${ps[0]} to ${ps[ps.length - 1]} parameters` : ps.length > 1 ? `${ps.length} sizes: ${ps.slice(0, -1).join(', ')} and ${ps[ps.length - 1]} parameters` : `${ps[0]} parameters`); }
     const langs = Array.isArray(r.languages?.value) ? r.languages.value : [];
     if (langs.length && !(langs.length === 1 && langs[0] === 'en') && !TEMPLATED.test(r.description || '')) m.push(langs.length > 3 ? `${langs.length} languages` : langs.map(langName).join(', ')); // templated ones say it in their description
-    const dl = (r.popularity || []).reduce((n, p) => n + (p.downloads_30d || 0) + pullsNum(p.pulls), 0); if (dl) m.push(`${fmtNum(dl)} downloads`);
+    const dl = (r.popularity || []).reduce((n, p) => n + (p.downloads_30d || 0) + pullsNum(p.pulls), 0); if (dl) m.push(`${dl >= 1e7 ? 'very popular: ' : dl >= 1e6 ? 'popular: ' : ''}${fmtNum(dl)} downloads`);
     const runs = (r.popularity || []).reduce((n, p) => n + (p.runs || 0), 0); if (runs) m.push(`${fmtNum(runs)} runs on Replicate`);
     if (a.benchmarks && !r.independent_benchmarks?.length) m.push(`${a.benchmarks} self-reported benchmark${a.benchmarks > 1 ? 's' : ''}`);
   } else if (r.type === 'dataset') {
@@ -392,7 +438,7 @@ export function metaLine(r) {
   const nv = Array.isArray(r.variants) ? r.variants.length : r.variants; if (nv) m.push(`+${nv} other version${nv > 1 ? 's' : ''}`);
   const nc = Array.isArray(r.copies) ? r.copies.length : r.copies; if (nc) m.push(`+${nc} community version${nc > 1 ? 's' : ''}`);
   if (r.copy_of) m.push(`community version of ${typeof r.copy_of === 'object' ? r.copy_of.name : 'a listed model'}`);
-  return m.length ? `<p class="meta">${m.map(esc).join('<span class="sep"> · </span>')}</p>` : '';
+  return m.length ? `<p class="meta">${m.map(withTerms).join('<span class="sep"> · </span>')}</p>` : '';
 }
 
 // Source as a small ⓘ link: hover or long-press shows where the fact came from and when.
@@ -414,9 +460,10 @@ export function src(c) {
   const type = { official: 'official', third_party: 'third-party', independently_verified: 'independently verified', web_reported: 'public reports' }[c.source_type] || '';
   let host = '';
   try { host = new URL(c.source_url).hostname.replace(/^www\./, ''); } catch { /* bad URL */ }
-  return `<a class="src-i" href="${esc(c.source_url)}" rel="noopener" target="_blank" title="Source: ${esc(host)} · ${esc(type)} · checked ${esc(fmtDate(c.observed_at))}" aria-label="Source: ${esc(host)}">ⓘ</a>`;
+  const sure = ctx.verified && ['official', 'independently_verified'].includes(c.source_type);
+  return `<a class="src-i ${sure ? 'src-ok' : 'src-auto'}" href="${esc(c.source_url)}" rel="noopener" target="_blank" title="${sure ? 'Checked at the source' : 'Collected automatically, not yet checked by hand'}: ${esc(host)} · ${esc(type)} · ${esc(fmtDate(c.observed_at))}" aria-label="Source: ${esc(host)}${sure ? ', checked' : ', collected automatically'}">${sure ? '✔' : '~'}</a>`;
 }
-export const unknownTxt = '<span class="unknown">unknown</span>';
+export const unknownTxt = '<span class="unknown">? not stated</span>';
 export const countryList = (v) => v.map((c) => `${flag(c)} ${esc(countryName(c))}`).join(', ');
 const gb = (bytes) => bytes >= 1e9 ? `${(bytes / 1e9).toFixed(1)} GB` : `${Math.round(bytes / 1e6)} MB`;
 const ok = '<span class="yes">✓</span>'; const bad = '<span class="no">✗</span>';
@@ -426,7 +473,7 @@ const claimVal = (c, fmt = (v) => esc(v)) => known(c) ? `${fmt(c.value)}${src(c)
 const DEVICE_SHORT = [[4, '📱 phone / Pi'], [8, '💻 8 GB laptop'], [16, '💻 16 GB laptop / Mac'], [24, '🎮 24 GB GPU / 32 GB Mac'], [48, '🖥️ 48 GB GPU / 64 GB Mac'], [96, '🖥️ 128 GB Mac / multi-GPU'], [Infinity, '🏢 server GPUs']];
 const deviceShort = (g) => DEVICE_SHORT.find(([m]) => g <= m)[1];
 const fitMark = (g) => !view.mem ? '' : g <= view.mem * 0.8 ? ` ${ok}` : g <= view.mem ? ' ⚠' : ` ${bad}`;
-const licText = (v) => v === 'custom' ? 'custom license' : esc(v);
+const licText = (v) => v === 'custom' ? term('custom license') : esc(v);
 
 // Access and payment in two or three lines (apps, hosts, paid APIs).
 const PERIOD = { month: '/ month', year: '/ year', once: 'once', hour: '/ hour', million_tokens: 'per million tokens', credit_pack: 'credit pack' };
@@ -488,8 +535,8 @@ export function factsTable(r) {
     const indChip = (x) => `<a class="chip" href="${esc(x.url)}" rel="noopener" target="_blank" title="${esc(`${x.source}${x.detail ? ' · ' + x.detail : ''} · checked ${fmtDate(x.observed_at)}`)}">${esc(x.label.replace('Epoch Capabilities Index', 'Epoch index').replace('AA Intelligence Index', 'AA index'))} <strong>${esc(x.display)}</strong></a>`;
     const more = [a.good_for?.includes('chat') && '<a href="https://lmarena.ai/leaderboard" rel="noopener" target="_blank">LMArena ↗</a>', a.good_for?.includes('search') && '<a href="https://huggingface.co/spaces/mteb/leaderboard" rel="noopener" target="_blank">MTEB ↗</a>'].filter(Boolean).join(' · ');
     rows.push(row('How smart', [ind.length && `${ind.map(indChip).join(' ')} <span class="muted">independent</span>`, bm.length && `${bm.slice(0, 4).map((x) => `<span class="chip">${esc(x.benchmark)} <strong>${esc(typeof x.value === 'number' ? +x.value.toFixed(1) : x.value)}</strong></span>`).join(' ')} <span class="muted">self-reported</span>`, !ind.length && !bm.length && '<span class="unknown">no benchmark results yet</span>', more && `<span class="muted">leaderboards:</span> ${more}`].filter(Boolean).join(' · '), 'benchmark'));
-    const ctx = r.ollama?.context || r.distributions?.find((d) => d.context)?.context;
-    if (ctx) rows.push(row('Context', `${esc(ctx)} tokens <span class="muted">(how much text it can take in at once)</span>`, 'tokens'));
+    const cw = r.ollama?.context || r.distributions?.find((d) => d.context)?.context;
+    if (cw) rows.push(row('Context', `${esc(cw)} ${term('tokens')} <span class="muted">(how much text it can take in at once)</span>`, 'tokens'));
     const feats = [a.good_for?.includes('reasoning') && '🧠 thinks step by step', a.good_for?.includes('tools') && '🛠️ uses tools', a.good_for?.includes('vision') && '👁️ sees images', r.hardware?.moe && '⚡ MoE'].filter(Boolean);
     if (feats.length) rows.push(row('Features', feats.join(' · ')));
     const langs = Array.isArray(r.languages?.value) ? r.languages.value : [];
@@ -526,7 +573,7 @@ export function factsTable(r) {
     : dv?.source === 'ollama-new' ? `new in the <a href="${esc(dv.url)}" rel="noopener" target="_blank">Ollama library</a>`
     : FOUND_APP[dv?.source] ? `researched automatically: ${FOUND_APP[dv.source]} <a href="${esc(dv.url)}" rel="noopener" target="_blank">source ↗</a>` : '';
   if (found) rows.push(row('Found', found));
-  return `<h3 class="dh">📋 The facts</h3><dl class="facts">${rows.join('')}</dl>${unknown.length ? `<p class="ln muted">❓ Not stated anywhere we checked: ${esc(unknown.join(', '))}</p>` : ''}`;
+  return `<h3 class="dh"${view.base ? ' id="facts"' : ''}>📋 The facts</h3>${LEGEND}<dl class="facts">${rows.join('')}</dl>${unknown.length ? `<p class="ln muted">❓ Not stated anywhere we checked: ${esc(unknown.join(', '))}</p>` : ''}`;
 }
 
 // ---- "Using it in [country]": availability, free plan, every way to pay with its note written out, sign-up, prices ----
@@ -538,65 +585,115 @@ export function usingBox(r, a = r.access, what = 'it') {
   const rows = [];
   const av = a.countries_available?.value; const un = a.countries_unavailable?.value;
   const general = av === 'all_except_listed' ? `most countries${Array.isArray(un) && un.length ? `, except ${countryList(un)}` : ''}` : Array.isArray(av) ? (av.length > 8 ? `${av.length} countries` : countryList(av)) : null;
-  if (c) { const s = availableIn(a, c); rows.push(row('Available', `${s === 'yes' ? `${ok} yes, in ${esc(cn)}` : s === 'no' ? `${bad} not in ${esc(cn)}` : `<span class="unknown">not stated for ${esc(cn)}</span>`}${general ? ` <span class="muted">· ${general}</span>` : ''}${src(a.countries_available)}`)); }
-  else rows.push(row('Available', general ? `${general}${src(a.countries_available)}` : `<span class="unknown">not stated</span>${view.base ? '' : ' · <span class="muted">choose your country above</span>'}`));
+  const store = Array.isArray(a.app_store_countries?.value) && a.app_store_countries.value.length ? a.app_store_countries : null;
+  const viaStore = !general && store; // no official list: the App Store's own countries answer instead of "not stated" (decision 113)
+  if (c) { const s = availableIn(a, c); rows.push(row('Available', `${s === 'yes' ? `${ok} yes, in ${esc(cn)}${viaStore ? ' <span class="muted">(its App Store)</span>' : ''}` : s === 'no' ? `${bad} not in ${esc(cn)}` : `<span class="unknown">? not stated for ${esc(cn)}</span>`}${general ? ` <span class="muted">· ${general}</span>` : viaStore ? ` <span class="muted">· in the App Store in ${store.value.length} countries</span>` : ''}${src(viaStore ? store : a.countries_available)}`)); }
+  else rows.push(row('Available', general ? `${general}${src(a.countries_available)}` : viaStore ? `in the App Store in ${store.value.length} countries${src(store)}` : `${unknownTxt}${view.base ? '' : ' · <span class="muted">choose your country above</span>'}`));
   if (known(a.free)) rows.push(row('Free plan', `${a.free.value === 'paid_only' ? bad : ok} ${esc(FREE_LABELS[a.free.value] || a.free.value)}${a.free_limits ? ` <span class="muted">· ${esc(a.free_limits)}</span>` : ''}${src(a.free)}`, 'free-tier'));
   const pm = methodsOf(a);
   if (pm.length) {
-    const here = (m) => methodFor(m, c);
+    // With a country: yours first, the rest folded (decision 88). Without one: ways that work everywhere first,
+    // ways that only work in some countries folded (decision 113). "Other" is shown by its brand name.
+    const regional = (m) => !methodFor(m, 'ZZ');
+    const here = (m) => c ? methodFor(m, c) : !regional(m);
     const sorted = [...pm].sort((x, y) => (here(y) - here(x)) || (cardFree(y) - cardFree(x)));
-    const noCardHere = pm.some((m) => cardFree(m) && here(m));
-    // Ways to pay that apply elsewhere fold behind "+N for other countries" (decision 88), so yours come first and clear.
-    const li = (m) => `<li${here(m) ? '' : ' class="elsewhere"'}>${!cardFree(m) ? '💳' : here(m) ? ok : '·'} <strong>${esc(METHOD_LABELS[m.method] || m.method)}</strong>${m.note ? ` <span class="muted">· ${esc(m.note)}</span>` : ''}${here(m) ? '' : ` <span class="muted">(not for ${esc(cn)})</span>`}</li>`;
+    const noCardHere = pm.some((m) => cardFree(m) && (c ? methodFor(m, c) : !regional(m)));
+    const where = (m) => Array.isArray(m.countries) && m.countries.length && !(m.note && m.countries.some((k) => m.note.includes(countryName(k)))) ? ` <span class="muted">(only in ${esc(m.countries.length > 4 ? `${m.countries.length} countries` : m.countries.map(countryName).join(', '))})</span>` : '';
+    const li = (m) => `<li${here(m) ? '' : ' class="elsewhere"'}>${!cardFree(m) ? '💳' : here(m) ? ok : '·'} <strong>${esc(shortPay(m))}</strong>${m.note && m.method !== 'other' ? ` <span class="muted">· ${esc(m.note)}</span>` : m.note && shortPay(m) !== m.note ? ` <span class="muted">· ${esc(m.note)}</span>` : ''}${where(m)}${here(m) || !c ? '' : ` <span class="muted">(not for ${esc(cn)})</span>`}</li>`;
     const mine = sorted.filter(here); const other = sorted.filter((m) => !here(m));
-    rows.push(row('Ways to pay', `<ul class="pay">${mine.map(li).join('')}</ul>${other.length ? `<details class="pay-more"><summary>+${other.length} for other countries</summary><ul class="pay">${other.map(li).join('')}</ul></details>` : ''}${noCardHere ? `<span class="yes">✓ You can pay without a card${c ? ` in ${esc(cn)}` : ''}</span>` : payNoCard(a) && c ? `<span class="muted">The card-free ways listed are for other countries</span>` : '<span class="muted">Paid plans take cards only</span>'}${src(a.payment_methods)}`, 'no-card'));
+    const noCardSomewhere = pm.some((m) => cardFree(m) && regional(m));
+    rows.push(row('Ways to pay', `<ul class="pay">${mine.map(li).join('')}</ul>${other.length ? `<details class="pay-more"><summary>+${other.length} ${c ? 'for other countries' : 'only in some countries'}</summary><ul class="pay">${other.map(li).join('')}</ul></details>` : ''}${noCardHere ? `<span class="yes">✓ You can pay without a ${term('card', 'no card')}${c ? ` in ${esc(cn)}` : ''}</span>` : !c && noCardSomewhere ? '<span class="muted">Card-free ways work in some countries: choose yours to see</span>' : payNoCard(a) && c ? `<span class="muted">The card-free ways listed are for other countries</span>` : '<span class="muted">Paid plans take cards only</span>'}${src(a.payment_methods)}`, 'no-card'));
   } else rows.push(row('Ways to pay', unknownTxt));
   if (known(a.signup_requirements)) rows.push(row('Sign-up', `${esc(a.signup_requirements.value)}${src(a.signup_requirements)}`));
   if (known(a.local_currency_pricing)) rows.push(row('Prices', `${a.local_currency_pricing.value ? `${ok} in local currency` : 'in US dollars or euros'}${src(a.local_currency_pricing)}`));
   return `<section class="using"><h3 class="dh">🌍 Using ${esc(what)} in ${where}</h3><dl class="facts">${rows.join('')}</dl>${r.access === a ? playLine(r) + priceLine(a) : ''}</section>`;
 }
 
+// "In short" (decision 113): one line answering the visitor's first question, before any detail.
+export function answerLine(r) {
+  const parts = [];
+  if (r.type === 'app' || r.type === 'host') {
+    const a = r.access; if (!a) return '';
+    const c = view.country; const cn = c ? countryName(c) : '';
+    if (c) { const s = availableIn(a, c); if (s === 'yes') parts.push(`works in ${esc(cn)}`); else if (s === 'no') parts.push(`<strong>not available in ${esc(cn)}</strong>`); else parts.push(`not stated whether it works in ${esc(cn)}`); }
+    const fr = a.free?.value; if (fr === 'free') parts.push('free'); else if (fr === 'free_tier') parts.push('has a free plan'); else if (fr === 'trial') parts.push('free trial only'); else if (fr === 'paid_only') parts.push('paid only');
+    const pm = methodsOf(a);
+    if (fr !== 'free' && pm.length) {
+      const noCard = pm.filter((m) => cardFree(m) && (c ? methodFor(m, c) : methodFor(m, 'ZZ')));
+      const play = playNoCard(r, c);
+      if (noCard.length) parts.push(`to pay without a card, use ${esc([...new Set(noCard.map(shortPay))].slice(0, 3).join(', '))}`);
+      else if (play.length) parts.push(`to pay without a card, use Google Play (${esc(play.slice(0, 2).map((x) => METHOD_LABELS[x.method] || x.method).join(', '))})`);
+      else if (!c && pm.some((m) => cardFree(m))) parts.push('choose your country to see how you can pay there');
+      else parts.push('paying needs a card');
+    }
+  } else {
+    for (const v of verdicts(r)) { if (v.state === 'unk' || v.state === 'ask') continue; parts.push(withTerms(v.text.charAt(0).toLowerCase() + v.text.slice(1))); if (parts.length === 3) break; }
+  }
+  if (!parts.length) return '';
+  const t = parts.join('; '); return `<p class="answer"><strong>In short:</strong> ${t.charAt(0) === '<' ? t : t.charAt(0).toUpperCase() + t.slice(1)}.</p>`;
+}
+// Listing pages: a bar to jump to each part.
+function jumpBar(r) {
+  const j = [['overview', 'Overview'], ['start', 'Get it'], (r.type === 'app' || r.type === 'host') && ['using', 'Where it works & paying'], ['facts', 'Facts'], ['sources', 'Sources'], ['reactions', 'Reactions']].filter(Boolean);
+  return `<nav class="jump" aria-label="On this page">${j.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join('')}</nav>`;
+}
 // Re-renders the listing on its own page with the visitor's choices (device, country, language) from this browser.
 export function listingInner(r) {
+  ctx.verified = r.verification_status === 'verified';
   const region = known(r.publisher_region) ? ` ${flag(r.publisher_region.value)}` : '';
-  return `<div class="card-head"><h1>${esc(r.name)}</h1><span class="pub">${esc(r.publisher_name || r.publisher)}${region}</span></div>
+  return `<div class="card-head"><h1 id="overview">${esc(displayName(r))}</h1>${nameIdLine(r)}<span class="pub">${esc(r.publisher_name || r.publisher)}${region}</span></div>
+    ${view.base ? jumpBar(r) : ''}
     <p class="desc">${esc(plainWhat(r))}</p>${plainWhat(r) !== r.description ? `<p class="desc-src muted">${esc(r.description)}</p>` : ''}
+    ${answerLine(r)}
     ${verdictStrip(r)}
     <div class="badges">${cardBadges(r)}</div>
     ${metaLine(r)}
     ${detail(r)}`;
 }
 
+// Sources as names, not web addresses (decision 113): "App Store", "Hugging Face: org/name", or a docs page's title from its address.
+const SITE_NAMES = [[/apps\.apple\.com/, 'App Store'], [/play\.google\.com/, 'Google Play'], [/microsoft\.com\/store|apps\.microsoft\.com/, 'Microsoft Store'], [/f-droid\.org/, 'F-Droid'], [/^github\.com/, 'GitHub', 2], [/^huggingface\.co/, 'Hugging Face', 2], [/^ollama\.com/, 'Ollama', 2], [/openrouter\.ai/, 'OpenRouter'], [/replicate\.com/, 'Replicate', 2], [/modelscope\.(?:cn|ai)/, 'ModelScope', 3]];
+export function linkName(u, docs = false) {
+  let x; try { x = new URL(u); } catch { return u; }
+  const host = x.hostname.replace(/^www\./, ''); const segs = x.pathname.split('/').filter(Boolean);
+  for (const [re, name, n] of SITE_NAMES) if (re.test(host)) { const p = n ? segs.slice(n === 3 ? 1 : 0, n === 3 ? 3 : n).join('/') : ''; return p && !['library', 'models', 'spaces'].includes(p) ? `${name}: ${p}` : name; }
+  if (docs && segs.length) { const last = decodeURIComponent(segs[segs.length - 1]).replace(/\.\w+$/, '').replace(/^\d+[-_]/, '').replace(/[-_]+/g, ' ').trim(); if (last && !/^\d+$/.test(last) && last.length < 60) return `${last.charAt(0).toUpperCase()}${last.slice(1)} (${host})`; }
+  return host;
+}
 export function detail(r) {
+  ctx.verified = r.verification_status === 'verified';
   let h = '<div class="detail">';
   h += shareRow(r);
-  if (!view.base) h += `<div class="detail-verdicts">${verdictStrip(r)}</div>`; // the card shows short chips; here, the full sentences
+  if (!view.base) h += `${answerLine(r)}<div class="detail-verdicts">${verdictStrip(r)}</div>`; // the card shows short chips; here, the full sentences
   h += view.base ? `<div id="start">${startBlock(r)}</div>` : startBlock(r);
   h += torrentBlock(r);
   h += mirrorBlock(r); // an anchor on listing pages ("How to start →" links here)
   h += moreDownloads(r);
-  if (r.type === 'app' || r.type === 'host') h += usingBox(r);
-  if (r.type === 'model') for (const d of (r.distributions || []).filter((x) => x.access)) h += usingBox(r, d.access, `the ${SOURCE_LABELS[d.source] || d.source}`);
+  let ub = '';
+  if (r.type === 'app' || r.type === 'host') ub += usingBox(r);
+  if (r.type === 'model') for (const d of (r.distributions || []).filter((x) => x.access)) ub += usingBox(r, d.access, `the ${SOURCE_LABELS[d.source] || d.source}`);
+  h += view.base && ub ? `<div id="using">${ub}</div>` : ub;
+  if (r.access_check?.changed?.length) h += `<p class="ln note-ln">ℹ️ A pricing or payment page changed on ${esc(fmtDate(r.access_check.changed[0].changed_at))}, after these facts were checked: check the official page before paying.</p>`;
   h += onlineLine(r);
   h += newsLine(r);
   h += factsTable(r);
   h += similarLine(r);
   if (!view.base) { h += xLine(r); h += ytLine(r); } // listing pages show these in their side panels
-  h += accessCheckLine(r);
   if (r.possibly_discontinued) h += `<p class="ln warn-ln">⚠️ Possibly discontinued: ${esc(r.possibly_discontinued.reason)}. Check the official site before using or paying.</p>`;
-  const short = (u) => { try { const x = new URL(u); return x.hostname.replace(/^www\./, '') + x.pathname.replace(/\/$/, ''); } catch { return u; } };
-  const mid = (t, n = 52) => t.length <= n ? t : `${t.slice(0, Math.ceil(n * 0.45))}…${t.slice(-Math.floor(n * 0.5))}`;
-  const linkList = (urls, max = 4) => urls.slice(0, max).map((u) => `<a href="${esc(u)}" rel="noopener" target="_blank" title="${esc(u)}">${esc(mid(short(u)))}</a>`).join(' · ') + (urls.length > max ? ` <span class="muted">+${urls.length - max}</span>` : '');
+  const linkList = (urls, max = 4, docs = false) => urls.slice(0, max).map((u) => `<a href="${esc(u)}" rel="noopener" target="_blank" title="${esc(u)}">${esc(linkName(u, docs))}</a>`).join(' · ') + (urls.length > max ? ` <span class="muted">+${urls.length - max}</span>` : '');
   const links = [...new Set([r.url, r.launch_url, ...(r.official_urls || []), ...(r.app_store_urls || [])].filter(Boolean))];
   const lrows = [];
   if (r.type === 'model') lrows.push(row('Get it from', (r.distributions || []).map((d) => `<a href="${esc(d.url)}" rel="noopener" target="_blank" title="${esc((AVAIL_LABELS[d.availability] || '') + (d.formats?.length ? ' · ' + d.formats.join(', ') : '') + (d.file_size_bytes ? ' · ' + gb(d.file_size_bytes) : ''))}">${esc(SOURCE_LABELS[d.source] || d.source)}${d.source === 'ollama' ? ' ' + esc(String(d.native_id).split(':')[1] || '') : ''}</a>`).join(' · ')));
   if (links.length) lrows.push(row('Official', linkList(links, 3)));
-  if (r.documentation_urls?.length) lrows.push(row('Docs', linkList(r.documentation_urls, 3)));
+  if (r.documentation_urls?.length) lrows.push(row('Docs', linkList(r.documentation_urls, 4, true)));
   if (r.paper_urls?.length) lrows.push(row('Papers', r.paper_urls.slice(0, 4).map((u, i) => `<a href="${esc(u)}" rel="noopener" target="_blank">paper${r.paper_urls.length > 1 ? ' ' + (i + 1) : ''}</a>`).join(' · ')));
   if (r.variants?.length) lrows.push(row('Other versions', `${r.variants.slice(0, 6).map((v) => `<a href="${esc(v.url)}" rel="noopener" target="_blank" title="${esc(v.kind)}${v.downloads_30d ? ' · ↓ ' + fmtNum(v.downloads_30d) + ' a month' : ''}">${esc(v.name)}</a>${v.publisher !== r.publisher ? ` <span class="muted">by ${esc(v.publisher)}</span>` : ''}`).join(' · ')}${r.variants.length > 6 ? ` <span class="muted">+${r.variants.length - 6}</span>` : ''}`));
   if (Array.isArray(r.copies) && r.copies.length) lrows.push(row('Community versions', `${r.copies.slice(0, 8).map((c) => `<a href="${esc(view.base + c.path)}">${esc(c.name)}</a> <span class="muted">by ${esc(c.publisher)}</span>`).join(' · ')}${r.copies.length > 8 ? ` <span class="muted">+${r.copies.length - 8}</span>` : ''}`));
-  if (lrows.length) h += `<h3 class="dh">🔗 Links</h3><dl class="facts">${lrows.join('')}</dl>`;
-  h += `<p class="ln src">${r.verification_status === 'verified' ? (r.verified_by ? `✅ Verified (${esc(r.verified_by)})` : '✅ Verified at an official source') : '⚠️ Not yet verified: treat facts with care'} · first seen ${esc(fmtDate(r.first_seen_at))} · ${r.evidence_urls?.length || 0} sources</p>`;
+  if (lrows.length) h += `<h3 class="dh"${view.base ? ' id="sources"' : ''}>🔗 Sources and links</h3><dl class="facts">${lrows.join('')}</dl>`;
+  else if (view.base) h += '<span id="sources"></span>';
+  // How we checked this (decision 113): the check details, folded, instead of warnings.
+  const how = r.verification_status === 'verified' ? (r.verified_by ? `Checked by hand (${esc(r.verified_by)})` : 'Checked by hand at an official source') : r.verification_status === 'check_failed' ? 'The last check failed' : r.research ? 'Collected automatically from its official pages, with quotes; not yet checked by hand' : 'Collected automatically; not yet checked by hand';
+  h += `<details class="howcheck"><summary>How we checked this: ${how}</summary>${accessCheckLine(r)}<p class="ln muted">First seen ${esc(fmtDate(r.first_seen_at))} · ${r.evidence_urls?.length || 0} sources · <a href="${esc(view.base)}glossary/#verified">what "checked" means</a></p></details>`;
   return h + '</div>';
 }
 // How well a listing suits the visitor's choices (device memory, country): 0 best, 1 unknown, 2 doesn't.
@@ -621,11 +718,12 @@ export function suits(r) {
   return any ? s : 1;
 }
 // One clear action per card, leading to the listing's "How to start".
-const goLabel = (r) => r.type === 'app' ? 'Open app' : r.type === 'host' ? 'See plans' : r.type === 'dataset' ? 'Get the data' : r.local_ready ? 'Get it' : r.answers?.online ? 'Use it online' : 'See how to get it';
+// One main button (decision 113): "Download" for models that run on your own device, otherwise "Use it online" or "How to get it".
+const goLabel = (r) => r.type === 'app' ? 'Open app' : r.type === 'host' ? 'See plans' : r.type === 'dataset' ? 'Get the data' : r.local_ready ? 'Download' : r.answers?.online ? 'Use it online' : 'How to get it';
 export function card(r) {
   const region = known(r.publisher_region) ? ` ${flag(r.publisher_region.value)}` : '';
   return `<li class="card${suits(r) === 0 && (view.mem || view.country) ? ' best' : ''}${(r.type === 'app' || r.type === 'host') && r.verification_status !== 'verified' ? ' candidate' : ''}" id="${esc(r.id.replace(/[:/]/g, '-'))}"><details><summary>
-    <div class="card-head">${monogram(r)}<div class="card-title"><h2>${esc(r.name)}</h2><span class="pub">${esc(r.publisher_name || r.publisher)}${region}</span></div>${signals(r)}</div>
+    <div class="card-head">${monogram(r)}<div class="card-title"><h2>${esc(displayName(r))}</h2>${nameIdLine(r)}<span class="pub">${esc(r.publisher_name || r.publisher)}${region}</span></div>${signals(r)}</div>
     <p class="desc">${esc(plainWhat(r, true))}</p>
     ${powerLine(r)}
     ${r.stand_out?.length ? `<p class="standout">${r.stand_out.map(esc).join('<span class="sep" aria-hidden="true"> · </span>')}</p>` : ''}
@@ -644,7 +742,7 @@ export function listRow(r) {
   const dl = (r.popularity || []).reduce((n, p) => n + (p.downloads_30d || 0) + pullsNum(p.pulls), 0);
   const size = r.type === 'model' && known(r.parameters) ? r.parameters.value : r.type === 'dataset' && r.size_category ? r.size_category : '';
   return `<li class="lrow${suits(r) === 0 && (view.mem || view.country) ? ' best' : ''}${(r.type === 'app' || r.type === 'host') && r.verification_status !== 'verified' ? ' candidate' : ''}" id="${esc(r.id.replace(/[:/]/g, '-'))}">${monogram(r)}
-    <span class="lmain"><a class="lname" href="${esc(view.base + listingPath(r))}">${esc(r.name)}</a> <span class="pub">${esc(r.publisher_name || r.publisher)}${region}</span></span>
+    <span class="lmain"><a class="lname" href="${esc(view.base + listingPath(r))}" title="${esc(r.name)}">${esc(displayName(r))}</a> <span class="pub">${esc(r.publisher_name || r.publisher)}${region}</span></span>
     ${verdictChips(r, 3)}<span class="lmeta">${[size, dl ? `⬇ ${fmtNum(dl)}` : ''].filter(Boolean).map(esc).join(' · ')}</span>${signals(r)}</li>`;
 }
 
@@ -664,20 +762,18 @@ export function ytSearchUrl(r) {
   const q = name.length <= 3 ? `${name} ${r.publisher_name || r.publisher}` : `${/\s/.test(name) ? `"${name}"` : name}${r.type === 'host' ? ' GPU' : r.type === 'dataset' ? ' dataset' : ' AI'}`;
   return `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}&sp=CAI%253D`;
 }
-// The action row: Save and Compare, then Share ▾ and More ▾ menus (one row instead of nine buttons).
+// The action row: Save and Compare, then one "⋯ Share and more" menu (decision 113).
 export function shareRow(r) {
   const url = listingUrl(r);
   const text = `${r.name} on CleverFox: ${(r.answers?.good_for || []).slice(0, 3).map((c) => (CAPS[c] || c).replace(/^\S+\s/, '')).join(', ') || r.description}`;
   return `<div class="share actions" data-url="${esc(url)}" data-title="${esc(r.name)}" data-text="${esc(text)}">
     <button type="button" class="share-btn save-btn" data-act="save" data-save="${esc(r.id)}" aria-pressed="false" hidden>☆ Save</button>
     <button type="button" class="share-btn compare-btn" data-compare="${esc(r.id)}" hidden>⚖️ Compare</button>
-    <details class="menu"><summary class="share-btn">📤 Share ▾</summary><div class="menu-list">
+    <details class="menu"><summary class="share-btn">⋯ Share and more</summary><div class="menu-list">
       <button type="button" class="share-btn" data-act="copy">📋 Copy link</button>
       <button type="button" class="share-btn" data-act="share" hidden>📤 Share…</button>
       <a class="share-btn" href="https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}" target="_blank" rel="noopener">𝕏 Post</a>
       <a class="share-btn" href="https://wa.me/?text=${encodeURIComponent(`${text} ${url}`)}" target="_blank" rel="noopener">💬 WhatsApp</a>
-    </div></details>
-    <details class="menu"><summary class="share-btn">More ▾</summary><div class="menu-list">
       ${view.base ? '' : `<a class="share-btn" href="${esc(view.base + listingPath(r))}">🔗 Its own page</a>`}
       <a class="share-btn" href="${esc(xSearchUrl(r))}" target="_blank" rel="noopener">👀 Reactions on X</a>
       <a class="share-btn" href="${esc(ytSearchUrl(r))}" target="_blank" rel="noopener">▶️ Videos on YouTube</a>
@@ -926,7 +1022,7 @@ export function ytLine(r) {
 export function similarLine(r) {
   const s = r.similar || [];
   if (!s.length) return '';
-  return `<p class="ln similar">🔎 <strong>Similar:</strong> ${s.map((x) => `<a href="${esc(view.base + x.path)}">${esc(x.name)}</a> <span class="muted">(${esc(x.shared.join(', ').toLowerCase())})</span>`).join('<span class="sep"> · </span>')}</p>`;
+  return `<p class="ln similar">🔎 <strong>Similar:</strong> ${s.map((x) => `<a href="${esc(view.base + x.path)}">${esc(displayName({ type: /^l\/model\//.test(x.path) ? 'model' : '', name: x.name }))}</a> <span class="muted">(${esc(x.shared.join(', ').toLowerCase())})</span>`).join('<span class="sep"> · </span>')}</p>`;
 }
 
 // Makers' own news that names this listing (tools/discover.mjs makers' feeds, matched by the build).

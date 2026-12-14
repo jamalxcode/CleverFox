@@ -824,3 +824,30 @@ body::before { display: none; } /* no scanlines */
 .pick-hw label { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; color: var(--text); }
 .pick-hw select { max-width: 11rem; }
 .band-setup { align-self: center; font-size: .88rem; }
+
+/* Decision 113: plain answers, same depth */
+.rid { display: block; font-size: .78rem; color: var(--muted); font-family: var(--mono); font-weight: 400; overflow-wrap: anywhere; }
+.term { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
+.term:hover { color: var(--accent-text); }
+.legend { font-size: .82rem; margin: 4px 0 8px; }
+.legend .src-ok, .src-i.src-ok { color: var(--ok); }
+.legend .src-auto, .src-i.src-auto { color: var(--muted); }
+.src-i.src-ok, .src-i.src-auto { vertical-align: baseline; font-size: .82rem; margin-left: 4px; text-decoration: none; }
+.b-info { background: var(--chip); color: var(--muted); font-weight: 500; }
+.answer { margin: 10px 0; padding: 10px 14px; border-radius: var(--radius); background: var(--surface); border-left: 3px solid var(--accent); color: var(--text); }
+.jump { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 8px 0; margin: 6px 0 10px; background: var(--bg); border-bottom: 1px solid var(--line); font-size: .88rem; }
+.jump a { color: var(--accent-text); white-space: nowrap; }
+#overview, #start, #using, #facts, #sources, #reactions { scroll-margin-top: 56px; }
+.note-ln { color: var(--text); }
+.howcheck { margin: 14px 0 4px; font-size: .9rem; }
+.howcheck summary { cursor: pointer; color: var(--muted); }
+.card-foot .more { border: 0; padding: 0; background: none; text-decoration: underline; text-underline-offset: 3px; }
+.country-bar { background: var(--surface); border-bottom: 1px solid var(--line); font-size: .92rem; }
+.country-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-top: 8px; padding-bottom: 8px; }
+.country-bar:empty, .country-bar .wrap:empty { display: none; }
+.country-bar button, .country-bar select { font: inherit; min-height: 36px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--text); padding: 4px 12px; cursor: pointer; max-width: 100%; }
+.country-bar .cb-yes { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+.setup-ask { color: var(--text); font-weight: 600; text-decoration: underline dotted; text-underline-offset: 3px; }
+.common-line { font-size: .9rem; margin: 4px 0 10px; }
+.common-line:empty { display: none; }
+.card-head > .rid { order: 3; flex-basis: 100%; margin-top: -2px; }

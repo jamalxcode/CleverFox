@@ -810,7 +810,7 @@ async function writeListingPages(records, countryList) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${R.esc(r.name)} · ${R.esc(pub)} · CleverFox</title>
+<title>${R.esc(R.displayName(r))} · ${R.esc(pub)} · CleverFox</title>
 <meta name="description" content="${R.esc(desc)}">
 <link rel="canonical" href="${R.esc(url)}">
 <link rel="icon" type="image/png" sizes="32x32" href="${base}img/favicon-32.png?v=${build}">
@@ -835,11 +835,11 @@ async function writeListingPages(records, countryList) {
   <article class="card card-page" id="listing">
     ${R.listingInner(r)}
   </article>
-  <div class="side-col">${R.xPanel(r)}${R.ytPanel(r)}</div>
+  <div class="side-col" id="reactions">${R.xPanel(r)}${R.ytPanel(r)}</div>
   </div>
 </main>
 <footer class="wrap foot">
-  <p>Every fact links to its source and the date it was checked; "unknown" means we couldn't confirm it. Catalog data under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>${r.independent_benchmarks?.length ? ` · Benchmarks: ${[...new Set(r.independent_benchmarks.map((x) => x.source))].map((s) => s === 'Epoch AI' ? '<a href="https://epoch.ai/benchmarks">Epoch AI</a> (CC BY 4.0)' : '<a href="https://artificialanalysis.ai/">Artificial Analysis</a>').join(', ')}` : ''} · <a href="${base}">CleverFox</a></p>
+  <p>Every fact links to its source and the date it was checked; "? not stated" means we couldn't confirm it. Catalog data under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>${r.independent_benchmarks?.length ? ` · Benchmarks: ${[...new Set(r.independent_benchmarks.map((x) => x.source))].map((s) => s === 'Epoch AI' ? '<a href="https://epoch.ai/benchmarks">Epoch AI</a> (CC BY 4.0)' : '<a href="https://artificialanalysis.ai/">Artificial Analysis</a>').join(', ')}` : ''} · <a href="${base}">CleverFox</a></p>
 </footer>
 <script type="module">
 import { wireShare, view, setCountries, listingInner } from '${base}render.js?v=${build}';
@@ -875,7 +875,7 @@ ${GOATCOUNTER}
     writeFileSync(join(outRoot, path.slice(2), 'record.json'), JSON.stringify(r));
   }
   writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${R.esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
-  writeFileSync(join(root, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
+  writeFileSync(join(root, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /status/\nSitemap: ${SITE}sitemap.xml\n`);
   console.log(`Wrote ${records.length} listing pages under l/, sitemap.xml and robots.txt`);
 }
 
