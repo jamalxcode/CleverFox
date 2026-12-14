@@ -10,7 +10,7 @@ function slimAccess(a) {
   return {
     countries_available: slimClaim(a.countries_available), countries_unavailable: slimClaim(a.countries_unavailable),
     free: slimClaim(a.free), no_card_needed: a.no_card_needed,
-    payment_methods: Array.isArray(a.payment_methods?.value) ? { value: a.payment_methods.value.map((m) => ({ method: m.method })) } : slimClaim(a.payment_methods),
+    payment_methods: Array.isArray(a.payment_methods?.value) ? { value: a.payment_methods.value.map((m) => ({ method: m.method, ...(m.countries && { countries: m.countries }), ...(m.except_countries && { except_countries: m.except_countries }), ...(m.needs_card && { needs_card: true }) })) } : slimClaim(a.payment_methods),
   };
 }
 export function slim(r) {

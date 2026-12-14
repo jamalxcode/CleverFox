@@ -446,7 +446,11 @@
      },
      {
       "method": "other",
-      "note": "USSD through Flutterwave"
+      "note": "USSD through Flutterwave",
+      "countries": [
+       "NG",
+       "GH"
+      ]
      },
      {
       "method": "app_store_billing",
@@ -810,7 +814,8 @@
     "value": [
      {
       "method": "app_store_billing",
-      "note": "Creator tiers and top-up packs as in-app purchases (UAE App Store lists them in AED)"
+      "note": "Creator tiers and top-up packs as in-app purchases (UAE App Store lists them in AED)",
+      "except_countries": []
      }
     ],
     "source_url": "https://apps.apple.com/ae/app/munsitai/id6749622996",
@@ -910,7 +915,10 @@
     "value": [
      {
       "method": "other",
-      "note": "Online bank payment gateway (درگاه بانکی) for subscriptions and wallet top-ups on the web; accepted cards not named"
+      "note": "Online bank payment gateway (درگاه بانکی) for subscriptions and wallet top-ups on the web; accepted cards not named",
+      "countries": [
+       "IR"
+      ]
      },
      {
       "method": "app_store_billing",

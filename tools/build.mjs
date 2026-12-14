@@ -64,7 +64,13 @@ function checkAccess(id, where, a) {
   checkClaim(id, `${where}.payment_methods`, a.payment_methods, (v) => {
     if (!Array.isArray(v)) return 'must be a list';
     const bad = v.filter((m) => !VOCAB.method.includes(m.method)).map((m) => m.method);
-    return bad.length ? `unknown methods ${bad.join(', ')}` : null;
+    if (bad.length) return `unknown methods ${bad.join(', ')}`;
+    for (const m of v) { // decision 111
+      if (m.countries !== undefined && m.except_countries !== undefined) return `${m.method}: give countries or except_countries, not both`;
+      for (const k of ['countries', 'except_countries']) if (m[k] !== undefined) { const e = Array.isArray(m[k]) ? countryList(m[k]) : 'must be a list'; if (e) return `${m.method}.${k}: ${e}`; }
+      if (m.needs_card !== undefined && typeof m.needs_card !== 'boolean') return `${m.method}.needs_card must be true or false`;
+    }
+    return null;
   });
   checkClaim(id, `${where}.countries_available`, a.countries_available,
     (v) => v === 'all_except_listed' ? null : countryList(v));
@@ -79,7 +85,7 @@ function noCardNeeded(a) {
   if (!a) return 'unknown';
   if (['free', 'free_tier'].includes(a.free?.value)) return true;
   const pm = a.payment_methods?.value;
-  if (Array.isArray(pm) && pm.some((m) => !CARD_METHODS.has(m.method))) return true;
+  if (Array.isArray(pm) && pm.some((m) => !CARD_METHODS.has(m.method) && !m.needs_card)) return true;
   if (Array.isArray(pm) && pm.length) return false;
   return 'unknown';
 }
@@ -205,6 +211,10 @@ const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
 const countries = ISO_CODES.map((code) => [code, regionNames.of(code) || code]);
 countries.sort((x, y) => x[1].localeCompare(y[1]));
 
+// Decision 111: a quoted page that says a card must be added before a method can be used makes that method need a card
+// (UCloud: "Link a credit card to unlock Alipay, WeChat Pay & SEA wallets"). For automatically researched records.
+const NEEDS_CARD = /\b(link|add|bind|attach)\s+(a|your)\s+(credit\s+|debit\s+|bank\s+)?card\s+(to|before)\s+(unlock|use|enabl|pay)/i;
+for (const r of records) for (const a of [r.access, ...(r.distributions || []).map((d) => d.access)]) for (const m of (Array.isArray(a?.payment_methods?.value) ? a.payment_methods.value : [])) if (m.note && NEEDS_CARD.test(m.note) && m.needs_card === undefined) m.needs_card = true;
 const prepared = records.map((r) => {
   const { research_notes, ...rec } = r;
   const sources = new Set(rec.evidence_urls);
@@ -322,7 +332,7 @@ function answers(r) {
     runs_locally: r.type === 'model' ? !!r.local_ready : null,
     free, gate, license_kind: lic, barriers, no_barriers: !!noBarriers,
     uncensored: !!r.uncensored,
-    pay_without_card: access ? (Array.isArray(access.payment_methods?.value) ? access.payment_methods.value.some((m) => !['card_international', 'card_local'].includes(m.method)) : null) : null,
+    pay_without_card: access ? (Array.isArray(access.payment_methods?.value) ? access.payment_methods.value.some((m) => !['card_international', 'card_local'].includes(m.method) && !m.needs_card) : null) : null,
     benchmarks: bench,
     independent: (r.independent_benchmarks || []).length,
     x_praised: !!r.x_buzz?.praised,
@@ -545,7 +555,7 @@ if (PROV) {
       const pm = host?.access?.payment_methods?.value;
       online.push({ provider: p.provider, name: p.name, url: p.url, host_id: host ? p.host_id : null,
         input: p.input == null ? null : +(+p.input).toFixed(3), output: p.output == null ? null : +(+p.output).toFixed(3), free: !!p.free,
-        no_card: Array.isArray(pm) ? pm.some((m) => !CARD_METHODS.has(m.method)) : null,
+        no_card: Array.isArray(pm) ? pm.some((m) => !CARD_METHODS.has(m.method) && !m.needs_card) : null,
         source_url: PROV.sources?.[p.via]?.url, observed_at: PROV.sources?.[p.via]?.observed_at });
     }
     // Free first, then cheapest output price, unknown prices last.
@@ -950,7 +960,7 @@ async function writeGuides(records) {
   const eci = (r) => { const b = (r.independent_benchmarks || []).find((x) => x.id === 'epoch_eci' || x.id === 'aa_intelligence'); return b ? parseFloat(b.display) || 0 : 0; };
   const rating = (r) => (r.official_store?.rating || 0) * Math.log10(10 + (r.official_store?.ratings || 0));
   const speaks = (r, l) => (Array.isArray((r.type === 'app' ? r.interface_languages : r.languages)?.value) && (r.type === 'app' ? r.interface_languages : r.languages).value.includes(l));
-  const nonCard = (r) => R.methodsOf(r.access).filter((m) => !R.CARDS.includes(m.method)).map((m) => R.METHOD_LABELS[m.method] + (m.note ? ` (${m.note})` : ''));
+  const nonCard = (r) => R.methodsOf(r.access).filter(R.cardFree).map((m) => R.METHOD_LABELS[m.method] + (m.note ? ` (${m.note})` : ''));
   const localFits = (gb) => models.filter((r) => r.local_ready && r.hardware && r.hardware.min_memory_gb <= gb * 0.8 && !r.answers?.uncensored && (r.answers?.good_for || []).some((c) => ['chat', 'writing', 'coding'].includes(c)))
     .sort((a, b) => eci(b) - eci(a) || R.popularity(b) - R.popularity(a));
   const AFRICAN = ['sw', 'yo', 'ha', 'am', 'zu', 'ig', 'so', 'rw'];

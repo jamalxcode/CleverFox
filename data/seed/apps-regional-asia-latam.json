@@ -1304,7 +1304,10 @@
     "value": [
      {
       "method": "bank_transfer",
-      "note": "Vietnamese bank transfer by QR; one-off plans (auto-renewing monthly/yearly plans take cards only); minimum 2,000 VND"
+      "note": "Vietnamese bank transfer by QR; one-off plans (auto-renewing monthly/yearly plans take cards only); minimum 2,000 VND",
+      "countries": [
+       "VN"
+      ]
      },
      {
       "method": "card_local",

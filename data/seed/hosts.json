@@ -92,7 +92,44 @@
      },
      {
       "method": "bank_transfer",
-      "note": "Manual transfer with customer ID as reference; SEPA direct debit for EUR accounts only"
+      "note": "Manual bank transfer with your customer ID as reference",
+      "except_countries": []
+     },
+     {
+      "method": "bank_transfer",
+      "note": "SEPA direct debit, for EUR accounts only",
+      "countries": [
+       "AT",
+       "BE",
+       "BG",
+       "HR",
+       "CY",
+       "CZ",
+       "DK",
+       "EE",
+       "FI",
+       "FR",
+       "DE",
+       "GR",
+       "HU",
+       "IE",
+       "IT",
+       "LV",
+       "LT",
+       "LU",
+       "MT",
+       "NL",
+       "PL",
+       "PT",
+       "RO",
+       "SK",
+       "SI",
+       "ES",
+       "SE",
+       "IS",
+       "LI",
+       "NO"
+      ]
      },
      {
       "method": "paypal",
@@ -592,7 +629,40 @@
      },
      {
       "method": "bank_transfer",
-      "note": "SEPA direct debit mandate only; requires KYC verification and a credit card on the account"
+      "note": "SEPA direct debit mandate only; requires KYC verification and a credit card on the account",
+      "needs_card": true,
+      "countries": [
+       "AT",
+       "BE",
+       "BG",
+       "HR",
+       "CY",
+       "CZ",
+       "DK",
+       "EE",
+       "FI",
+       "FR",
+       "DE",
+       "GR",
+       "HU",
+       "IE",
+       "IT",
+       "LV",
+       "LT",
+       "LU",
+       "MT",
+       "NL",
+       "PL",
+       "PT",
+       "RO",
+       "SK",
+       "SI",
+       "ES",
+       "SE",
+       "IS",
+       "LI",
+       "NO"
+      ]
      }
     ],
     "source_url": "https://www.scaleway.com/en/docs/billing/faq/",
@@ -919,15 +989,24 @@
      },
      {
       "method": "upi",
-      "note": "INR accounts"
+      "note": "INR accounts",
+      "countries": [
+       "IN"
+      ]
      },
      {
       "method": "other",
-      "note": "Net banking, e-wallets and bank EMI via Razorpay (INR accounts)"
+      "note": "Net banking, e-wallets and bank EMI via Razorpay (INR accounts)",
+      "countries": [
+       "IN"
+      ]
      },
      {
       "method": "bank_transfer",
-      "note": "NEFT, RTGS or IMPS"
+      "note": "NEFT, RTGS or IMPS",
+      "countries": [
+       "IN"
+      ]
      },
      {
       "method": "card_international",
@@ -1288,7 +1367,7 @@
   "first_seen_at": "2026-11-14T00:00:00Z",
   "last_content_change_at": "2026-11-14T00:00:00Z",
   "relations": [],
-  "research_notes": "Official pages marked as fetched were downloaded with curl on 2026-11-14 and read directly. Claims citing docs.hetzner.com, docs.nebius.com, docs.vast.ai, docs.e2enetworks.com, scaleway.com, core42.ai, shakticloud.ai, cloudafrica.net or intl.aliyun.com come from web-search snippets only, because those hosts were blocked or returned 403 for this session; re-fetch before relying on them. Fetched the payment-methods page (last updated Oct 15, 2026; the URL slug says bank transfer but the page covers all methods) and the GPU instance-family page. Methods differ by contracting entity (Singapore, US, UK, Netherlands, Malaysia, India), which depends on place of residence. Settlement: USD by default; Singapore entity also SGD and HKD (not for PayPal); Malaysia entity MYR. Mainland-China-issued credit cards, prepaid, virtual and gift cards and mainland-registered PayPal are not accepted. GPU regions: the docs only say availability varies by region and point to a separate availability page (not fetched); gn8is/gn8v families need sales contact. GPU list taken from family descriptions (newer Blackwell family named without a model). HQ, free trial and residency statement not checked.",
+  "research_notes": "Official pages marked as fetched were downloaded with curl on 2026-11-14 and read directly. Claims citing docs.hetzner.com, docs.nebius.com, docs.vast.ai, docs.e2enetworks.com, scaleway.com, core42.ai, shakticloud.ai, cloudafrica.net or intl.aliyun.com come from web-search snippets only, because those hosts were blocked or returned 403 for this session; re-fetch before relying on them. Fetched the payment-methods page (last updated Oct 15, 2026; the URL slug says bank transfer but the page covers all methods) and the GPU instance-family page. Methods differ by contracting entity (Singapore, US, UK, Netherlands, Malaysia, India), which depends on place of residence. Settlement: USD by default; Singapore entity also SGD and HKD (not for PayPal); Malaysia entity MYR. Mainland-China-issued credit cards, prepaid, virtual and gift cards and mainland-registered PayPal are not accepted. GPU regions: the docs only say availability varies by region and point to a separate availability page (not fetched); gn8is/gn8v families need sales contact. GPU list taken from family descriptions (newer Blackwell family named without a model). HQ, free trial and residency statement not checked. 2026-12-14: payment methods re-read; they depend on the billing company, which follows the payer's residence (same page: \"Other jurisdictions not expressly covered\" -> Alibaba Cloud (Singapore)). Russia and Turkey treated as European (unclear on the page), so no Singapore-only methods are claimed there.",
   "provider_region": {
    "value": "unknown",
    "source_url": null,
@@ -1337,32 +1416,138 @@
     "value": [
      {
       "method": "card_international",
-      "note": "Visa and Mastercard for all entities; American Express except Malaysia; UnionPay, Discover, Diners Club (Singapore, US entities); JCB (Singapore entity)"
+      "note": "Visa and Mastercard with every billing company; American Express except Malaysia's; UnionPay, Discover and Diners Club (Singapore and US billing); JCB (Singapore billing)"
      },
      {
       "method": "alipay",
-      "note": "Alipay CN personal accounts (not Malaysia entity); Alipay HK (Singapore entity)"
+      "note": "Alipay CN personal accounts (every billing company except Malaysia's); Alipay HK with Alibaba Cloud (Singapore), which bills residents of most countries (not the EEA, the UK or other European countries, Malaysia or India)",
+      "except_countries": [
+       "MY",
+       "IN"
+      ]
      },
      {
       "method": "paypal",
-      "note": "Singapore, US, UK entities; not PayPal accounts registered in mainland China"
+      "note": "With the Singapore, US and UK billing companies (not for EEA or Malaysia residents); not PayPal accounts registered in mainland China",
+      "except_countries": [
+       "AT",
+       "BE",
+       "BG",
+       "HR",
+       "CY",
+       "CZ",
+       "DK",
+       "EE",
+       "FI",
+       "FR",
+       "DE",
+       "GR",
+       "HU",
+       "IE",
+       "IT",
+       "LV",
+       "LT",
+       "LU",
+       "MT",
+       "NL",
+       "PL",
+       "PT",
+       "RO",
+       "SK",
+       "SI",
+       "ES",
+       "SE",
+       "IS",
+       "LI",
+       "NO",
+       "MY",
+       "IN"
+      ]
      },
      {
       "method": "other",
-      "note": "Apple Pay and Google Pay (not Malaysia entity); DANA and PayNow (Singapore entity); iDEAL (Netherlands entity)"
+      "note": "Apple Pay and Google Pay (every billing company except Malaysia's); DANA and PayNow with Alibaba Cloud (Singapore), which bills residents of most countries (not the EEA, the UK or other European countries, Malaysia or India); iDEAL for EEA residents (Netherlands billing)",
+      "except_countries": [
+       "MY",
+       "IN"
+      ]
      },
      {
       "method": "bank_transfer",
-      "note": "ACH direct debit (US entity); bank transfer for credit-control/enterprise customers"
+      "note": "ACH direct debit for US accounts billed by Alibaba Cloud US (opened before 20 March 2026)",
+      "countries": [
+       "US"
+      ]
+     },
+     {
+      "method": "bank_transfer",
+      "note": "Bank transfer for enterprise credit-control customers only",
+      "except_countries": []
      },
      {
       "method": "crypto",
-      "note": "Stablecoin via TripleA (Singapore entity)"
+      "note": "Stablecoin via TripleA, with Alibaba Cloud (Singapore), which bills residents of most countries (not the EEA, the UK or other European countries, Malaysia or India)",
+      "except_countries": [
+       "AT",
+       "BE",
+       "BG",
+       "HR",
+       "CY",
+       "CZ",
+       "DK",
+       "EE",
+       "FI",
+       "FR",
+       "DE",
+       "GR",
+       "HU",
+       "IE",
+       "IT",
+       "LV",
+       "LT",
+       "LU",
+       "MT",
+       "NL",
+       "PL",
+       "PT",
+       "RO",
+       "SK",
+       "SI",
+       "ES",
+       "SE",
+       "IS",
+       "LI",
+       "NO",
+       "GB",
+       "CH",
+       "AD",
+       "AL",
+       "BA",
+       "BY",
+       "MC",
+       "MD",
+       "ME",
+       "MK",
+       "RS",
+       "SM",
+       "UA",
+       "VA",
+       "XK",
+       "GI",
+       "GG",
+       "JE",
+       "IM",
+       "FO",
+       "RU",
+       "TR",
+       "MY",
+       "IN"
+      ]
      }
     ],
     "source_url": "https://www.alibabacloud.com/help/en/user-center/payment-via-bank-transfer",
     "source_type": "official",
-    "observed_at": "2026-11-14T00:00:00Z"
+    "observed_at": "2026-12-14T00:00:00Z"
    },
    "countries_available": {
     "value": "unknown",

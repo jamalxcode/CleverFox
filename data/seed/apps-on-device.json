@@ -405,7 +405,8 @@
     "value": [
      {
       "method": "app_store_billing",
-      "note": "Paid app on the App Store and Google Play (US$19.99 in the US stores), plus App Store in-app plans"
+      "note": "Paid app on the App Store and Google Play (US$19.99 in the US stores), plus App Store in-app plans",
+      "except_countries": []
      }
     ],
     "source_url": "https://apps.apple.com/us/app/id6456886656",

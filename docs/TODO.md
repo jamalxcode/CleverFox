@@ -134,6 +134,7 @@ Each run reads its sources, builds, checks the pages, saves the data to the `dat
 
 ## Development
 
+- [ ] **Ways to pay (decision 111):** Gebeya Dala Studio's wallets (M-Pesa, Telebirr, Airtel Money, MTN MoMo) have no stated countries, so they count everywhere: find which countries each one serves on Gebeya's pages. Tencent Cloud's WeChat Pay is "only for accounts contracted with Tencent Cloud International": find which residents that is, as was done for Alibaba. New seed records: state `countries` / `except_countries` for any method that isn't worldwide.
 - [ ] **Music and Movies (decision 110):** check the first listings the new import tasks (text-to-audio, image-to-video) and App Store searches ("AI music", "AI movie") bring in, tighten the word rules if anything is mis-tagged, then add both to the picks' tasks and translate their labels.
 - [ ] **NostrFace (decision 109):** look at the records skipped as "files differ from the original" (7 in the first scan) to see whether they're older revisions or real differences.
 - [ ] **New app sources (decision 108):** review the first apps researched from the nine new sources (China register matches, Spaces, Homebrew, F-Droid, awesome lists) and verify them (decision 67); consider winget if a searchable list appears.

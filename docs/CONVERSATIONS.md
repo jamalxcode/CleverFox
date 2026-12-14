@@ -12,6 +12,11 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-14: "No card" in Kuwait, but the card said cards only
+**Asked:** with Hong Kong (data center) and Crypto chosen, Alibaba Cloud Model Studio said "Cards only here": explain; then "fix both, review the other entries also and make sure they are consistent and publish".
+**Outcome:** decision 111. The note "(Singapore entity)" had been read as "Singapore only"; Alibaba bills Kuwait through its Singapore company, so crypto and wallets do apply. Methods can now state `countries` / `except_countries` / `needs_card`; the Paying choices follow the chosen country; both Alibaba listings re-read from Alibaba's page, and Layla, Munsit, Hetzner, Scaleway, UCloud and 13 regional methods corrected; UPI and Pix stay at home; `tools/test-payments.mjs`.
+**Open:** Gebeya's wallets and Tencent's WeChat Pay entity (TODO).
+
 ## 2026-12-14: docs brought up to date (13)
 **Asked:** update the repo with design decisions and our chat.
 **Outcome:** decisions 109 and 110 carried into DESIGN-IDEAS (built and planned), INTERFACE-RULES (NostrFace wording, Music and Movies chips), SPECIFICATION (NostrFace in the source table), TODO (review Music/Movies tagging and NostrFace's differing records), LESSONS (store-text category words) and CLAUDE.md.

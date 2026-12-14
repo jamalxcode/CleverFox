@@ -115,3 +115,6 @@ NostrFace looked like a second archive, but 401 of the 406 OpenFace torrents Cle
 
 ## A category word from an app's store text isn't what the app does
 The first Music rule used the apps' "music" category, which comes from any mention of music or songs in the App Store description, so Replika and Heyyyy (companion chat apps) and a voice assistant that "plays music" were tagged as music AI. Lesson: for a capability, require the app to say it does the thing (a verb like make, create, compose near the word) or to name it, and look at every match before publishing a new choice.
+
+## A country in a note isn't always the payer's country
+Payment notes named countries for many reasons: the billing company ("Singapore entity"), a quoted price ("US$19.99 in the US stores"), a currency ("SEPA … EUR accounts"). Reading every country name as "only for payers there" hid Alibaba's crypto from Kuwait, while the Paying choice, which ignored the country, still showed it, so the page contradicted itself. Lesson: state where a fact applies as data (`countries`, `except_countries`), keep notes as words, and make every place that answers the same question (choices, counts, verdicts, lists) call the same function.

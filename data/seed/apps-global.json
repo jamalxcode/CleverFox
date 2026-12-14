@@ -627,7 +627,11 @@
      },
      {
       "method": "carrier_billing",
-      "note": "Subscriptions via mobile carriers Free Mobile, Orange and NJU"
+      "note": "Subscriptions via mobile carriers Free Mobile, Orange and NJU",
+      "countries": [
+       "FR",
+       "PL"
+      ]
      }
     ],
     "source_url": "https://help.mistral.ai/en/articles/455205-how-can-i-upgrade-or-cancel-my-subscription",

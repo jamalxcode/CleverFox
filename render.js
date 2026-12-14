@@ -86,8 +86,10 @@ export function modelCountryStatus(r, country) {
 }
 export const anyNoCard = (r) => recordAccesses(r).some((a) => a.no_card_needed === true);
 export const CARDS = ['card_international', 'card_local'];
+// A way to pay that isn't a card and doesn't need one on file (decision 111: some say "a card is required even so").
+export const cardFree = (m) => !CARDS.includes(m.method) && !m.needs_card;
 // With a country, only ways to pay that apply there count (see methodFor).
-export const payNoCard = (a, c) => methodsOf(a).some((m) => !CARDS.includes(m.method) && methodFor(m, c));
+export const payNoCard = (a, c) => methodsOf(a).some((m) => cardFree(m) && methodFor(m, c));
 export const anyFree = (r) => recordAccesses(r).some((a) => ['free', 'free_tier'].includes(a.free?.value));
 
 // ---- rendering ----
@@ -136,10 +138,19 @@ export function fitVerdict(need, est) {
 // ("Pix · Brazil" isn't a way to pay in Kenya). Without a chosen country, or with no country in the note, it counts.
 const EEA = ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO'];
 const PAY_ALIASES = [[/\bUK\b|\bU\.K\./, ['GB']], [/\bUSA?\b|\bU\.S\./, ['US']], [/\bUAE\b/, ['AE']], [/\bEEA\b|\bEU\b|\bEurope(an)?\b|\bSEPA\b/, EEA]];
+// Decision 111: a method can say exactly where it applies, by the payer's country of residence: "countries" (only these)
+// or "except_countries" (everywhere but these; [] = everywhere). Then the note is only words and isn't read for countries
+// ("Singapore entity" is the company that bills most of the world, not a payer in Singapore).
+// National payment systems: without countries stated, they apply only at home (UPI is India's, Pix is Brazil's).
+const HOME = { upi: ['IN'], pix: ['BR'] };
 export function methodFor(m, c) {
-  if (!c || !m.note) return true;
+  if (!c) return true;
+  if (Array.isArray(m.countries)) return m.countries.includes(c);
+  if (Array.isArray(m.except_countries)) return !m.except_countries.includes(c);
+  if (!m.note) return !HOME[m.method] || HOME[m.method].includes(c);
   const named = [...countryNames.entries()].filter(([, n]) => new RegExp(`\\b${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(m.note)).map(([k]) => k);
   for (const [re, codes] of PAY_ALIASES) if (re.test(m.note)) named.push(...codes);
+  if (!named.length && HOME[m.method]) named.push(...HOME[m.method]);
   return !named.length || named.includes(c);
 }
 const isEstimate = (h) => h?.estimate ?? (h?.options?.length && h.options.every((o) => /^parameter/i.test(o.basis || '')));
@@ -176,7 +187,7 @@ export function verdicts(r) {
     } else out.push(V('ask', 'Choose your country to check where it works'));
     const fv = acc?.free?.value;
     out.push(fv === 'free' ? V('yes', 'Free') : fv === 'free_tier' ? V('yes', 'Free plan') : fv === 'trial' ? V('maybe', 'Free trial only') : fv === 'paid_only' ? V('no', 'Paid only') : r.store_price?.free_download ? V('info', 'Free to download (App Store); plans not stated') : V('unk', 'Price not stated'));
-    const allNon = methodsOf(acc).filter((m) => !CARDS.includes(m.method));
+    const allNon = methodsOf(acc).filter(cardFree);
     const non = [...new Set(allNon.filter((m) => methodFor(m, c)).map(shortPay))];
     const play = playNoCard(r, c);
     if (non.length) out.push(V('yes', `Pay without a card: ${non.slice(0, 3).join(', ')}`));
@@ -533,10 +544,10 @@ export function usingBox(r, a = r.access, what = 'it') {
   const pm = methodsOf(a);
   if (pm.length) {
     const here = (m) => methodFor(m, c);
-    const sorted = [...pm].sort((x, y) => (here(y) - here(x)) || (CARDS.includes(x.method) - CARDS.includes(y.method)));
-    const noCardHere = pm.some((m) => !CARDS.includes(m.method) && here(m));
+    const sorted = [...pm].sort((x, y) => (here(y) - here(x)) || (cardFree(y) - cardFree(x)));
+    const noCardHere = pm.some((m) => cardFree(m) && here(m));
     // Ways to pay that apply elsewhere fold behind "+N for other countries" (decision 88), so yours come first and clear.
-    const li = (m) => `<li${here(m) ? '' : ' class="elsewhere"'}>${CARDS.includes(m.method) ? '💳' : here(m) ? ok : '·'} <strong>${esc(METHOD_LABELS[m.method] || m.method)}</strong>${m.note ? ` <span class="muted">· ${esc(m.note)}</span>` : ''}${here(m) ? '' : ` <span class="muted">(not for ${esc(cn)})</span>`}</li>`;
+    const li = (m) => `<li${here(m) ? '' : ' class="elsewhere"'}>${!cardFree(m) ? '💳' : here(m) ? ok : '·'} <strong>${esc(METHOD_LABELS[m.method] || m.method)}</strong>${m.note ? ` <span class="muted">· ${esc(m.note)}</span>` : ''}${here(m) ? '' : ` <span class="muted">(not for ${esc(cn)})</span>`}</li>`;
     const mine = sorted.filter(here); const other = sorted.filter((m) => !here(m));
     rows.push(row('Ways to pay', `<ul class="pay">${mine.map(li).join('')}</ul>${other.length ? `<details class="pay-more"><summary>+${other.length} for other countries</summary><ul class="pay">${other.map(li).join('')}</ul></details>` : ''}${noCardHere ? `<span class="yes">✓ You can pay without a card${c ? ` in ${esc(cn)}` : ''}</span>` : payNoCard(a) && c ? `<span class="muted">The card-free ways listed are for other countries</span>` : '<span class="muted">Paid plans take cards only</span>'}${src(a.payment_methods)}`, 'no-card'));
   } else rows.push(row('Ways to pay', unknownTxt));

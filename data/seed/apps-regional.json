@@ -370,7 +370,10 @@
      },
      {
       "method": "other",
-      "note": "Douyin Pay (抖音支付)"
+      "note": "Douyin Pay (抖音支付)",
+      "countries": [
+       "CN"
+      ]
      },
      {
       "method": "app_store_billing",

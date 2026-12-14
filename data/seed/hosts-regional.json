@@ -856,11 +856,17 @@
      },
      {
       "method": "bank_transfer",
-      "note": "Transfer to Viettel IDC's bank account, then email the receipt"
+      "note": "Transfer to Viettel IDC's bank account, then email the receipt",
+      "countries": [
+       "VN"
+      ]
      },
      {
       "method": "other",
-      "note": "VNPay QR from Vietnamese banking apps and e-wallets such as VNPT Pay, Viettel Pay, VinID"
+      "note": "VNPay QR from Vietnamese banking apps and e-wallets such as VNPT Pay, Viettel Pay, VinID",
+      "countries": [
+       "VN"
+      ]
      }
     ],
     "source_url": "https://viettelidc.com.vn/tin-tuc/huong-dan-nap-tien-vao-so-du-tai-khoan-tai-website-viettel-idc",
@@ -1210,7 +1216,10 @@
     "value": [
      {
       "method": "bank_transfer",
-      "note": "Virtual account or ATM via BNI, Mandiri, Maybank or Permata"
+      "note": "Virtual account or ATM via BNI, Mandiri, Maybank or Permata",
+      "countries": [
+       "ID"
+      ]
      },
      {
       "method": "card_international",
@@ -1333,11 +1342,17 @@
      },
      {
       "method": "bank_transfer",
-      "note": "Permata ATM, Permata Internet Banking or Mandiri Clickpay for NEO Balance top-up, minimum Rp100,000"
+      "note": "Permata ATM, Permata Internet Banking or Mandiri Clickpay for NEO Balance top-up, minimum Rp100,000",
+      "countries": [
+       "ID"
+      ]
      },
      {
       "method": "mobile_money",
-      "note": "XL Tunai (XL Axiata wallet) for NEO Balance top-up, minimum Rp100,000"
+      "note": "XL Tunai (XL Axiata wallet) for NEO Balance top-up, minimum Rp100,000",
+      "countries": [
+       "ID"
+      ]
      }
     ],
     "source_url": "https://kb.biznetgio.com/id_ID/billing/metode-pembayaran-neo-cloud",

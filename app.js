@@ -4,7 +4,7 @@ import { pickModelsLocal, pickModelsOnline, pickApps, pickOffline, TASKS, encode
 import * as you from './you.js?v=__BUILD__';
 import { verdictStrip, verdictChips, plainWhat, listRow, verdicts, shortVerdict } from './render.js?v=__BUILD__';
 import { CAP_TIPS } from './render.js?v=__BUILD__';
-import { view, setCountries, esc, METHOD_LABELS, KIND_LABELS, AVAIL_LABELS, langName, countryName, flag, fmtDate, known, CAPS, popularity, availableIn, methodsOf, recordAccesses, anyNoCard, payNoCard, anyFree, card, detail, wireShare, suits, listingPath, FREE_TEXT, FREE_LABELS } from './render.js?v=__BUILD__';
+import { view, setCountries, esc, METHOD_LABELS, KIND_LABELS, AVAIL_LABELS, langName, countryName, flag, fmtDate, known, CAPS, popularity, availableIn, methodsOf, methodFor, recordAccesses, anyNoCard, payNoCard, anyFree, card, detail, wireShare, suits, listingPath, FREE_TEXT, FREE_LABELS } from './render.js?v=__BUILD__';
 const $ = (sel) => document.querySelector(sel);
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -90,7 +90,8 @@ function filterDefs(type) {
 // the bands below offer every choice the list has, by family, with live counts. Several in a family mean any of them.
 // One test per choice (PRED) serves both the list and the counts, so they always agree.
 const vals = (v) => (Array.isArray(v) ? v : v && v !== true ? [v] : []);
-const hasMethodOf = (r, m) => recordAccesses(r).some((a) => methodsOf(a).some((x) => x.method === m));
+// Decision 111: a way to pay counts only where it applies for the chosen country, as on the cards.
+const hasMethodOf = (r, m) => recordAccesses(r).some((a) => methodsOf(a).some((x) => x.method === m && methodFor(x, state.country)));
 const PRED = {
   cap: (r, v) => (r.answers?.good_for || []).includes(v),
   lang: (r, v) => langsOf(r).has(v), region: (r, v) => r.publisher_region?.value === v, avail: (r, v) => r.availability?.value === v,

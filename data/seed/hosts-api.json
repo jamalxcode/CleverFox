@@ -499,7 +499,7 @@
   "first_seen_at": "2026-11-15T00:00:00Z",
   "last_content_change_at": "2026-11-15T00:00:00Z",
   "relations": [],
-  "research_notes": "Fetched means downloaded with curl on 2026-11-15 and read directly. Snippet means read only in web-search results from the cited page, because the host was blocked by this session's network (re-fetch before relying on it). Distinct product from the existing Alibaba Cloud host record (cf:host:alibaba-cloud, GPU instances): this is the Model Studio / DashScope model API, with its own console domain. Fetched new-free-quota page (last updated Nov 15, 2026): free quota on first activation, Singapore region International scope only, valid 90 days, typically 1M tokens per model, real-time inference only, account information required, Free Quota Only switch. Fetched regions page: regions China (Beijing), Singapore, US (Virginia), Germany (Frankfurt), Japan (Tokyo), China (Hong Kong); region codes only read for Beijing, Singapore and Frankfurt (others null); deployment scopes Global/US/EU. Payment methods copied from the existing Alibaba Cloud record (account-wide payment-methods page, fetched 2026-11-14 by the earlier session; not re-fetched); they depend on the contracting entity set by residence. Publisher region left unknown, as in the existing Alibaba Cloud record (international business contracts through several entities).",
+  "research_notes": "Fetched means downloaded with curl on 2026-11-15 and read directly. Snippet means read only in web-search results from the cited page, because the host was blocked by this session's network (re-fetch before relying on it). Distinct product from the existing Alibaba Cloud host record (cf:host:alibaba-cloud, GPU instances): this is the Model Studio / DashScope model API, with its own console domain. Fetched new-free-quota page (last updated Nov 15, 2026): free quota on first activation, Singapore region International scope only, valid 90 days, typically 1M tokens per model, real-time inference only, account information required, Free Quota Only switch. Fetched regions page: regions China (Beijing), Singapore, US (Virginia), Germany (Frankfurt), Japan (Tokyo), China (Hong Kong); region codes only read for Beijing, Singapore and Frankfurt (others null); deployment scopes Global/US/EU. Payment methods copied from the existing Alibaba Cloud record (account-wide payment-methods page, fetched 2026-11-14 by the earlier session; not re-fetched); they depend on the contracting entity set by residence. Publisher region left unknown, as in the existing Alibaba Cloud record (international business contracts through several entities). 2026-12-14: payment methods re-read; they depend on the billing company, which follows the payer's residence (same page: \"Other jurisdictions not expressly covered\" -> Alibaba Cloud (Singapore)). Russia and Turkey treated as European (unclear on the page), so no Singapore-only methods are claimed there.",
   "provider_region": {
    "value": "unknown",
    "source_url": null,
@@ -571,32 +571,138 @@
     "value": [
      {
       "method": "card_international",
-      "note": "Visa and Mastercard for all entities; American Express except Malaysia; UnionPay, Discover, Diners Club (Singapore, US entities); JCB (Singapore entity)"
+      "note": "Visa and Mastercard with every billing company; American Express except Malaysia's; UnionPay, Discover and Diners Club (Singapore and US billing); JCB (Singapore billing)"
      },
      {
       "method": "alipay",
-      "note": "Alipay CN personal accounts (not Malaysia entity); Alipay HK (Singapore entity)"
+      "note": "Alipay CN personal accounts (every billing company except Malaysia's); Alipay HK with Alibaba Cloud (Singapore), which bills residents of most countries (not the EEA, the UK or other European countries, Malaysia or India)",
+      "except_countries": [
+       "MY",
+       "IN"
+      ]
      },
      {
       "method": "paypal",
-      "note": "Singapore, US, UK entities; not PayPal accounts registered in mainland China"
+      "note": "With the Singapore, US and UK billing companies (not for EEA or Malaysia residents); not PayPal accounts registered in mainland China",
+      "except_countries": [
+       "AT",
+       "BE",
+       "BG",
+       "HR",
+       "CY",
+       "CZ",
+       "DK",
+       "EE",
+       "FI",
+       "FR",
+       "DE",
+       "GR",
+       "HU",
+       "IE",
+       "IT",
+       "LV",
+       "LT",
+       "LU",
+       "MT",
+       "NL",
+       "PL",
+       "PT",
+       "RO",
+       "SK",
+       "SI",
+       "ES",
+       "SE",
+       "IS",
+       "LI",
+       "NO",
+       "MY",
+       "IN"
+      ]
      },
      {
       "method": "other",
-      "note": "Apple Pay and Google Pay (not Malaysia entity); DANA and PayNow (Singapore entity); iDEAL (Netherlands entity)"
+      "note": "Apple Pay and Google Pay (every billing company except Malaysia's); DANA and PayNow with Alibaba Cloud (Singapore), which bills residents of most countries (not the EEA, the UK or other European countries, Malaysia or India); iDEAL for EEA residents (Netherlands billing)",
+      "except_countries": [
+       "MY",
+       "IN"
+      ]
      },
      {
       "method": "bank_transfer",
-      "note": "ACH direct debit (US entity); bank transfer for credit-control/enterprise customers"
+      "note": "ACH direct debit for US accounts billed by Alibaba Cloud US (opened before 20 March 2026)",
+      "countries": [
+       "US"
+      ]
+     },
+     {
+      "method": "bank_transfer",
+      "note": "Bank transfer for enterprise credit-control customers only",
+      "except_countries": []
      },
      {
       "method": "crypto",
-      "note": "Stablecoin via TripleA (Singapore entity)"
+      "note": "Stablecoin via TripleA, with Alibaba Cloud (Singapore), which bills residents of most countries (not the EEA, the UK or other European countries, Malaysia or India)",
+      "except_countries": [
+       "AT",
+       "BE",
+       "BG",
+       "HR",
+       "CY",
+       "CZ",
+       "DK",
+       "EE",
+       "FI",
+       "FR",
+       "DE",
+       "GR",
+       "HU",
+       "IE",
+       "IT",
+       "LV",
+       "LT",
+       "LU",
+       "MT",
+       "NL",
+       "PL",
+       "PT",
+       "RO",
+       "SK",
+       "SI",
+       "ES",
+       "SE",
+       "IS",
+       "LI",
+       "NO",
+       "GB",
+       "CH",
+       "AD",
+       "AL",
+       "BA",
+       "BY",
+       "MC",
+       "MD",
+       "ME",
+       "MK",
+       "RS",
+       "SM",
+       "UA",
+       "VA",
+       "XK",
+       "GI",
+       "GG",
+       "JE",
+       "IM",
+       "FO",
+       "RU",
+       "TR",
+       "MY",
+       "IN"
+      ]
      }
     ],
     "source_url": "https://www.alibabacloud.com/help/en/user-center/payment-via-bank-transfer",
     "source_type": "official",
-    "observed_at": "2026-11-15T00:00:00Z"
+    "observed_at": "2026-12-14T00:00:00Z"
    },
    "countries_available": {
     "value": "unknown",

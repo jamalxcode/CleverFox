@@ -700,6 +700,16 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 
 **Why:** music and film are among the most asked-for kinds of AI and were invisible in the filters. Words from the listing's own text keep the choices honest; a loose rule had tagged companion chat apps as music.
 
+### 111. Where a way to pay applies is stated, not guessed; the Paying filter follows your country
+**Situation:** the owner, in Kuwait, chose a Hong Kong data center and Crypto, and got Alibaba Cloud Model Studio marked "Cards only here". Two faults: the Paying choices counted a method anywhere it existed, while the card's verdict checked the visitor's country; and the verdict read a payment note's country names as the payer's countries, so "Stablecoin via TripleA (Singapore entity)" meant "Singapore only". Alibaba's own page says the methods follow the billing company, and residents of every country not in its list (Kuwait included) are billed by Alibaba Cloud (Singapore), which takes crypto, Alipay HK, PayPal, Apple Pay, Google Pay, DANA and PayNow. A review of all 41 country-limited notes and the regional methods without a country found more: Layla's and Munsit's App Store billing tied to the country whose price was quoted, Hetzner's manual bank transfer tied to SEPA countries, Scaleway's SEPA debit and UCloud's wallets counted as card-free though both need a card on file, and 13 local methods (Vibe's carrier billing, uLesson's USSD, Vira's Iranian gateway, Vbee's Vietnamese QR, Douyin Pay, E2E Networks' Indian methods, Viettel IDC, Lintasarta, Biznet) counted everywhere.
+**Decision:**
+- A payment method can state `countries` (only these payers' countries) or `except_countries` (everywhere but these; `[]` = everywhere), and `needs_card: true` when a card must be on file even so. When stated, the note is only words. Without them, the old reading of the note stays, and UPI and Pix count only in India and Brazil.
+- The Paying choices and their counts use the same rule as the cards and the "Ways to pay" list, so a choice never shows a listing the card then says you can't pay that way.
+- The data was corrected from the providers' own pages: both Alibaba Cloud listings re-read (methods by billing company and the payer's residence; Russia and Turkey, unclear there, get no Singapore-only methods), and the other listings above. Automatically researched records whose quote says a card must be added first ("Link a credit card to unlock Alipay…") get `needs_card` in the build.
+- `tools/test-payments.mjs` holds these cases, including Kuwait and Alibaba.
+
+**Why:** "can I pay without a card where I live" is CleverFox's central promise. A wrong "cards only" hides real options; a wrong "no card needed" sends people to a dead end. Stating countries in the record makes the answer checkable instead of a guess from wording.
+
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.

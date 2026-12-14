@@ -14,6 +14,7 @@ How CleverFox's pages look and behave. Follow these when changing `index.html`, 
 - **Then a plain one-sentence description.** Template descriptions are replaced by what the model does ("Turns speech into text"). The original description is kept under it on listing pages.
 - **At most 3 positive badges.** Warnings always show. Raw details (license once, size, platforms in words, downloads) go in one quiet grey line.
 - **Facts are labelled rows** (label: value), not emoji sentences. Jargon gets a small "?" link to the glossary.
+- **Choices and cards agree (decision 111):** with a country chosen, a Paying choice (Crypto, PayPal…) shows only listings where that way to pay applies for that country, the same test the card's "Pay without a card" line uses.
 - **Country-specific facts follow the chosen country.** A payment method noted for other countries is shown as "(not for <country>)" and never counts as a way for you to pay.
 
 ## 1b. Two clear sections
