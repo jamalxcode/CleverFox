@@ -118,3 +118,9 @@ The first Music rule used the apps' "music" category, which comes from any menti
 
 ## A country in a note isn't always the payer's country
 Payment notes named countries for many reasons: the billing company ("Singapore entity"), a quoted price ("US$19.99 in the US stores"), a currency ("SEPA … EUR accounts"). Reading every country name as "only for payers there" hid Alibaba's crypto from Kuwait, while the Paying choice, which ignored the country, still showed it, so the page contradicted itself. Lesson: state where a fact applies as data (`countries`, `except_countries`), keep notes as words, and make every place that answers the same question (choices, counts, verdicts, lists) call the same function.
+
+## "Listed" means it reached the published catalog
+The new app sources were reported as listed after their research files filled up, but the build quarantined 61 of their records (shared Hugging Face, GitHub and F-Droid domains, App Store apps without a website, the slug "x" for Chinese names). The quarantine worked as designed and said so in the log; nobody read that line. Lesson: after adding a source, count its records in the published catalog (and read the quarantine line), not in the source's own output, before saying it's live.
+
+## A GPU named on a blog page isn't a GPU for rent
+MiniMax became a "GPU host" because its blog compared its model, run on other chips, with a rival's model on NVIDIA GB300. Lesson: facts about what a company sells come from its product and pricing pages; stories and benchmark charts name other people's hardware.

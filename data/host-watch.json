@@ -57,7 +57,12 @@
    "name": "JD Cloud",
    "publisher": "JD.com",
    "site": "https://www.jdcloud.com/",
-   "region": "China"
+   "region": "China",
+   "pages": [
+    "https://www.jdcloud.com/cn/products/gpu-VM",
+    "https://www.jdcloud.com/cn/products/gpu-cloud-physical-server",
+    "https://docs.jdcloud.com/cn/virtual-machines/instance-type-family"
+   ]
   },
   {
    "name": "AutoDL",
@@ -115,7 +120,11 @@
    "name": "KT Cloud",
    "publisher": "KT",
    "site": "https://cloud.kt.com/",
-   "region": "South Korea"
+   "region": "South Korea",
+   "pages": [
+    "https://cloud.kt.com/reference/architectureDetail?rfrnArchId=R000000007",
+    "https://cloud.kt.com/reference/architectureDetail?rfrnArchId=R000000008"
+   ]
   },
   {
    "name": "Yotta Shakti Cloud",
@@ -181,7 +190,10 @@
    "name": "stc cloud",
    "publisher": "stc",
    "site": "https://www.stc.com.sa/",
-   "region": "Saudi Arabia"
+   "region": "Saudi Arabia",
+   "pages": [
+    "https://www.stc.com.sa/en/business/digital-portfolio/cloud/sccc.html"
+   ]
   },
   {
    "name": "Ooredoo Cloud",
@@ -199,6 +211,35 @@
    "region": "Africa / MENA",
    "pages": [
     "https://cloud.orange-business.com/en/offres/infrastructure-iaas/cloud-avenue/wiki-cloud-avenue/services/bare-metal-server-gpu"
+   ]
+  },
+  {
+   "name": "Cassava AI",
+   "publisher": "Cassava Technologies",
+   "site": "https://www.cassava.ai/",
+   "region": "Africa (South Africa first)",
+   "pages": [
+    "https://www.cassava.ai/ai-compute/gpu-as-a-service/",
+    "https://www.cassava.ai/ai-compute/bare-metal-as-a-service/",
+    "https://www.cassava.ai/caimex/"
+   ]
+  },
+  {
+   "name": "OneCloud",
+   "publisher": "N+ONE Datacenters",
+   "site": "https://onecloud.ma/",
+   "region": "Morocco",
+   "pages": [
+    "https://onecloud.ma/gpu-cloud-for-ai-ml-high-performance-computing/"
+   ]
+  },
+  {
+   "name": "Servernah Cloud",
+   "publisher": "Atlancis Technologies",
+   "site": "https://servernah.com/",
+   "region": "Kenya",
+   "pages": [
+    "https://atlcloud.servernah.com/index.html"
    ]
   }
  ]

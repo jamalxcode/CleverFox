@@ -54,4 +54,9 @@ assert.equal(out.state.hosts['openrouter:p'].skipped, 'no AI hosting found on it
   assert.ok(r2.research.quotes.some((q) => /GPU-as-a-Service/.test(q.quote)));
   assert.ok(hostFacts([{ url: 'u', text: 'Kimi K3: $2.50 input. All prices above are per MTok consumed.' }]).kinds.has('inference_endpoint'));
   assert.equal(hostFacts([{ url: 'u', text: 'Professional Hardware Data center-class M60 GPUs and Ascend' }]).gpus.map((g) => g.name).join(), 'Ascend,M60'); }
+// Blog and news pages, and benchmark comparisons, don't make a GPU listing (decision 112).
+{ const { hostFacts: hf, isHosting: ih } = await import('./hostresearch.mjs');
+  assert.equal(ih(hf([{ url: 'https://maker.example/blog/m4', text: 'M4 on our chips delivers 3x the throughput of a rival on NVIDIA GB300.' }])), false);
+  assert.equal(ih(hf([{ url: 'https://maker.example/gpus', text: 'Our model is faster vs. H100 in this benchmark.' }])), false);
+  assert.equal(ih(hf([{ url: 'https://cloud.example/gpu', text: 'Rent NVIDIA H100 80GB servers by the hour.' }])), true); }
 console.log('Host research tests passed.');

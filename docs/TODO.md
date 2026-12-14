@@ -1,6 +1,6 @@
 # CleverFox: outstanding tasks
 
-What's still to do, as of 15 November 2026. Decisions behind each item are in [DECISIONS.md](DECISIONS.md); open design questions are in [spec section 19](SPECIFICATION.md#19-open-decisions). Tick items off here (or delete them) when they're done, in the same commit.
+What's still to do, as of 14 December 2026. Decisions behind each item are in [DECISIONS.md](DECISIONS.md); open design questions are in [spec section 19](SPECIFICATION.md#19-open-decisions). Tick items off here (or delete them) when they're done, in the same commit.
 
 ## For the owner (needs your accounts or money)
 
@@ -24,7 +24,10 @@ What's still to do, as of 15 November 2026. Decisions behind each item are in [D
   - then add the `CNAME` file back and change `SITE` in `tools/build.mjs`, and the `og:image` and canonical links in `index.html` and `glossary/index.html`;
   - then make status an admin page (decision 90): take the Status link out of the public top bar and page headers, and move the status page and its "Needs you" list off the public site.
 - [ ] **Translations:** ask native speakers to review the Arabic, Hindi, Portuguese, Indonesian and Swahili interface text in `i18n.js`.
-- [ ] **Network for research sessions (optional):** allow `support.apple.com`, `itunes.apple.com`, `apps.apple.com` and `play.google.com` in the environment's network settings, so sessions can read official store pages directly.
+- [ ] **Network for research sessions:** the 14 December re-check was blocked on most official sites. To finish the research items below, allow these hosts in the research environment's network settings (or say which to skip):
+  - payments and facts: support.apple.com, dala.gebeya.com, gebeya.com, docs-dala.gebeya.com, www.tencentcloud.com, static.deepseek.com, mate.kanana.ai, wenxin.baidu.com, www.lintasarta.net, www.cloudeka.id, kb.biznetgio.com, docs.vultr.com, inference-docs.cerebras.ai, docs.siliconflow.com, docs.z.ai, chat.z.ai, www.kimi.com, ulesson.com, ivira.ai, wrtn.ai, falconllm.tii.ae, voice.botnoi.ai, hyperbolic.ai, cloud4u.com, qwen.ai, copilot.com, lmstudio.ai, pocketpal.dev, openrouter.ai, stripe.com;
+  - hosting: aws.amazon.com, docs.aws.amazon.com, www.oracle.com, docs.oracle.com, www.minimax.io, www.morohub.com;
+  - makers' feeds and channels: www.deepseek.com, cohere.com, x.ai, www.sarvam.ai, www.g42.ai, mbzuai.ac.ae, www.upstage.ai, www.ai21.com, z.ai, stability.ai, bfl.ai, news.microsoft.com.
 
 ## Scheduled fetching (cron): finish, check and document
 
@@ -64,27 +67,23 @@ Each run reads its sources, builds, checks the pages, saves the data to the `dat
 
 **To do:**
 - [x] **Owner:** set up the cron-job.org job (12 December). Still to check: the first three runs in a day show "full", "x", "x".
-- [ ] Check the first run on GitHub of each new source:
-  - llm-releases.com layout and robots.txt;
-  - GitHub releases with the workflow token;
-  - Hugging Face new releases.
+- [x] First runs on GitHub checked (14 December): llm-releases 102 models, GitHub 577 new repos and 31 releases, Hugging Face new 110 models and 29 datasets, Replicate 132 models, YouTube 8 channels and 198 reviews, OpenRouter 466, papers 15, Hacker News 4, App Store 44 apps in 20 countries, Product Hunt 20.
 - [x] Make "Fetch pages for verification" finish reliably: hard stops at 45 seconds per page and 38 minutes overall. The 16 November run finished, with 395 pages for the remaining 40.
 - [x] Review the remaining 40 listings against those pages: 26 more verified, so 82 of 96 are now verified.
-- [ ] Freshness: add discovery (Hugging Face new, llm-releases, GitHub) to the footer's "Last refreshed" line.
+- [x] Freshness: discovery sources are in the footer's "Last refreshed" line (llm-releases and Replicate added 14 December).
 - [ ] Decide whether quick scans should run more often than 3 times a day (each run rebuilds the site; X reads stay within the same daily share).
 - [ ] Open a listing on the live site (for example ChatGPT) and confirm the "Videos on YouTube" button and the "On YouTube" line show; the 16 November session couldn't reach the site.
 - [ ] YouTube matches: only 6 listings matched on the first build. Watch the count in the build log ("YouTube: videos naming N listings") as scans collect more videos, and check that matches stay correct (no listing linked to a video about a different model).
-- [ ] Replicate's first run with the token: check `discover.json` → `replicate` (pages, seen, collections, models). Check whether the `sort_by` parameter worked (models newest first); without it, 10 pages may miss new models. Check that the collection slugs matched tasks, and that no listing duplicates one already listed from Hugging Face.
-- [ ] Originals (decision 76): after the next full refresh, check the log line "Originals: N models traced" and a few listings' "🌱 Original" links.
+- [x] Replicate's first runs: 10 pages, 250 seen, 14 collections matched, 132 new models, shown on 220 listings.
+- [x] Originals (decision 76): 702 models traced; 374 community versions under 138 originals.
 - [ ] Translate the new return-visit text (setup line, Your CleverFox panel, next steps, empty-result help) into `i18n.js` (decision 77).
 - [ ] Return visits: after a week live, check GoatCounter page views for returning patterns. Consider adding an anonymous event for "Next: How to start" clicks, to see whether the next step helps (no personal data).
 - [ ] YouTube reviews (decision 78): after a day of scans, check `discover.json` → `youtube.reviews` (how many listings have videos) and a few listings' panels for wrong matches (a video about a different product with the same name).
 - [ ] Translate the clarity-pass text (verdicts, "Using it in", fact labels, Filters) into `i18n.js` (decision 79).
 - [ ] Guides and the build's `pay_without_card` answer are still country-blind (fine for global guides). Revisit if a guide becomes per-country.
-- [ ] New sources' first run on GitHub (decision 83): check `discover.json` for `openrouter` (listed and new), `maker_feeds.diag` (which feeds answered; fix or drop the ones that fail), `hf_papers`, `hacker_news`, `bluesky` (works, or "needs signing in") and `app_store` (apps found per country).
+- [ ] Makers' feeds (decision 83): Microsoft AI's feed fails in CI ("fetch failed"); check it from a session that can reach news.microsoft.com, and drop it if it stays down. Anthropic and Meta AI were dropped (no feed; their YouTube channels cover them). Bluesky needs signing in, so it stays off.
 - [ ] Research the App Store queue ("Popular AI apps not yet listed" on New this week) and the Hacker News launches: add real AI apps to `data/seed/` with sourced access facts.
-- [ ] ModelScope: check its public API from a session that can reach modelscope.cn, then add it as a source for Chinese models that aren't on Hugging Face.
-- [ ] Add more makers' feeds (DeepSeek, Cohere, xAI, Sarvam, G42 and regional labs) once their feed URLs are confirmed on their own sites.
+- [ ] Add more makers' feeds (Cohere, xAI, Sarvam, G42 and regional labs) once their feed URLs are confirmed on their own sites. DeepSeek and Moonshot publish none (checked 14 December).
 - [ ] Auto-research (decision 85): after the first runs, review the new listings' quotes (`research.quotes` in each record) for false matches, and promote good ones with the decision 67 review. Tune the word rules if needed.
 - [ ] Optional AI step for auto-research: Claude reads the official pages and proposes facts with quotes, and the tool rejects any quote not on the page. Needs an Anthropic API key and a spending cap (an open decision).
 - [ ] Health (decision 86): read the status page after a few days of history, and tune the drop and stale thresholds if they flag too much or too little.
@@ -95,15 +94,16 @@ Each run reads its sources, builds, checks the pages, saves the data to the `dat
 ## Data to research
 
 - [ ] **App and hosting launches spotted on X** ("New this week" → "Spotted on X"): research each at its official site and add it to `data/seed/` with sources.
-- [ ] **App Store payment methods per country:** read Apple's page (support.apple.com/en-us/111741) directly and add an `app_store` table to `data/store-payments.json`. The search summaries contradicted each other (decision 64).
+- [ ] **App Store payment methods per country:** read Apple's page (support.apple.com/en-us/111741) directly and add an `app_store` table to `data/store-payments.json`. The search summaries contradicted each other (decision 64); support.apple.com was blocked on 14 December.
 - [ ] **Price amounts:** 60 prices on 8 listings so far (Claude, Mistral Vibe, Hetzner, OVHcloud with INR, Nebius, Hugging Face, Alibaba Model Studio, DeepSeek with CNY), read on official pages on 15 November. Still missing: Gemini, ChatGPT, RunPod, Vast and most regional apps (their pages were blocked or price by script). Amounts seen only in search snippets are kept out.
 - [ ] **Mobile money:** now 3 listings (adding Dala Studio in Ethiopia, and Servercore in Kenya), all candidates. Look for services that take M-Pesa, MTN MoMo or Airtel Money directly, for example through Paystack or Flutterwave checkouts.
-- [ ] **More regional hosting:** Servercore (Nairobi) and HostAfrica (Johannesburg) added as candidates. AWS (Cape Town) and Oracle (Johannesburg) were found but held back: their records listed only African regions, which would misrepresent global providers; add them with all their GPU regions. Look for GPU or inference providers in Nigeria, Kenya, Egypt, Morocco and South Africa.
-- [ ] **App Store ids to check:**
-  - rejected by seller: Jais Chat (listed under MBZUAI), PocketPal AI (Gooya UG), Locally AI (Element Labs);
-  - not found: Microsoft Copilot, uLesson, Hailuo AI, Qwen Chat, Kanana. Kanana was reported shut down in October 2026; confirm it and mark it withdrawn;
-  - Qwen Chat's publisher ("Nth Power…") looks odd.
-- [ ] **Facts not found on their source pages:** the automatic page check lists 15 (7 partly found, 8 not found). Re-check them by hand.
+- [ ] **More regional hosting:** Cassava AI, OneCloud (Morocco) and Servernah (Kenya) are on the watch list (14 December); check what the researcher makes of them. AWS and Oracle are still held back: add them only with all their GPU regions from AWS's "instance types by Region" page and Oracle's pages (Oracle may not publish per-region GPUs; then `unknown`). Not yet confirmed on their own sites: Chipverse (Cairo), UduTech / Africa GPU Hub (Lagos), Chassis (Nigeria).
+- [ ] **App Store ids to check** (Jais Chat and Locally AI done 14 December):
+  - PocketPal AI: seller Gooya UG isn't confirmed as the maker's company (check pocketpal.dev or the GitHub README for the store link);
+  - Qwen Chat: id 6757738627 ("Qwen - Alibaba AI Assistant", seller Nth Power Global Tech Singapore, website qwen.com) presents itself as Alibaba's official app; confirm with a link from qwen.ai before adding;
+  - Microsoft Copilot: the only "Microsoft Copilot" in the store is the work app (541164041); the consumer app's id needs copilot.com/download;
+  - uLesson has no iOS app; Hailuo AI has none either (the "Hailuo AI" apps in the store are look-alikes from other sellers).
+- [ ] **Facts not found on their source pages:** 19 on 14 December. ChatGPT's bank debit, Gemini's free use (worded "without an AI plan") and GPT-6.1 Sol's cards were confirmed by hand. The other 16 were on blocked sites: uLesson, Falcon Chat, Vira, Wrtn, Gebeya, Kimi, DeepSeek API (FAQ moved to static.deepseek.com), Cerebras, SiliconFlow (billing page gone), Z.ai, Vultr, Tencent, Lintasarta, Biznet, Cloud4U.
 - [ ] **Unverified listings:** 14 of 96 after the two reviews of 16 November (decisions 67 and 69). What blocks each:
   - **Sites refuse automated visitors** (they stay unverified; don't get around it):
     - ChatGPT: help pages return 403, so Pix, UPI, Korean payments and local prices can't be confirmed;
@@ -122,23 +122,21 @@ Each run reads its sources, builds, checks the pages, saves the data to the `dat
   - **May be discontinued:** Kanana, now apparently part of KakaoTalk; decide whether to mark it withdrawn.
 
   Options: confirm these facts from another official page, mark facts unknown when official pages are clearly silent, or leave them unverified.
-- [ ] **Listings that may have changed** (found in the review):
-  - Kanana seems folded into KakaoTalk;
-  - Locally AI is now "by LM Studio" (Element Labs), so the publisher needs updating;
-  - Jais Chat is run by Core42 per G42 (its site shows "Jais 3 - MBZUAI");
-  - Lintasarta's Deka GPU page moved to lintasarta.net;
-  - ERNIE Bot redirects to "Wenxin Assistant";
-  - OpenRouter's purchase by Stripe is pending.
+- [ ] **Listings that may have changed** (Locally AI updated and Jais Chat checked, 14 December):
+  - Kanana: its notice page (mate.kanana.ai/notices, 15 September) reportedly ends the app on 15 October 2026; read it, then mark the listing withdrawn;
+  - ERNIE Bot: Baidu's web products reportedly became 百度文心助手 (Wenxin Assistant) in June 2026; read wenxin.baidu.com, then rename;
+  - Lintasarta's Deka GPU page moved to lintasarta.net/en/deka-gpu;
+  - OpenRouter: Stripe agreed to buy it (August 2026); no closing notice found, so no change.
 - [ ] **Country lists for apps:** many apps still show "unknown" outside the App Store check. Use official availability pages where they exist.
 - [ ] **Publisher countries:** extend `data/publisher-map.json` beyond the first 59 organisations.
 
 ## Development
 
-- [ ] **Ways to pay (decision 111):** Gebeya Dala Studio's wallets (M-Pesa, Telebirr, Airtel Money, MTN MoMo) have no stated countries, so they count everywhere: find which countries each one serves on Gebeya's pages. Tencent Cloud's WeChat Pay is "only for accounts contracted with Tencent Cloud International": find which residents that is, as was done for Alibaba. New seed records: state `countries` / `except_countries` for any method that isn't worldwide.
+- [ ] **Ways to pay (decision 111):** Gebeya Dala Studio's wallets (M-Pesa, Telebirr, Airtel Money, MTN MoMo) have no stated countries, so they count everywhere: find which countries each one serves on Gebeya's pages (its docs reportedly only say methods "vary depending on your location"; if so, leave them). Tencent Cloud's WeChat Pay is "only for accounts contracted with Tencent Cloud International": find which residents that is, as was done for Alibaba. New seed records: state `countries` / `except_countries` for any method that isn't worldwide.
 - [ ] **Music and Movies (decision 110):** check the first listings the new import tasks (text-to-audio, image-to-video) and App Store searches ("AI music", "AI movie") bring in, tighten the word rules if anything is mis-tagged, then add both to the picks' tasks and translate their labels.
 - [ ] **NostrFace (decision 109):** look at the records skipped as "files differ from the original" (7 in the first scan) to see whether they're older revisions or real differences.
-- [ ] **New app sources (decision 108):** review the first apps researched from the nine new sources (China register matches, Spaces, Homebrew, F-Droid, awesome lists) and verify them (decision 67); consider winget if a searchable list appears.
-- [ ] **Host research (decision 102):** review the first researched hosts (and verify them, decision 67); check MiniMax's researched listing (GB300 probably comes from a news line, not a GPU it rents); find confirmed AI product pages for Moro Hub, stc, JD Cloud and KT Cloud (decision 106: add them as `pages`); grow `data/host-watch.json` with more North African providers (Egypt, Morocco, Tunisia, Algeria) and Gulf telcos' GPU clouds once their official pages are confirmed.
+- [ ] **New app sources (decisions 108 and 112):** 26 junk apps were hidden and the filters tightened on 14 December; after the next scans, look over the newly published apps (now about 185) for more junk, and verify good ones (decision 67). Consider hiding other mainstream apps where AI is a side feature as they appear. Consider winget if a searchable list appears.
+- [ ] **Host research (decision 102):** review the first researched hosts (and verify them, decision 67); MiniMax is hidden (its GB300 came from a blog benchmark) and blog pages no longer count; add MiniMax's API to the API providers once its pricing page is read. JD Cloud, stc and KT Cloud have `pages` now (check KT Cloud's work without JavaScript); Moro Hub has no GPU product page, only news. Grow `data/host-watch.json` with more North African providers (Egypt, Tunisia, Algeria) and Gulf telcos' GPU clouds once their official pages are confirmed.
 - [ ] **Mirrors (decision 100):** OpenFace's datasets now reach listings through NostrFace's index, which carries them (decision 109, matched by Hugging Face page); OpenFace models not in CleverFox are now imported 25 a scan when their licence is open (decision 101).
 - [ ] **Official torrents (decision 99):** add makers' own pages that publish magnets as they appear (check each is the maker's own; never an index). Consider Mistral's official direct downloads with md5 checksums (mistral-inference README) as "official direct download", and spotting magnets in makers' official X posts once X credits are back.
 
@@ -156,7 +154,7 @@ Each run reads its sources, builds, checks the pages, saves the data to the `dat
   - trends from the weekly snapshots (decision 104): "grew fastest this month", read in the pipeline (DuckDB or plain Node), once a few weeks exist;
   - Your computer: suggest it from the browser where it can be read (system from the user agent; graphics card name via WebGL is often hidden, so ask, don't guess); a "how do I find my graphics card memory?" help line per system.
 
-- [ ] **YouTube channels:** all 8 handles resolved on the first run. Add regional AI makers' official channels (Qwen, DeepSeek, Mistral, Sarvam, G42 and others) once their handles are confirmed on their own websites.
+- [ ] **YouTube channels:** Mistral and Moonshot (Kimi) added 14 December. Add Qwen, DeepSeek, Sarvam, G42, MBZUAI, Cohere, Stability AI, Black Forest Labs and Zhipu once their handles are linked from their own websites (none of their Hugging Face or GitHub pages link one).
 
 - [x] **Check the first llm-releases.com read:** robots.txt allows it; its release pages give 84 Hugging Face models (decision 71).
 
@@ -170,7 +168,7 @@ Each run reads its sources, builds, checks the pages, saves the data to the `dat
   - turn credible posts about access and payment into `web_reported` claims, shown separately and never overriding official facts;
   - add `reported` and `dont_touch` warnings from public scam reports, with thresholds still to decide (spec section 19).
 - [ ] **A labeled test set for tone:** check the positive / critical / general word rules against hand-labelled posts before relying on them more.
-- [ ] **More sources that link out:** ModelScope, Kaggle, GitHub releases, and API providers' own model lists.
+- [ ] **More sources that link out:** Kaggle and API providers' own model lists (ModelScope and GitHub releases are done).
 - [ ] **Translate more:** listing details, reasons and filters are English only.
 - [ ] **Google Play availability per country:** there's no public API. Revisit if one appears.
 - [ ] **Re-check JavaScript-only pages:** some source pages render only with JavaScript and can't be fingerprinted or fact-checked. Consider a headless browser for those few.

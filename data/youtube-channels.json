@@ -8,6 +8,8 @@
   { "handle": "@HuggingFace", "name": "Hugging Face" },
   { "handle": "@NVIDIA", "name": "NVIDIA" },
   { "handle": "@GoogleDevelopers", "name": "Google for Developers" },
-  { "handle": "@Microsoft", "name": "Microsoft" }
+  { "handle": "@Microsoft", "name": "Microsoft" },
+  { "handle": "@MistralAIOfficial", "name": "Mistral AI" },
+  { "handle": "@KimiMoonshot", "name": "Moonshot AI (Kimi)" }
  ]
 }

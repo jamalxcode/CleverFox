@@ -83,6 +83,18 @@ export function billingLinks(html, base) {
   return out.sort((a, b) => (/pric|plan/.test(b) - /pric|plan/.test(a))).slice(0, RULES.pagesPerApp - 1);
 }
 
+// Records fit the catalog's identity rules (decision 112): an app without a website names its App Store page as its
+// official URL; a name with no Latin letters (百度文库) gets its App Store id instead of the slug "x"; one record per id.
+export function tidyRecords(records) {
+  const seen = new Set(); const out = [];
+  for (const r of records) {
+    if (!r.official_urls?.length && r.app_store_urls?.length) r.official_urls = [r.app_store_urls[0]];
+    const appId = String(r.app_store_urls?.[0] || '').match(/\/id(\d+)/)?.[1];
+    if (/\/x$/.test(r.id) && appId) r.id = r.id.replace(/\/x$/, `/app-${appId}`);
+    if (seen.has(r.id)) continue; seen.add(r.id); out.push(r);
+  }
+  return out;
+}
 const slug = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9.]+/g, '-').replace(/^[-.]+|[-.]+$/g, '') || 'x';
 const day = (iso) => iso.slice(0, 10) + 'T00:00:00Z';
 const claim = (value, url, type = 'official', at) => (value === 'unknown' || value == null) ? { value: 'unknown', source_url: null, source_type: null, observed_at: at } : { value, source_url: url, source_type: type, observed_at: at };
@@ -239,7 +251,8 @@ async function main() {
   const queue = queueFrom(disc, sources);
   // Product Hunt launches whose website was only a redirect were never listed: forget them (they weren't apps we had).
   for (const [k, s] of Object.entries(prev.apps || {})) if (k.startsWith('ph:') && !s.record && s.skipped === 'website not readable') delete prev.apps[k];
-  const { state, records } = await research({ queue, known: knownCheck(), prev });
+  const { state, records: raw } = await research({ queue, known: knownCheck(), prev });
+  const records = tidyRecords(raw);
   // Records are never silently lost: earlier listings stay unless researched again.
   writeFileSync(STATE, JSON.stringify(state, null, 1) + '\n');
   writeFileSync(OUT, JSON.stringify(records, null, 1) + '\n');

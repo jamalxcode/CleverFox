@@ -1,6 +1,7 @@
 // Validates the hand-entered seed records and writes the catalog the page loads.
 // Usage: node tools/build.mjs [--check]   (--check validates without writing)
 import { matchListing as msMatch, WATCH as MS_WATCH } from './modelscope.mjs';
+import { domainOf, siteKey } from './sitekey.mjs';
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 
 // The live site's address. Change it when the custom domain (cleverfox.sala.company) is set.
@@ -109,8 +110,6 @@ let records = sourceFiles.flatMap((f) => {
 const seenIds = new Set();
 const seenDist = new Map();
 const seenDomain = new Map();
-const domainOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return null; } };
-
 for (const r of records) {
   const id = r.id || '(no id)';
   if (r.schema_version !== 1) err(id, 'schema_version must be 1');
@@ -163,7 +162,7 @@ for (const r of records) {
   } else {
     checkAccess(id, 'record', r.access);
     const site = r.type === 'app' ? r.url : r.launch_url || r.official_urls?.[0];
-    const dom = domainOf(site);
+    const dom = siteKey(site);
     if (!dom) err(id, 'missing or invalid site URL');
     const dkey = `${r.type}:${dom}`;
     if (dom && seenDomain.has(dkey)) err(id, `same site domain as ${seenDomain.get(dkey)}`);
@@ -675,7 +674,7 @@ if (!checkOnly) {
     ['Hugging Face models', imp.huggingface_models, 48], ['Hugging Face datasets', imp.huggingface_datasets, 48], ['Ollama', imp.ollama, 48],
     ['X', xs.last_scan ? xs.last_scan.replace(/\.\d+Z$/, 'Z') : null, 24], ['API providers', pv?.sources?.huggingface?.observed_at, 48],
     ['Benchmarks', bm?.observed_at, 72], ['App Store check', ap?.checked_at, 72], ['Access page re-check', rc?.checked_at, 48],
-    ...(() => { const dj = readJ('discover.json') || {}; return [['Hugging Face new', dj.huggingface?.checked_at, 12], ['GitHub', dj.github?.checked_at, 12], ['YouTube', dj.youtube?.checked_at, 12], ['OpenRouter', dj.openrouter?.checked_at, 12], ["Makers' news", dj.maker_feeds?.checked_at, 12], ['Papers', dj.hf_papers?.checked_at, 12], ['Product Hunt', dj.product_hunt?.skipped ? null : dj.product_hunt?.checked_at, 12]].filter(([, at]) => at); })(),
+    ...(() => { const dj = readJ('discover.json') || {}; return [['Hugging Face new', dj.huggingface?.checked_at, 12], ['llm-releases', dj.llm_releases?.checked_at, 12], ['GitHub', dj.github?.checked_at, 12], ['Replicate', dj.replicate?.checked_at, 12], ['YouTube', dj.youtube?.checked_at, 12], ['OpenRouter', dj.openrouter?.checked_at, 12], ["Makers' news", dj.maker_feeds?.checked_at, 12], ['Papers', dj.hf_papers?.checked_at, 12], ['Product Hunt', dj.product_hunt?.skipped ? null : dj.product_hunt?.checked_at, 12]].filter(([, at]) => at); })(),
   ].map(([label, at, max_hours]) => ({ label, at: at || null, max_hours }));
   writeFileSync(join(root, 'data', 'meta.json'), JSON.stringify({ schema_version: 1, generated_at, license: 'CC-BY-4.0', counts, countries, languages, freshness, store_payments: storePayments ? { google_play: storePayments.google_play } : null, runtimes: runtimeDocs, benchmark_sources: BENCH.sources || {} }));
   // List files carry only what the list needs (cards, filters, search, sorting). Opening a card

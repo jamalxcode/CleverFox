@@ -1,6 +1,115 @@
 {
  "_about": "Hand corrections applied by tools/build.mjs. hide: [{id, reason}] removes a listing (its page says why). merge: [{id, into, reason}] lists one as another version of another. keep: [{id, reason}] lists a dataset despite the quality bar. Every entry needs a reason.",
- "hide": [],
+ "hide": [
+  {
+   "id": "cf:app:university-of-helsinki/e",
+   "reason": "a university's campus app, found because the university publishes models; not an AI app (decision 112)"
+  },
+  {
+   "id": "cf:app:university-of-helsinki/nature-notebook",
+   "reason": "a university's campus app, found because the university publishes models; not an AI app (decision 112)"
+  },
+  {
+   "id": "cf:app:taksi-helsinki-oy/taksi-helsinki",
+   "reason": "not an AI app; found by the model makers' apps source (decision 112)"
+  },
+  {
+   "id": "cf:app:university-of-hawaii/university-of-hawaii-at-manoa",
+   "reason": "a university's campus app, found because the university publishes models; not an AI app (decision 112)"
+  },
+  {
+   "id": "cf:app:university-of-hawaii/uh-maui-college",
+   "reason": "a university's campus app, found because the university publishes models; not an AI app (decision 112)"
+  },
+  {
+   "id": "cf:app:university-of-glasgow/uofg-life",
+   "reason": "a university's campus app, found because the university publishes models; not an AI app (decision 112)"
+  },
+  {
+   "id": "cf:app:university-of-leeds/university-of-leeds",
+   "reason": "a university's campus app, found because the university publishes models; not an AI app (decision 112)"
+  },
+  {
+   "id": "cf:app:university-of-stirling/university-of-stirling",
+   "reason": "a university's campus app, found because the university publishes models; not an AI app (decision 112)"
+  },
+  {
+   "id": "cf:app:nvidia-corporation/nvidia-ai-summit-india",
+   "reason": "an event app (summit), not an AI app (decision 112)"
+  },
+  {
+   "id": "cf:app:national-e-governance-division/india-ai-impact-summit-2026",
+   "reason": "an event app (summit), not an AI app (decision 112)"
+  },
+  {
+   "id": "cf:app:vladrip/deep-rock-galactic-assistant",
+   "reason": "F-Droid matched the word \"assistant\"; a plain tool, not an AI app (decision 112)"
+  },
+  {
+   "id": "cf:app:mathieu-grenet/drill-press-assistant",
+   "reason": "F-Droid matched the word \"assistant\"; a plain tool, not an AI app (decision 112)"
+  },
+  {
+   "id": "cf:app:benoit-gschwind/fiddle-assistant",
+   "reason": "F-Droid matched the word \"assistant\"; a plain tool, not an AI app (decision 112)"
+  },
+  {
+   "id": "cf:app:ligi/gobandroid-ai-gnugo",
+   "reason": "F-Droid matched the word \"assistant\"; a plain tool, not an AI app (decision 112)"
+  },
+  {
+   "id": "cf:app:gergely-vagujhelyi/calculator-m3",
+   "reason": "not an AI app; found by the model makers' apps source (decision 112)"
+  },
+  {
+   "id": "cf:app:developer-android-com/android-cli",
+   "reason": "not an AI app; found by the model makers' apps source (decision 112)"
+  },
+  {
+   "id": "cf:app:duecki/calibraw",
+   "reason": "not an AI app; found by the model makers' apps source (decision 112)"
+  },
+  {
+   "id": "cf:app:beijing-baidu-netcom-science-technology-co--ltd/app-537923517",
+   "reason": "not an AI app; found by the model makers' apps source (decision 112)"
+  },
+  {
+   "id": "cf:app:beijing-baidu-netcom-science-technology-co--ltd/hd",
+   "reason": "not an AI app; found by the model makers' apps source (decision 112)"
+  },
+  {
+   "id": "cf:app:instagram-inc/instagram",
+   "reason": "a mainstream app where AI is a side feature, not an AI app; found by an App Store search (decision 112)"
+  },
+  {
+   "id": "cf:app:snap-inc/snapchat",
+   "reason": "a mainstream app where AI is a side feature, not an AI app; found by an App Store search (decision 112)"
+  },
+  {
+   "id": "cf:app:whatsapp-inc/whatsapp-business",
+   "reason": "a mainstream app where AI is a side feature, not an AI app; found by an App Store search (decision 112)"
+  },
+  {
+   "id": "cf:app:flextech-inc/terabox",
+   "reason": "a mainstream app where AI is a side feature, not an AI app; found by an App Store search (decision 112)"
+  },
+  {
+   "id": "cf:app:kingsoft-office-software-corporation-limited/wps-office",
+   "reason": "a mainstream app where AI is a side feature, not an AI app; found by an App Store search (decision 112)"
+  },
+  {
+   "id": "cf:app:readdle-technologies-limited/spark-mail",
+   "reason": "a mainstream app where AI is a side feature, not an AI app; found by an App Store search (decision 112)"
+  },
+  {
+   "id": "cf:app:intsig-information-co--ltd/camcard-ai-business-assistant",
+   "reason": "a mainstream app where AI is a side feature, not an AI app; found by an App Store search (decision 112)"
+  },
+  {
+   "id": "cf:host:minimax-io",
+   "reason": "GB300 appeared only in a benchmark comparison with another maker's model in MiniMax's own blog post; MiniMax doesn't rent GPUs (decision 112). Its API belongs with the API providers once its pricing page is read."
+  }
+ ],
  "merge": [],
  "keep": [
   {

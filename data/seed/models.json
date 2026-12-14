@@ -2267,7 +2267,7 @@
   "first_seen_at": "2026-11-14T00:00:00Z",
   "last_content_change_at": "2026-11-14T00:00:00Z",
   "relations": [],
-  "research_notes": "CANDIDATE: no OpenAI page could be fetched (openai.com and help.openai.com return 403 to the bot; platform.openai.com redirects to developers.openai.com, which is blocked). Model ID, date and billing facts come only from web-search summaries of official pages: ID gpt-6.1-sol, announced Sept 29, 2026 (release notes). Search also named gpt-6-astra as flagship and gpt-6.1-terra (Oct 26/28 2026, dates conflict) as newer; I picked Sol because its official announcement URL appeared in results. Billing: prepaid credits, USD only, min $5; cards must come from a supported country; prepaid cards rejected. Modalities beyond text not confirmed. Supported-countries page unreachable.",
+  "research_notes": "CANDIDATE: no OpenAI page could be fetched (openai.com and help.openai.com return 403 to the bot; platform.openai.com redirects to developers.openai.com, which is blocked). Model ID, date and billing facts come only from web-search summaries of official pages: ID gpt-6.1-sol, announced Sept 29, 2026 (release notes). Search also named gpt-6-astra as flagship and gpt-6.1-terra (Oct 26/28 2026, dates conflict) as newer; I picked Sol because its official announcement URL appeared in results. Billing: prepaid credits, USD only, min $5; cards must come from a supported country; prepaid cards rejected. Modalities beyond text not confirmed. Supported-countries page unreachable. 14 Dec 2026: the prepaid-billing page does not say which cards; the card-declined article does: \"Prepaid cards cannot be used to purchase API credits—only standard credit or debit cards are supported.\" Local-currency pricing was not stated on the cited page, so it is unknown.",
   "family": "GPT-6.1",
   "distributions": [
    {
@@ -2292,9 +2292,9 @@
         "note": "standard credit or debit card issued by a bank in a supported country; prepaid cards not accepted"
        }
       ],
-      "source_url": "https://help.openai.com/en/articles/8264644-how-can-i-set-up-prepaid-billing",
+      "source_url": "https://help.openai.com/en/articles/7232916-why-was-my-credit-card-declined",
       "source_type": "official",
-      "observed_at": "2026-11-14T00:00:00Z"
+      "observed_at": "2026-12-14T00:00:00Z"
      },
      "countries_available": {
       "value": "unknown",
@@ -2315,10 +2315,10 @@
       "observed_at": "2026-11-14T00:00:00Z"
      },
      "local_currency_pricing": {
-      "value": false,
-      "source_url": "https://help.openai.com/en/articles/8264644-how-can-i-set-up-prepaid-billing",
-      "source_type": "official",
-      "observed_at": "2026-11-14T00:00:00Z"
+      "value": "unknown",
+      "source_url": null,
+      "source_type": null,
+      "observed_at": "2026-12-14T00:00:00Z"
      }
     },
     "observed_at": "2026-11-14T00:00:00Z"

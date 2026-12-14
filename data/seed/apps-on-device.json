@@ -637,9 +637,9 @@
   "schema_version": 1,
   "id": "cf:app:adrien-grondin/locally-ai",
   "type": "app",
-  "name": "Locally AI",
+  "name": "Locally AI by LM Studio",
   "description": "Free iPhone, iPad and Mac app running open models such as Llama, Gemma and Qwen on the device with Apple's MLX, offline, without login.",
-  "publisher": "Adrien Grondin",
+  "publisher": "Element Labs Inc. (LM Studio)",
   "publisher_region": {
    "value": "unknown",
    "source_url": null,
@@ -660,10 +660,10 @@
   "first_seen_at": "2026-11-15T00:00:00Z",
   "last_content_change_at": "2026-11-15T00:00:00Z",
   "relations": [],
-  "research_notes": "Network in this session blocked every web host (Play Store, App Store, project sites, WebFetch); only git access to public GitHub repos worked. Closed source; no page could be fetched. Facts from WebSearch snippets of the App Store listing (id6741426692): runs Llama, Gemma, Qwen and more on iPhone and iPad, 'No login. No data collection', seller Adrien Grondin, links locallyai.app for privacy policy; also supports Apple's on-device Foundation model on iOS 26 (per update notes in search results). Works fully offline after download per apfeltalk.de. Free with no subscription from third-party listings (scriptbyai), not confirmed on the store page. One directory attributed it to Element Labs (LM Studio); unconfirmed, publisher kept as the App Store seller. Apple devices only. Verification review 2026-11-16: compared with the official pages fetched that day (3 pages); 10 quoted confirmations, corrected or added: access.free, interface_languages. App Store lists it as free with no in-app purchases shown. Locally AI has joined LM Studio: the App Store name is now 'Locally AI by LM Studio' and the developer/seller is Element Labs Inc, not Adrien Grondin, so the publisher field should be reviewed.",
+  "research_notes": "Network in this session blocked every web host (Play Store, App Store, project sites, WebFetch); only git access to public GitHub repos worked. Closed source; no page could be fetched. Facts from WebSearch snippets of the App Store listing (id6741426692): runs Llama, Gemma, Qwen and more on iPhone and iPad, 'No login. No data collection', seller Adrien Grondin, links locallyai.app for privacy policy; also supports Apple's on-device Foundation model on iOS 26 (per update notes in search results). Works fully offline after download per apfeltalk.de. Free with no subscription from third-party listings (scriptbyai), not confirmed on the store page. One directory attributed it to Element Labs (LM Studio); unconfirmed, publisher kept as the App Store seller. Apple devices only. Verification review 2026-11-16: compared with the official pages fetched that day (3 pages); 10 quoted confirmations, corrected or added: access.free, interface_languages. App Store lists it as free with no in-app purchases shown. Locally AI has joined LM Studio: the App Store name is now 'Locally AI by LM Studio' and the developer/seller is Element Labs Inc, not Adrien Grondin, so the publisher field should be reviewed. 14 Dec 2026: App Store lookup id 6741426692: trackName \"Locally AI by LM Studio\", sellerName \"Element Labs Inc\", sellerUrl https://locallyai.app; description \"Meet Locally AI by LM Studio\". Id kept (ids are never reassigned).",
   "url": "https://locallyai.app/",
   "app_store_urls": [
-   "https://apps.apple.com/us/app/locally-ai-local-ai-chat/id6741426692"
+   "https://apps.apple.com/us/app/locally-ai-by-lm-studio/id6741426692"
   ],
   "categories": [
    "chat"

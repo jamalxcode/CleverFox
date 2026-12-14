@@ -12,6 +12,11 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-14: the to-do list, done unattended
+**Asked:** "do what can be done without my help from the todo list, then show me the new todo list, i will be afk, use best practice if a decision is needed".
+**Outcome:** decision 112. Found that 61 records from decision 108's sources had never been published (identity check) and fixed the keys; hid 26 junk apps and MiniMax with reasons and tightened the filters; three research agents re-checked facts, hosts, feeds and payments, and what they read on official pages was applied (ChatGPT's wallets, Locally AI by LM Studio, Jais's App Store id, GPT-6.1 Sol's card source, watch-list pages, three African GPU providers, two YouTube channels, feed fixes). The TODO was rewritten.
+**Open:** most official sites were outside the research session's network (list in TODO); Kanana, Wenxin, Gebeya, Tencent, Apple's payments, AWS and Oracle wait for a session that can read them.
+
 ## 2026-12-14: "No card" in Kuwait, but the card said cards only
 **Asked:** with Hong Kong (data center) and Crypto chosen, Alibaba Cloud Model Studio said "Cards only here": explain; then "fix both, review the other entries also and make sure they are consistent and publish".
 **Outcome:** decision 111. The note "(Singapore entity)" had been read as "Singapore only"; Alibaba bills Kuwait through its Singapore company, so crypto and wallets do apply. Methods can now state `countries` / `except_countries` / `needs_card`; the Paying choices follow the chosen country; both Alibaba listings re-read from Alibaba's page, and Layla, Munsit, Hetzner, Scaleway, UCloud and 13 regional methods corrected; UPI and Pix stay at home; `tools/test-payments.mjs`.

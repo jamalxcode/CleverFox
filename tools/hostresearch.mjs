@@ -44,15 +44,20 @@ const FREE_TIER = /\b(free tier|free credits?|free plan|start for free|free tria
 const esc = (s) => s.replace(/[$.*+?^{}()|[\]\\]/g, '\\$&');
 const wordRe = (w) => (/^[a-z]/i.test(w) && w.length <= 5) ? new RegExp(`(^|[^a-z0-9])${esc(w)}([^a-z0-9]|$)`, 'i') : new RegExp(esc(w), 'i');
 
+export const STORY_URL = /\/(blog|news|newsroom|press|media|insights?|stories|articles?)(\/|$)|media-and-news/i;
+export const BENCHMARK = /\bbenchmark|\bvs\.?\s|\bversus\b|compared (to|with)|throughput of/i;
 export function hostFacts(pages) {
   const f = { gpus: [], gpuService: null, dcs: [], kinds: new Set(), free: null, payment_methods: [], quotes: [] };
   for (const p of pages) {
     const t = p.text;
-    for (const g of GPUS) {
+    // Blog, news and press pages name GPUs in stories and benchmark charts, not as something rented (decision 112:
+    // MiniMax was listed for a rival's GB300 in its own blog post). They still count for cities, prices and payments.
+    const story = STORY_URL.test(p.url);
+    for (const g of story ? [] : GPUS) {
       if (f.gpus.some((x) => x.name === g || x.name.startsWith(g))) continue;
-      const q = quoteAround(t, gpuRe(g)); if (q) { f.gpus.push({ name: g, quote: q, url: p.url }); }
+      const q = quoteAround(t, gpuRe(g)); if (q && !BENCHMARK.test(q)) { f.gpus.push({ name: g, quote: q, url: p.url }); }
     }
-    if (!f.gpuService) { const q = quoteAround(t, GPU_SERVICE); if (q) f.gpuService = { quote: q, url: p.url }; }
+    if (!f.gpuService && !story) { const q = quoteAround(t, GPU_SERVICE); if (q) f.gpuService = { quote: q, url: p.url }; }
     for (const [city, cc] of Object.entries(CITIES)) {
       if (f.dcs.some((d) => d.city_or_region === city)) continue;
       const re = new RegExp(`(^|[^A-Za-z])${esc(city)}([^A-Za-z]|$)`); const m = re.exec(t); if (!m) continue;
@@ -166,7 +171,11 @@ async function main() {
   const xj = (() => { try { return JSON.parse(readFileSync(join(outDir, 'x.json'), 'utf8')); } catch { return {}; } })();
   const x = (xj.announcements || []).filter((a) => a.kind === 'launch');
   const prev = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : {};
-  const { state, records } = await research({ queue: queueFrom({ watch, openrouter, x }), known: knownCheck(), prev });
+  const known = knownCheck();
+  const { state, records: raw } = await research({ queue: queueFrom({ watch, openrouter, x }), known, prev });
+  // Decision 112: one record per id (the watch list's first), and none for a provider a seed record now covers
+  // (records researched before the seed existed stayed in the state).
+  const seen = new Set(); const records = raw.filter((r) => { if (seen.has(r.id) || known({ name: r.name, site: r.launch_url || r.official_urls?.[0] })) return false; seen.add(r.id); return true; });
   writeFileSync(STATE, JSON.stringify(state, null, 1) + '\n');
   writeFileSync(OUT, JSON.stringify(records, null, 1) + '\n');
 }

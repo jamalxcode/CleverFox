@@ -72,4 +72,8 @@ assert.ok(sellerMatches('Moonshot AI Ltd', 'Moonshot AI')); assert.ok(!sellerMat
   assert.equal(out.state.apps['wd:Q1'].skipped, "its pages don't say AI");
   assert.equal(out.records.length, 1); assert.equal(out.records[0].discovered_via.source, 'homebrew');
   assert.equal(out.state.apps['awesome:chat.example'].skipped, 'already researched from another source'); }
+// Decision 112: "assistant" alone isn't AI; universities and events aren't makers of AI apps.
+{ const m = await import('./appsources.mjs');
+  assert.equal(m.AI_NAME_STRICT.test('Drill Press Assistant'), false); assert.equal(m.AI_NAME_STRICT.test('Kimi AI'), true);
+  assert.equal(m.NOT_APP.test('NVIDIA AI Summit India'), true); assert.equal(m.ACADEMIC.test('University of Helsinki'), true); }
 console.log('App sources tests passed.');

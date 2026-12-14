@@ -14,7 +14,7 @@ Read `docs/TODO.md` (outstanding tasks), `docs/SPECIFICATION.md` (the spec, incl
 
 ## Current state
 
-The site is live with about 2,620 listings: about 1,900 models, 573 datasets, 96 apps and 45 hosts (including 14 API providers). **82 of the 141 apps and hosts are verified**: their facts were compared with their official pages, with quotes (decision 67); the rest are flagged "not yet verified" and kept out of picks and guides. It combines:
+The site is live with about 3,130 listings: about 2,280 models, 591 datasets, 185 apps and 75 hosts (including 14 API providers). **82 of the 260 apps and hosts are verified**: their facts were compared with their official pages, with quotes (decision 67); the rest are flagged "not yet verified" and kept out of picks and guides. It combines:
 - researched seed records;
 - daily imports from Hugging Face and the Ollama library;
 - independent benchmarks (Epoch AI);
@@ -41,6 +41,7 @@ cron-job.org starts the workflow 3 times a day, and `tools/mode.mjs` picks a ful
 - a Spotlight-like search: chosen choices as pills in the search box, suggestions as you type, and choice bands by family with live counts (decision 98, after the owner's Laserdot+ app); call-outs that explain each choice (decision 94);
 - cards that say what each listing is for and what sets it apart (languages, translation pairs, download rank for its task, what its name says it is, what it's built on, size; decisions 95 and 97), and how capable it is (an independent Epoch AI score in plain words, or a size class labelled as a rough guide; decision 96);
 - ways to pay that state where they apply (`countries`, `except_countries`, `needs_card` on a payment method), with the Paying choices following the chosen country (decision 111);
+- apps on shared sites (Hugging Face Spaces, GitHub, F-Droid, store-only apps) told apart by their page, and junk from the new app sources filtered and hidden with reasons (decision 112);
 - capability choices including 🎵 Music and 🎞️ Movies, for apps and models, from each listing's own words (decision 110);
 - "Your computer" in Your setup (system, memory, graphics card and its memory), which drives "Runs on my computer", the fit verdicts and the picks (decision 103);
 - a freshness line;
@@ -96,6 +97,7 @@ node tools/phone-check.cjs  # with the server running: no sideways scrolling on 
 - `tools/modelscope.mjs`: ModelScope (decision 105): public OpenAPI, the 1,000 most downloaded plus the newest from the makers in `data/modelscope-watch.json` (with their Hugging Face account names), into `data/imported/modelscope.json`, every scan; the build attaches ModelScope downloads, `tools/import.mjs` adds 25 new models a run (from Hugging Face when there). Tested by `tools/test-modelscope.mjs`.
 - `tools/pirateface.mjs`: Pirate Face (decision 105): sitemaps and model pages only (its `/api` is closed to programs), into `data/imported/pirateface.json`; listings show a labelled link, never a magnet, for open-licence ungated models. hf-mirror.com is never read (robots.txt), only linked in "From mainland China". Tested by `tools/test-pirateface.mjs`.
 - `tools/hostresearch.mjs`: hosting providers found automatically (decision 102): the regional watch list `data/host-watch.json` (Asia, MENA, China first; entries can name their AI product pages in `pages`, read first, decision 106), OpenRouter's API providers and hosting launches spotted on X, researched from their own pages by rules (GPU types, or for the watch list a stated GPU rental service, decision 107; data-center cities, kinds, free tier, ways to pay incl. regional ones) into `data/imported/hosts-researched.json` as "not yet verified" listings; every scan. Tested by `tools/test-hostresearch.mjs`.
+- `tools/sitekey.mjs`: the identity key of a listing's site (decision 112): host name, or on shared hosts (Hugging Face, GitHub, F-Droid, App Store, Google Play) the page that names the app. Used by the build's identity check; tested by `tools/test-identity.mjs`.
 - `tools/appsources.mjs`: nine more places apps are found (decision 108): App Store top charts in 20 countries, China's CAC register of generative AI services (PDFs read with `pdftotext`, matched to China App Store apps by exact name), model makers' own apps, other apps by listed developers, Hugging Face Spaces, Homebrew casks, F-Droid, Wikidata chatbots and four awesome lists, into `data/imported/app-sources.json`; candidates only, researched by `tools/autoresearch.mjs`. Tested by `tools/test-appsources.mjs`.
 - `tools/autoresearch.mjs`: auto-research of queued apps, rules only (decision 85; 25 a scan, from every source in turn, decision 108): App Store listing and the app's own pricing, plans and FAQ pages, into `data/imported/apps-researched.json` as "not yet verified" listings with a quote for every fact. Tested by `tools/test-autoresearch.mjs`.
 - `tools/import.mjs --x-only`: quick mode that only adds models and datasets announced on X.

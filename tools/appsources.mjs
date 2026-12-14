@@ -40,7 +40,11 @@ export const AWESOME = [
 // Also the names of well-known AI assistants, which often don't say "AI" in the store (Claude, Gemini, Kimi, 豆包…).
 export const AI_NAME = /(^|[^a-z])(ai|a\.i\.|ia|llm|chatbot|genai)([^a-z]|$)|gpt|copilot|claude|gemini|deepseek|kimi|qwen|grok|perplexity|(^|[^a-z])le chat|mistral|doubao|豆包|元宝|通义|文心|千问|assistant|asistente|assistente|asisten|智能|大模型|ذكاء|kecerdasan|yapay zeka/i;
 // Managed copies for company IT (Intune, MDM) are the same app.
-export const NOT_APP = /intune|(^|[^a-z])mdm([^a-z]|$)/i;
+export const NOT_APP = /intune|(^|[^a-z])mdm([^a-z]|$)|\b(summit|conference|congress|expo)\b/i; // event apps aren't AI apps (decision 112)
+// The AI words without "assistant": F-Droid and Homebrew call many plain tools assistants (a drill-press assistant).
+export const AI_NAME_STRICT = new RegExp(AI_NAME.source.replace('|assistant|asistente|assistente|asisten', ''), 'i');
+// Universities publish models, but their store apps are campus apps (decision 112).
+export const ACADEMIC = /universit|college|school|academy|institute|hochschule|大学/i;
 // A description that says the app is an AI app (Homebrew, F-Droid).
 export const AI_DESC = /\b(LLMs?|large language models?|AI[- ](assistant|chat|chatbot|models?|agents?|powered|image|writing|transcription)|ChatGPT|chatbots?|local AI|Ollama|Stable Diffusion|GPT|generative AI|on-device AI|speech[- ]to[- ]text|Whisper)\b/i;
 
@@ -163,7 +167,7 @@ export function makerNames(dir = join(root, 'data')) {
   const read = (f) => { try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return []; } };
   for (const r of [...read(join(dir, 'imported', 'models.json')), ...readdirSync(join(dir, 'seed')).filter((f) => f.endsWith('.json')).flatMap((f) => read(join(dir, 'seed', f)))]) {
     if (r.type && r.type !== 'model') continue; const p = r.publisher_name || r.publisher;
-    if (!p || /^listed by|^\w+[-_]\w+$/i.test(p) || /^[a-z0-9]+$/.test(p)) continue; // skip "Listed by Ollama" and plain user accounts
+    if (!p || /^listed by|^\w+[-_]\w+$/i.test(p) || /^[a-z0-9]+$/.test(p) || ACADEMIC.test(p)) continue; // skip "Listed by Ollama" and plain user accounts
     c[p] = (c[p] || 0) + 1;
   }
   return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, RULES.makersTop).map(([p]) => p);
@@ -176,8 +180,8 @@ export async function makers({ fetchImpl = fetch, names = makerNames(), pause = 
       const d = await get(`https://itunes.apple.com/search?term=${encodeURIComponent(maker)}&entity=software&limit=25&country=us`, { fetchImpl }); ok++;
       for (const a of d.results || []) {
         if (!sellerMatches(a.sellerName || a.artistName, maker) || NOT_APP.test(a.trackName || '')) continue;
-        // Big companies sell many non-AI apps: their apps must say AI in the name.
-        if (BIG.has(maker.toLowerCase()) && !AI_NAME.test(a.trackName)) continue;
+        // Big companies sell many non-AI apps: their apps must say AI in the name; others in the name or description.
+        if (BIG.has(maker.toLowerCase()) ? !AI_NAME.test(a.trackName) : !(AI_NAME_STRICT.test(a.trackName || '') || AI_DESC.test(String(a.description || '').slice(0, 600)))) continue;
         if (!out.has(String(a.trackId))) out.set(String(a.trackId), appleCand('model_maker', a, { maker }));
       }
     } catch { /* this maker failed */ }
@@ -241,7 +245,7 @@ export async function fdroid({ fetchImpl = fetch } = {}) {
   for (const a of d.apps || []) {
     const loc = a.localized?.['en-US'] || Object.values(a.localized || {})[0] || {};
     const name = a.name || loc.name; const summary = a.summary || loc.summary || '';
-    if (!name || !AI_DESC.test(`${name} ${summary}`) && !AI_NAME.test(name)) continue;
+    if (!name || !AI_DESC.test(`${name} ${summary}`) && !AI_NAME_STRICT.test(name)) continue;
     const site = a.webSite || a.sourceCode; if (!site) continue;
     out.push({ key: `fdroid:${a.packageName}`, from: 'fdroid', name, tagline: summary || null, website: site, maker: a.authorName || null, source_url: `https://f-droid.org/packages/${a.packageName}/`, android: true });
   }
