@@ -134,6 +134,8 @@ Each run reads its sources, builds, checks the pages, saves the data to the `dat
 
 ## Development
 
+- [ ] **Music and Movies (decision 110):** check the first listings the new import tasks (text-to-audio, image-to-video) and App Store searches ("AI music", "AI movie") bring in, tighten the word rules if anything is mis-tagged, then add both to the picks' tasks and translate their labels.
+- [ ] **NostrFace (decision 109):** look at the records skipped as "files differ from the original" (7 in the first scan) to see whether they're older revisions or real differences.
 - [ ] **New app sources (decision 108):** review the first apps researched from the nine new sources (China register matches, Spaces, Homebrew, F-Droid, awesome lists) and verify them (decision 67); consider winget if a searchable list appears.
 - [ ] **Host research (decision 102):** review the first researched hosts (and verify them, decision 67); check MiniMax's researched listing (GB300 probably comes from a news line, not a GPU it rents); find confirmed AI product pages for Moro Hub, stc, JD Cloud and KT Cloud (decision 106: add them as `pages`); grow `data/host-watch.json` with more North African providers (Egypt, Morocco, Tunisia, Algeria) and Gulf telcos' GPU clouds once their official pages are confirmed.
 - [ ] **Mirrors (decision 100):** OpenFace's datasets now reach listings through NostrFace's index, which carries them (decision 109, matched by Hugging Face page); OpenFace models not in CleverFox are now imported 25 a scan when their licence is open (decision 101).

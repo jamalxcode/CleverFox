@@ -112,3 +112,6 @@ Host research read each regional provider's home page and found no GPUs on 13 of
 
 ## A new torrent index was mostly an old one
 NostrFace looked like a second archive, but 401 of the 406 OpenFace torrents CleverFox had checked were the same info hashes there. Lesson: compare a new source's identifiers with what's already held before building on it; reuse the earlier checks (keyed by info hash and revision) and show the overlap as "also indexed", so the new code does new work only on what's really new (here: datasets and Pirate Face's archives).
+
+## A category word from an app's store text isn't what the app does
+The first Music rule used the apps' "music" category, which comes from any mention of music or songs in the App Store description, so Replika and Heyyyy (companion chat apps) and a voice assistant that "plays music" were tagged as music AI. Lesson: for a capability, require the app to say it does the thing (a verb like make, create, compose near the word) or to name it, and look at every match before publishing a new choice.

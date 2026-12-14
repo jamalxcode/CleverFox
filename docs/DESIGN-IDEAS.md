@@ -8,6 +8,8 @@ A catalog of AI you can actually use where you live. Every model, app and host c
 
 ## Built
 
+- **Music and Movies choices** (110): 🎵 Music and 🎞️ Movies in "What do you need?" for apps and models, from each listing's own words; the import reads music-making (text-to-audio) and image-to-video models, and the App Store is searched for "AI music" and "AI movie".
+- **NostrFace** (109): a second checked source of community torrents, the first for datasets, shown as "also indexed" where OpenFace has the same torrent; its open models and datasets CleverFox lacks are imported.
 - **More AI apps** (108): auto-research 25 a scan and nine new places apps are found (App Store charts in 20 countries, China's official register of generative AI services, makers' own apps, same developer, Hugging Face Spaces, Homebrew, F-Droid, Wikidata, awesome lists).
 - **Regional hosting from product pages** (106): the host watch list names each provider's GPU or AI pricing pages, so clouds and telecoms that hide AI hosting below their home page get listed (Baidu, UCloud, Sakura, NAVER, Zhipu in the first scan); and providers that say in their own words that they rent GPUs are listed with the GPU models "unknown" (107: Huawei Cloud, Singtel, Ooredoo).
 - **Other places to download** (105): ModelScope as a full source (downloads on listings, new Chinese models first), a labelled Pirate Face link, and a "From mainland China" fold with ModelScope's China site and hf-mirror.com.
@@ -34,6 +36,7 @@ A catalog of AI you can actually use where you live. Every model, app and host c
 
 ## Planned (in TODO)
 
+- **Music and Movies in the picks:** add them to the picks' tasks ("I want to make music / make films") once there are enough listings to pick from, and translate their labels.
 - **Public feedback from X as `web_reported` claims:** credible posts about access and payment, shown separately and never overriding official facts. Plus `reported` and `dont_touch` warnings from public scam reports, once thresholds are set.
 - **Tone test set:** about 200 hand-labelled posts, to measure the praise and criticism word rules before praise counts in picks.
 - **App Store payment methods per country,** read from Apple's own page.

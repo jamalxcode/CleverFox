@@ -81,6 +81,7 @@ Rule shape:
 | Provider model docs / APIs (OpenAI, Anthropic, Google, …) | API-only models, availability, supported-country lists | authoritative for API-only models |
 | ModelScope (read since 13 December 2026, decision 105) | Chinese makers' models, often published there first; downloads that work in mainland China | authoritative for its own listings |
 | App sources (decision 108): App Store charts, China's CAC register of generative AI services, makers' and listed developers' apps, Hugging Face Spaces, Homebrew, F-Droid, Wikidata, awesome lists | candidate AI apps only | none for facts: each app is researched from its own pages; the CAC register is authoritative only for a service being filed in China |
+| NostrFace (read since 14 December 2026, decision 109) | signed index of torrent archives of Hugging Face models and datasets, with file SHA-256s and revisions | community mirrors, shown only after CleverFox checks every file against Hugging Face; import candidates |
 | GitHub, Kaggle Models, regional hubs and labs (phase 1.5) | more models, non-US and language-specific models | authoritative for their own listings |
 | Official app sites, pricing, help and FAQ pages, app-store listings | apps, free tiers, payment methods, country availability | authoritative for each app's own facts |
 | Hosting provider sites, region lists, provider APIs | providers, data centers, GPU types, payment methods | authoritative for each provider's own facts |
