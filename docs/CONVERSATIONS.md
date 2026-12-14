@@ -12,6 +12,11 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-14: a friendlier page, and an admin page
+**Asked:** "how can we make the web page more friendly and understandable but not lose the depth of information shown, give me 15 suggestions", then "do it all"; and "i need a separate admin dashboard / status page, showing the sources of the feeds, what's been updated from our own x and youtube updates, reverse chronological starting from today".
+**Outcome:** decision 113 (country bar, "In short" line, ways to pay by country with regional ones folded, App Store availability, friendly names, jargon tips, plain sizes, calm notes and "How we checked this", shared facts said once, one main button, jump bar, sources by name, small choices folded, an inviting setup line, ✔ ~ ? marks) and decision 114 (`admin/`: sources table and a 30-day activity timeline, unlisted).
+**Open:** the new text is English only; the admin page is unlisted, not private, until the custom domain.
+
 ## 2026-12-14: the to-do list, done unattended
 **Asked:** "do what can be done without my help from the todo list, then show me the new todo list, i will be afk, use best practice if a decision is needed".
 **Outcome:** decision 112. Found that 61 records from decision 108's sources had never been published (identity check) and fixed the keys; hid 26 junk apps and MiniMax with reasons and tightened the filters; three research agents re-checked facts, hosts, feeds and payments, and what they read on official pages was applied (ChatGPT's wallets, Locally AI by LM Studio, Jais's App Store id, GPT-6.1 Sol's card source, watch-list pages, three African GPU providers, two YouTube channels, feed fixes). The TODO was rewritten.

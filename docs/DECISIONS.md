@@ -721,6 +721,37 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 
 **Why:** a listing that never reaches the site is a silent loss, and reporting it as listed was wrong; the build's identity check did its job, the keys it compared were too coarse. Hiding with a stated reason keeps the decision visible and reversible, and the filters stop the same junk coming back.
 
+### 113. A friendlier page that keeps the depth: answers first, plain words, details folded
+
+**Situation:** the owner asked how to make the page friendlier and easier to understand without losing the detail, asked for 15 suggestions, then said "do it all". Cards and listing pages showed raw source ids, jargon, every way to pay worldwide, warning badges for routine facts, and two menus per card.
+
+**Decision:** all 15 suggestions were built.
+1. **Country first:** a bar under the top bar guesses the visitor's country from the browser's time zone (then its language region) and asks "Yes" or lets them choose; once set it reads "Answers for <flag> <country> · Change". Nothing is sent anywhere; it only sets the existing country choice.
+2. **In short:** every listing opens with one answer line. For apps and hosts: works in your country, free plan, how to pay without a card (or "paying needs a card"); with no country, "choose your country to see how you can pay there" when some ways are regional. For models and datasets: the first three known verdicts.
+3. **Ways to pay:** the visitor's own country's methods first; regional methods fold under "+N only in some countries" when no country is chosen; "Other" is shown by its brand name; "(only in …)" is added from the method's countries.
+4. **Availability:** when there is no official country list, the App Store countries answer ("yes, in X (its App Store)", or "in the App Store in N countries") instead of "not stated". A country missing from the App Store list stays "not stated": not every storefront is checked, and the website may still work.
+5. **Friendly names:** model ids that look like ids read as names (llama3.2 → Llama 3.2, gemma-3-27b-it → Gemma 3 27B IT), with the source id underneath. Rules only; names with spaces are untouched.
+6. **Jargon explained:** custom license, open license, tokens, parameters, memory, no card and API link to the glossary with a short tip.
+7. **Plain sizes:** "2 sizes: 1B and 3B parameters"; downloads get "popular" (1M+) or "very popular" (10M+).
+8. **Calmer notes:** "Collected automatically", "Not yet checked by hand", "Prices may have changed" and "Facts over 6 months old" are calm grey notes, not warnings; only a failed check stays a warning. A "How we checked this" fold holds the check details. Models no longer carry "not yet checked by hand".
+9. **Said once:** when every card in view shares a fact (at least 6 cards), it is said once above the list ("All 50 shown: ✓ Free to download") and dropped from the cards. The size range line is shorter.
+10. **One main button:** "Download" for local models, otherwise "Use it online" or "How to get it"; Share and More merge into one "⋯ Share and more" menu.
+11. **Jump bar** on listing pages: Overview, Get it, Where it works & paying, Facts, Sources, Reactions.
+12. **Sources by name:** links read "App Store", "Hugging Face: meta-llama/…", or a docs page's title from its address, not raw web addresses; the section is "Sources and links".
+13. **Small choices folded:** choices with fewer than 5 listings sit behind "+N more" in every family unless chosen.
+14. **Inviting setup line:** "For answers that fit you, tell CleverFox: + your country · + your computer · + your language".
+15. **Confidence marks:** ✔ checked at an official or independent source (verified listings), ~ collected automatically, ? not stated, with a legend above the facts.
+
+**Why:** most visitors come with one question (can I use it here, and how do I pay); answering it first, in plain words, and folding the rest keeps every fact one tap away without making the page read like a database. The marks and the "How we checked" fold make the evidence visible instead of warning about it.
+
+### 114. An admin page of sources and activity, newest first
+
+**Situation:** the owner asked for "a separate admin dashboard / status page, showing the sources of the feeds, what's been updated from our own X and YouTube updates, reverse chronological starting from today".
+
+**Decision:** `tools/activity.mjs` writes `admin/index.html` and `admin/activity.json` after each build, from the imported files only. It has a sources table (every source the status page tracks, plus makers' feeds, YouTube channels and app sources one by one, and the re-check, App Store check and benchmarks), with last checked, counts and status; and an activity timeline from today back 30 days, grouped by day: X posts (link, matched listing, likes, never post text), YouTube videos, makers' news, new listings, researched apps and hosts, torrents and mirrors, Hugging Face, GitHub and other launches, each at its own date ("seen" when it has none), with filter chips. Over 8 items of one kind in a day fold into one entry; at most 1,500 entries. The page is `noindex, nofollow`, kept out of the sitemap and the top bar, disallowed in robots.txt (as is `status/`), and linked only from the status page footer. Tested by `tools/test-activity.mjs`; checked by the page check.
+
+**Why:** the status page answers "is anything broken"; the owner also needs "what came in, and from where", day by day. GitHub Pages can't hide a page, so until the custom domain allows an admin-only page it is unlisted, not private; it shows nothing the public data doesn't already hold.
+
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.

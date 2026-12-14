@@ -17,6 +17,20 @@ How CleverFox's pages look and behave. Follow these when changing `index.html`, 
 - **Choices and cards agree (decision 111):** with a country chosen, a Paying choice (Crypto, PayPal…) shows only listings where that way to pay applies for that country, the same test the card's "Pay without a card" line uses.
 - **Country-specific facts follow the chosen country.** A payment method noted for other countries is shown as "(not for <country>)" and never counts as a way for you to pay.
 
+## 1a2. Plain answers, same depth (decision 113)
+
+- **Country first:** a bar under the top bar guesses the country (time zone, then language region) and asks before using it; once set: "Answers for <flag> <country> · Change". Never sent anywhere.
+- **"In short" first** on every listing: one line that answers can I use it here, is it free, how do I pay without a card.
+- **Ways to pay:** the visitor's country's methods first; regional ones folded when no country is chosen; brands, not "Other".
+- **Names:** id-like model names read as names, with the source id underneath in small text.
+- **Jargon:** licence, tokens, parameters, memory, no card and API link to the glossary with a tip.
+- **Notes vs warnings:** routine facts about how a listing was collected are calm grey notes; only a failed check is a warning. Check details sit in "How we checked this".
+- **Confidence marks:** ✔ official or independent source on verified listings, ~ collected automatically, ? not stated; a legend above the facts.
+- **One main button** per card ("Download", "Use it online" or "How to get it"); everything else in "⋯ Share and more".
+- **Listing pages** have a jump bar (Overview, Get it, Where it works & paying, Facts, Sources, Reactions); sources show as names.
+- **Said once:** a fact every card in view shares (6+ cards) is stated above the list and dropped from cards.
+- **Small choices** (under 5 listings) sit behind "+N more" unless chosen.
+
 ## 1b. Two clear sections
 
 - The main page has two big section titles at the same size (1.75rem, 1.4rem on phones): **"🦊 Find what to use"** (the question bar and picks) and **"📚 Browse the catalog"** (the directory: tabs, chips, search, filters and the list). The second has a divider above it and a line with the catalog's total. Both are in the 6 interface languages.

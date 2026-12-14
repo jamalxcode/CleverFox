@@ -141,13 +141,12 @@ Each run reads its sources, builds, checks the pages, saves the data to the `dat
 - [ ] **Official torrents (decision 99):** add makers' own pages that publish magnets as they appear (check each is the maker's own; never an index). Consider Mistral's official direct downloads with md5 checksums (mistral-inference README) as "official direct download", and spotting magnets in makers' official X posts once X credits are back.
 
 - [ ] **From the 30 November critique (waiting for the owner's go-ahead):**
-  - shorter cards: merge the power and "stands out" lines into one line of at most 2 facts; drop the repeated verdict sentences when a card opens;
-  - a one-tap country prompt at the top (from the browser's guess), then ✓/✗ for that country on every app and host card;
+  - shorter cards: merge the power and "stands out" lines into one line of at most 2 facts (the country bar, friendly names, one main button and shared facts said once were built in decision 113);
   - Apps as the default tab when the question is "on my phone" or "the web";
-  - friendly display names ("Llama 3.2") with the repo id underneath;
   - hide uncensored models unless their choice is on, like community versions;
-  - one primary button in the Find pane (fold Compare and Share);
-  - translate the text added since decision 92 (chips, call-outs, power and "stands out" lines, Today, setup, bands) in `i18n.js`;
+  - one primary button in the Find pane (fold Compare and Share; cards already have one, decision 113);
+  - translate the text added since decision 92 (chips, call-outs, power and "stands out" lines, Today, setup, bands, and decision 113's country bar, "In short", jargon tips, notes, marks and jump bar) in `i18n.js`;
+  - admin page (decision 114): make it admin-only once the custom domain is set, with the status page;
   - fill size and task from model cards' config for the 590 models without a size and 69 without a task; a quality bar for task-less, little-downloaded uploads;
   - slim `models.json` (1.76 MB raw) and `apps.json`; a tap-friendly ⓘ for call-outs on phones;
   - Pirate Face: about 70 of its archives now reach CleverFox checked, through NostrFace's index (decision 109). For the rest, ask its owners whether CleverFox may read `/api` (file lists and checksums); then check its copies like OpenFace's and show them as verified mirrors (decision 105);

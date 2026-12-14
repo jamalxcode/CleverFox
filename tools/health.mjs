@@ -142,7 +142,7 @@ ${needsHtml(needs)}
 <div class="cmp-scroll"><table class="cmp status-table"><thead><tr><th></th><th scope="col">Source</th><th scope="col">Count</th><th scope="col">Last answered</th><th scope="col">Notes</th></tr></thead><tbody>${rows}</tbody></table></div>
 ${pulls(history, now)}
 </main>
-<footer class="wrap foot"><p><a href="../">CleverFox</a> · <a href="../new/">New this week</a></p></footer>
+<footer class="wrap foot"><p><a href="../">CleverFox</a> · <a href="../new/">New this week</a> · <a href="../admin/" rel="nofollow">Admin: sources and activity</a></p></footer>
 <!-- GoatCounter analytics (not loaded on localhost; paths are prefixed with the host so all *.sala.company apps share one dashboard) -->
 <script>
   (function () {

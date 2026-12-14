@@ -32,6 +32,8 @@ A catalog of AI you can actually use where you live. Every model, app and host c
 - **Where it came from** (76): derived models traced to their original through `base_model`.
 - **Return visits** (77): setup line, remembered picks, one next step, saved and recently viewed, new for you, similar listings, help for empty results, calendar reminder and a feed per task.
 - **Answers at a glance** (79): verdict strip, plain descriptions, one question bar, picks first, folded filters, "Using it in [country]", labelled facts, and country-aware ways to pay.
+- **Friendlier, same depth** (113): country bar, "In short" answer, friendly names, jargon tips, calm notes, confidence marks, one main button, jump bar, sources by name, shared facts said once.
+- **Admin page** (114): sources and a day-by-day activity timeline, unlisted.
 - **A look with character** (72): the Matrix terminal look, readable first, with a light paper look.
 
 ## Planned (in TODO)

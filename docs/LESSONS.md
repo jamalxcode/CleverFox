@@ -124,3 +124,6 @@ The new app sources were reported as listed after their research files filled up
 
 ## A GPU named on a blog page isn't a GPU for rent
 MiniMax became a "GPU host" because its blog compared its model, run on other chips, with a rival's model on NVIDIA GB300. Lesson: facts about what a company sells come from its product and pricing pages; stories and benchmark charts name other people's hardware.
+
+## Commit as each part is done, not at the end
+The friendlier page (decision 113) and the admin page (decision 114) were finished and checked, then lost: the cloud session moved to a new container before anything was committed, and uncommitted files don't move with it. Both had to be rebuilt. Lesson: in a cloud session, commit and push each finished part (code first, docs after) instead of saving one commit for the end.
