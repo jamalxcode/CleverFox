@@ -1,0 +1,89 @@
+{
+ "checked_at": "2026-12-19T19:47:28.989Z",
+ "records": [
+  {
+   "id": "cf:app:google-llc/google-gemini",
+   "problems": [
+    "same site domain as cf:app:google/gemini"
+   ]
+  },
+  {
+   "id": "cf:app:x-corp/grok-build",
+   "problems": [
+    "same site domain as cf:app:x-corp/grok-bot"
+   ]
+  },
+  {
+   "id": "cf:app:devin-ai/devin-desktop-next-beta",
+   "problems": [
+    "same site domain as cf:app:devin-ai/devin-desktop"
+   ]
+  },
+  {
+   "id": "cf:app:tidio-com/tidio",
+   "problems": [
+    "same site domain as cf:app:tidio-com/lyro"
+   ]
+  },
+  {
+   "id": "cf:app:notion-com/notion-ai",
+   "problems": [
+    "same site domain as cf:app:notion-labs-incorporated/notion"
+   ]
+  },
+  {
+   "id": "cf:app:notebook-google/notebooklm",
+   "problems": [
+    "same site domain as cf:app:google-llc/gemini-notebook"
+   ]
+  },
+  {
+   "id": "cf:app:meta-platforms-inc/facebook",
+   "problems": [
+    "same site domain as cf:app:meta-platforms-inc/messenger"
+   ]
+  },
+  {
+   "id": "cf:app:hermesagent-com/hermes-agent-desktop",
+   "problems": [
+    "same site domain as cf:app:nous-research-inc/hermes-agent-by-nous-research"
+   ]
+  },
+  {
+   "id": "cf:app:devin-ai/windsurf",
+   "problems": [
+    "same site domain as cf:app:devin-ai/devin-desktop-next-beta"
+   ]
+  },
+  {
+   "id": "cf:app:devin-ai/devin",
+   "problems": [
+    "same site domain as cf:app:devin-ai/windsurf"
+   ]
+  },
+  {
+   "id": "cf:app:picsart-com/picsart-ai-playground",
+   "problems": [
+    "same site domain as cf:app:picsart-inc/picsart-ai-photo-editor-video"
+   ]
+  },
+  {
+   "id": "cf:app:hermesagent-com/hermes-agent",
+   "problems": [
+    "same site domain as cf:app:hermesagent-com/hermes-agent-desktop"
+   ]
+  },
+  {
+   "id": "cf:app:runway-com/runway",
+   "problems": [
+    "same site domain as cf:app:runway-ai-inc/runway"
+   ]
+  },
+  {
+   "id": "cf:app:fliki-ai/fliki",
+   "problems": [
+    "same site domain as cf:app:nine-thirty-five-llc/fliki"
+   ]
+  }
+ ]
+}
