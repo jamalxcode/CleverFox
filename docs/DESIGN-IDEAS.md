@@ -8,6 +8,7 @@ A catalog of AI you can actually use where you live. Every model, app and host c
 
 ## Built
 
+- **A compact search area** (119): type switch in the search box, family buttons with popovers (bottom sheets on phones), a Popular row, one result line with Copy link, worded search ("free coding model in arabic" → choices), rotating examples, a language finder, All filters sheet, sticky search with Filters (n). Owner's 20 suggestions, all built.
 - **Music and Movies choices** (110): 🎵 Music and 🎞️ Movies in "What do you need?" for apps and models, from each listing's own words; the import reads music-making (text-to-audio) and image-to-video models, and the App Store is searched for "AI music" and "AI movie".
 - **NostrFace** (109): a second checked source of community torrents, the first for datasets, shown as "also indexed" where OpenFace has the same torrent; its open models and datasets CleverFox lacks are imported.
 - **More AI apps** (108): auto-research 25 a scan and nine new places apps are found (App Store charts in 20 countries, China's official register of generative AI services, makers' own apps, same developer, Hugging Face Spaces, Homebrew, F-Droid, Wikidata, awesome lists).
@@ -66,7 +67,7 @@ A catalog of AI you can actually use where you live. Every model, app and host c
 
 ## Considered and turned down
 
-- **Task chips in a single scrolling row, and a strict 3-size type scale** (93): offered in the sleek pass; not chosen this time.
+- **Task chips in a single scrolling row, and a strict 3-size type scale** (93): offered in the sleek pass; not chosen this time. (Since 119 the family buttons and Popular row are single sideways rows on phones.)
 
 - **Reports from people through a form** (decisions 39–41, superseded by 42): screenshots and personal details are too risky for a public directory. Public posts are read instead.
 - **Push notifications and accounts** (77): they need a server, accounts and a subscription store, which a static directory doesn't have. A calendar reminder and RSS give the same help under the visitor's control.

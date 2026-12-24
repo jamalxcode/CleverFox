@@ -12,6 +12,12 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-24: a smaller, easier search
+**Where:** Claude Code session
+**Asked:** from a screenshot of "Browse the catalog" on a laptop: "how can we preserve all the search functions but make this search take up less space and be easier and more intuitive to use, give me 20 suggestions", then "do it all".
+**Outcome:** All 20 built (decision 119, INTERFACE-RULES 1b4): type switch inside the search box, family buttons with popovers, Popular row, one result line with Copy link, one-line heading, worded search, rotating examples, language finder, All filters sheet, sticky search, "f" shortcut. Heading-to-results height 523 → 216 px at 1,280 px, 932 → 275 px on a phone. Your setup shows in the result line instead of as removable pills, since it ranks but never filters. `tools/phone-check.cjs` now sets the country without the folded picker and opens the type switch.
+**Open:** the new text is English only; the worded-search synonym list is short and can grow from GoatCounter's "no results" events.
+
 ## 2026-12-24: follow-ups from the second review
 **Asked:** "do these": fill verification reviews for researched apps and hosts, look at Anthropic's "no card", the China register failure, X credits.
 **Outcome:** Business-only invoicing no longer counts as card-free (decision 118; Claude API now "needs a card"); found and fixed 57 GitHub-hosted apps quoting github.com/pricing (111 facts reset to unknown); app sources retry network failures; "Fetch pages for verification" run for 250 listings; 214 had readable pages and were reviewed: 106 verified, 108 candidate, 0 rejected (verified apps and hosts 82 → 188). Possible impostor noted: 通义万相 by ZLAB ART & CULTURE LIMITED (not Alibaba), left as candidate.

@@ -33,7 +33,7 @@ How CleverFox's pages look and behave. Follow these when changing `index.html`, 
 
 ## 1b. Two clear sections
 
-- The main page has two big section titles at the same size (1.75rem, 1.4rem on phones): **"🦊 Find what to use"** (the question bar and picks) and **"📚 Browse the catalog"** (the directory: tabs, chips, search, filters and the list). The second has a divider above it and a line with the catalog's total. Both are in the 6 interface languages.
+- The main page has two section titles: **"🦊 Find what to use"** (the question bar and picks; 1.75rem, 1.4rem on phones) and **"📚 Browse the catalog"** (the directory: search, choices and the list), which since decision 119 is a smaller heading (1.15rem) on one line with the catalog's total, Today's pick, "N new ›" and 🎲 Surprise me. Stacked (under 1,100 px) the second has a divider above it. Both are in the 6 interface languages.
 
 ## 1b2. Two panes and the top bar (decision 89)
 
@@ -55,15 +55,32 @@ How CleverFox's pages look and behave. Follow these when changing `index.html`, 
 - **Music and Movies (decision 110):** "What do you need?" lists 🎵 Music and 🎞️ Movies after Video, with call-outs; like every choice, a chip shows only when listings have it.
 - **Verified community mirrors (decision 100):** after the official torrent block, "🧲 Community torrent mirror kept by OpenFace, not by the maker" with what CleverFox checked, Open magnet link, Copy, size, seeders, licence, date, and a pickle warning when it applies. Never styled or worded as official.
 - **Official torrents (decision 99):** a "🧲 Official torrent" block after How to start: Open magnet link, Copy, info hash, source page, date checked, and a line that only makers' own magnets are listed. A 🧲 signal on the card.
-- **Spotlight search (decision 98):** chosen choices are pills inside the search box (family colour, ✕, Backspace removes the last, Clear removes all); suggestions appear as you type; choice bands below by family with live counts; several in a family = any of them. Compact shows four families plus any in use; "More choices" shows all.
+- **Spotlight search (decision 98):** chosen choices are pills inside the search box (family colour, ✕, Backspace removes the last); suggestions appear as you type; live counts; several in a family = any of them. Since decision 119 the families are buttons that open popovers (below), not bands.
 - **Every task chip shows its count** (what tapping it shows, with community versions grouped); the uncensored chip counts its community versions too, since turning it on unfolds them.
-- **One toolbar row:** search, sort, Filters, Cards/List icons and "?" for shortcuts; Your computer lives in Your setup (decisions 93, 103). Cards show at most 3 chips and never repeat a fact (decision 93).
+- **One result line** (decision 119, replacing the toolbar row of decision 93): the count, then sort, Cards/List icons, 🔗 Copy link and "?" for shortcuts; Your computer lives in Your setup (decision 103). Cards show at most 3 chips and never repeat a fact (decision 93).
 - **Your computer** (decision 103): Your setup asks for system, memory, graphics card and its memory (shown only for NVIDIA or AMD). "Runs on my computer" uses all of it; with nothing set, the band offers "Tell CleverFox your computer →". Fit verdicts name what does the work ("your 8 GB graphics card (fast)", "runs slower from your memory"). No memory slider.
 - **Speed:** a choice tap redraws in well under 100 ms; anything worked out per listing (languages, names) is kept, never rebuilt on every redraw.
-- **Keyboard:** / search, j/k next/previous, o open, s save, r Surprise me, v Cards/List, ? help (a dialog). Ignored while typing in a field.
+- **Keyboard:** / search, f All filters, j/k next/previous, o open, s save, r Surprise me, v Cards/List, ? help (a dialog). Ignored while typing in a field or inside an open popover, sheet or menu. In the search box: ↑ ↓ move through suggestions, Enter adds, Escape closes them, Backspace in an empty box removes the last pill. On the type switch: ← → change type, ↓ opens its menu.
 - **The fox reacts** to save, Surprise me and empty results (CSS only, off for reduced motion). No sounds, no counters.
 - **Empty X or YouTube panels are one line** with their links, never a big empty box.
 - **Uncensored / abliterated is a chip** in the Models tab's "What do you need?" row (dashed amber border, with its count), the same setting as the toggle under ⚙️ Filters. With it on, uncensored community versions show instead of staying grouped. Uncensored models never appear in picks, Today's pick or Surprise me.
+
+## 1b4. A compact search area (decision 119)
+
+The same search, choices and counts as decision 98 in about 40% of the height (523 → 216 px at 1,280 px wide; 932 → 275 px on a phone).
+- **Order:** heading line → search box → family buttons → Popular → result line → list.
+- **Type switch in the search box:** "Models 3,204 ▾" at its start opens a menu (Models, Datasets, Apps, Hosting with counts; `menuitemradio`, ↑ ↓ Home End, Escape). ← → on the switch change type directly, as the tabs did. `#model`, `#app`… links still open a type.
+- **The search box gets the full width.** Chosen choices are pills in it; "Clear all" shows from two pills (or a pill and words). Placeholders rotate through worded examples for the tab ("Try: pay with M-Pesa") while the box is empty and not in use, English only.
+- **Worded search:** typing words that name choices ("free coding model in arabic", "runs on 16 GB", "pay with mpesa app") offers "✨ Turn into choices" first; Enter turns them into pills and keeps every other word as search text. Never a word dropped that wasn't recognised.
+- **Family buttons in one row** ("⚙️ All filters · What it does ▾ · Where it runs ▾ · Cost ▾ · Language ▾ …"), in their family colour, with "(n)" when choices are in use. Only families with something to choose on the tab. The row scrolls sideways when it doesn't fit, with a fade at the edge that has more.
+- **Popovers:** a family button opens its choices with live counts under it (`aria-expanded`, `aria-controls`); focus goes into it and back to the button on close; Escape, a press outside or tabbing out closes it; several choices can be picked without it closing. Long families (12+ choices: languages, countries, ways to pay) start with a find box ("Ar" → Arabic). Rare choices and ones with none left sit behind "Show all"; the empty ones are dimmed and disabled.
+- **Popular row:** about six common choices across families, one tap each, with counts.
+- **All filters:** a side sheet (bottom sheet on phones) with every family, a find box, "Clear all" and "Show N <type>"; a modal dialog (focus kept inside, Escape closes, focus returns).
+- **Sticky search:** the search box stays under the top bar while the list scrolls; once the family buttons have scrolled away it shows "Filters (n)", which opens All filters.
+- **Your setup is not a filter:** it ranks the list ("Best for you") and explains each card but never hides listings, so it shows as "for 🇰🇼 Kuwait, 16 GB" in the result line (opens Your setup), not as removable pills.
+- **🔗 Copy link** copies a link to this search (type, words, choices, sort, view) and says "Link copied".
+- **Chips are smaller** (about 13.5 px, counts in the muted colour, AA in all three looks).
+- **Phones (≤ 480 px):** family buttons and Popular are one sideways row each (the page never scrolls sideways); popovers become bottom sheets (modal, a tap outside closes).
 
 ## 1c. Picks, cards and getting around (decision 88)
 
@@ -75,7 +92,7 @@ How CleverFox's pages look and behave. Follow these when changing `index.html`, 
 ## 2. One primary action per screen
 
 - **Main page:** the question bar ("I want to … on …", then "Show my picks") is the main action, right under a one-sentence intro. Device, country and AI language are its setup pickers. The interface language is a small 🌐 in the header, kept apart from "AI that speaks". Picks show on every visit without a link. Browsing the tabs is secondary.
-- **Filters fold:** search and the capability chips are visible, and the rest sits behind "⚙️ Filters (n)", which opens by itself when filters are in use. On phones the chips are one sideways row and the tabs a 2×2 grid.
+- **Filters fold:** the search box, the family buttons and a Popular row are visible; every choice sits one tap away in a family's popover or All filters (decision 119).
 - **After picks:** the one main step is "How to start with <top pick> →", which links to `#start` on its page. "Show my picks" turns into a quiet outline button until the question changes. Compare and ☆ Save are secondary buttons.
 - **Details and listing pages:** the order is the action row (☆ Save · ⚖️ Compare · 📤 Share ▾ · More ▾), then How to start, then "🌍 Using it in [country]", then the labelled facts, then links and sources. The X and YouTube summaries appear once: in the side panels on listing pages, and in the details on the main page.
 - **Listing pages redraw for the visitor** using their stored device, country and language. The "Using it in" box has its own country picker, so nobody is sent back to the main page.

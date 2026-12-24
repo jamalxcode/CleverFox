@@ -150,74 +150,367 @@ function countChoices(type, fams) {
     const pred = PRED[it.key]; it.n = base.get(it.key).filter((r) => pred(r, it.val)).length;
   }
 }
-let showAll = false; let famsNow = [];
+// ---- A compact search area (decision 119): the families are buttons in one row, each opening its choices in a
+// popover (a bottom sheet on phones); a Popular row keeps the common choices one tap away; All filters shows every
+// family in one sheet. The choices, their counts (PRED) and what they do are those of decision 98.
+let famsNow = [];
+const famShort = { 'Cost and openness': 'Cost', 'Cost and paying': 'Cost', 'Maker country': 'Maker', 'Model type': 'Type', 'Data type': 'Type' };
+const chipKey = (it) => `${it.key}${it.val !== undefined ? `:${it.val}` : ''}`;
+const famActive = (f) => f.items.filter((it) => isOn(it)).length;
+// A family is offered only when it has something to choose on this tab (decision 119: relevant families only).
+const famLive = (f) => f.items.some((it) => isOn(it) || it.special || it.n == null || it.n > 0);
+const chipHtml = (f, it, extra = '') => it.special ? `<button type="button" class="linkish band-setup" data-setup>${esc(it.label)} →</button>`
+  : `<button type="button" class="bchip fam-${f.color}${it.warn ? ' bchip-warn' : ''}" data-k="${esc(it.key)}"${it.val !== undefined ? ` data-v="${esc(it.val)}"` : ''} aria-pressed="${isOn(it)}"${it.n === 0 && !isOn(it) ? ' disabled' : ''}${it.tip ? ` data-tip="${esc(it.tip)}" aria-description="${esc(it.tip)}"` : ''}${extra}>${esc(it.label)}${it.n != null ? ` <span class="count">${it.n}</span>` : ''}</button>`;
+// A family's choices in reading order: chosen first, then (except the task chips, which keep their order) by count.
+function famItems(f) {
+  return f.items.slice().sort((a, b) => (isOn(b) - isOn(a)) || (f.all ? 0 : ((a.val === undefined ? 0 : 1) - (b.val === undefined ? 0 : 1)) || (b.n ?? 0) - (a.n ?? 0)));
+}
+// Popular: about six choices across families, most useful first for this tab, then the biggest counts.
+const POPULAR = { model: ['free', 'local', 'online', 'cap:chat', 'cap:coding', 'cap:images'], dataset: ['nobar', 'nogate', 'cap:chat', 'cap:speech', 'cap:translation', 'cap:images'], app: ['free', 'nocard', 'here', 'cap:chat', 'cap:images', 'offline'], host: ['nocard', 'dc:__mine', 'kind:gpu_cloud', 'kind:inference_endpoint'] };
+function popularItems() {
+  const all = famsNow.flatMap((f) => f.items.map((it) => ({ f, it }))).filter(({ it }) => !it.special && !it.warn && it.key !== 'versions');
+  const ok = ({ it }) => it.n == null ? !!(it.needsMem || it.needsCountry) : it.n > 0;
+  const out = [];
+  for (const k of POPULAR[state.type] || []) { const x = all.find(({ it }) => chipKey(it) === k); if (x && ok(x)) out.push(x); }
+  for (const x of all.filter((x) => x.it.n > 0).sort((a, b) => b.it.n - a.it.n)) { if (out.length >= 6) break; if (!out.includes(x)) out.push(x); }
+  return out.slice(0, 6);
+}
 function renderFilters() {
   const type = state.type; famsNow = families(type); countChoices(type, famsNow);
-  const chip = (f, it) => it.special ? `<button type="button" class="linkish band-setup" data-setup>${esc(it.label)} →</button>` : `<button type="button" class="bchip fam-${f.color}${it.warn ? ' bchip-warn' : ''}" data-k="${esc(it.key)}"${it.val !== undefined ? ` data-v="${esc(it.val)}"` : ''} aria-pressed="${isOn(it)}"${it.tip ? ` data-tip="${esc(it.tip)}" aria-description="${esc(it.tip)}"` : ''}>${esc(it.label)}${it.n != null ? ` <span class="count">${it.n}</span>` : ''}</button>`;
-  // Compact: the first four families, plus any family with a choice in use; More choices shows every family and value.
-  const bands = famsNow.map((f, fi) => {
-    const items = f.items.filter((it) => isOn(it) || it.n == null || it.n > 0).sort((a, b) => (isOn(b) - isOn(a)) || (f.all ? 0 : ((a.val === undefined ? 0 : 1) - (b.val === undefined ? 0 : 1)) || (b.n ?? 0) - (a.n ?? 0)));
-    if (!items.length || (!showAll && fi >= 4 && !items.some(isOn))) return '';
-    // Choices with fewer than 5 listings sit behind "+N more" unless chosen (decision 113).
-    const big = items.filter((it) => isOn(it) || it.n == null || it.n >= 5 || it.special);
-    const shown = showAll ? items : f.all ? big : big.slice(0, 5);
-    return `<div class="band"><span class="band-lbl fam-${f.color}"><span aria-hidden="true">${f.icon}</span> ${esc(f.label)}</span><div class="band-chips">${shown.map((it) => chip(f, it)).join('')}${!showAll && items.length > shown.length ? `<button type="button" class="linkish band-more" data-more>+${items.length - shown.length} more</button>` : ''}</div></div>`;
-  }).join('');
-  $('#bands').innerHTML = bands + `<p class="bands-foot"><button type="button" class="linkish" data-more>${showAll ? 'Fewer choices' : 'More choices'}</button></p>`;
-  renderPills();
+  const live = famsNow.map((f, fi) => ({ f, fi })).filter(({ f }) => famLive(f));
+  const nOn = famsNow.reduce((a, f) => a + famActive(f), 0);
+  $('#fambar').innerHTML = `<button type="button" class="fam-btn fam-all" data-allf aria-haspopup="dialog"><span aria-hidden="true">⚙️</span> All filters${nOn ? ` <span class="fam-n">(${nOn})</span>` : ''}</button>`
+    + live.map(({ f, fi }) => { const n = famActive(f); const lbl = famShort[f.label] || f.label; return `<button type="button" class="fam-btn fam-${f.color}${n ? ' on' : ''}" data-fam="${fi}" aria-haspopup="dialog" aria-expanded="${popFam === fi && $('#fam-pop').open}" aria-controls="fam-pop">${esc(lbl)}${n ? ` <span class="fam-n">(${n})</span>` : ''}<span class="caret" aria-hidden="true"> ▾</span>${n ? `<span class="vh">, ${n} chosen</span>` : ''}</button>`; }).join('');
+  $('#popular').innerHTML = popularItems().map(({ f, it }) => chipHtml(f, it)).join('');
+  renderPills(); fadeRows();
+  if ($('#fam-pop').open) renderPop();
+  if ($('#allf').open) renderAllf();
+  const sf = $('#sticky-filters'); sf.textContent = `Filters${nOn ? ` (${nOn})` : ''}`;
 }
-const it_keep = () => 0; // task chips keep their order (chat, writing, coding…); others sort by count
-// Pills in the search box: one per chosen choice, in its family's colour, each with ✕.
+// A row that scrolls sideways fades at the edge that has more, so the hidden buttons are noticed.
+function fadeRows() { for (const el of [$('#fambar'), $('#popular')]) { el.classList.toggle('more-r', el.scrollLeft + el.clientWidth < el.scrollWidth - 2); el.classList.toggle('more-l', el.scrollLeft > 2); } }
+for (const id of ['#fambar', '#popular']) $(id).addEventListener('scroll', fadeRows, { passive: true });
+addEventListener('resize', fadeRows);
+// Pills in the search box: one per chosen choice, in its family's colour, each with ✕; "Clear all" from two.
 function renderPills() {
   const pills = [];
   for (const f of famsNow) for (const it of f.items) if (isOn(it)) pills.push({ f, it });
   $('#spot-pills').innerHTML = pills.map(({ f, it }) => `<span class="pill fam-${f.color}" title="${esc(f.label)}">${esc(it.label)}<button type="button" class="pill-x" data-k="${esc(it.key)}"${it.val !== undefined ? ` data-v="${esc(it.val)}"` : ''} aria-label="Remove ${esc(it.label)}">✕</button></span>`).join('');
-  $('#spot-clear').hidden = !pills.length && !state.q;
+  $('#spot-clear').hidden = pills.length + (state.q ? 1 : 0) < 2;
 }
 function openSetup() { $('#setup').open = true; $('#setup').scrollIntoView({ block: 'center' }); $('#hw-os').focus({ preventScroll: true }); }
-function toggleChoice(key, val) {
+// Sets one choice without redrawing (toggleChoice and the worded search both use it). False when setup is missing.
+function setChoice(key, val, on) {
   const f = state.f[state.type];
   const def = famsNow.flatMap((x) => x.items).find((x) => x.key === key && x.val === val);
-  if (def?.needsMem && !state.mem && !isOn(def)) { $('#setup').open = true; $('#mem').focus(); toast('Tell CleverFox your computer first: its memory, and its graphics card if it has one.'); return; }
-  if (def?.needsCountry && !state.country && !isOn(def)) { $('#setup').open = true; $('#country').focus(); toast('Choose your country first.'); return; }
-  if (val === undefined) { if (f[key]) delete f[key]; else f[key] = true; }
-  else if (key === 'cap') state.caps = state.caps.includes(val) ? state.caps.filter((x) => x !== val) : [...state.caps, val];
-  else { const cur = vals(f[key]); const next = cur.includes(val) ? cur.filter((x) => x !== val) : [...cur, val]; if (next.length) f[key] = next; else delete f[key]; }
+  if (on && def?.needsMem && !state.mem) { $('#setup').open = true; $('#mem').focus(); toast('Tell CleverFox your computer first: its memory, and its graphics card if it has one.'); return false; }
+  if (on && def?.needsCountry && !state.country) { $('#setup').open = true; $('#country').focus(); toast('Choose your country first.'); return false; }
+  if (val === undefined) { if (on) f[key] = true; else delete f[key]; }
+  else if (key === 'cap') state.caps = on ? [...new Set([...state.caps, val])] : state.caps.filter((x) => x !== val);
+  else { const cur = vals(f[key]); const next = on ? [...new Set([...cur, val])] : cur.filter((x) => x !== val); if (next.length) f[key] = next; else delete f[key]; }
+  return true;
+}
+function toggleChoice(key, val) {
+  const def = famsNow.flatMap((x) => x.items).find((x) => x.key === key && x.val === val);
+  const on = !(def ? isOn(def) : (val === undefined ? !!state.f[state.type][key] : chosenOf(key).includes(val)));
+  if (!setChoice(key, val, on)) return;
   if (key === 'local' && !state.mem && state.f[state.type].local) toast('Tip: tell CleverFox your computer in Your setup, to see only what fits.');
   state.limit = PAGE; renderFilters(); render();
 }
-$('#bands').addEventListener('click', (e) => {
-  if (e.target.closest('[data-setup]')) { openSetup(); return; }
-  if (e.target.closest('[data-more]')) { showAll = !showAll; renderFilters(); return; }
-  const b = e.target.closest('[data-k]'); if (b) toggleChoice(b.dataset.k, b.dataset.v);
+const choiceClick = (e) => {
+  if (e.target.closest('[data-setup]')) { closePop(); openSetup(); return true; }
+  const b = e.target.closest('.bchip[data-k]'); if (!b || b.disabled) return false;
+  const k = b.dataset.k; const v = b.dataset.v; const box = b.closest('dialog');
+  toggleChoice(k, v);
+  // Keep the keyboard where it was: the same choice, redrawn with its new state and count.
+  if (box) box.querySelector(`.bchip[data-k="${CSS.escape(k)}"]${v !== undefined ? `[data-v="${CSS.escape(v)}"]` : ':not([data-v])'}`)?.focus();
+  return true;
+};
+$('#popular').addEventListener('click', choiceClick);
+$('#fambar').addEventListener('click', (e) => {
+  if (e.target.closest('[data-allf]')) { openAllf(); return; }
+  const b = e.target.closest('[data-fam]'); if (!b) return;
+  if ($('#fam-pop').open && popFam === +b.dataset.fam) closePop(); else openPop(+b.dataset.fam, b);
 });
 $('#spot-pills').addEventListener('click', (e) => { const b = e.target.closest('.pill-x'); if (b) { toggleChoice(b.dataset.k, b.dataset.v); $('#q').focus(); } });
 $('#spot-clear').addEventListener('click', () => { clearFilters(); $('#q').focus(); });
-// Suggestions as you type (Spotlight-like): choices whose name contains the words, Enter adds the highlighted one.
+$('#sticky-filters').addEventListener('click', () => openAllf());
+
+// ---- a family's popover (a bottom sheet on phones): its choices with live counts; rare and empty ones on request;
+// long families (languages, countries, ways to pay) get a box to find one by typing ----
+let popFam = -1; let popAll = false; let popQ = ''; let popBtn = null;
+const phone = () => matchMedia('(max-width: 480px)').matches;
+const norm = (s) => String(s).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+// Typed letters find choices by the start of a word ("Ar" → Arabic, not Marathi); inside a word only if nothing starts so.
+function findItems(items, q) {
+  if (!q) return items; const n = norm(q);
+  const starts = items.filter((it) => (' ' + norm(it.label)).includes(' ' + n));
+  return starts.length ? starts : items.filter((it) => norm(it.label).includes(n));
+}
+function famBody(f, q, showAll, idp, rareToo = false) {
+  const items = findItems(famItems(f), q);
+  const main = items.filter((it) => isOn(it) || it.special || it.n == null || it.n >= 5);
+  const rare = items.filter((it) => !main.includes(it) && it.n > 0);
+  const none = items.filter((it) => !main.includes(it) && it.n === 0);
+  // Typing in the find box shows every match, rare ones included (decision 113's "+N more" is for browsing).
+  const shown = q || showAll || f.all || rareToo ? [...main, ...rare] : main;
+  const hiddenN = items.length - shown.length - (showAll ? none.length : 0);
+  return `<div class="pop-chips">${shown.map((it) => chipHtml(f, it)).join('')}${showAll ? none.map((it) => chipHtml(f, it)).join('') : ''}${!shown.length && !(showAll && none.length) ? `<p class="muted">${q ? `No choice called “${esc(q)}”.` : 'Nothing to choose here with this search.'}</p>` : ''}</div>`
+    + (hiddenN > 0 || (showAll && (rare.length || none.length) && !q) ? `<p class="pop-more"><button type="button" class="linkish" data-popall="${idp}">${showAll ? 'Show fewer' : `Show all (${hiddenN} more: ${[!f.all && !rareToo && rare.length && !q ? 'rare' : '', none.length ? 'none left with this search' : ''].filter(Boolean).join(', ') || 'more'})`}</button></p>` : '');
+}
+function renderPop() {
+  const f = famsNow[popFam]; const pop = $('#fam-pop'); if (!f) { closePop(); return; }
+  const had = document.activeElement?.id === 'pop-q'; const at = had ? document.activeElement.selectionStart : 0;
+  const long = f.items.length > 12;
+  pop.className = `fam-pop fam-${f.color}${phone() ? ' as-sheet' : ''}`;
+  pop.innerHTML = `<div class="pop-head"><h3 id="fam-pop-h"><span aria-hidden="true">${f.icon}</span> ${esc(f.label)}</h3><button type="button" class="icon-btn pop-x" data-popclose aria-label="Close ${esc(f.label)}">✕</button></div>`
+    + (long ? `<input id="pop-q" type="search" class="pop-q" placeholder="Find ${esc(f.label.toLowerCase())}…" aria-label="Find in ${esc(f.label)}" autocomplete="off" value="${esc(popQ)}">` : '')
+    + `<div class="pop-body">${famBody(f, popQ, popAll, 'pop')}</div>`;
+  if (had) { const i = $('#pop-q'); i.focus(); i.setSelectionRange(at, at); }
+  if (!phone()) placePop();
+}
+function placePop() {
+  const pop = $('#fam-pop'); const b = popBtn; if (!b || !b.isConnected) return;
+  const r = b.getBoundingClientRect(); const w = Math.min(420, innerWidth - 16);
+  pop.style.width = `${w}px`;
+  pop.style.left = `${Math.max(8, Math.min(innerWidth - w - 8, r.left)) + scrollX}px`;
+  pop.style.top = `${r.bottom + 6 + scrollY}px`;
+}
+function openPop(fi, btn) {
+  const pop = $('#fam-pop'); if (pop.open) pop.close();
+  popFam = fi; popAll = false; popQ = ''; popBtn = btn;
+  renderPop();
+  if (phone()) pop.showModal(); else pop.show();
+  btn.setAttribute('aria-expanded', 'true');
+  (pop.querySelector('#pop-q') || pop.querySelector('.bchip:not([disabled]), [data-setup]'))?.focus();
+}
+function closePop(refocus = false) {
+  const pop = $('#fam-pop'); if (!pop.open) return;
+  pop.close();
+  const b = $(`#fambar [data-fam="${popFam}"]`); b?.setAttribute('aria-expanded', 'false');
+  if (refocus) b?.focus();
+  popFam = -1;
+}
+$('#fam-pop').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget && phone()) { closePop(true); return; } // a tap on the sheet's backdrop
+  if (e.target.closest('[data-popclose]')) { closePop(true); return; }
+  if (e.target.closest('[data-popall]')) { popAll = !popAll; renderPop(); $('#fam-pop [data-popall]')?.focus(); return; }
+  choiceClick(e);
+});
+$('#fam-pop').addEventListener('input', (e) => { if (e.target.id === 'pop-q') { popQ = e.target.value; renderPop(); } });
+$('#fam-pop').addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { e.preventDefault(); closePop(true); }
+  if (e.key === 'Enter' && e.target.id === 'pop-q') { e.preventDefault(); $('#fam-pop .pop-chips .bchip:not([disabled])')?.click(); }
+});
+$('#fam-pop').addEventListener('cancel', (e) => { e.preventDefault(); closePop(true); });
+// A popover (not the phone sheet) closes when focus or a press goes elsewhere.
+document.addEventListener('pointerdown', (e) => { if ($('#fam-pop').open && !phone() && !e.target.closest('#fam-pop, [data-fam]')) closePop(); });
+$('#fam-pop').addEventListener('focusout', (e) => { if (!phone() && e.relatedTarget && !e.relatedTarget.closest('#fam-pop, [data-fam]')) closePop(); });
+addEventListener('resize', () => { if ($('#fam-pop').open && !phone()) placePop(); });
+
+// ---- All filters: every family in one sheet (side sheet on wide screens, bottom sheet on phones), with a find box ----
+const allfOpen = {}; // families shown in full in the sheet
+function renderAllf() {
+  const q = $('#allf-q').value.trim();
+  const live = famsNow.map((f, fi) => ({ f, fi })).filter(({ f }) => famLive(f));
+  const parts = live.map(({ f, fi }) => {
+    const lblHit = q && norm(f.label).includes(norm(q));
+    const body = famBody(f, lblHit ? '' : q, !!allfOpen[fi], `a${fi}`, true);
+    if (q && !lblHit && !findItems(f.items, q).length) return '';
+    const n = famActive(f);
+    return `<section class="allf-fam fam-${f.color}"><h3><span aria-hidden="true">${f.icon}</span> ${esc(f.label)}${n ? ` <span class="fam-n">(${n})</span>` : ''}</h3>${body}</section>`;
+  }).filter(Boolean);
+  const keep = document.activeElement && $('#allf-body').contains(document.activeElement) ? document.activeElement : null;
+  const k = keep?.dataset; const sel = keep ? (k.k ? `.bchip[data-k="${CSS.escape(k.k)}"]${k.v !== undefined ? `[data-v="${CSS.escape(k.v)}"]` : ':not([data-v])'}` : k.popall ? `[data-popall="${k.popall}"]` : '') : '';
+  $('#allf-body').innerHTML = parts.join('') || `<p class="muted">No filter called “${esc(q)}”.</p>`;
+  if (sel) $('#allf-body').querySelector(sel)?.focus();
+  const nOn = famsNow.reduce((a, f) => a + famActive(f), 0);
+  $('#allf-done').textContent = `Show ${recordsOf(state.type).filter((r) => matches(r)).length} ${TYPE_WORDS[state.type]}`;
+  $('#allf-clear').hidden = !nOn;
+}
+function openAllf() {
+  closePop(); const d = $('#allf'); if (d.open) return;
+  $('#allf-q').value = ''; d.classList.toggle('as-bottom', phone());
+  renderAllf(); d.showModal(); $('#allf-q').focus();
+}
+const closeAllf = () => { if ($('#allf').open) $('#allf').close(); };
+$('#allf').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) { closeAllf(); return; }
+  const pa = e.target.closest('[data-popall]'); if (pa) { const fi = +pa.dataset.popall.slice(1); allfOpen[fi] = !allfOpen[fi]; renderAllf(); return; }
+  choiceClick(e);
+});
+$('#allf-q').addEventListener('input', renderAllf);
+$('#allf-x').addEventListener('click', closeAllf);
+$('#allf-done').addEventListener('click', () => { closeAllf(); $('#browse').scrollIntoView({ block: 'start' }); });
+$('#allf-clear').addEventListener('click', () => { clearFilters(); $('#allf-q').focus(); });
+$('#allf').addEventListener('close', () => { const sf = $('#sticky-filters'); (sf.hidden ? $('#fambar [data-allf]') : sf)?.focus({ preventScroll: true }); });
+
+// ---- the worded search (decision 119): "free coding model in arabic" or "pay with mpesa" becomes choices (Free,
+// Coding, Arabic…) wherever a word names one; every other word stays as search text, never dropped ----
+const SYN = {
+  'cap:coding': ['code', 'coding', 'programming', 'programmer', 'coder'], 'cap:chat': ['chat', 'chatbot', 'chatbots', 'assistant'],
+  'cap:images': ['image', 'images', 'picture', 'pictures', 'art', 'drawing'], 'cap:writing': ['write', 'writing', 'writer'],
+  'cap:speech': ['speech', 'voice', 'tts', 'text to speech', 'speech to text', 'transcribe', 'transcription'], 'cap:translation': ['translate', 'translation', 'translator'],
+  'cap:video': ['video', 'videos'], 'cap:music': ['music', 'song', 'songs'], 'cap:movies': ['movie', 'movies', 'film', 'films'], 'cap:math': ['math', 'maths'],
+  'cap:vision': ['vision'], 'cap:reasoning': ['reasoning', 'thinking'], 'cap:tools': ['agent', 'agents', 'tools'], 'cap:analytics': ['analytics', 'data analysis'],
+  free: ['free', 'gratis', 'free plan', 'free tier', 'no cost'], local: ['local', 'locally', 'offline', 'runs locally', 'run locally', 'runs on my computer', 'on my computer', 'on my laptop', 'runs on', 'run on', 'runs on my', 'fits'],
+  online: ['online', 'in the browser', 'in my browser'], nocard: ['no card', 'without a card', 'without card', 'no credit card', 'without a credit card', 'no card needed'],
+  here: ['in my country', 'works here', 'available here', 'works in my country'], offline: ['offline', 'on my phone', 'offline on my phone'],
+  nobar: ['no sign up', 'no signup', 'no sign in', 'open license', 'open licence', 'open source'], nogate: ['no gate', 'ungated', 'not gated'],
+  bench: ['benchmarks', 'benchmarked'], xp: ['praised', 'praised on x'], uncensored: ['uncensored', 'abliterated'],
+  'method:mobile_money': ['mpesa', 'm pesa', 'momo', 'mobile money', 'airtel money', 'mtn money'], 'method:crypto': ['crypto', 'bitcoin', 'usdt', 'cryptocurrency'],
+  'method:wechat_pay': ['wechat', 'wechat pay'], 'method:bank_transfer': ['bank transfer', 'wire transfer'], 'method:app_store_billing': ['app store', 'google play', 'in app purchase'],
+  'method:prepaid_or_gift_card': ['gift card', 'prepaid', 'prepaid card'], 'method:carrier_billing': ['phone bill', 'carrier billing'],
+  'dc:__mine': ['near me', 'nearby', 'in my country', 'data center in my country'],
+};
+const TYPE_SYN = { model: ['model', 'models', 'llm', 'llms'], dataset: ['dataset', 'datasets'], app: ['app', 'apps', 'application', 'applications', 'website'], host: ['hosting', 'host', 'hosts', 'gpu cloud', 'cloud gpu'] };
+// Little words that only join a choice to the sentence ("in Arabic", "pay with M-Pesa"): dropped next to a choice, kept elsewhere.
+const GLUE = new Set(['in', 'with', 'on', 'for', 'that', 'a', 'an', 'the', 'using', 'via', 'by', 'to', 'and', 'or', 'my', 'pay', 'paying', 'speaks', 'speak', 'speaking', 'which', 'can', 'i', 'me', 'it', 'is', 'of', 'from', 'made', 'maker', 'language', 'works', 'run', 'runs', 'ai']);
+function vocab(fams = famsNow) {
+  const dict = new Map();
+  const add = (p, v) => { const k = norm(p); if (k && !dict.has(k)) dict.set(k, v); };
+  for (const f of fams) for (const it of f.items) { if (it.special) continue; add(it.label, { f, it }); if (it.key === 'cap') add(it.val, { f, it }); }
+  for (const f of fams) for (const it of f.items) for (const p of SYN[chipKey(it)] || SYN[it.key] || []) if (!it.special && (it.val === undefined || SYN[chipKey(it)])) add(p, { f, it });
+  for (const [t, ws] of Object.entries(TYPE_SYN)) for (const w of ws) add(w, { type: t });
+  return dict;
+}
+// Reads the words: choices found, a memory size ("16 GB"), a listing type, and the words left as search text.
+function parseWords(text, fams) {
+  const dict = vocab(fams); const toks = norm(text).split(' ').filter(Boolean);
+  const out = []; const rec = [];
+  for (let i = 0; i < toks.length;) {
+    const gb = toks[i].match(/^(\d{1,3})(gb)?$/); const gbNext = gb && (gb[2] || toks[i + 1] === 'gb');
+    if (gbNext && +gb[1] >= 2 && +gb[1] <= 512) { rec.push({ mem: +gb[1] }); out.push(null); if (!gb[2]) { out.push(null); i++; } i++; continue; }
+    let hit = null; let n = Math.min(5, toks.length - i);
+    for (; n > 0; n--) { const h = dict.get(toks.slice(i, i + n).join(' ')); if (h) { hit = h; break; } }
+    if (hit) { rec.push(hit); for (let k = 0; k < n; k++) out.push(null); i += n; } else { out.push(toks[i]); i++; }
+  }
+  // Glue words next to a found choice go; any other word stays.
+  const keep = out.map((w, i) => w !== null && !(GLUE.has(w) && (out[i - 1] === null || out[i + 1] === null || (GLUE.has(out[i + 1] || '') && out[i + 2] === null))));
+  const rest = out.filter((w, i) => keep[i]).join(' ');
+  return { rec, rest };
+}
+const worded = (p) => p.rec.length && (p.rec.length >= 2 || p.rest || p.rec.some((x) => x.mem || x.type));
+const wordedLabel = (p) => p.rec.map((x) => x.mem ? `${x.mem} GB` : x.type ? TYPE_WORDS[x.type].replace(/^./, (c) => c.toUpperCase()) : x.it.label).join(' · ') + (p.rest ? ` · search “${p.rest}”` : '');
+async function applyWords(text) {
+  let p = parseWords(text);
+  const ty = p.rec.find((x) => x.type);
+  if (ty && ty.type !== state.type) { await setType(ty.type); p = parseWords(text); } // read again with that tab's choices
+  let mem = p.rec.find((x) => x.mem)?.mem;
+  const skipped = [];
+  for (const x of p.rec) if (x.it && !isOn(x.it)) { if (!setChoice(x.it.key, x.it.val, true)) skipped.push(x.it.label); }
+  if (mem && state.type === 'model') {
+    // A memory size is the computer's memory (Your setup): the nearest choice at or under it, then "Runs on my computer".
+    const g = [...MEMORY_CHOICES].reverse().find((m) => m <= mem) || MEMORY_CHOICES[0];
+    if (g !== state.mem) { $('#mem').value = String(g); state.mem = g; syncView(); store.set('mem', String(g)); renderSetup(); toast(`Your computer's memory is now ${g} GB (in Your setup).`); }
+    state.f.model.local = true;
+  } else if (mem) p.rest = `${p.rest} ${mem} gb`.trim();
+  state.q = p.rest; $('#q').value = p.rest; state.limit = PAGE;
+  $('#suggest').hidden = true; $('#q').setAttribute('aria-expanded', 'false');
+  renderFilters(); render();
+  if (skipped.length) toast(`${skipped.join(', ')}: set it up in Your setup first.`);
+}
+
+// ---- suggestions as you type (Spotlight-like): the worded search first when the words name choices, then choices
+// whose name contains the words; ↑ ↓ move, Enter adds, Escape closes ----
 let sugg = []; let suggAt = -1;
 function renderSuggest() {
-  const q = $('#q').value.trim().toLowerCase(); const box = $('#suggest');
+  const raw = $('#q').value.trim(); const q = raw.toLowerCase(); const box = $('#suggest');
   // Counted without the typed words: choosing a suggestion replaces them (typing "PayPal" offers the PayPal choice
   // with every listing that takes it, even when no listing's text says PayPal).
-  const cands = q.length < 2 ? [] : famsNow.flatMap((f) => f.items.map((it) => ({ f, it }))).filter(({ it }) => !isOn(it) && it.label.toLowerCase().includes(q));
-  const counted = cands.map(({ f, it }) => ({ f, it: { ...it, n: it.n == null || it.special || !PRED[it.key] ? it.n : without('q', () => recordsOf(state.type).filter((r) => matches(r, it.key) && PRED[it.key](r, it.val)).length) } }));
+  const cands = q.length < 2 ? [] : famsNow.flatMap((f) => f.items.map((it) => ({ f, it }))).filter(({ it }) => !isOn(it) && !it.special && norm(it.label).includes(norm(q)));
+  const counted = cands.map(({ f, it }) => ({ f, it: { ...it, n: it.n == null || !PRED[it.key] ? it.n : without('q', () => recordsOf(state.type).filter((r) => matches(r, it.key) && PRED[it.key](r, it.val)).length) } }));
   sugg = counted.filter(({ it }) => it.n == null || it.n > 0).sort((a, b) => (b.it.n ?? 0) - (a.it.n ?? 0)).slice(0, 7);
+  let p = q.length >= 2 ? parseWords(raw) : null;
+  // Words that name another type ("… app") are read with that type's choices, as Enter will.
+  const ty = p?.rec.find((x) => x.type && x.type !== state.type)?.type;
+  if (ty && loaded[ty]) { const fs = families(ty); for (const f of fs) for (const it of f.items) it.n = null; p = parseWords(raw, fs); }
+  if (p && worded(p)) sugg.unshift({ words: raw, p });
   suggAt = sugg.length ? 0 : -1;
   box.hidden = !sugg.length; $('#q').setAttribute('aria-expanded', String(!!sugg.length));
-  box.innerHTML = sugg.map(({ f, it }, i) => `<li role="option" id="sg-${i}" class="sg${i === suggAt ? ' on' : ''}" aria-selected="${i === suggAt}" data-i="${i}"><span class="sg-fam fam-${f.color}">${esc(f.label)}</span> ${esc(it.label)}${it.n != null ? ` <span class="muted">${it.n}</span>` : ''}</li>`).join('');
+  box.innerHTML = sugg.map((s, i) => `<li role="option" id="sg-${i}" class="sg${i === suggAt ? ' on' : ''}${s.p ? ' sg-words' : ''}" aria-selected="${i === suggAt}" data-i="${i}">${s.p ? `<span class="sg-fam">✨ Turn into choices</span> ${esc(wordedLabel(s.p))}` : `<span class="sg-fam fam-${s.f.color}">${esc(s.f.label)}</span> ${esc(s.it.label)}${s.it.n != null ? ` <span class="muted">${s.it.n}</span>` : ''}`}</li>`).join('');
   if (suggAt >= 0) $('#q').setAttribute('aria-activedescendant', `sg-${suggAt}`); else $('#q').removeAttribute('aria-activedescendant');
 }
-function pickSuggest(i) { const s = sugg[i]; if (!s) return; $('#q').value = ''; state.q = ''; $('#suggest').hidden = true; toggleChoice(s.it.key, s.it.val); }
+function pickSuggest(i) {
+  const s = sugg[i]; if (!s) return;
+  if (s.p) { applyWords(s.words); return; }
+  $('#q').value = ''; state.q = ''; $('#suggest').hidden = true; $('#q').setAttribute('aria-expanded', 'false'); toggleChoice(s.it.key, s.it.val);
+}
 $('#suggest').addEventListener('mousedown', (e) => { const li = e.target.closest('[data-i]'); if (li) { e.preventDefault(); pickSuggest(+li.dataset.i); } });
 $('#q').addEventListener('keydown', (e) => {
   if (e.key === 'Backspace' && !e.target.value) { const last = [...$('#spot-pills').querySelectorAll('.pill-x')].pop(); if (last) { e.preventDefault(); toggleChoice(last.dataset.k, last.dataset.v); } return; }
+  if (e.key === 'ArrowDown' && $('#suggest').hidden && e.target.value.trim().length >= 2) { e.preventDefault(); renderSuggest(); return; }
   if (!sugg.length || $('#suggest').hidden) return;
-  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); suggAt = (suggAt + (e.key === 'ArrowDown' ? 1 : sugg.length - 1)) % sugg.length; [...$('#suggest').children].forEach((li, i) => { li.classList.toggle('on', i === suggAt); li.setAttribute('aria-selected', String(i === suggAt)); }); $('#q').setAttribute('aria-activedescendant', `sg-${suggAt}`); }
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); suggAt = (suggAt + (e.key === 'ArrowDown' ? 1 : sugg.length - 1)) % sugg.length; [...$('#suggest').children].forEach((li, i) => { li.classList.toggle('on', i === suggAt); li.setAttribute('aria-selected', String(i === suggAt)); }); $('#q').setAttribute('aria-activedescendant', `sg-${suggAt}`); $(`#sg-${suggAt}`)?.scrollIntoView({ block: 'nearest' }); }
   else if (e.key === 'Enter' && suggAt >= 0) { e.preventDefault(); pickSuggest(suggAt); }
-  else if (e.key === 'Escape') { $('#suggest').hidden = true; }
+  else if (e.key === 'Escape') { e.preventDefault(); $('#suggest').hidden = true; $('#q').setAttribute('aria-expanded', 'false'); }
 });
-$('#q').addEventListener('blur', () => setTimeout(() => { $('#suggest').hidden = true; }, 120));
-$('#spot').addEventListener('click', (e) => { if (!e.target.closest('button')) $('#q').focus(); });
+$('#q').addEventListener('blur', () => setTimeout(() => { $('#suggest').hidden = true; $('#q').setAttribute('aria-expanded', 'false'); }, 120));
+$('#spot').addEventListener('click', (e) => { if (!e.target.closest('button, .type-menu')) $('#q').focus(); });
+// Example placeholders, one every few seconds while the box is empty and not in use (English interface only).
+const EXAMPLES = { model: ['free coding model in Arabic', 'runs on 16 GB', 'Swahili chat, no sign-up', 'make images on my computer'], dataset: ['Arabic speech', 'translation data, no gate', 'Hindi chat'], app: ['pay with M-Pesa', 'Arabic chat app', 'free, no card, images', 'works in my country'], host: ['pay without a card', 'data center near me', 'pay with crypto', 'inference endpoints'] };
+let exI = 0;
+setInterval(() => {
+  const q = $('#q'); if (document.hidden || document.activeElement === q || q.value || (document.documentElement.lang || 'en') !== 'en') return;
+  const ex = EXAMPLES[state.type] || EXAMPLES.model; exI = (exI + 1) % ex.length; q.placeholder = `Try: ${ex[exI]}`;
+}, 3500);
+
+// ---- the type switch at the start of the search box (decision 119): Models ▾ opens a menu of the four types with
+// their counts; ← → on the button switch type directly, as the tabs did ----
+const typeMenu = $('#type-menu');
+function closeTypeMenu(refocus) { if (typeMenu.hidden) return; typeMenu.hidden = true; $('#type-btn').setAttribute('aria-expanded', 'false'); if (refocus) $('#type-btn').focus(); }
+function openTypeMenu() { closePop(); typeMenu.hidden = false; $('#type-btn').setAttribute('aria-expanded', 'true'); ($(`#tab-${state.type}`) || typeMenu.firstElementChild).focus(); }
+$('#type-btn').addEventListener('click', () => { if (typeMenu.hidden) openTypeMenu(); else closeTypeMenu(true); });
+$('#type-btn').addEventListener('keydown', (e) => {
+  const i = TYPES.indexOf(state.type);
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); setType(TYPES[(i + (e.key === 'ArrowRight' ? 1 : TYPES.length - 1)) % TYPES.length]); }
+  else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openTypeMenu(); }
+});
+typeMenu.addEventListener('click', (e) => { const b = e.target.closest('[data-type]'); if (!b) return; closeTypeMenu(true); setType(b.dataset.type); });
+typeMenu.addEventListener('keydown', (e) => {
+  const all = [...typeMenu.querySelectorAll('[data-type]')]; const i = all.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); all[(i + (e.key === 'ArrowDown' ? 1 : all.length - 1)) % all.length].focus(); }
+  else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); all[e.key === 'Home' ? 0 : all.length - 1].focus(); }
+  else if (e.key === 'Escape') { e.preventDefault(); closeTypeMenu(true); }
+  else if (e.key === 'Tab') closeTypeMenu(false);
+});
+document.addEventListener('pointerdown', (e) => { if (!typeMenu.hidden && !e.target.closest('.type-pick')) closeTypeMenu(false); });
+
+// ---- copy a link to this search: the type, words, choices, sort and view in the link's #search: part ----
+function searchLink() {
+  const p = new URLSearchParams(); p.set('t', state.type);
+  if (state.q) p.set('q', state.q);
+  if (state.caps.length) p.set('c', state.caps.join(','));
+  for (const [k, v] of Object.entries(state.f[state.type])) if (v === true) p.set(`f.${k}`, '1'); else if (vals(v).length) p.set(`f.${k}`, vals(v).join('|'));
+  if (state.sort) p.set('s', state.sort); if (state.layout) p.set('v', state.layout);
+  return `${location.href.split('#')[0]}#search:${p.toString()}`;
+}
+function readSearchLink(hash) {
+  const m = String(hash || '').match(/^#search:(.*)$/); if (!m) return false;
+  const p = new URLSearchParams(m[1]); const t = p.get('t');
+  if (TYPES.includes(t)) state.type = t;
+  state.q = (p.get('q') || '').slice(0, 200); $('#q').value = state.q;
+  state.caps = (p.get('c') || '').split(',').filter((c) => CAPS[c]);
+  const f = {}; for (const [k, v] of p) if (k.startsWith('f.') && PRED[k.slice(2)]) f[k.slice(2)] = v === '1' ? true : v.split('|').filter(Boolean);
+  state.f[state.type] = f;
+  state.sort = ['popular', 'new', 'free'].includes(p.get('s')) ? p.get('s') : ''; $('#sort').value = state.sort;
+  state.layout = p.get('v') === 'list' ? 'list' : '';
+  return true;
+}
+async function copyText(s) {
+  try { await navigator.clipboard.writeText(s); return true; } catch {
+    const ta = document.createElement('textarea'); ta.value = s; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.append(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch { /* not allowed */ } ta.remove(); return ok;
+  }
+}
+$('#copy-link').addEventListener('click', async () => { const s = searchLink(); toast(await copyText(s) ? 'Link copied' : `Copy this link: ${s}`); });
+
+// ---- the sticky search: once the choices have scrolled away, the search box stays under the top bar with
+// "Filters (n)", which opens All filters ----
+new IntersectionObserver(([en]) => {
+  const gone = !en.isIntersecting && en.boundingClientRect.top < 0;
+  $('#sticky-filters').hidden = !gone; $('#spot-wrap').classList.toggle('stuck', gone);
+}, { rootMargin: `-${(document.getElementById('topbar')?.offsetHeight || 52) + 60}px 0px 0px 0px` }).observe($('#fambar'));
 
 // Search words per listing (names, maker, description, languages, country, ways to pay), worked out once per record.
 const hayCache = new WeakMap();
@@ -247,9 +540,12 @@ function trackEmpty(path) {
 function render() {
   for (const t of TYPES) {
     const tab = $(`#tab-${t}`);
-    tab.setAttribute('aria-selected', String(t === state.type));
-    tab.querySelector('.count').textContent = catalog.counts[t] ?? '';
+    tab.setAttribute('aria-checked', String(t === state.type));
+    tab.querySelector('.count').textContent = (catalog.counts[t] ?? '').toLocaleString('en');
   }
+  // The switch shows the type's name as the menu item has it (translated), and its count.
+  $('#type-lbl').textContent = ($(`#tab-${state.type}`).firstChild?.textContent || state.type).trim();
+  $('#type-n').textContent = (catalog.counts[state.type] ?? '').toLocaleString('en');
   if (!loaded[state.type]) {
     $('#list').innerHTML = ''; $('#more-btn').hidden = true; $('#empty').hidden = true; $('#common').innerHTML = ''; $('#empty-help').innerHTML = '';
     $('#summary').innerHTML = loadFailed[state.type] ? `<span role="alert">⚠️ The ${esc(TYPE_WORDS[state.type])} list could not be loaded (a network or server problem, not an empty search).</span> <button type="button" class="share-btn" data-retry-load="${state.type}">Retry</button>` : 'Loading…';
@@ -288,9 +584,10 @@ function render() {
   $('#more-btn').textContent = `Show more (${recs.length - state.limit} left)`;
   const narrowed = activeFilters().length;
   const grouped = narrowed ? 0 : all.length - recs.length; // community versions shown under their original
-  const SORT_WORDS = { '': 'best for you first', popular: 'most popular first', new: 'newest first', free: 'free first' };
-  $('#summary').textContent = `${narrowed ? `${recs.length} of ${all.length}` : recs.length} ${TYPE_WORDS[state.type]} · ${SORT_WORDS[state.sort] || SORT_WORDS['']}${grouped ? ` · ${grouped} community versions grouped` : ''}${state.country && state.type !== 'dataset' ? ` · access for ${countryName(state.country)}` : ''}`;
-  if (activeFilters().length) $('#summary').insertAdjacentHTML('beforeend', ' · <button type="button" class="linkish" data-clear-all>clear filters</button>');
+  // One line: the count, then what the order and the cards are fitted to (Your setup ranks and explains; it never
+  // hides listings, so it is told here, not shown as a filter pill), then sort, view, link and help beside it.
+  const fit = [state.country && state.type !== 'dataset' ? `${flag(state.country)} ${countryName(state.country)}` : '', state.mem && state.type === 'model' ? `${state.mem} GB` : ''].filter(Boolean);
+  $('#summary').innerHTML = `<strong>${narrowed ? `${recs.length.toLocaleString('en')} of ${all.length.toLocaleString('en')}` : recs.length.toLocaleString('en')}</strong> ${TYPE_WORDS[state.type]}${grouped ? ` <span class="sum-x">· ${grouped.toLocaleString('en')} versions grouped</span>` : ''}${fit.length ? ` <span class="sum-x">· for <button type="button" class="linkish" data-setup-open title="Your setup ranks the list and explains each card; it doesn't hide listings">${esc(fit.join(', '))}</button></span>` : ''}${narrowed ? ' · <button type="button" class="linkish" data-clear-all>clear</button>' : ''}`;
   $('#empty-help').innerHTML = recs.length ? '' : emptyHelp();
   rememberView();
 }
@@ -328,6 +625,7 @@ document.addEventListener('click', (e) => {
   const g = e.target.closest('[data-goto]'); if (g) setType(g.dataset.goto);
   const rl = e.target.closest('[data-retry-load]'); if (rl) retryLoad(rl.dataset.retryLoad);
   const rp = e.target.closest('[data-retry-picks]'); if (rp) showPicks(false);
+  if (e.target.closest('[data-setup-open]')) openSetup();
 });
 // ---- accumulating value: resume the last tab, search and filters ----
 let viewTimer = null;
@@ -354,15 +652,7 @@ async function ensureLoaded(t) {
 function retryLoad(t) { delete loadFailed[t]; if (t === state.type) setType(t); }
 
 // ---- events ----
-async function setType(t) { state.type = t; state.limit = PAGE; delete loadFailed[t]; render(); await ensureLoaded(t); if (state.type === t) { renderFilters(); render(); } }
-$('.tabs').addEventListener('click', (e) => { const b = e.target.closest('button[data-type]'); if (b) setType(b.dataset.type); });
-$('.tabs').addEventListener('keydown', (e) => {
-  const i = TYPES.indexOf(state.type);
-  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-    const t = TYPES[(i + (e.key === 'ArrowRight' ? 1 : TYPES.length - 1)) % TYPES.length];
-    setType(t); $(`#tab-${t}`).focus();
-  }
-});
+async function setType(t) { closePop(); state.type = t; state.limit = PAGE; delete loadFailed[t]; render(); await ensureLoaded(t); if (state.type === t) { renderFilters(); render(); } }
 // Typing narrows the list and the choices' counts together (both use matches()), then the suggestions read the new counts.
 $('#q').addEventListener('input', (e) => { state.q = e.target.value.trim(); state.limit = PAGE; renderFilters(); render(); renderSuggest(); });
 $('#more-btn').addEventListener('click', () => { state.limit += PAGE; render(); });
@@ -466,7 +756,7 @@ $('#country').insertAdjacentHTML('beforeend', catalog.countries.map(([c, n]) => 
 }
 const total = Object.values(catalog.counts).reduce((a, b) => a + b, 0);
 $('#generated').textContent = `Catalog built ${fmtDate(catalog.generated_at)} · ${total} listings`;
-$('#browse-sub').textContent = `${total.toLocaleString('en')} AI models, datasets, apps and hosting providers: search, filter and compare them all.`;
+$('#browse-sub').textContent = `${total.toLocaleString('en')} listings`;
 // Freshness: when each source last refreshed; a stale one is flagged, so a deploy doesn't look like everything refreshed.
 {
   const ago = (at) => { const h = (Date.now() - new Date(at)) / 3600000; return h < 1 ? 'under an hour ago' : h < 48 ? `${Math.round(h)} h ago` : `${Math.round(h / 24)} days ago`; };
@@ -545,7 +835,7 @@ function renderTasks() { const v = $('#s-task').value; $('#s-task').innerHTML = 
 $('#lang').innerHTML = Object.entries(LANGS).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('');
 $('#lang').value = pickLang(store.get('lang'));
 applyLang($('#lang').value); renderTasks();
-$('#lang').addEventListener('change', (e) => { store.set('lang', e.target.value); applyLang(e.target.value); renderTasks(); if ($('#picks').childElementCount) showPicks(false); refreshCompare(); });
+$('#lang').addEventListener('change', (e) => { store.set('lang', e.target.value); applyLang(e.target.value); renderTasks(); if (loaded[state.type]) render(); if ($('#picks').childElementCount) showPicks(false); refreshCompare(); });
 
 // "Free only" comes from a preset (Free AI in Arabic) or a shared link; changing the question clears it.
 let pickFree = false;
@@ -795,7 +1085,7 @@ function renderToday(all) {
   const why = pick ? verdicts(pick).filter((v) => v.state === 'yes').slice(0, 2).map((v) => shortVerdict(v.text)) : [];
   const what = pick ? String(plainWhat(pick) || '').replace(/^(.{90}).+$/s, (m, a) => `${a.replace(/\s+\S*$/, '')}…`) : '';
   const nNew = all.filter((r) => ok(r) && r.signals?.new_at && (Date.now() - new Date(r.signals.new_at)) / 86400000 <= 7).length;
-  el.innerHTML = `<p class="today-line">${pick ? `🦊 <span class="today-lbl">Today's pick</span> <a href="${esc(listingPath(pick))}">${esc(pick.name)}</a>${why.length ? ` <span class="muted">${esc(why.join(' · '))}</span>` : ''}` : ''}${nNew ? `${pick ? '<span class="sep" aria-hidden="true">·</span>' : ''}<a href="new/">${nNew} new this week →</a>` : ''}</p>`;
+  el.innerHTML = `<p class="today-line">${pick ? `🦊 <span class="today-lbl">Today's pick:</span> <a href="${esc(listingPath(pick))}"${why.length ? ` title="${esc(why.join(' · '))}"` : ''}>${esc(pick.name)}</a>${why.length ? `<span class="vh"> (${esc(why.join(', '))})</span>` : ''}` : ''}${nNew ? `${pick ? '<span class="sep" aria-hidden="true">·</span>' : ''}<a href="new/" aria-label="${nNew} new this week">${nNew} new ›</a>` : ''}</p>`;
 }
 // ---- Cards / List ----
 $('#layout').addEventListener('click', (e) => { const b = e.target.closest('[data-layout]'); if (!b) return; state.layout = b.dataset.layout; render(); });
@@ -808,14 +1098,15 @@ $('#mem-range')?.addEventListener('input', (e) => {
   state.mem = g; syncView(); render(); // cards follow at once; the picks and stored setting follow when the drag pauses
   clearTimeout(memTimer); memTimer = setTimeout(() => { $('#mem').value = String(g); $('#mem').dispatchEvent(new Event('change')); }, 250);
 });
-// ---- keyboard shortcuts: / search, j/k move, o open, s save, r surprise, v view, ? help ----
+// ---- keyboard shortcuts: / search, f all filters, j/k move, o open, s save, r surprise, v view, ? help ----
 let cur = -1;
 function items() { return [...$('#list').children]; }
 function focusItem(i) { const l = items(); if (!l.length) return; cur = Math.max(0, Math.min(l.length - 1, i)); l.forEach((x, k) => x.classList.toggle('kb-cur', k === cur)); const f = l[cur].querySelector('summary, a.lname'); f?.focus({ preventScroll: true }); l[cur].scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 addEventListener('keydown', (e) => {
-  if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, select, textarea, [contenteditable]') || $('#keys').open) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, select, textarea, [contenteditable], dialog[open], .type-menu') || $('#keys').open) return;
   const k = e.key;
   if (k === '/') { e.preventDefault(); $('#browse').scrollIntoView(); $('#q').focus({ preventScroll: true }); }
+  else if (k === 'f') { e.preventDefault(); openAllf(); }
   else if (k === 'j' || k === 'k') { e.preventDefault(); focusItem(cur + (k === 'j' ? 1 : -1)); }
   else if (k === 'o' && cur >= 0) { const d = items()[cur]?.querySelector('details'); if (d) d.open = !d.open; else items()[cur]?.querySelector('a.lname')?.click(); }
   else if (k === 's' && cur >= 0) { const it = items()[cur]; const d = it?.querySelector('details'); if (d && !d.open) d.open = true; setTimeout(() => it?.querySelector('[data-save]')?.click(), 400); }
@@ -896,6 +1187,7 @@ if (started) {
   showPicks(false);
 }
 const hashType = location.hash.match(/^#(model|dataset|app|host)$/)?.[1];
+readSearchLink(location.hash);
 await setType(hashType || state.type);
 if (prevVisit) await Promise.all([ensureLoaded('model'), ensureLoaded('app')]);
 renderYou();
