@@ -5,6 +5,8 @@ on:
   workflow_dispatch:
     inputs:
       all: { description: 'Also fetch pages for listings that are already verified', type: boolean, default: false }
+      max_listings: { description: 'Listings per run (hand-researched first, then automatically researched ones in turn)', type: string, default: '250' }
+      offset: { description: 'Where to start among the automatically researched listings (empty: moves each day)', type: string, default: '' }
 permissions: { contents: write }
 concurrency: { group: fetch-pages, cancel-in-progress: true }
 jobs:
@@ -15,12 +17,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: Restore the automatically researched apps and hosts from the data branch
+        run: bash tools/restore-data.sh
       - name: Install a headless browser (only for pages that need JavaScript to show their text)
         run: |
           npm i --no-save --no-audit --no-fund playwright@1.49.1
           npx playwright install --with-deps chromium
       - name: Fetch the pages
-        run: node tools/fetch-pages.mjs ${{ inputs.all && '--all' || '' }}
+        env: { MAX_LISTINGS: "${{ inputs.max_listings }}", OFFSET: "${{ inputs.offset }}" }
+        run: node tools/fetch-pages.mjs ${{ inputs.all && '--all' || '' }} --max-listings "${MAX_LISTINGS:-250}" ${OFFSET:+--offset "$OFFSET"}
       - name: Save to the pages-cache branch (one commit, overwritten)
         run: |
           header="$(git config --get http.https://github.com/.extraheader || true)"

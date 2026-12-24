@@ -312,15 +312,30 @@ export function registrableDomain(host) {
 }
 const siteOf = (u) => { try { return registrableDomain(new URL(u).hostname); } catch { return null; } };
 export function knownCheck(dir = join(root, 'data')) {
-  const ids = new Set(); const names = new Set(); const sites = new Set();
+  const ids = new Set(); const names = new Set(); const sites = new Set(); const owner = new Map();
   for (const f of readdirSync(join(dir, 'seed')).filter((x) => x.endsWith('.json'))) for (const r of JSON.parse(readFileSync(join(dir, 'seed', f), 'utf8'))) {
     if (r.type !== 'app') continue; names.add(String(r.name).toLowerCase().replace(/\s*\(.*?\)/g, '').trim());
-    for (const u of r.app_store_urls || []) { const id = String(u).match(/id(\d{6,})/)?.[1]; if (id) ids.add(id); }
+    for (const u of r.app_store_urls || []) { const id = String(u).match(/id(\d{6,})/)?.[1]; if (id) { ids.add(id); if (!owner.has(id)) owner.set(id, r.id); } }
     for (const u of [r.url, ...(r.official_urls || [])]) { const s = siteOf(u); if (s && !/^(apple|github|gitlab|huggingface|google)\.com$|^huggingface\.co$/.test(s)) sites.add(s); }
   }
+  // The official store ids of hand-researched apps (data/app-stores.json): the seed records often carry none themselves.
+  const stores = existsSync(join(dir, 'app-stores.json')) ? JSON.parse(readFileSync(join(dir, 'app-stores.json'), 'utf8')) : {};
+  for (const [id, e] of Object.entries(stores)) if (id.startsWith('cf:app:') && e?.apple_id) { const k = String(e.apple_id); ids.add(k); if (!owner.has(k)) owner.set(k, id); }
   const check = (a) => (a.apple_id && ids.has(String(a.apple_id))) || names.has(String(a.name).toLowerCase().replace(/\s*\(.*?\)/g, '').trim());
   check.site = (u) => { const s = siteOf(u); return !!s && sites.has(s); };
+  check.appleOwner = owner;
   return check;
+}
+// Listings researched before their App Store id was known to belong to a hand-researched app (DeepSeek, Kimi) are
+// kept, never dropped (their pages and links stay), and marked `duplicate_of` that app, so the build groups them under
+// it instead of publishing a second listing with different facts.
+export function markDuplicates(records, appleOwner) {
+  let n = 0;
+  for (const r of records) {
+    const id = (r.app_store_urls || []).map((u) => String(u).match(/\/id(\d{6,})/)?.[1]).find((x) => x && appleOwner.has(x));
+    if (id && appleOwner.get(id) !== r.id) { r.duplicate_of = appleOwner.get(id); n++; } else delete r.duplicate_of;
+  }
+  return n;
 }
 
 async function main() {
@@ -331,8 +346,11 @@ async function main() {
   const queue = queueFrom(disc, sources);
   // Product Hunt launches whose website was only a redirect were never listed: forget them (they weren't apps we had).
   for (const [k, s] of Object.entries(prev.apps || {})) if (k.startsWith('ph:') && !s.record && s.skipped === 'website not readable') delete prev.apps[k];
-  const { state, records: raw } = await research({ queue, known: knownCheck(), prev });
+  const known = knownCheck();
+  const { state, records: raw } = await research({ queue, known, prev });
   const records = tidyRecords(raw);
+  const dups = markDuplicates(records, known.appleOwner);
+  if (dups) console.log(`Auto-research: ${dups} listings share an App Store id with a hand-researched app (marked duplicate_of)`);
   // Records are never silently lost: earlier listings stay unless researched again.
   writeFileSync(STATE, JSON.stringify(state, null, 1) + '\n');
   writeFileSync(OUT, JSON.stringify(records, null, 1) + '\n');

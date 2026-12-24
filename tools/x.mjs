@@ -230,6 +230,10 @@ export async function run({ token, fetchImpl = fetch, now = NOW(), listings = nu
   let x = new XClient(token, { budget: today, fetchImpl, log });
   if (!today) { log('X: today\'s read share is already spent; keeping the saved results'); return { data: prev || { announcements: [], buzz: {} }, state }; }
   prev = prev || { announcements: [], buzz: {} };
+  // Reads are counted even when a later request fails (402 credits used up, 401, 403): they were spent.
+  const count = () => { state.reads += x.reads; state.day_reads = (state.day_reads || 0) + x.reads; x.reads = 0; };
+  try { return await readAll(); } catch (e) { count(); e.state = state; throw e; }
+  async function readAll() {
 
   // 1. Announcements: up to 3 scans a day, at least 5 hours apart. Each scan gets an equal part of what's
   // left of today's share (split over the scans still to come), at most a third of it for announcements.
@@ -256,6 +260,10 @@ export async function run({ token, fetchImpl = fetch, now = NOW(), listings = nu
     // App and hosting launches: kept when they link to a site of their own and got real engagement.
     ...launches.map((p) => shape(p, 'launch')).filter((a) => a.links.sites.length && (a.likes || 0) >= RULES.announceMinLikes),
   ];
+  // Merged by post: a post found again keeps when it was first found and its re-check (so it isn't looked up twice),
+  // with this run's counts.
+  const before = new Map((prev.announcements || []).map((a) => [a.url, a]));
+  for (const a of announcements) { const p = before.get(a.url); if (p) { if (p.found_at) a.found_at = p.found_at; if (p.rechecked_at) a.rechecked_at = p.rechecked_at; } }
   const seen = new Set(announcements.map((a) => a.url));
   const keptAnn = [...announcements, ...(prev.announcements || []).filter((a) => !seen.has(a.url) && (now - new Date(a.created_at)) / 86400000 <= RULES.buzzKeepDays)];
 
@@ -293,9 +301,10 @@ export async function run({ token, fetchImpl = fetch, now = NOW(), listings = nu
     checked++;
     if (i === listings.length - 1) state.cursor = 0;
   }
-  state.reads += x.reads; state.day_reads = (state.day_reads || 0) + x.reads;
-  log(`X: ${x.reads} posts read today (budget ${today}, ${state.reads}/${RULES.monthlyReads} this month); ${announcements.length} announcement posts; praise checked for ${checked} listings`);
+  const readNow = x.reads; count();
+  log(`X: ${readNow} posts read this run (budget ${today}, ${state.reads}/${RULES.monthlyReads} this month); ${announcements.length} announcement posts; praise checked for ${checked} listings`);
   return { data: { announcements: keptAnn.slice(0, 300), buzz }, state };
+  }
 }
 
 async function main() {
@@ -313,7 +322,7 @@ async function main() {
   } catch (e) {
     // Keep the last data, and record why, so the status page can say what's wrong (decision 90).
     console.warn(`X monitoring failed, keeping last data: ${e.message}`);
-    writeFileSync(statePath, JSON.stringify({ ...(state || {}), last_error: { at: new Date().toISOString(), status: e.status || null, message: String(e.message).slice(0, 240) } }, null, 1) + '\n');
+    writeFileSync(statePath, JSON.stringify({ ...(e.state || state || {}), last_error: { at: new Date().toISOString(), status: e.status || null, message: String(e.message).slice(0, 240) } }, null, 1) + '\n');
   }
 }
 

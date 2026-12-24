@@ -1,16 +1,29 @@
-// Applies a verification review to the seed records, after checking every quote against the fetched pages.
+// Applies a verification review after checking every quote against the fetched pages.
 // A listing with any quote that isn't on its page is rejected whole (nothing changes for it).
 // Review files: arrays of { id, file, verdict, confirmed: [{field, url, quote}], set: {path: value},
 // set_quotes: {path: {url, quote}}, unconfirmed: [paths], notes }.
 //
-// Usage: node tools/apply-verification.mjs --pages <pages-cache dir> --date 2026-11-16 <review.json>...
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+// Hand-researched listings (data/seed/*.json) are edited in place. Imported listings (apps-researched.json,
+// hosts-researched.json) are rewritten every scan, so their review is kept in data/reviews/verifications.json (keyed by id,
+// committed) and the build applies it with applyVerifications() while the reviewed facts are unchanged.
+//
+// "verified" needs evidence (evidenceProblems): at least one fetched page for the listing, at least one quote that is
+// on it, nothing left unconfirmed, and every stated material fact (free, ways to pay) confirmed or corrected with a
+// quote. A "verified" verdict without that is applied as "candidate". A "candidate" verdict on a verified listing
+// takes the verification away (status, verified_by).
+//
+// Usage: node tools/apply-verification.mjs --pages <pages-cache dir> --date 2026-11-16 [--report out.json] <review.json>...
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const norm = (s) => String(s || '').normalize('NFKC').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim().toLowerCase();
+export const IMPORTED_FILES = ['apps-researched.json', 'hosts-researched.json'];
+// Facts a "verified" listing must have confirmed (or corrected) with a quote whenever the listing states them.
+export const MATERIAL = ['access.free', 'access.payment_methods'];
 
 export function pageTexts(pagesDir, id) {
   const idx = JSON.parse(readFileSync(join(pagesDir, 'index.json'), 'utf8')).index[id];
@@ -25,10 +38,96 @@ export function quoteOk(texts, url, quote) {
   if (texts.get(url)?.includes(q)) return true;
   return [...texts.values()].some((t) => t.includes(q));
 }
+function getPath(obj, path) { return path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj); }
 function setPath(obj, path, value) {
   const keys = path.split('.'); let o = obj;
   for (const k of keys.slice(0, -1)) o = (o[k] ??= {});
   o[keys.at(-1)] = value;
+}
+const stated = (c) => c != null && !(typeof c === 'object' && !Array.isArray(c) && (c.value === 'unknown' || c.value == null)) && c !== 'unknown';
+// Field names in reviews may be "access.free", "access.free.value" or just "free".
+const covers = (field, path) => { const f = String(field || '').replace(/\.value$/, ''); return f === path || f === path.split('.').at(-1); };
+
+// Why a review can't make a listing "verified" (empty: it can). texts = the listing's fetched pages.
+export function evidenceProblems(rv, rec, texts, quotes) {
+  const out = [];
+  if (!texts.size) out.push('no official page was fetched for it');
+  if (!quotes.length) out.push('no quoted confirmation');
+  if (rv.unconfirmed?.length) out.push(`not confirmed on the pages: ${rv.unconfirmed.join(', ')}`);
+  for (const p of MATERIAL) {
+    const now = rv.set && p in rv.set ? rv.set[p] : getPath(rec, p);
+    if (!stated(now)) continue;
+    const quoted = quotes.some(([f]) => covers(f, p)) || Object.keys(rv.set_quotes || {}).some((k) => k === p || k.startsWith(p + '.'));
+    if (!quoted) out.push(`${p} is stated but has no quote`);
+  }
+  return out;
+}
+
+// What a review leaves on the listing: status and attribution. A non-verified outcome clears old verification.
+function setStatus(rec, verified, date) {
+  if (verified) { rec.verification_status = 'verified'; rec.verified_by = `official pages read, ${date}`; }
+  else { if (rec.verification_status === 'verified') rec.verification_status = 'candidate'; delete rec.verified_by; }
+}
+
+// The reviewed facts of an imported listing: a hash of its address and access block without observation dates.
+// When a later scan reads different facts, the stored review no longer applies.
+export function factsHash(r) {
+  const strip = (v) => Array.isArray(v) ? v.map(strip) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([k]) => k !== 'observed_at').sort(([a], [b]) => a.localeCompare(b)).map(([k, x]) => [k, strip(x)])) : v;
+  return createHash('sha256').update(JSON.stringify(strip({ url: r.url || null, access: r.access || null }))).digest('hex').slice(0, 16);
+}
+
+// Build step for imported listings: apply each stored review (corrections, status, note) while the listing's facts
+// still match what was reviewed (checked after the corrections). Returns counts. Seed records are left alone.
+export function applyVerifications(records, verifs, isImported = () => true) {
+  const n = { applied: 0, stale: 0 };
+  for (const r of records) {
+    const v = verifs?.[r.id]; if (!v || !isImported(r)) continue;
+    const copy = structuredClone(r);
+    for (const [p, val] of Object.entries(v.set || {})) setPath(copy, p, val);
+    if (v.facts_hash && factsHash(copy) !== v.facts_hash) { n.stale++; r.verification_status = r.verification_status === 'verified' ? 'candidate' : r.verification_status; delete r.verified_by; continue; }
+    for (const [p, val] of Object.entries(v.set || {})) setPath(r, p, val);
+    if (v.verification_status === 'verified') { r.verification_status = 'verified'; r.verified_by = v.verified_by; }
+    else { if (r.verification_status === 'verified') r.verification_status = 'candidate'; delete r.verified_by; }
+    if (v.note) r.research_notes = `${r.research_notes ? r.research_notes + ' ' : ''}${v.note}`;
+    n.applied++;
+  }
+  return n;
+}
+
+// Applies reviews to the given records. findRecord(rv) -> { rec, kind: 'seed' | 'imported' } or null.
+export function applyReviews(reviews, { pagesDir, date, findRecord, texts: textsOf = (id) => pageTexts(pagesDir, id), verifs = {} }) {
+  const report = { verified: [], candidate: [], downgraded: [], rejected: [], corrections: 0, imported: 0 };
+  for (const rv of reviews) {
+    const texts = textsOf(rv.id);
+    const quotes = [...(rv.confirmed || []).map((c) => [c.field, c.url, c.quote]), ...Object.entries(rv.set_quotes || {}).map(([p, q]) => [p, q.url, q.quote])];
+    const missingQuote = Object.keys(rv.set || {}).filter((p) => !rv.set_quotes?.[p]);
+    const bad = quotes.filter(([, url, q]) => !quoteOk(texts, url, q));
+    if (bad.length || missingQuote.length) { report.rejected.push({ id: rv.id, bad: bad.map(([f, , q]) => `${f}: "${String(q).slice(0, 60)}"`), missing_quotes: missingQuote }); continue; }
+    const found = findRecord(rv);
+    if (!found) { report.rejected.push({ id: rv.id, bad: [`not found in ${rv.file}`] }); continue; }
+    const { rec, kind } = found;
+    const problems = rv.verdict === 'verified' ? evidenceProblems(rv, rec, texts, quotes) : [];
+    const verified = rv.verdict === 'verified' && !problems.length;
+    const was = rec.verification_status;
+    const used = [...new Set(quotes.map(([, u]) => u))];
+    const summary = `Verification review ${date}: compared with the official pages fetched that day (${texts.size} fetched, ${used.length} quoted); ${quotes.length} quoted confirmations${Object.keys(rv.set || {}).length ? `, corrected or added: ${Object.keys(rv.set).join(', ')}` : ''}${rv.unconfirmed?.length ? `; not found on the pages: ${rv.unconfirmed.join(', ')}` : ''}${problems.length ? `; not verified: ${problems.join('; ')}` : ''}. ${rv.notes || ''}`.trim();
+    if (kind === 'seed') {
+      for (const [p, v] of Object.entries(rv.set || {})) { setPath(rec, p, v); report.corrections++; }
+      rec.research_notes = `${rec.research_notes ? rec.research_notes + ' ' : ''}${summary}`;
+      setStatus(rec, verified, date);
+    } else {
+      const after = structuredClone(rec);
+      for (const [p, v] of Object.entries(rv.set || {})) { setPath(after, p, v); report.corrections++; }
+      verifs[rv.id] = { verification_status: verified ? 'verified' : 'candidate', ...(verified ? { verified_by: `official pages read, ${date}` } : {}), reviewed_at: date, set: rv.set || {}, set_quotes: rv.set_quotes || {}, facts_hash: factsHash(after), note: summary };
+      report.imported++;
+    }
+    if (verified) report.verified.push(rv.id);
+    else {
+      report.candidate.push({ id: rv.id, unconfirmed: rv.unconfirmed || [], ...(problems.length ? { not_verified: problems } : {}) });
+      if (was === 'verified') report.downgraded.push(rv.id);
+    }
+  }
+  return { report, verifs };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -37,24 +136,21 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const reviews = files.flatMap((f) => JSON.parse(readFileSync(f, 'utf8')));
   const seeds = new Map();
   const load = (f) => { if (!seeds.has(f)) seeds.set(f, JSON.parse(readFileSync(join(root, 'data', 'seed', f), 'utf8'))); return seeds.get(f); };
-  const report = { verified: [], candidate: [], rejected: [], corrections: 0 };
-  for (const rv of reviews) {
-    const texts = pageTexts(pagesDir, rv.id);
-    const quotes = [...(rv.confirmed || []).map((c) => [c.field, c.url, c.quote]), ...Object.entries(rv.set_quotes || {}).map(([p, q]) => [p, q.url, q.quote])];
-    const missingQuote = Object.keys(rv.set || {}).filter((p) => !rv.set_quotes?.[p]);
-    const bad = quotes.filter(([, url, q]) => !quoteOk(texts, url, q));
-    if (bad.length || missingQuote.length) { report.rejected.push({ id: rv.id, bad: bad.map(([f, , q]) => `${f}: "${String(q).slice(0, 60)}"`), missing_quotes: missingQuote }); continue; }
-    const list = load(rv.file); const rec = list.find((r) => r.id === rv.id);
-    if (!rec) { report.rejected.push({ id: rv.id, bad: [`not found in ${rv.file}`] }); continue; }
-    for (const [p, v] of Object.entries(rv.set || {})) { setPath(rec, p, v); report.corrections++; }
-    const used = [...new Set(quotes.map(([, u]) => u))];
-    const summary = `Verification review ${date}: compared with the official pages fetched that day (${used.length} page${used.length === 1 ? '' : 's'}); ${quotes.length} quoted confirmations${Object.keys(rv.set || {}).length ? `, corrected or added: ${Object.keys(rv.set).join(', ')}` : ''}${rv.unconfirmed?.length ? `; not found on the pages: ${rv.unconfirmed.join(', ')}` : ''}. ${rv.notes || ''}`.trim();
-    rec.research_notes = `${rec.research_notes ? rec.research_notes + ' ' : ''}${summary}`;
-    if (rv.verdict === 'verified') { rec.verification_status = 'verified'; rec.verified_by = `official pages read, ${date}`; report.verified.push(rv.id); }
-    else report.candidate.push({ id: rv.id, unconfirmed: rv.unconfirmed || [] });
-  }
+  const imported = new Map(IMPORTED_FILES.map((f) => [f, existsSync(join(root, 'data', 'imported', f)) ? JSON.parse(readFileSync(join(root, 'data', 'imported', f), 'utf8')) : []]));
+  const findRecord = (rv) => {
+    const name = String(rv.file || '').replace(/^.*\//, '');
+    if (!String(rv.file || '').includes('imported') && existsSync(join(root, 'data', 'seed', name))) { const rec = load(name).find((r) => r.id === rv.id); if (rec) return { rec, kind: 'seed' }; }
+    for (const list of imported.values()) { const rec = list.find((r) => r.id === rv.id); if (rec) return { rec, kind: 'imported' }; }
+    return null;
+  };
+  const VPATH = join(root, 'data', 'reviews', 'verifications.json'); mkdirSync(dirname(VPATH), { recursive: true });
+  const verifs = existsSync(VPATH) ? JSON.parse(readFileSync(VPATH, 'utf8')) : {};
+  const { report } = applyReviews(reviews, { pagesDir, date, findRecord, verifs });
   for (const [f, list] of seeds) writeFileSync(join(root, 'data', 'seed', f), JSON.stringify(list, null, 1) + '\n');
-  console.log(JSON.stringify({ verified: report.verified.length, candidate: report.candidate.length, rejected: report.rejected.length, corrections: report.corrections }, null, 1));
+  if (report.imported) writeFileSync(VPATH, JSON.stringify(Object.fromEntries(Object.entries(verifs).sort(([a], [b]) => a.localeCompare(b))), null, 1) + '\n');
+  console.log(JSON.stringify({ verified: report.verified.length, candidate: report.candidate.length, downgraded: report.downgraded.length, rejected: report.rejected.length, corrections: report.corrections, imported: report.imported }, null, 1));
   if (report.rejected.length) console.log('Rejected:\n' + report.rejected.map((r) => `- ${r.id}: ${[...(r.bad || []), ...(r.missing_quotes || []).map((p) => `no quote for ${p}`)].join('; ')}`).join('\n'));
+  const nv = report.candidate.filter((c) => c.not_verified);
+  if (nv.length) console.log('Verified verdicts without enough evidence (applied as candidate):\n' + nv.map((c) => `- ${c.id}: ${c.not_verified.join('; ')}`).join('\n'));
   writeFileSync(arg('--report', '/dev/null'), JSON.stringify(report, null, 1));
 }

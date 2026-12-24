@@ -55,7 +55,9 @@ export function hostFacts(pages) {
     // MiniMax was listed for a rival's GB300 in its own blog post). They still count for cities, prices and payments.
     const story = STORY_URL.test(p.url);
     for (const g of story ? [] : GPUS) {
-      if (f.gpus.some((x) => x.name === g || x.name.startsWith(g))) continue;
+      // Whole product names only (gpuRe): A10 is not A10G, L4 is not L40S. A bare family name (Ascend) is left out
+      // once one of its models (Ascend 910B) was found.
+      if (f.gpus.some((x) => x.name === g || x.name.startsWith(g + ' '))) continue;
       const q = quoteAround(t, gpuRe(g)); if (q && !BENCHMARK.test(q)) { f.gpus.push({ name: g, quote: q, url: p.url }); }
     }
     if (!f.gpuService && !story) { const q = quoteAround(t, GPU_SERVICE); if (q) f.gpuService = { quote: q, url: p.url }; }

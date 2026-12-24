@@ -11,7 +11,10 @@ import { createHash } from 'node:crypto';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'data', 'imported', 'recheck.json');
-export const RULES = { perListing: 6, concurrency: 4, timeoutMs: 20000, brokenAfter: 2 };
+// maxUrls: pages per run; when there are more, the ones checked longest ago (or never) go first, so every page
+// comes round within a few runs. perHostGapMs: pages on one site are read at least this far apart. budgetMs: no new
+// page is started after this, so the re-check never holds up the deploy (the rest go first next run).
+export const RULES = { perListing: 6, concurrency: 6, timeoutMs: 20000, brokenAfter: 2, maxUrls: 800, perHostGapMs: 1000, budgetMs: 12 * 60000 };
 const ACCESS_FIELDS = ['free', 'payment_methods', 'countries_available', 'countries_unavailable', 'signup_requirements', 'local_currency_pricing'];
 
 // The URLs worth watching for one record: where its access facts came from.
@@ -61,6 +64,10 @@ export async function checkUrl(url, fetchImpl = fetch) {
   } catch (e) { return { status: 0, error: e.name === 'AbortError' ? 'timeout' : String(e.message || e).slice(0, 80) }; } finally { clearTimeout(t); }
 }
 
+// Consecutive "not found" answers. Data saved before `gone` existed counts as at most one (its `fails` may mix in
+// bot walls and network errors), so a page needs one more 404 or 410 before it is called broken.
+export function goneCount(s) { return s?.gone != null ? s.gone : [404, 410].includes(s?.status) ? Math.min(1, s.fails || 0) : 0; }
+
 // Merge one check into the stored state for that URL. `checked_at` is the latest attempt, `ok_at` the latest
 // time the page loaded, `read_at` the latest time its text was read (hash and terms); evidence is dated by the last two.
 export function update(prev, res, now) {
@@ -70,25 +77,45 @@ export function update(prev, res, now) {
     const usable = res.length >= 400;
     if (usable && s.hash && s.hash !== res.hash) s.changed_at = now;
     if (usable) { s.hash = res.hash; s.length = res.length; s.terms = res.terms || []; s.read_at = now; }
-    s.ok_at = now; s.fails = 0; s.status = res.status;
+    s.ok_at = now; s.fails = 0; s.gone = 0; s.status = res.status;
   } else {
+    // gone: consecutive "page not found" answers (404, 410) only; a bot wall, rate limit or network error between
+    // them starts the count again, so a 403 then one 404 is not "broken".
+    const gone = [404, 410].includes(res.status);
+    s.gone = gone ? goneCount(prev) + 1 : 0;
     s.fails = (s.fails || 0) + 1; s.status = res.status; s.error = res.error;
   }
   return s;
 }
 
-function seedRecords() {
-  const dir = join(root, 'data', 'seed');
-  return readdirSync(dir).filter((f) => f.endsWith('.json')).flatMap((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')));
+// Every listing whose access facts are published: hand-researched records and the automatically researched apps
+// and hosts (restored from the data branch), whose pricing and payment pages need the same daily check.
+export function watchedRecords(dir = join(root, 'data')) {
+  const seed = readdirSync(join(dir, 'seed')).filter((f) => f.endsWith('.json')).flatMap((f) => JSON.parse(readFileSync(join(dir, 'seed', f), 'utf8')));
+  const imported = ['apps-researched.json', 'hosts-researched.json'].flatMap((f) => existsSync(join(dir, 'imported', f)) ? JSON.parse(readFileSync(join(dir, 'imported', f), 'utf8')) : []);
+  return [...seed, ...imported];
 }
+// This run's pages: never checked first, then the longest since the last try; at most `max`.
+export function pickUrls(all, state, max = RULES.maxUrls) {
+  const at = (u) => state[u]?.checked_at || '';
+  return all.map((u, i) => [u, i]).sort(([a, i], [b, j]) => at(a).localeCompare(at(b)) || i - j).slice(0, max).map(([u]) => u);
+}
+const hostOf = (u) => { try { return new URL(u).hostname; } catch { return ''; } };
 
-export async function run({ records = seedRecords(), prev = {}, fetchImpl = fetch, now = new Date().toISOString().replace(/\.\d+Z$/, 'Z'), log = console.log } = {}) {
-  const urls = [...new Set(records.flatMap(watchUrls))];
+export async function run({ records = watchedRecords(), prev = {}, fetchImpl = fetch, now = new Date().toISOString().replace(/\.\d+Z$/, 'Z'), log = console.log, gapMs = RULES.perHostGapMs, max = RULES.maxUrls, budgetMs = RULES.budgetMs } = {}) {
+  const started = Date.now();
+  const all = [...new Set(records.flatMap(watchUrls))];
   const state = { ...(prev.urls || {}) };
+  const urls = pickUrls(all, state, max);
+  const lastHit = new Map();
   let i = 0; let changed = 0; let failed = 0;
   await Promise.all(Array.from({ length: RULES.concurrency }, async () => {
-    while (i < urls.length) {
+    while (i < urls.length && Date.now() - started < budgetMs) {
       const u = urls[i++];
+      // Be polite to each site: pages on the same host are read at least gapMs apart.
+      const h = hostOf(u); const wait = (lastHit.get(h) || 0) + gapMs - Date.now();
+      lastHit.set(h, Math.max(Date.now(), (lastHit.get(h) || 0) + gapMs));
+      if (wait > 0) await new Promise((r) => setTimeout(r, wait));
       const res = await checkUrl(u, fetchImpl);
       const s = update(state[u], res, now);
       if (s.changed_at === now) changed++;
@@ -96,7 +123,7 @@ export async function run({ records = seedRecords(), prev = {}, fetchImpl = fetc
       state[u] = s;
     }
   }));
-  log(`Re-check: ${urls.length} source pages, ${changed} changed since last time, ${failed} could not be read`);
+  log(`Re-check: ${Math.min(i, urls.length)} of ${all.length} source pages this run, ${changed} changed since last time, ${failed} could not be read`);
   return { checked_at: now, urls: state };
 }
 
@@ -116,7 +143,7 @@ export function accessCheck(r, data) {
     const oldest = facts.map((x) => x.observed_at).filter(Boolean).sort()[0];
     if (s.changed_at && oldest && s.changed_at > oldest) changed.push({ url: u, changed_at: s.changed_at, fields: facts.map((x) => x.field) });
     // Only a page that is really gone counts; bot walls (401/403/429) and network errors don't.
-    if ((s.fails || 0) >= RULES.brokenAfter && [404, 410].includes(s.status)) broken.push({ url: u, status: s.status || null, since: s.ok_at || null });
+    if (goneCount(s) >= RULES.brokenAfter) broken.push({ url: u, status: s.status || null, since: s.ok_at || null });
   }
   // Fact checks: is each stated payment method, and "free", written on its source page?
   for (const a of accs) {

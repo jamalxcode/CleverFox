@@ -3,8 +3,8 @@
 // listing's facts with what its own pages say. Runs in GitHub Actions ("Fetch pages for verification"),
 // where the network reaches these sites; output goes to the `pages-cache` branch.
 //
-// Usage: node tools/fetch-pages.mjs [--all] [--out pages-cache]   (--all: verified listings too)
-import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync } from 'node:fs';
+// Usage: node tools/fetch-pages.mjs [--all] [--max-listings 250] [--offset N] [--out pages-cache]   (--all: verified listings too)
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -12,6 +12,10 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const OUT = join(root, arg('--out', 'pages-cache'));
 const ALL = process.argv.includes('--all');
+// Listings per run (seed first, then imported in turn), so every page of a listing fits the time budget; the
+// imported part rotates by day, or starts at --offset.
+const MAX = +arg('--max-listings', 250);
+const OFFSET = arg('--offset', null);
 export const RULES = { perListing: 18, maxChars: 60000, timeoutMs: 25000, concurrency: 6, renderBelowChars: 800, budgetMs: 33 * 60000, hardStopMs: 38 * 60000 };
 // A single page may never hold up the run: after `ms` it counts as a timeout.
 const hardStop = (p, ms) => Promise.race([p, new Promise((resolve) => setTimeout(() => resolve({ status: 0, error: 'timeout (hard stop)' }), ms).unref())]);
@@ -72,9 +76,27 @@ async function fetchPage(url) {
   } catch (e) { return { status: 0, error: e.name === 'AbortError' ? 'timeout' : String(e.message || e).slice(0, 100) }; } finally { clearTimeout(t); }
 }
 
+// The listings whose pages a review needs: hand-researched (data/seed) and automatically researched apps and hosts
+// (data/imported/apps-researched.json, hosts-researched.json, restored from the data branch), unless already verified
+// (seed status, or a stored review in data/reviews/verifications.json). Seed listings first; the imported ones in a
+// window of `max` that moves each day (or starts at `offset`). Each keeps its file so a review can name it.
+export function toReview({ root: dir = root, all = false, max = Infinity, offset = null, now = new Date() } = {}) {
+  const readJ = (p) => existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : null;
+  const seed = readdirSync(join(dir, 'data', 'seed')).filter((f) => f.endsWith('.json')).sort().flatMap((f) => readJ(join(dir, 'data', 'seed', f)).map((r) => ({ ...r, _file: f })));
+  const verifs = readJ(join(dir, 'data', 'reviews', 'verifications.json')) || {};
+  const seen = new Set(seed.map((r) => r.id));
+  const imported = ['apps-researched.json', 'hosts-researched.json'].flatMap((f) => (readJ(join(dir, 'data', 'imported', f)) || []).map((r) => ({ ...r, _file: `imported/${f}` })))
+    .filter((r) => !seen.has(r.id) && (seen.add(r.id), true));
+  const want = (r) => (r.type === 'app' || r.type === 'host') && (all || (r.verification_status !== 'verified' && verifs[r.id]?.verification_status !== 'verified'));
+  const s = seed.filter(want); const im = imported.filter(want).sort((a, b) => a.id.localeCompare(b.id));
+  const room = Math.max(0, max - s.length);
+  if (im.length <= room) return [...s, ...im];
+  const start = offset != null ? offset % im.length : (Math.floor(now / 86400000) * room) % im.length;
+  return [...s, ...Array.from({ length: room }, (_, i) => im[(start + i) % im.length])];
+}
+
 async function main() {
-  const seed = readdirSync(join(root, 'data', 'seed')).filter((f) => f.endsWith('.json')).flatMap((f) => JSON.parse(readFileSync(join(root, 'data', 'seed', f), 'utf8')).map((r) => ({ ...r, _file: f })));
-  const list = seed.filter((r) => (r.type === 'app' || r.type === 'host') && (ALL || r.verification_status !== 'verified'));
+  const list = toReview({ root, all: ALL, max: MAX, offset: OFFSET == null ? null : +OFFSET });
   rmSync(OUT, { recursive: true, force: true }); mkdirSync(join(OUT, 'pages'), { recursive: true });
   const jobs = list.flatMap((r) => urlsOf(r).map((u, i) => ({ id: r.id, file: r._file, url: u, n: i })));
   const index = {}; let next = 0; let ok = 0; const started = Date.now(); let skipped = 0;
