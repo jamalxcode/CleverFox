@@ -69,6 +69,9 @@ export const FREE_TEXT = { free_download: 'Free download', free: 'Free', free_ti
 export const DEVICES = [[4, 'a phone or Raspberry Pi (4 GB)'], [8, 'a basic laptop with 8 GB'], [16, 'a 16 GB laptop or Mac, or a 12–16 GB graphics card'], [24, 'a 24 GB graphics card (e.g. RTX 3090/4090) or a 32 GB Mac'], [48, 'a 48 GB graphics card or a 64 GB Mac or PC'], [96, 'a 128 GB Mac or several graphics cards'], [Infinity, 'a server with several data-center GPUs']];
 export const deviceFor = (gb) => DEVICES.find(([m]) => gb <= m)[1];
 export const GATE_TEXT = { none: 'No sign-in needed', login_and_terms: 'Log in and accept terms', approval: 'Needs approval' };
+// popularity: a sorting score only (likes weigh in). Issue 17 (review 2): any text that says "downloads" or "pulls" uses
+// downloadCount, the real numbers (downloads in the last 30 days plus Ollama pulls), never likes.
+export const downloadCount = (r) => (r.popularity || []).reduce((n, p) => n + (p.downloads_30d || 0) + pullsNum(p.pulls), 0);
 export const popularity = (r) => (r.popularity || []).reduce((n, p) => n + (p.downloads_30d || 0) + (p.likes || 0) * 50 + pullsNum(p.pulls) + (p.runs || 0) / 10, 0);
 export const pullsNum = (s) => { const m = String(s || '').match(/^([\d.]+)([KMB]?)$/); return m ? +m[1] * ({ K: 1e3, M: 1e6, B: 1e9 }[m[2]] || 1) : 0; };
 export const fmtNum = (n) => n >= 1e6 ? `${+(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${+(n / 1e3).toFixed(1)}K` : String(n);
@@ -158,11 +161,14 @@ export const payNoCard = (a, c) => methodsOf(a).some((m) => cardFree(m) && metho
 // Issue 8: the one answer to "can I pay without a card here?", used by the verdicts, "In short", "Using it in" and
 // the Google Play line (and app.js). direct: card-free ways the maker takes itself that apply in that country (without
 // a country, those that apply everywhere); play: card-free ways Google Play takes there, for apps sold in the Android
-// app; elsewhere: the maker's card-free ways that are for other countries only. Only r.access gets the Google Play route.
+// app; unsure: card-free ways limited to places the note doesn't name (not known for that country); elsewhere: the
+// maker's card-free ways that are for other countries only. Only r.access gets the Google Play route.
 export function noCardRoutes(r, country = view.country, a = r?.access) {
   const free = methodsOf(a).filter(cardFree);
   const direct = free.filter((m) => methodFor(m, country || 'ZZ'));
-  return { direct, play: a && a === r?.access ? playNoCard(r, country) : [], elsewhere: free.filter((m) => !direct.includes(m)) };
+  // unsure (issue 12, review 2): with a country, card-free ways limited to places the note doesn't name: not known there.
+  const unsure = country ? free.filter((m) => methodWhere(m, country) === 'unknown') : [];
+  return { direct, play: a && a === r?.access ? playNoCard(r, country) : [], unsure, elsewhere: free.filter((m) => !direct.includes(m) && !unsure.includes(m)) };
 }
 export const canPayNoCard = (r, country = view.country, a = r?.access) => { const x = noCardRoutes(r, country, a); return x.direct.length > 0 || x.play.length > 0; };
 const payNames = (ms, n = 3) => [...new Set(ms.map(shortPay))].slice(0, n).join(', ');
@@ -219,16 +225,23 @@ const PAY_ALIASES = [[/\bUK\b|\bU\.K\./, ['GB']], [/\bUSA?\b|\bU\.S\./, ['US']],
 // ("Singapore entity" is the company that bills most of the world, not a payer in Singapore).
 // National payment systems: without countries stated, they apply only at home (UPI is India's, Pix is Brazil's).
 const HOME = { upi: ['IN'], pix: ['BR'] };
-export function methodFor(m, c) {
-  if (!c) return true;
-  if (Array.isArray(m.countries)) return m.countries.includes(c);
-  if (Array.isArray(m.except_countries)) return !m.except_countries.includes(c);
-  if (!m.note) return !HOME[m.method] || HOME[m.method].includes(c);
+// Issue 12 (review 2): a note that says the method is limited to some places without naming them ("in some regions
+// only", "not available in every country") leaves every country unknown: never "yes".
+const LIMITED_RE = /\b(?:some|certain|select(?:ed)?|specific|eligible|limited)\s+(?:regions?|countries|markets|locations)\b|\bnot (?:available )?in (?:every|all) (?:countr|region)|\bdepend(?:s|ing)? on (?:the |your |account )?(?:region|country|location)|\bvar(?:y|ies) by (?:country|region|location)|\b(?:countries|regions)\b[^.;]{0,20}\bnot stated\b|\bregion(?:ally)?[- ]limited\b/i;
+// Where a payment method applies, for a payer in country c: 'yes', 'no' or 'unknown'.
+export function methodWhere(m, c) {
+  if (!c) return 'yes';
+  if (Array.isArray(m.countries)) return m.countries.includes(c) ? 'yes' : 'no';
+  if (Array.isArray(m.except_countries)) return m.except_countries.includes(c) ? 'no' : 'yes';
+  if (!m.note) return !HOME[m.method] || HOME[m.method].includes(c) ? 'yes' : 'no';
   const named = [...countryNames.entries()].filter(([, n]) => new RegExp(`\\b${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(m.note)).map(([k]) => k);
   for (const [re, codes] of PAY_ALIASES) if (re.test(m.note)) named.push(...codes);
   if (!named.length && HOME[m.method]) named.push(...HOME[m.method]);
-  return !named.length || named.includes(c);
+  if (named.length) return named.includes(c) ? 'yes' : 'no';
+  return LIMITED_RE.test(m.note) ? 'unknown' : 'yes';
 }
+// True only when the method is known to apply there (unknown counts as no).
+export const methodFor = (m, c) => methodWhere(m, c) === 'yes';
 const isEstimate = (h) => h?.estimate ?? (h?.options?.length && h.options.every((o) => /^parameter/i.test(o.basis || '')));
 const onlineFrom = (r) => r.online_from ?? (r.online?.length ? (r.online.some((p) => p.free) ? 0 : Math.min(...r.online.map((p) => p.output ?? Infinity))) : null);
 export function verdicts(r) {
@@ -245,7 +258,9 @@ export function verdicts(r) {
     else if (a.online) out.push(V('info', 'Online only: no download'));
     else if ((r.distributions || []).some((d) => d.availability === 'downloadable')) out.push(V('info', r.platforms ? 'Runs on a computer with Python tools (no one-click app)' : 'Downloadable, but needs some setup to run'));
     else out.push(V('unk', 'No version to run yourself found'));
-    if (a.online) out.push(f === 0 ? V('yes', r.local_ready ? 'Also free online' : 'Free online') : V('info', `${r.local_ready ? 'Also online' : 'Online'}${Number.isFinite(f) ? ` from $${f} per million tokens (${priceScale(f)})` : ''}`));
+    // "Free online" only for a route that is free both ways (online_free; review 2 issue 1): $0 output with a paid input isn't free.
+    const freeOn = r.online_free === true || a.online_free === true || (r.online || []).some((p) => p.free === true);
+    if (a.online) out.push(freeOn ? V('yes', r.local_ready ? 'Also free online' : 'Free online') : V('info', `${r.local_ready ? 'Also online' : 'Online'}${Number.isFinite(f) && f > 0 ? ` from $${f} per million tokens (${priceScale(f)})` : ''}`));
     if (a.free === 'free_download') out.push(V('yes', 'Free to download'));
     else if (a.free === 'paid') out.push(V('no', 'Paid'));
     if (c && !r.local_ready && (r.distributions || []).some((d) => d.access)) { const s = modelCountryStatus(r, c); out.push(s === 'yes' ? V('yes', `API works in ${cn}`) : s === 'no' ? V('no', `API not available in ${cn}`) : V('unk', `${cn}: not stated`)); }
@@ -266,6 +281,7 @@ export function verdicts(r) {
     const nc = noCardRoutes(r, c);
     if (nc.direct.length) out.push(V('yes', `Pay without a card: ${payNames(nc.direct)}`));
     else if (nc.play.length) out.push(V('yes', `Pay without a card via Google Play: ${payNames(nc.play)}`, 'In the Android app, through Google Play; paying the maker directly takes cards only'));
+    else if (nc.unsure.length) out.push(V('unk', `Card-free ways to pay (${payNames(nc.unsure)}) only in some places: not stated for ${cn}`));
     else if (nc.elsewhere.length && c) out.push(V('maybe', `Card-free ways to pay are for other countries, not ${cn}`));
     else if (nc.elsewhere.length) out.push(V('maybe', 'Card-free ways to pay in some countries: choose yours'));
     else if (methodsOf(acc).length && fv !== 'free') out.push(V('no', 'Paid plans take cards only'));
@@ -295,7 +311,7 @@ const SHORT = [
   [/^Free to download$/, 'Free'], [/^API works in (.+)$/, 'API in $1'], [/^API not available in (.+)$/, 'No API in $1'], [/^(.+): not stated$/, '$1 ?'],
   [/^No sign-up, open license$/, 'Open license'], [/^Download without signing in$/, 'No sign-in'], [/^Commercial use allowed$/, 'Commercial OK'], [/^No commercial use$/, 'Non-commercial'],
   [/^License terms unclear$/, 'License ?'], [/^Not available in (.+)$/, 'Not in $1'], [/^Choose your country.*/, 'Your country?'], [/^Free trial only$/, 'Trial only'],
-  [/^Free to download \(App Store\).*/, 'Free app'], [/^Price not stated$/, 'Price ?'], [/^Pay without a card.*/, 'No card needed'], [/^Card-free ways to pay are for other countries.*/, 'Cards only here'], [/^Card-free ways to pay in some countries.*/, 'No card: some countries'],
+  [/^Free to download \(App Store\).*/, 'Free app'], [/^Price not stated$/, 'Price ?'], [/^Pay without a card.*/, 'No card needed'], [/^Card-free ways to pay \(.*\) only in some places.*/, 'No card: ?'], [/^Card-free ways to pay are for other countries.*/, 'Cards only here'], [/^Card-free ways to pay in some countries.*/, 'No card: some countries'],
   [/^Paid plans take cards only$/, 'Cards only'], [/^Custom license.*/, 'Custom license'], [/^Gated: .*|^Sign-in needed.*/, 'Sign-in needed'], [/^Works offline on your phone$/, 'Offline'], [/^No (.+) listed$/, 'No $1'],
 ];
 export const shortVerdict = (t) => { for (const [re, s] of SHORT) if (re.test(t)) return t.replace(re, s); return t.length > 26 ? `${t.slice(0, 24).trim()}…` : t; };
@@ -453,7 +469,7 @@ export function metaLine(r) {
     if (known(r.parameters)) { const ps = String(r.parameters.value).split(/\s*,\s*/).filter(Boolean).map((x) => x.replace(/(\d)([kmbt])\b/g, (m, d, u) => d + u.toUpperCase())); m.push(ps.length > 4 ? `${ps.length} sizes: ${ps[0]} to ${ps[ps.length - 1]} parameters` : ps.length > 1 ? `${ps.length} sizes: ${ps.slice(0, -1).join(', ')} and ${ps[ps.length - 1]} parameters` : `${ps[0]} parameters`); }
     const langs = Array.isArray(r.languages?.value) ? r.languages.value : [];
     if (langs.length && !(langs.length === 1 && langs[0] === 'en') && !TEMPLATED.test(r.description || '')) m.push(langs.length > 3 ? `${langs.length} languages` : langs.map(langName).join(', ')); // templated ones say it in their description
-    const dl = (r.popularity || []).reduce((n, p) => n + (p.downloads_30d || 0) + pullsNum(p.pulls), 0); if (dl) m.push(`${dl >= 1e7 ? 'very popular: ' : dl >= 1e6 ? 'popular: ' : ''}${fmtNum(dl)} downloads`);
+    const dl = downloadCount(r); if (dl) m.push(`${dl >= 1e7 ? 'very popular: ' : dl >= 1e6 ? 'popular: ' : ''}${fmtNum(dl)} downloads`);
     const runs = (r.popularity || []).reduce((n, p) => n + (p.runs || 0), 0); if (runs) m.push(`${fmtNum(runs)} runs on Replicate`);
     if (a.benchmarks && !r.independent_benchmarks?.length) m.push(`${a.benchmarks} self-reported benchmark${a.benchmarks > 1 ? 's' : ''}`);
   } else if (r.type === 'dataset') {
@@ -522,7 +538,7 @@ export function accessFacts(a) {
   const where = view.country && (av || un) ? (availableIn(a, view.country) === 'yes' ? `${ok} ${flag(view.country)} ${esc(countryName(view.country))}` : availableIn(a, view.country) === 'no' ? `${bad} ${flag(view.country)} ${esc(countryName(view.country))}` : null) : null;
   return line([
     freeTxt && item('🆓', freeTxt, a.free_limits || ''),
-    pm.length && item('💳', `${payNoCard(a, view.country || 'ZZ') ? `${ok} no card needed` : `${bad} card only`}${src(a.payment_methods)}`),
+    pm.length && item('💳', `${payNoCard(a, view.country || 'ZZ') ? `${ok} no card needed` : pm.some((m) => cardFree(m) && methodWhere(m, view.country || 'ZZ') === 'unknown') ? `<span class="unknown">?</span> no card: ${view.country ? `not stated for ${esc(countryName(view.country))}` : 'some places'}` : !view.country && pm.some(cardFree) ? '! no card: some countries' : `${bad} card only`}${src(a.payment_methods)}`),
     pm.length && item('', pm.map((m) => `<span class="chip" title="${esc(m.note || '')}">${esc(METHOD_LABELS[m.method] || m.method)}${m.note ? '*' : ''}</span>`).join(' ')),
   ]) + line([
     where && item('📍', where),
@@ -535,6 +551,24 @@ export function accessFacts(a) {
 
 // ---- details: labelled facts (label: value), with jargon linked to the glossary ----
 const row = (label, html, gl) => html ? `<div class="fr"><dt>${esc(label)}${gl ? ` <a class="gl" href="${esc(view.base)}glossary/#${gl}" title="What does this mean?" aria-label="What does ${esc(label.toLowerCase())} mean?">?</a>` : ''}</dt><dd>${html}</dd></div>` : '';
+// Issue 19 (review 2): sign-in for downloading (the download gate) and for hosted use (an API needs a key, so an
+// account with the provider) are separate answers. "No sign-in needed" only for a listing you can download freely.
+export function apiProviders(r) {
+  const names = (r.online || []).map((p) => p.name || p.provider).filter(Boolean);
+  for (const d of r.distributions || []) if (['api', 'aggregator', 'replicate'].includes(d.source) || d.availability === 'api_only') { try { names.push(d.source === 'aggregator' || d.source === 'api' ? linkHost(d.url) : SOURCE_LABELS[d.source] || d.source); } catch { names.push(SOURCE_LABELS[d.source] || d.source); } }
+  return [...new Set(names.filter(Boolean))];
+}
+const linkHost = (u) => { const h = new URL(u).hostname.replace(/^www\./, ''); return /openrouter\.ai$/.test(h) ? 'OpenRouter' : h; };
+export function signInText(r) {
+  const a = r.answers || {};
+  const dl = (r.distributions || []).some((d) => ['downloadable', 'gated'].includes(d.availability)) || r.type === 'dataset';
+  const gated = a.gate && a.gate !== 'none';
+  const api = r.type === 'model' ? apiProviders(r) : [];
+  const apiTxt = api.length ? `🔑 online use needs an account (an API key) with ${esc(api.slice(0, 3).join(', '))}${api.length > 3 ? ` +${api.length - 3}` : ''}` : '';
+  if (!dl) return apiTxt || `<span class="unknown">? not stated</span>`;
+  const dlTxt = gated ? `🔒 ${esc(GATE_TEXT[a.gate] || a.gate)}` : `${ok} no sign-in needed${api.length ? ' to download' : ''}`;
+  return apiTxt ? `${dlTxt} · ${apiTxt}` : dlTxt;
+}
 export function factsTable(r) {
   const a = r.answers || {}; const rows = []; const unknown = [];
   const f = (label, c, fmt = (v) => esc(v), gl) => { if (c === undefined) return; const v = claimVal(c, fmt); if (!v) { unknown.push(label.toLowerCase()); return; } rows.push(row(label, v, gl)); };
@@ -547,7 +581,7 @@ export function factsTable(r) {
     if (r.type === 'model') rows.push(row('Run it yourself', a.runs_locally ? `${ok} yes${r.local_runtimes?.length ? ` <span class="muted">with ${esc(r.local_runtimes.join(', '))}</span>` : ''}${sizes.length ? ` · download from ${gb(sizes[0])}` : ''}` : viaPy ? `! with Python tools (no one-click app version)${sizes.length ? ` · download from ${gb(sizes[0])}` : ''}` : `${bad} no version to run yourself`, 'local'));
     else if (sizes.length) rows.push(row('Download', `from ${gb(sizes[0])}`));
     rows.push(row('Cost', isFree ? `${ok} ${esc(FREE_TEXT[a.free])}` : a.free === 'paid' ? `${bad} paid` : unknownTxt, 'free-tier'));
-    rows.push(row('Sign-in', a.gate && a.gate !== 'none' ? `🔒 ${esc(GATE_TEXT[a.gate] || a.gate)}` : `${ok} no sign-in needed`));
+    rows.push(row('Sign-in', signInText(r)));
     rows.push(row('License', lic || unknownTxt, 'open-weights'));
   }
   if (r.platforms) {
@@ -561,7 +595,7 @@ export function factsTable(r) {
   if (hwOpts) {
     const o = hwOpts; const rec = o[0].recommended_gb || o[0].memory_gb;
     rows.push(row('Memory', `needs ~${o[0].memory_gb} GB${fitMark(o[0].memory_gb)} · <strong>${rec} GB recommended</strong> <span class="muted">(${esc(deviceShort(rec))})</span>`, 'memory'));
-    if (o.length > 1) rows.push(row('Sizes', o.map((x) => `<span class="chip" title="${x.download_gb ? `${x.download_gb} GB download · ` : ''}needs ~${x.memory_gb} GB">${esc(x.label)} → ${x.recommended_gb || x.memory_gb} GB${fitMark(x.memory_gb)}</span>`).join(' '), 'bit'));
+    if (o.length > 1) rows.push(row('Sizes', o.map((x) => `<span class="chip" title="${x.download_gb ? `${x.download_gb} GB download · ` : ''}needs ~${x.memory_gb} GB${x.context_tokens ? ` · ${esc(fmtCtx(x.context_tokens))} context` : ''}">${esc(x.label)} → ${x.recommended_gb || x.memory_gb} GB${fitMark(x.memory_gb)}</span>`).join(' '), 'bit'));
     rows.push(row('Good to know', `A processor alone works, slowly · a graphics card is fast if it fits · on a Mac the memory is shared${r.hardware.moe ? ' · MoE: faster than its size' : ''} <span class="muted">(estimates)</span>`));
   }
   if (r.type === 'model') {
@@ -570,8 +604,8 @@ export function factsTable(r) {
     const indChip = (x) => { const lbl = esc(String(x.label || IND_NAMES[x.id] || x.id || 'score').replace('Epoch Capabilities Index', 'Epoch index').replace('AA Intelligence Index', 'AA index')); return x.url ? `<a class="chip" href="${esc(x.url)}" rel="noopener" target="_blank" title="${esc(`${x.source || ''}${x.detail ? ' · ' + x.detail : ''}${x.observed_at ? ` · checked ${fmtDate(x.observed_at)}` : ''}`)}">${lbl} <strong>${esc(x.display)}</strong></a>` : `<span class="chip">${lbl} <strong>${esc(x.display)}</strong></span>`; };
     const more = [a.good_for?.includes('chat') && '<a href="https://lmarena.ai/leaderboard" rel="noopener" target="_blank">LMArena ↗</a>', a.good_for?.includes('search') && '<a href="https://huggingface.co/spaces/mteb/leaderboard" rel="noopener" target="_blank">MTEB ↗</a>'].filter(Boolean).join(' · ');
     rows.push(row('How smart', [ind.length && `${ind.map(indChip).join(' ')} <span class="muted">independent</span>`, bm.length && `${bm.slice(0, 4).map((x) => `<span class="chip">${esc(x.benchmark)} <strong>${esc(typeof x.value === 'number' ? +x.value.toFixed(1) : x.value)}</strong></span>`).join(' ')} <span class="muted">self-reported</span>`, !ind.length && !bm.length && '<span class="unknown">no benchmark results yet</span>', more && `<span class="muted">leaderboards:</span> ${more}`].filter(Boolean).join(' · '), 'benchmark'));
-    const cw = r.ollama?.context || r.distributions?.find((d) => d.context)?.context;
-    if (cw) rows.push(row('Context', `${esc(cw)} ${term('tokens')} <span class="muted">(how much text it can take in at once)</span>`, 'tokens'));
+    const cw = r.context_tokens || r.ollama?.context || r.distributions?.find((d) => d.context)?.context;
+    if (cw) rows.push(row('Context', `${esc(fmtCtx(cw))} ${term('tokens')} <span class="muted">(how much text it can take in at once)</span>`, 'tokens'));
     const feats = [a.good_for?.includes('reasoning') && '🧠 thinks step by step', a.good_for?.includes('tools') && '🛠️ uses tools', a.good_for?.includes('vision') && '👁️ sees images', r.hardware?.moe && '⚡ MoE'].filter(Boolean);
     if (feats.length) rows.push(row('Features', feats.join(' · ')));
     const langs = Array.isArray(r.languages?.value) ? r.languages.value : [];
@@ -631,13 +665,14 @@ export function usingBox(r, a = r.access, what = 'it') {
     // ways that only work in some countries folded (decision 113). "Other" is shown by its brand name.
     const regional = (m) => !methodFor(m, 'ZZ');
     const here = (m) => c ? methodFor(m, c) : !regional(m);
+    const unsureHere = (m) => c && methodWhere(m, c) === 'unknown';
     const sorted = [...pm].sort((x, y) => (here(y) - here(x)) || (cardFree(y) - cardFree(x)));
     const nc = noCardRoutes(r, c, a); const noCardHere = nc.direct.length > 0;
     const where = (m) => Array.isArray(m.countries) && m.countries.length && !(m.note && m.countries.some((k) => m.note.includes(countryName(k)))) ? ` <span class="muted">(only in ${esc(m.countries.length > 4 ? `${m.countries.length} countries` : m.countries.map(countryName).join(', '))})</span>` : '';
-    const li = (m) => `<li${here(m) ? '' : ' class="elsewhere"'}>${!cardFree(m) ? '💳' : here(m) ? ok : '·'} <strong>${esc(shortPay(m))}</strong>${m.note && m.method !== 'other' ? ` <span class="muted">· ${esc(m.note)}</span>` : m.note && shortPay(m) !== m.note ? ` <span class="muted">· ${esc(m.note)}</span>` : ''}${where(m)}${here(m) || !c ? '' : ` <span class="muted">(not for ${esc(cn)})</span>`}</li>`;
+    const li = (m) => `<li${here(m) ? '' : ' class="elsewhere"'}>${!cardFree(m) ? '💳' : here(m) ? ok : '·'} <strong>${esc(shortPay(m))}</strong>${m.note && m.method !== 'other' ? ` <span class="muted">· ${esc(m.note)}</span>` : m.note && shortPay(m) !== m.note ? ` <span class="muted">· ${esc(m.note)}</span>` : ''}${where(m)}${here(m) || !c ? '' : unsureHere(m) ? ` <span class="unknown">(? not stated for ${esc(cn)})</span>` : ` <span class="muted">(not for ${esc(cn)})</span>`}</li>`;
     const mine = sorted.filter(here); const other = sorted.filter((m) => !here(m));
     const playTxt = nc.play.length ? `<span class="yes">✓ Direct: cards only · In the Android app: Google Play takes ${esc(payNames(nc.play))} in ${esc(cn)}</span>` : '';
-    rows.push(row('Ways to pay', `<ul class="pay">${mine.map(li).join('')}</ul>${other.length ? `<details class="pay-more"><summary>+${other.length} ${c ? 'for other countries' : 'only in some countries'}</summary><ul class="pay">${other.map(li).join('')}</ul></details>` : ''}${noCardHere ? `<span class="yes">✓ You can pay without a ${term('card', 'no card')}${c ? ` in ${esc(cn)}` : ''}</span>` : playTxt || (!c && nc.elsewhere.length ? '<span class="muted">Card-free ways work in some countries: choose yours to see</span>' : nc.elsewhere.length && c ? `<span class="muted">The card-free ways listed are for other countries</span>` : '<span class="muted">Paid plans take cards only</span>')}${src(a.payment_methods)}`, 'no-card'));
+    rows.push(row('Ways to pay', `<ul class="pay">${mine.map(li).join('')}</ul>${other.length ? `<details class="pay-more"><summary>+${other.length} ${c ? (other.every(unsureHere) ? `not stated for ${esc(cn)}` : 'for other countries') : 'only in some countries'}</summary><ul class="pay">${other.map(li).join('')}</ul></details>` : ''}${noCardHere ? `<span class="yes">✓ You can pay without a ${term('card', 'no card')}${c ? ` in ${esc(cn)}` : ''}</span>` : playTxt || (nc.unsure.length ? `<span class="unknown">? Card-free ways (${esc(payNames(nc.unsure))}) are only in some places, not named: not stated for ${esc(cn)}</span>` : !c && nc.elsewhere.length ? '<span class="muted">Card-free ways work in some countries: choose yours to see</span>' : nc.elsewhere.length && c ? `<span class="muted">The card-free ways listed are for other countries</span>` : '<span class="muted">Paid plans take cards only</span>')}${src(a.payment_methods)}`, 'no-card'));
   } else rows.push(row('Ways to pay', unknownTxt));
   if (known(a.signup_requirements)) rows.push(row('Sign-up', `${esc(a.signup_requirements.value)}${src(a.signup_requirements)}`));
   if (known(a.local_currency_pricing)) rows.push(row('Prices', `${a.local_currency_pricing.value ? `${ok} in local currency` : 'in US dollars or euros'}${src(a.local_currency_pricing)}`));
@@ -657,6 +692,7 @@ export function answerLine(r) {
       const nc = noCardRoutes(r, c);
       if (nc.direct.length) parts.push(`to pay without a card, use ${esc(payNames(nc.direct))}`);
       else if (nc.play.length) parts.push(`paying directly takes cards only; in the Android app, Google Play takes ${esc(payNames(nc.play, 2))}`);
+      else if (nc.unsure.length) parts.push(`card-free ways to pay (${esc(payNames(nc.unsure, 2))}) are only in some places, not stated for ${esc(cn)}`);
       else if (!c && nc.elsewhere.length) parts.push('choose your country to see how you can pay there');
       else parts.push('paying needs a card');
     }
@@ -774,7 +810,7 @@ export function card(r) {
 // The List view (listRow): one line per listing, linking to its page.
 export function listRow(r) {
   const region = known(r.publisher_region) ? ` ${flag(r.publisher_region.value)}` : '';
-  const dl = (r.popularity || []).reduce((n, p) => n + (p.downloads_30d || 0) + pullsNum(p.pulls), 0);
+  const dl = downloadCount(r);
   const size = r.type === 'model' && known(r.parameters) ? r.parameters.value : r.type === 'dataset' && r.size_category ? r.size_category : '';
   return `<li class="lrow${suits(r) === 0 && (view.mem || view.country) ? ' best' : ''}${(r.type === 'app' || r.type === 'host') && r.verification_status !== 'verified' ? ' candidate' : ''}" id="${esc(r.id.replace(/[:/]/g, '-'))}">${monogram(r)}
     <span class="lmain"><a class="lname" href="${esc(view.base + listingPath(r))}" title="${esc(r.name)}">${esc(displayName(r))}</a> <span class="pub">${esc(r.publisher_name || r.publisher)}${region}</span></span>
@@ -939,7 +975,19 @@ function appStoreWhere(cs) {
   const here = !c ? '' : s === 'yes' ? `, including ${esc(countryName(c))}` : s === 'no' ? `, not in ${esc(countryName(c))}` : `; ${esc(countryName(c))} wasn't checked`;
   return `<p class="ln muted">🌍 In the App Store in ${cs.value.length}${n ? ` of ${n}` : ''} countries checked${here}.</p>`;
 }
-const storeLabel = (u) => /apps\.apple\.com/.test(u) ? '🍎 App Store' : /play\.google\.com/.test(u) ? '▶ Google Play' : /microsoft\.com|apps\.microsoft/.test(u) ? '🪟 Microsoft Store' : '⬇️ Download';
+// What an app's address is: 'web' (usable in a browser), 'store' (an app store or download page), 'code' (a source
+// repository), or null when there is none.
+const STORE_HOSTS = /(^|\.)(apps\.apple\.com|itunes\.apple\.com|play\.google\.com|f-droid\.org|apps\.microsoft\.com|microsoftstore\.com|appgallery\.huawei\.com|galaxystore\.samsung\.com|apkpure\.com|snapcraft\.io|flathub\.org|chromewebstore\.google\.com|chrome\.google\.com|addons\.mozilla\.org|testflight\.apple\.com)$/i;
+const CODE_HOSTS = /(^|\.)(github\.com|gitlab\.com|codeberg\.org|bitbucket\.org|sourceforge\.net)$/i;
+export function appUrlKind(u) {
+  let x; try { x = new URL(u); } catch { return null; }
+  const h = x.hostname.toLowerCase();
+  if (STORE_HOSTS.test(h) || (h === 'www.microsoft.com' && /\/store\//i.test(x.pathname)) || (h === 'www.amazon.com' && /appstore|\/dp\//i.test(x.pathname))) return 'store';
+  if (CODE_HOSTS.test(h)) return /\/releases(\/|$)|\/-\/releases/i.test(x.pathname) ? 'store' : 'code';
+  if (/\.(apk|dmg|exe|msi|zip|appimage|deb|pkg)$/i.test(x.pathname)) return 'store';
+  return 'web';
+}
+const storeLabel = (u) => /f-droid\.org/.test(u) ? '⬇️ F-Droid' : /apps\.apple\.com/.test(u) ? '🍎 App Store' : /play\.google\.com/.test(u) ? '▶ Google Play' : /microsoft\.com|apps\.microsoft/.test(u) ? '🪟 Microsoft Store' : '⬇️ Download';
 // Official torrent (decision 99): the magnet link exactly as the maker's own page gives it, with its source.
 export function torrentBlock(r) {
   const ts = r.torrents || []; if (!ts.length) return '';
@@ -994,11 +1042,29 @@ export function optionFor(opts, tag) {
   const bits = /fp16|bf16|f16/i.test(tag) ? 16 : /q8|int8|fp8/i.test(tag) ? 8 : 4;
   return same.find((x) => new RegExp(`\\b${bits}-bit`).test(x.label)) || (same.length === 1 ? same[0] : null);
 }
+// Issue 20 (review 2): the memory for an Ollama tag comes from Ollama's own size for that tag: an option read from that
+// tag's Ollama page (or labelled with the tag); never an option sized from another source's file (a ModelScope or
+// Hugging Face download). Failing that, the tag's own download size, then an estimate from its parameter count.
+const sameUrl = (a, b) => String(a || '').replace(/\/+$/, '').toLowerCase() === String(b || '').replace(/\/+$/, '').toLowerCase();
+export function ollamaOption(opts, d) {
+  if (!Array.isArray(opts) || !d?.native_id) return null;
+  const [name, tag = 'latest'] = String(d.native_id).split(':');
+  return opts.find((x) => x.source_url && (sameUrl(x.source_url, `https://ollama.com/library/${name}:${tag}`) || sameUrl(x.source_url, d.url))) ||
+    opts.find((x) => String(x.label || '').toLowerCase() === tag.toLowerCase() && (!x.source_url || /ollama\.com/.test(x.source_url))) || null;
+}
+const genericOption = (opts, tag) => optionFor((opts || []).filter((x) => !/download/i.test(x.basis || '')), tag); // size estimates, not another source's file
+export const fmtCtx = (n) => typeof n === 'number' ? (n >= 1024 && n % 1024 === 0 ? `${n / 1024}K` : n >= 1000 ? `${+(n / 1000).toFixed(1)}K` : String(n)) : String(n);
 export function startBlock(r) {
   if (r.type === 'app') {
     const btns = [];
-    if (r.url) btns.push(`<a class="share-btn" href="${esc(r.url)}" rel="noopener" target="_blank">🌐 Open on the web</a>`);
-    for (const u of r.app_store_urls || []) btns.push(`<a class="share-btn" href="${esc(u)}" rel="noopener" target="_blank">${storeLabel(u)}</a>`);
+    // Issue 30 (review 2): "Open on the web" only for a page that runs in the browser; a store or download page as the
+    // app's address gets its store button (once), a code repository a "Project page".
+    const kind = appUrlKind(r.url);
+    const stores = r.app_store_urls || [];
+    if (kind === 'web') btns.push(`<a class="share-btn" href="${esc(r.url)}" rel="noopener" target="_blank">${r.on_device ? '🏠 Official site' : '🌐 Open on the web'}</a>`);
+    else if (kind === 'code') btns.push(`<a class="share-btn" href="${esc(r.url)}" rel="noopener" target="_blank">📂 Project page</a>`);
+    else if (kind === 'store' && !stores.some((u) => sameUrl(u, r.url))) btns.push(`<a class="share-btn" href="${esc(r.url)}" rel="noopener" target="_blank">${storeLabel(r.url)}</a>`);
+    for (const u of stores) btns.push(`<a class="share-btn" href="${esc(u)}" rel="noopener" target="_blank">${storeLabel(u)}</a>`);
     const off = r.official_store;
     // Issue 12: the confirmation stands only while the latest App Store lookup still finds the app.
     const lost = off?.lookup?.ok === false;
@@ -1016,21 +1082,30 @@ export function startBlock(r) {
   const hf = gguf || hfs[0];
   const cmds = [];
   if (ollama.length) {
-    for (const d of ollama.slice(0, 4)) {
+    for (const d of ollama) {
       const tag = String(d.native_id).split(':')[1] || '';
-      cmds.push({ cmd: `ollama run ${d.native_id}`, need: optionFor(opts, tag)?.memory_gb ?? (d.file_size_bytes ? +(d.file_size_bytes / 1e9 * 1.2 + 0.5).toFixed(1) : null) });
+      const o = ollamaOption(opts, d);
+      cmds.push({ cmd: `ollama run ${d.native_id}`, need: o?.memory_gb ?? (d.file_size_bytes ? +(d.file_size_bytes / 1e9 * 1.2 + 0.5).toFixed(1) : genericOption(opts, tag)?.memory_gb ?? null), ctx: d.context_tokens ?? o?.context_tokens ?? null });
     }
   } else if (gguf) {
-    cmds.push({ cmd: `ollama run hf.co/${gguf.native_id}`, need: r.hardware?.min_memory_gb ?? null });
+    // Issue 20 (review 2): the size of this GGUF copy (its own file or an option read from its own page), never another download's.
+    const o = opts.find((x) => x.source_url && sameUrl(x.source_url, gguf.url));
+    cmds.push({ cmd: `ollama run hf.co/${gguf.native_id}`, need: o?.memory_gb ?? (gguf.file_size_bytes ? +(gguf.file_size_bytes / 1e9 * 1.2 + 0.5).toFixed(1) : null), ctx: gguf.context_tokens ?? o?.context_tokens ?? null });
   }
   // Pick the biggest size that fits comfortably in the visitor's memory; otherwise the smallest whose need is known.
-  // Issue 26: a command whose memory isn't known is never said to be too big.
+  // Issue 26: a command whose memory isn't known is never said to be too big. Issue 21 (review 2): the best fit is
+  // chosen from every version, then shown with its neighbours (at most 4 commands).
   const fits = (n) => view.mem && n != null && n <= view.mem * 0.8;
   const best = cmds.filter((c) => fits(c.need)).sort((a, b) => b.need - a.need)[0] || cmds.filter((c) => c.need != null).sort((a, b) => a.need - b.need)[0];
+  cmds.sort((a, b) => (a.need ?? Infinity) - (b.need ?? Infinity));
+  if (cmds.length > 4) {
+    const i = best ? cmds.indexOf(best) : 0; const from = Math.max(0, Math.min(i - 1, cmds.length - 4));
+    cmds.splice(0, cmds.length, ...cmds.slice(from, from + 4));
+  }
   let h = '<div class="start"><p class="ln">🚀 <strong>Run it on your computer:</strong> ';
   if (cmds.length) {
     h += `install <a href="https://ollama.com/download" rel="noopener" target="_blank">Ollama</a>, then run:</p>`;
-    h += cmds.map((c) => `<p class="ln cmd-ln"><code class="cmd">${esc(c.cmd)}</code> <button class="share-btn copy-btn" type="button" data-act="copy-cmd" data-text="${esc(c.cmd)}">📋 Copy</button> <span class="muted">${c.need != null ? `needs ~${c.need} GB` : 'memory needed not known'}${c === best && view.mem ? (fits(c.need) ? ` · ✓ best fit for your ${view.mem} GB` : c.need > view.mem ? ` · smallest size; more than your ${view.mem} GB` : ` · smallest size; tight on your ${view.mem} GB`) : ''}</span></p>`).join('');
+    h += cmds.map((c) => `<p class="ln cmd-ln"><code class="cmd">${esc(c.cmd)}</code> <button class="share-btn copy-btn" type="button" data-act="copy-cmd" data-text="${esc(c.cmd)}">📋 Copy</button> <span class="muted">${c.need != null ? `needs ~${c.need} GB` : 'memory needed not known'}${c.ctx ? ` · ${esc(fmtCtx(c.ctx))} context` : ''}${c === best && view.mem ? (fits(c.need) ? ` · ✓ best fit for your ${view.mem} GB` : c.need > view.mem ? ` · smallest size; more than your ${view.mem} GB` : ` · smallest size; tight on your ${view.mem} GB`) : ''}</span></p>`).join('');
     h += `<p class="ln muted">Prefer clicking to typing? ${BEGINNER_APPS.slice(1).map(([n, u, t]) => `<a href="${esc(u)}" rel="noopener" target="_blank" title="${esc(t)}">${n}</a>`).join(' or ')}${hf ? `, then search for <code>${esc(hf.native_id)}</code>` : ''}.</p>`;
   } else {
     h += `use a beginner app: ${BEGINNER_APPS.map(([n, u, t]) => `<a href="${esc(u)}" rel="noopener" target="_blank" title="${esc(t)}">${n}</a>`).join(', ')}${hf ? `, and search for <code>${esc(hf.native_id)}</code>` : ''}.</p>`;
@@ -1046,10 +1121,20 @@ export function speaks(r, lang) {
 }
 
 // ---- paying through Google Play (data/store-payments.json, from Google Play Help) ----
-// An app sold through Google Play: it has a Google Play link and paid plans (store billing, a free tier, a trial or paid only).
+// An app sold through Google Play (issue 11, review 2): it has a Google Play link and a stated way to pay through
+// Google Play: an app_store_billing method whose note names Google Play or Android (not "Android billing not
+// confirmed"), another method whose note says it's paid through Google Play, or a method with stores: ['google_play']. Paid plans alone don't say where they're sold (Off Grid sells
+// Pro on its website), and an App Store purchase says nothing about Google Play: then nothing is said about Play billing.
+const PLAY_RE = /google play|play store|android/i;
+const PLAY_NOT_RE = /(?:google play|play store|android)[^.;]{0,40}\b(?:not (?:confirmed|stated|known|offered|available)|unconfirmed|unknown)|\bnot (?:on|via|through|in) (?:google play|the play store|android)/i;
+export const playBilled = (m) => {
+  if (Array.isArray(m?.stores)) return m.stores.includes('google_play');
+  const t = m?.note || ''; if (PLAY_NOT_RE.test(t)) return false;
+  return m?.method === 'app_store_billing' ? PLAY_RE.test(t) : /google play/i.test(t); // e.g. Gemini: "paid through Google Play payments"
+};
 export function soldOnPlay(r) {
   if (r.type !== 'app' || !(r.app_store_urls || []).some((u) => /play\.google\.com/.test(u))) return false;
-  return methodsOf(r.access).some((m) => m.method === 'app_store_billing') || ['free_tier', 'trial', 'paid_only'].includes(r.access?.free?.value);
+  return methodsOf(r.access).some(playBilled);
 }
 // Non-card ways Google Play accepts in that country, for an app sold there: [{method, note}].
 export function playNoCard(r, country) {
