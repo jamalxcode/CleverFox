@@ -87,7 +87,11 @@ export function toReview({ root: dir = root, all = false, max = Infinity, offset
   const seen = new Set(seed.map((r) => r.id));
   const imported = ['apps-researched.json', 'hosts-researched.json'].flatMap((f) => (readJ(join(dir, 'data', 'imported', f)) || []).map((r) => ({ ...r, _file: `imported/${f}` })))
     .filter((r) => !seen.has(r.id) && (seen.add(r.id), true));
-  const want = (r) => (r.type === 'app' || r.type === 'host') && (all || (r.verification_status !== 'verified' && verifs[r.id]?.verification_status !== 'verified'));
+  // Reviewed in the last 30 days (a stored review of a researched listing, or a dated review note on a seed record): not
+  // fetched again until then, so each run reaches listings no one has looked at yet.
+  const recent = (d) => d && (now - new Date(d)) / 86400000 < 30;
+  const reviewedLately = (r) => recent(verifs[r.id]?.reviewed_at) || [...String(r.research_notes || '').matchAll(/Verification review (\d{4}-\d{2}-\d{2})/g)].some((m) => recent(m[1]));
+  const want = (r) => (r.type === 'app' || r.type === 'host') && (all || (r.verification_status !== 'verified' && verifs[r.id]?.verification_status !== 'verified' && !reviewedLately(r)));
   const s = seed.filter(want); const im = imported.filter(want).sort((a, b) => a.id.localeCompare(b.id));
   const room = Math.max(0, max - s.length);
   if (im.length <= room) return [...s, ...im];
