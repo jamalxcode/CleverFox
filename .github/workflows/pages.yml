@@ -25,9 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Restore the last imports from the data branch
-        run: |
-          mkdir -p data/imported
-          if git fetch --depth 1 origin data 2>/dev/null; then git archive FETCH_HEAD imported | tar -x -C data; ls -la data/imported; else echo "No data branch yet."; fi
+        # Stops the run if the branch exists but can't be read: only a missing branch may start from nothing.
+        run: bash tools/restore-data.sh
       - name: Decide what this run does (full refresh, quick X scan, or just deploy)
         id: mode
         run: node tools/mode.mjs "${{ github.event_name }}" "${{ inputs.mode || 'auto' }}"
