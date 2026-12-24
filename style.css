@@ -1307,3 +1307,6 @@ html.returning .hero-h { font-size: clamp(1.2rem, 1.8vw, 1.6rem); max-width: non
 .pick-row .pr-name { min-width: 38%; }
 @media (max-width: 420px) { .pick-row .vchips .vc:nth-child(n+2) { display: none; } }
 .pk-cmp { gap: .3em; }
+/* Pick rows at 320 px: the chips may shrink (clipped, not pushed out) so "›" stays inside the row even with wider fonts. */
+.pick-row .vchips.vchips-tight { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+@media (max-width: 360px) { .pick-row .pr-name { min-width: 0; } }

@@ -142,3 +142,6 @@ Auto-research followed "Pricing" links on the same host name, so every GitHub-ho
 
 ## A Hugging Face organisation isn't a maker
 Seeding the maker watch list (decision 121) from the organisations with the most listings brought in uncensoring and role-play re-uploaders (OBLITERATUS, ReadyArt and others are organisations too), and a first live run turned up 151 "launches" in two weeks, many of them experiments. What fixed it: people's accounts left out by Hugging Face's own organisation page, known re-uploaders removed by hand, derived names ("abliterated", "unbound", merges, LoRAs) skipped, and a like bar for everyone but the core makers. The same goes for model names on documentation pages: anchors and file names ("kimi-k3-quickstart", "…-system-card") look like models, so names come from the visible text only, with page words filtered.
+
+## Wider fonts on the deploy machine (24 Dec 2026)
+The page check passed here but failed on GitHub's runner: 9 px of sideways scrolling at 320 px, from the one-line pick rows (decision 123). The runner's fonts are slightly wider, and a row whose name keeps a minimum width and whose chips can't shrink pushed its "›" past the edge. Rows of fixed parts need one part that can shrink (and clip); to test, add `letter-spacing: .05em` to everything and look for elements past the edge that no scroller clips.
