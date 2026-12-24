@@ -41,7 +41,7 @@
 <button type="button" id="to-top" class="to-top" aria-label="Back to top" hidden>↑</button>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <dialog id="keys" class="keys" aria-labelledby="keys-h"><h2 id="keys-h">Keyboard shortcuts</h2>
-  <dl><dt><kbd>/</kbd></dt><dd>Search the catalog</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next or previous listing</dd><dt><kbd>o</kbd></dt><dd>Open or close the listing's details</dd><dt><kbd>s</kbd></dt><dd>Save the listing</dd><dt><kbd>r</kbd></dt><dd>Surprise me</dd><dt><kbd>v</kbd></dt><dd>Switch between Cards and List</dd><dt><kbd>?</kbd></dt><dd>This help</dd></dl>
+  <dl><dt><kbd>/</kbd></dt><dd>Search the catalog (↑ ↓ choose a suggestion, Backspace in an empty box removes the last choice)</dd><dt><kbd>f</kbd></dt><dd>All filters</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next or previous listing</dd><dt><kbd>o</kbd></dt><dd>Open or close the listing's details</dd><dt><kbd>s</kbd></dt><dd>Save the listing</dd><dt><kbd>r</kbd></dt><dd>Surprise me</dd><dt><kbd>v</kbd></dt><dd>Switch between Cards and List</dd><dt><kbd>?</kbd></dt><dd>This help</dd></dl>
   <form method="dialog"><button class="share-btn">Close</button></form></dialog>
 
 <main class="wrap wide panes">
@@ -91,30 +91,38 @@
   </section>
 </div>
 <div class="pane-browse">
-  <div class="section-head" id="browse">
-    <div class="section-row"><h2 id="browse-h" class="section-title" data-i18n="browse">Browse the catalog</h2><button type="button" id="surprise" class="share-btn" data-tip="Opens a random listing that suits your setup.">Surprise me</button></div>
-    <p id="browse-sub" class="muted section-sub"></p>
+  <div class="section-head browse-head" id="browse">
+    <h2 id="browse-h" class="section-title" data-i18n="browse">Browse the catalog</h2>
+    <span id="browse-sub" class="muted browse-count"></span>
     <div id="today" class="today" aria-live="polite"></div>
+    <button type="button" id="surprise" class="icon-btn dice" data-tip="Surprise me: opens a random listing that suits your setup." aria-label="Surprise me"><span aria-hidden="true">🎲</span></button>
   </div>
-  <nav class="tabs" role="tablist" aria-label="Listing type">
-    <button role="tab" id="tab-model" data-type="model" aria-selected="true" data-tip="AI models: the brains behind AI apps. Download and run them yourself, or use them online." data-i18n="models">Models <span class="count"></span></button>
-    <button role="tab" id="tab-dataset" data-type="dataset" aria-selected="false" data-tip="Collections of data used to train and test AI models." data-i18n="datasets">Datasets <span class="count"></span></button>
-    <button role="tab" id="tab-app" data-type="app" aria-selected="false" data-tip="Ready-made AI apps and websites you just open and use." data-i18n="apps">Apps <span class="count"></span></button>
-    <button role="tab" id="tab-host" data-type="host" aria-selected="false" data-tip="Places that rent you computers with graphics cards, or run models for you through an API." data-i18n="hosting">Hosting <span class="count"></span></button>
-  </nav>
-
-  <div class="controls">
-    <div class="search-row">
-      <div class="spot" id="spot"><span class="spot-ic" aria-hidden="true">🔍</span><div class="spot-pills" id="spot-pills"></div><input id="q" type="search" data-i18n-ph="search" placeholder="Search, or add choices below…" aria-label="Search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list"><button type="button" id="spot-clear" class="linkish spot-clear" hidden>Clear</button>
-        <ul id="suggest" class="suggest" role="listbox" aria-label="Choices" hidden></ul></div>
+  <div class="spot-wrap" id="spot-wrap">
+    <div class="spot" id="spot">
+      <div class="type-pick">
+        <button type="button" id="type-btn" class="type-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="type-menu" data-tip="What to browse: models, datasets, apps or hosting. Arrow keys switch."><span id="type-lbl">Models</span> <span id="type-n" class="count"></span><span aria-hidden="true" class="caret">▾</span><span class="vh">: change what to browse</span></button>
+        <div id="type-menu" class="type-menu" role="menu" aria-label="Listing type" hidden>
+          <button type="button" role="menuitemradio" id="tab-model" data-type="model" aria-checked="true" tabindex="-1" data-tip="AI models: the brains behind AI apps. Download and run them yourself, or use them online." data-i18n="models">Models <span class="count"></span></button>
+          <button type="button" role="menuitemradio" id="tab-dataset" data-type="dataset" aria-checked="false" tabindex="-1" data-tip="Collections of data used to train and test AI models." data-i18n="datasets">Datasets <span class="count"></span></button>
+          <button type="button" role="menuitemradio" id="tab-app" data-type="app" aria-checked="false" tabindex="-1" data-tip="Ready-made AI apps and websites you just open and use." data-i18n="apps">Apps <span class="count"></span></button>
+          <button type="button" role="menuitemradio" id="tab-host" data-type="host" aria-checked="false" tabindex="-1" data-tip="Places that rent you computers with graphics cards, or run models for you through an API." data-i18n="hosting">Hosting <span class="count"></span></button>
+        </div>
+      </div>
+      <span class="spot-ic" aria-hidden="true">🔍</span><div class="spot-pills" id="spot-pills"></div><input id="q" type="search" data-i18n-ph="search" placeholder="Search or describe…" aria-label="Search, or describe what you need" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list"><button type="button" id="spot-clear" class="linkish spot-clear" hidden>Clear all</button><button type="button" id="sticky-filters" class="share-btn sticky-filters" hidden>Filters</button>
+      <ul id="suggest" class="suggest" role="listbox" aria-label="Choices" hidden></ul>
+    </div>
+  </div>
+  <div id="fambar" class="fambar" role="group" aria-label="Filters"></div>
+  <div id="popular" class="popular" role="group" aria-label="Popular choices"></div>
+  <div class="result-bar">
+    <p id="summary" class="summary" aria-live="polite"></p>
+    <div class="result-tools">
       <select id="sort" aria-label="Sort by"><option value="">Best for you</option><option value="popular">Most popular</option><option value="new">Newest</option><option value="free">Free first</option></select>
       <div class="view-btns" id="layout" role="group" aria-label="View"><button type="button" data-layout="" aria-pressed="true" data-tip="Cards: each listing with its key facts." aria-label="Cards">▦</button><button type="button" data-layout="list" aria-pressed="false" data-tip="List: one line per listing, to scan many at once." aria-label="List">☰</button></div>
+      <button type="button" class="icon-btn" id="copy-link" data-tip="Copy a link to this search, with its choices." aria-label="Copy link to this search"><span aria-hidden="true">🔗</span></button>
       <button type="button" class="icon-btn keys-btn" id="keys-btn" data-tip="Keyboard shortcuts" aria-label="Keyboard shortcuts" aria-haspopup="dialog">?</button>
     </div>
-    <div id="bands" class="bands" aria-label="Choices"></div>
   </div>
-
-  <p id="summary" class="summary" aria-live="polite"></p>
   <p id="common" class="common-line muted"></p>
   <ul id="list" class="list"></ul>
   <div id="empty" class="empty" hidden><img src="img/fox.webp?v=__BUILD__" alt="" width="96" height="110" loading="lazy"><p data-i18n="empty">Nothing matches these filters. Try removing one.</p><div id="empty-help" class="empty-help"></div></div>
@@ -124,6 +132,13 @@
 </div>
 </main>
 
+<dialog id="fam-pop" class="fam-pop" aria-labelledby="fam-pop-h"></dialog>
+<dialog id="allf" class="sheet" aria-labelledby="allf-h">
+  <div class="sheet-head"><h2 id="allf-h">All filters</h2><button type="button" class="icon-btn" id="allf-x" aria-label="Close all filters">✕</button></div>
+  <input id="allf-q" type="search" class="allf-q" placeholder="Find a filter (a language, a way to pay…)" aria-label="Find a filter" autocomplete="off">
+  <div id="allf-body" class="allf-body"></div>
+  <div class="sheet-foot"><button type="button" class="linkish" id="allf-clear">Clear all</button><button type="button" class="go-btn" id="allf-done">Show results</button></div>
+</dialog>
 <footer class="wrap wide foot">
   <p>Researched apps, hosting and API providers, plus models and datasets imported daily from Hugging Face and the Ollama library. Apps and hosts marked "not yet verified" come from search results and haven't been checked at the official page. Every fact links to its source and the date it was checked; "unknown" means we couldn't confirm it. Payment and country facts change often, so check the official page before paying.</p>
   <p><a href="new/" data-i18n="newweek">🆕 New this week</a> · <a href="guides/">📚 Guides</a> · <a href="glossary/">📖 Glossary</a> · <a href="status/">🩺 Status</a> · <a href="feed.xml">RSS feed</a> · Catalog data <a href="data/catalog.json">(JSON)</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Code under MIT · Benchmarks: <a href="https://epoch.ai/benchmarks">Epoch AI</a> (CC BY 4.0) · <a href="https://github.com/jamalxcode/cleverfox">GitHub</a></p>

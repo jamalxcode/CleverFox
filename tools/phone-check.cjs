@@ -12,7 +12,7 @@ const BASE = process.argv[2] || 'http://localhost:8000';
     for (const url of ['/']) {
       await m.goto(BASE + url); await m.waitForSelector('.card');
       for (const t of ['model', 'app', 'host']) {
-        if (t) { await m.selectOption('#country', 'NG'); await m.click('#tab-' + t); const s = await m.$('.card summary'); if (s) await s.click(); }
+        if (t) { await m.evaluate(() => { const c = document.getElementById('country'); c.value = 'NG'; c.dispatchEvent(new Event('change')); }); /* the picker sits in the folded Your setup */ await m.click('#type-btn'); /* the type switch at the start of the search box (decision 119) */ await m.click('#tab-' + t); const s = await m.$('.card summary'); if (s) await s.click(); }
         const r = await m.evaluate(() => ({ iw: innerWidth, sw: document.documentElement.scrollWidth }));
         const ok = r.iw === vw && r.sw === vw; if (!ok) bad++;
         console.log(`${dev.padEnd(9)} ${(url + (t ? ' ' + t : '')).padEnd(24)} ${ok ? 'ok' : `OVERFLOW: page is ${Math.max(r.iw, r.sw)}px wide on a ${vw}px screen`}`);
