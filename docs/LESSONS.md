@@ -139,3 +139,6 @@ The second review (decision 117) found "verified" could be granted with no pages
 
 ## Same host is not same site
 Auto-research followed "Pricing" links on the same host name, so every GitHub-hosted app read github.com/pricing as its own. On shared hosts, a page belongs to a listing only under its own project path (`siteKey`).
+
+## A Hugging Face organisation isn't a maker
+Seeding the maker watch list (decision 121) from the organisations with the most listings brought in uncensoring and role-play re-uploaders (OBLITERATUS, ReadyArt and others are organisations too), and a first live run turned up 151 "launches" in two weeks, many of them experiments. What fixed it: people's accounts left out by Hugging Face's own organisation page, known re-uploaders removed by hand, derived names ("abliterated", "unbound", merges, LoRAs) skipped, and a like bar for everyone but the core makers. The same goes for model names on documentation pages: anchors and file names ("kimi-k3-quickstart", "…-system-card") look like models, so names come from the visible text only, with page words filtered.

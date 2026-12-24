@@ -1,0 +1,21 @@
+{
+ "_about": "Bluesky accounts read every scan through Bluesky's public AppView (public.api.bsky.app, app.bsky.feed.getAuthorFeed; no sign-in), decision 121. kind: maker (an AI maker's own account) or person (a researcher or writer who posts about launches). A maker account is trusted like the maker's own news only when its handle is the maker's own domain (Bluesky proves domain handles through DNS); *.bsky.social handles count as people, so their posts need 25+ likes. A handle that doesn't resolve is skipped and shown in the diagnostics. Posts are kept as links and counts only, never their text (as for X).",
+ "accounts": [
+  { "handle": "hf.co", "name": "Hugging Face", "kind": "maker" },
+  { "handle": "ollama.com", "name": "Ollama", "kind": "maker" },
+  { "handle": "mistral.ai", "name": "Mistral AI", "kind": "maker" },
+  { "handle": "cohere.com", "name": "Cohere", "kind": "maker" },
+  { "handle": "together.ai", "name": "Together AI", "kind": "maker" },
+  { "handle": "lmstudio.ai", "name": "LM Studio", "kind": "maker" },
+  { "handle": "ai2.bsky.social", "name": "Ai2", "kind": "maker" },
+  { "handle": "eleutherai.bsky.social", "name": "EleutherAI", "kind": "maker" },
+  { "handle": "simonwillison.net", "name": "Simon Willison", "kind": "person" },
+  { "handle": "howard.fm", "name": "Jeremy Howard", "kind": "person" },
+  { "handle": "natolambert.bsky.social", "name": "Nathan Lambert", "kind": "person" },
+  { "handle": "emollick.bsky.social", "name": "Ethan Mollick", "kind": "person" },
+  { "handle": "sebastianraschka.com", "name": "Sebastian Raschka", "kind": "person" },
+  { "handle": "karpathy.bsky.social", "name": "Andrej Karpathy", "kind": "person" },
+  { "handle": "clem.hf.co", "name": "Clem Delangue", "kind": "person" },
+  { "handle": "melaniemitchell.bsky.social", "name": "Melanie Mitchell", "kind": "person" }
+ ]
+}

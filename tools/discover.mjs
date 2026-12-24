@@ -10,6 +10,9 @@
 //     linked to papers), Hacker News launches, and popular AI apps in
 //     App Store searches per country (once a day).
 //  7. Product Hunt (PRODUCT_HUNT_TOKEN): the top AI launches of the last few days, as an app research queue.
+//  8. Free launch sources (decision 121, tools/launches.mjs): API providers' model lists, makers' Hugging Face
+//     organisations, Bluesky, changelog pages, Techmeme, Google News (if robots.txt allows) and Chinese labs' GitHub,
+//     merged into launch_signals, which tools/x.mjs uses for its one targeted look-up per launch.
 // Models and datasets found here are filled in from Hugging Face by tools/import.mjs (--x-only in quick scans).
 // Output: data/imported/discover.json. Each source keeps its last data if it fails.
 //
@@ -19,6 +22,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { linksIn } from './x.mjs';
+import { modelLists, changelogs, hfMakers, bluesky, techmeme, googleNews, labGithub, launchSignals } from './launches.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'data', 'imported', 'discover.json');
@@ -458,10 +462,18 @@ async function main() {
   const out = { ...prev };
   for (const [key, fn] of [['huggingface', () => hfNew()], ['llm_releases', () => llmReleases()], ['github', () => github({ prev: prev.github || {} })], ['youtube', () => youtube({ prev: prev.youtube || {} })], ['replicate', () => replicate({ prev: prev.replicate || {} })],
     ['openrouter', () => openrouter({ prev: prev.openrouter || {} })], ['maker_feeds', () => makerFeeds({ prev: prev.maker_feeds || {} })], ['hf_papers', () => hfPapers()],
-    ['hacker_news', () => hackerNews()], ['app_store', () => appStoreSpotted({ prev: prev.app_store || {} })], ['product_hunt', () => productHunt({ prev: prev.product_hunt || {} })]]) {
+    ['hacker_news', () => hackerNews()], ['app_store', () => appStoreSpotted({ prev: prev.app_store || {} })], ['product_hunt', () => productHunt({ prev: prev.product_hunt || {} })],
+    // Decision 121: free launch sources. Model lists go before changelogs, whose new names skip names already on a list.
+    ['model_lists', () => modelLists({ prev: prev.model_lists || {} })],
+    ['changelogs', () => changelogs({ prev: prev.changelogs || {}, listNames: Object.fromEntries(Object.entries(out.model_lists?.pages || {}).map(([k, v]) => [k, v.names || []])) })],
+    ['hf_makers', () => hfMakers({ prev: prev.hf_makers || {} })], ['bluesky', () => bluesky({ prev: prev.bluesky || {} })],
+    ['techmeme', () => techmeme({ prev: prev.techmeme || {} })], ['google_news', () => googleNews({ prev: prev.google_news || {} })], ['lab_github', () => labGithub({ prev: prev.lab_github || {} })]]) {
     try { out[key] = await fn(); console.log(`Discover ${key}: ${JSON.stringify(Object.fromEntries(Object.entries(out[key]).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, v.length])))}`); }
     catch (e) { console.warn(`Discover ${key} failed (${e.message}); keeping the last data`); }
   }
+  // A failing source keeps its last data, and its earlier signals stay (each is kept 14 days).
+  try { out.launch_signals = launchSignals(out, prev.launch_signals || []); console.log(`Launch signals (free sources): ${out.launch_signals.length} in the last 14 days`); }
+  catch (e) { console.warn(`Launch signals failed (${e.message}); keeping the last list`); }
   writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n');
 }
 

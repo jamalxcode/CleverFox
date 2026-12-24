@@ -1,7 +1,11 @@
-// X monitoring (spec section 9): new announcements, praise and validation for CleverFox listings.
-//  - Announcements: recent posts linking to Hugging Face models/datasets or the Ollama library. The
-//    importer confirms each linked model at its source before listing it.
-//  - Praise and validation: for a rotating batch of listings, recent posts that name them; posts with
+// X monitoring (spec section 9): confirmations of launches, praise and validation for CleverFox listings.
+//  - X only to confirm (decision 121): free sources find launches (tools/launches.mjs, launch_signals in
+//    discover.json); X is asked once per launch for the maker's own post, which is kept like an announcement.
+//    The old broad searches (posts linking to Hugging Face or Ollama, launch words) are off (RULES.broadSearch).
+//    The importer confirms each linked model at its source before listing it.
+//  - X paused: when the monthly budget is used (until the 1st) or X answers 402 (credits used up; one try a day),
+//    nothing is read and the status page says so; the free sources cover launches meanwhile.
+//  - Praise and validation: for a rotating batch of listings launched in the last week, recent posts that name them; posts with
 //    good words ("amazing", "impressive", "best", 🔥 ... in several languages, negations skipped) count
 //    as praise, and their likes, reposts and distinct authors measure validation.
 // Stores post ids, authors and counts only, never post text. Runs only with an X_BEARER_TOKEN secret.
@@ -27,6 +31,14 @@ export const RULES = {
   announceMinLikes: 25,       // an announcement is imported only with this much engagement
   buzzKeepDays: 30, refreshHours: 24,           // buzz older than this is dropped as stale
   recheckAfterHours: 20, recheckWithinDays: 7,  // announcements are judged again about a day later, when likes have built up
+  // Decision 121: X only to confirm. Free sources find launches (tools/launches.mjs launch_signals); X is asked once per
+  // launch for the maker's own post, and per-listing reaction searches run only for listings launched in the last week.
+  broadSearch: false,          // the old hub and launch searches (polling X for anything new); off
+  confirmPerScan: 4,           // targeted look-ups per scan, at most
+  confirmShare: 0.6,           // at most this share of a scan's reads goes to look-ups
+  confirmWithinDays: 2,        // only launches found in the last 2 days are looked up
+  recentListingDays: 7,        // reaction searches only for listings launched (or first listed) in the last 7 days
+  pauseRetryHours: 24,         // after X answers 402 (credits used up), one try a day to see whether it's back
 };
 
 // Good words in several languages. Matched case-insensitively; a negation just before cancels it.
@@ -95,7 +107,7 @@ export function linksIn(urls) {
 }
 
 export class XClient {
-  constructor(token, { budget, fetchImpl = fetch, log = console.log } = {}) { this.token = token; this.budget = budget; this.reads = 0; this.fetch = fetchImpl; this.log = log; }
+  constructor(token, { budget, fetchImpl = fetch, log = console.log } = {}) { this.token = token; this.budget = budget; this.reads = 0; this.answered = 0; this.fetch = fetchImpl; this.log = log; }
   async search(query, max) {
     if (this.reads + Math.max(10, Math.min(100, max)) > this.budget) return null; // X returns at least 10 posts per search
     const params = new URLSearchParams({ query, max_results: String(Math.max(10, Math.min(100, max))), sort_order: 'relevancy', 'tweet.fields': 'created_at,public_metrics,author_id,lang,entities,referenced_tweets' });
@@ -107,7 +119,7 @@ export class XClient {
       catch { await new Promise((r) => setTimeout(r, 2 ** attempt * 1000)); continue; }
       if (res.ok) {
         const body = await res.json();
-        this.reads += body.data?.length || 0;
+        this.reads += body.data?.length || 0; this.answered++;
         return (body.data || []).filter((p) => !(p.referenced_tweets || []).some((r) => r.type === 'retweeted')).map((p) => ({
           id: p.id, author: p.author_id, created_at: p.created_at, lang: p.lang, text: p.text || '',
           likes: p.public_metrics?.like_count || 0, reposts: p.public_metrics?.retweet_count || 0, quotes: p.public_metrics?.quote_count || 0,
@@ -136,7 +148,7 @@ export class XClient {
     try {
       const res = await this.fetch(`${API}/tweets?${new URLSearchParams({ ids: ids.join(','), 'tweet.fields': 'public_metrics' })}`, { headers: { Authorization: `Bearer ${this.token}`, 'User-Agent': 'CleverFox catalog' } });
       if (!res.ok) { this.log(`X lookup HTTP ${res.status}`); return null; }
-      const body = await res.json(); this.reads += body.data?.length || 0;
+      const body = await res.json(); this.reads += body.data?.length || 0; this.answered++;
       return new Map((body.data || []).map((p) => [p.id, { likes: p.public_metrics?.like_count || 0, reposts: p.public_metrics?.retweet_count || 0 }]));
     } catch { return null; }
   }
@@ -219,7 +231,47 @@ export function listingsByPopularity({ importedDir = IMPORTED, seedDir } = {}) {
   return out.sort((a, b) => pop(b) - pop(a));
 }
 
-export async function run({ token, fetchImpl = fetch, now = NOW(), listings = null, prev = null, state = null, log = console.log } = {}) {
+// Makers' own X accounts (data/launch-makers.json), by maker name, for the one look-up per launch.
+export function makerHandles(file = join(root, 'data', 'launch-makers.json')) {
+  try { return new Map((JSON.parse(readFileSync(file, 'utf8')).makers || []).filter((m) => m.x).map((m) => [m.name, m.x])); } catch { return new Map(); }
+}
+// Launches found by the free sources (tools/discover.mjs writes launch_signals into discover.json).
+export function launchSignalsFromDisk(file = join(IMPORTED, 'discover.json')) {
+  try { return JSON.parse(readFileSync(file, 'utf8')).launch_signals || []; } catch { return []; }
+}
+// A launch's family: its name up to the first size or variant tag ("Sage-NCP-Preview-9B-Instruct" -> "sage ncp"), so
+// sizes and variants released together share one look-up. Names of one word without a digit are kept whole.
+export function familyOf(name) {
+  const tokens = String(name || '').replace(/\s*\(.*?\)\s*/g, ' ').split(/[-_\s]+/).filter(Boolean);
+  const keep = []; for (const t of tokens) { if (STOP.test(t) || /^(preview|v\d+(\.\d+)*|\d+(\.\d+)?[bmk]?|bf16|gguf|flash|mini|nano|small|large)$/i.test(t)) break; keep.push(t); }
+  const fam = keep.join(' ');
+  return keep.length >= 2 || /\d/.test(fam) ? fam.toLowerCase() : String(name || '').replace(/[-_]+/g, ' ').toLowerCase();
+}
+// The look-up for one launch: the maker's own account, naming the model family (or linking its Hugging Face page).
+export function confirmQuery(signal, handle) {
+  if (!handle || !/^\w{1,15}$/.test(handle)) return null;
+  const name = cleanForQuery(familyOf(signal.name));
+  const parts = [];
+  if (name && name.length >= 3) parts.push(`"${name}"`);
+  if (signal.hf_id && /^[\w.-]+\/[\w.-]+$/.test(signal.hf_id)) parts.push(`url:"huggingface.co/${signal.hf_id}"`);
+  if (!parts.length) return null;
+  return `from:${handle} (${parts.join(' OR ')}) -is:retweet`;
+}
+// When a listing was launched: the newest of when it was first listed and when the source that found it says it appeared.
+export function launchedAt(r) {
+  const ds = [r.first_seen_at, r.discovered_via?.created_at].filter(Boolean).map((d) => Date.parse(d)).filter(Number.isFinite);
+  return ds.length ? new Date(Math.max(...ds)) : null;
+}
+export const isRecentLaunch = (r, now, days = RULES.recentListingDays) => { const d = launchedAt(r); return !!d && (now - d) / 86400000 <= days; };
+// X paused: our own monthly budget used up (until the 1st of next month), or X refused for lack of credits (402),
+// tried again once a day. Returns null when X may be read.
+export function pausedNow(state, now) {
+  const p = state?.paused; if (!p) return null;
+  const until = p.reason === 'budget' ? p.until : p.retry_at;
+  return until && now < new Date(until) ? p : null;
+}
+
+export async function run({ token, fetchImpl = fetch, now = NOW(), listings = null, prev = null, state = null, log = console.log, signals = null, handles = null } = {}) {
   const month = now.toISOString().slice(0, 7);
   state = state && state.month === month ? state : { month, reads: 0, cursor: state?.cursor || 0 };
   const daysLeft = Math.max(1, (new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)) - now) / 86400000);
@@ -228,6 +280,10 @@ export async function run({ token, fetchImpl = fetch, now = NOW(), listings = nu
   if (state.day !== day) { state.day = day; state.day_reads = 0; state.day_share = Math.floor(Math.max(0, RULES.monthlyReads - state.reads) / Math.ceil(daysLeft)); }
   const today = Math.max(0, (state.day_share ?? 0) - (state.day_reads || 0));
   let x = new XClient(token, { budget: today, fetchImpl, log });
+  const paused = pausedNow(state, now);
+  if (paused) { log(`X: paused (${paused.reason === 'budget' ? `monthly read budget used, until ${paused.until.slice(0, 10)}` : `credits used up, next try ${paused.retry_at.slice(0, 16)} UTC`}); free sources cover launches meanwhile`); return { data: prev || { announcements: [], buzz: {} }, state }; }
+  if (state.paused && state.paused.reason === 'budget') delete state.paused; // a new month
+  if (state.reads >= RULES.monthlyReads) { state.paused = { reason: 'budget', since: now.toISOString(), until: new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)).toISOString() }; log('X: this month\'s read budget is used; paused until the 1st'); return { data: prev || { announcements: [], buzz: {} }, state }; }
   if (!today) { log('X: today\'s read share is already spent; keeping the saved results'); return { data: prev || { announcements: [], buzz: {} }, state }; }
   prev = prev || { announcements: [], buzz: {} };
   // Reads are counted even when a later request fails (402 credits used up, 401, 403): they were spent.
@@ -245,17 +301,45 @@ export async function run({ token, fetchImpl = fetch, now = NOW(), listings = nu
   const runBudget = scanNow ? Math.min(today, Math.max(Math.floor(today / scansLeft), 40)) : 0;
   // Not a scan slot (too soon after the last scan, or 3 done today): read nothing, keep the saved results.
   if (!scanNow) { log(`X: no scan now (${state.scans} of ${RULES.scansPerDay} today, last ${Number.isFinite(lastScan) ? lastScan.toFixed(1) + ' h ago' : 'never'}); keeping the saved results`); return { data: prev, state }; }
+  x.budget = Math.min(x.budget, runBudget); // this run's part of today's share
   const annMax = Math.min(RULES.announcementPosts, Math.max(10, Math.floor(runBudget / 3)));
   let ann = []; let launches = [];
-  if (scanNow) {
+  // 1a. X only to confirm (decision 121): for launches the free sources found in the last 2 days, one search of the
+  // maker's own account each, newest first, at most confirmPerScan a scan and confirmShare of its reads. Each launch is
+  // looked up once, found or not. A post found is kept like an announcement (kind "confirm"), with its likes and reposts.
+  const confirmed = [];
+  state.confirmed = Object.fromEntries(Object.entries(state.confirmed || {}).filter(([, at]) => (now - new Date(at)) / 86400000 <= 14));
+  {
+    handles = handles || makerHandles(); signals = signals || launchSignalsFromDisk();
+    const fam = (sg) => `${sg.maker}|${familyOf(sg.name)}`;
+    const seenFam = new Set();
+    const due = signals.filter((sg) => sg.name && sg.maker && handles.has(sg.maker) && !DERIVED.test(sg.name) && !state.confirmed[sg.key] && !state.confirmed[`fam:${fam(sg)}`] && (now - new Date(sg.at)) / 86400000 <= RULES.confirmWithinDays && !sg.host)
+      .sort((a, b) => (b.sources?.length || 1) - (a.sources?.length || 1) || String(b.at).localeCompare(String(a.at))) // seen by more sources first
+      .filter((sg) => !seenFam.has(fam(sg)) && seenFam.add(fam(sg)));
+    const maxN = Math.min(RULES.confirmPerScan, Math.floor((runBudget * RULES.confirmShare) / 10));
+    let answered = 0;
+    for (const sg of due.slice(0, maxN)) {
+      const q = confirmQuery(sg, handles.get(sg.maker)); if (!q) { state.confirmed[sg.key] = now.toISOString(); continue; }
+      const posts = await x.search(q, 10);
+      if (!posts) break;
+      answered++; state.confirmed[sg.key] = now.toISOString(); state.confirmed[`fam:${fam(sg)}`] = now.toISOString();
+      const best = [...posts].sort((a, b) => b.likes - a.likes)[0];
+      if (best) confirmed.push({ post: best, signal: sg });
+    }
+    if (due.length) log(`X: ${answered} launch(es) looked up on their maker's account (${due.length} waiting), ${confirmed.length} post(s) found`);
+  }
+  if (scanNow && RULES.broadSearch) {
     const a1 = await x.search('(url:"huggingface.co" OR url:"ollama.com/library") -is:retweet -is:reply', Math.ceil(annMax * 0.6));
     const a2 = await x.search(LAUNCH_QUERY, Math.max(10, Math.floor(annMax * 0.4)));
     ann = a1 || []; launches = a2 || [];
     // The slot counts only when a search actually answered; a rate limit or error leaves it for the next run.
-    if (a1 || a2) { state.scans++; state.last_scan = now.toISOString(); } else log('X: announcement searches failed; the scan slot stays open for the next run');
+    if (!a1 && !a2) log('X: announcement searches failed; the scan slot stays open for the next run');
   }
   const shape = (p, kind) => ({ kind, url: postUrl(p), author: p.author, created_at: p.created_at, likes: p.likes, reposts: p.reposts, lang: p.lang, links: linksIn(p.urls), found_at: now.toISOString() });
   const announcements = [
+    // The maker's own post about a launch a free source found: its Hugging Face link (when the signal had one) counts
+    // as linked, so the importer fills the model in once the post has 25+ likes.
+    ...confirmed.map(({ post, signal }) => { const a = shape(post, 'confirm'); if (signal.hf_id && !a.links.models.includes(signal.hf_id)) a.links.models.push(signal.hf_id); a.maker = signal.maker; a.signal = { key: signal.key, name: signal.name, sources: signal.sources || [signal.source], url: signal.url }; return a; }),
     ...ann.map((p) => shape(p, 'hub')).filter((a) => a.links.models.length || a.links.datasets.length || a.links.ollama.length),
     // App and hosting launches: kept when they link to a site of their own and got real engagement.
     ...launches.map((p) => shape(p, 'launch')).filter((a) => a.links.sites.length && (a.likes || 0) >= RULES.announceMinLikes),
@@ -278,7 +362,9 @@ export async function run({ token, fetchImpl = fetch, now = NOW(), listings = nu
     if (got) { let up = 0; for (const a of due) { const m = got.get(a.url.split('/status/')[1]); a.rechecked_at = now.toISOString(); if (m) { if (m.likes >= RULES.announceMinLikes && (a.likes || 0) < RULES.announceMinLikes) up++; a.likes = m.likes; a.reposts = m.reposts; } } log(`X: re-checked ${due.length} announcements a day later; ${up} now pass the like bar`); }
   }
   // 2. Praise and validation for a rotating batch of listings
-  listings = listings || listingsByPopularity();
+  // Decision 121: reaction searches only for listings launched in the last week (they're where people's first
+  // reactions are); older listings keep their last saved buzz until it ages out.
+  listings = (listings || listingsByPopularity()).filter((r) => isRecentLaunch(r, now));
   const buzz = Object.fromEntries(Object.entries(prev.buzz || {}).filter(([, b]) => (now - new Date(b.observed_at)) / 86400000 <= RULES.buzzKeepDays));
   let checked = 0;
   // A listing read in the last 24 hours is kept as is: no second read the same day.
@@ -292,6 +378,7 @@ export async function run({ token, fetchImpl = fetch, now = NOW(), listings = nu
     buzz[r.id] = { ...summarizeBuzz(posts, now), q };
     checked++;
   }
+  state.cursor = Number.isFinite(state.cursor) && listings.length ? state.cursor % listings.length : 0;
   for (let i = 0; i < listings.length; i++) {
     const r = listings[(state.cursor + i) % listings.length];
     const q = queryFor(r); if (!q || fresh(buzz[r.id])) continue;
@@ -301,6 +388,9 @@ export async function run({ token, fetchImpl = fetch, now = NOW(), listings = nu
     checked++;
     if (i === listings.length - 1) state.cursor = 0;
   }
+  // The scan slot counts only when X answered (a look-up, a search or a listing search); a rate limit or error leaves it
+  // open for the next run. So the day's share spreads over 3 scans.
+  if (x.answered) { state.scans++; state.last_scan = now.toISOString(); }
   const readNow = x.reads; count();
   log(`X: ${readNow} posts read this run (budget ${today}, ${state.reads}/${RULES.monthlyReads} this month); ${announcements.length} announcement posts; praise checked for ${checked} listings`);
   return { data: { announcements: keptAnn.slice(0, 300), buzz }, state };
@@ -317,12 +407,16 @@ async function main() {
   try {
     const out = await run({ token, prev, state });
     delete out.state.last_error;
+    if (out.state.paused?.reason === 'credits' && !pausedNow(out.state, new Date())) delete out.state.paused; // X answered again
     writeFileSync(dataPath, JSON.stringify(out.data, null, 1) + '\n');
     writeFileSync(statePath, JSON.stringify(out.state, null, 1) + '\n');
   } catch (e) {
     // Keep the last data, and record why, so the status page can say what's wrong (decision 90).
     console.warn(`X monitoring failed, keeping last data: ${e.message}`);
-    writeFileSync(statePath, JSON.stringify({ ...(e.state || state || {}), last_error: { at: new Date().toISOString(), status: e.status || null, message: String(e.message).slice(0, 240) } }, null, 1) + '\n');
+    const st = { ...(e.state || state || {}), last_error: { at: new Date().toISOString(), status: e.status || null, message: String(e.message).slice(0, 240) } };
+    // 402 (credits used up): X is paused, not broken. One try a day until it answers again (decision 121).
+    if (e.status === 402) st.paused = { reason: 'credits', since: st.paused?.reason === 'credits' ? st.paused.since : st.last_error.at, retry_at: new Date(Date.now() + RULES.pauseRetryHours * 3600000).toISOString(), message: st.last_error.message };
+    writeFileSync(statePath, JSON.stringify(st, null, 1) + '\n');
   }
 }
 

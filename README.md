@@ -77,15 +77,19 @@ All of this lives in your browser. Download it, move it to another device, or wi
 A scheduled pipeline wakes up 3 times a day and goes hunting:
 
 ```
-  𝕏  announcements, launches and reactions  ─┐
-  🤗 Hugging Face new releases               ─┤
+  🤗 Hugging Face new releases, ~280 makers  ─┐
+  📋 API model pages · 📝 changelogs         ─┤
+  🦋 Bluesky · 📰 Techmeme · 🧪 labs' GitHub ─┤
   📰 llm-releases.com                        ─┤
   🐙 GitHub new projects and releases        ─┼─▶ check ─▶ catalog ─▶ 🦊 site
   ▶️ YouTube makers' channels and reviews    ─┤
   🔁 Replicate new models                   ─┤
   ☁️ OpenRouter · 📰 makers' news · 📄 papers ─┤
-  🟧 Hacker News · 🐱 Product Hunt · 📱 App Store ─┘
+  🟧 Hacker News · 🐱 Product Hunt · 📱 App Store ─┤
+  𝕏  one look-up per launch, new listings' reactions ─┘
 ```
+
+X is used only to **confirm**: the free sources find a launch on the maker's own pages, and X is asked once for the maker's own post and its reactions. When X's credits run out, the fox says so on the status page and keeps finding launches anyway.
 
 New apps found in the App Store and on Product Hunt get **auto-researched**: the fox reads their App Store listing and their own website, and lists them with every fact quoted from the official page (ways to pay, plans and prices, languages). They're marked "not yet verified" until a quote-checked review.
 
@@ -132,7 +136,7 @@ npm run serve                  # then open http://localhost:8000
 | [Business rules](docs/BUSINESS-RULES.md) | every rule and number the code applies |
 | [Interface rules](docs/INTERFACE-RULES.md) | how the pages look and behave |
 | [Workflow](docs/WORKFLOW.md) | the daily pipeline and how changes are made |
-| [Decisions](docs/DECISIONS.md) | 119 numbered decisions, each with the why |
+| [Decisions](docs/DECISIONS.md) | 121 numbered decisions, each with the why |
 | [Design ideas](docs/DESIGN-IDEAS.md) | built, planned, still open, and turned down (with reasons) |
 | [Lessons learned](docs/LESSONS.md) | what broke or surprised us, so it doesn't happen twice |
 | [Conversation log](docs/CONVERSATIONS.md) | notes from every design session |

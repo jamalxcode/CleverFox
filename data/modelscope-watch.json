@@ -1,5 +1,5 @@
 {
- "about": "ModelScope (modelscope.cn / modelscope.ai, Alibaba's model hub) accounts read every scan, newest first (decision 105). Chinese open-weight makers often publish here first. aliases: the same maker's account names on Hugging Face, so a model is matched to its listing instead of listed twice. copies: true for accounts that upload quantized copies of others' models; they're attached to listings as a ModelScope download but never become listings of their own.",
+ "about": "ModelScope (modelscope.cn / modelscope.ai, Alibaba's model hub) accounts read every scan, newest first (decision 105). Chinese open-weight makers often publish here first. aliases: the same maker's account names on Hugging Face, so a model is matched to its listing instead of listed twice. copies: true for accounts that upload quantized copies of others' models; they're attached to listings as a ModelScope download but never become listings of their own. Extended on 24 December 2026 (decision 121) with Chinese labs checked on ModelScope's API that day: 01ai, PaddlePaddle, baidu (ERNIE), Skywork, meituan-longcat, Kwai-Kolors, iflytek, OpenGVLab, Kwaipilot.",
  "owners": [
   {
    "owner": "Qwen",
@@ -95,6 +95,58 @@
    "owner": "FunAudioLLM",
    "aliases": [
     "FunAudioLLM"
+   ]
+  },
+  {
+   "owner": "01ai",
+   "aliases": [
+    "01-ai"
+   ]
+  },
+  {
+   "owner": "PaddlePaddle",
+   "aliases": [
+    "PaddlePaddle"
+   ]
+  },
+  {
+   "owner": "baidu",
+   "aliases": [
+    "baidu"
+   ]
+  },
+  {
+   "owner": "Skywork",
+   "aliases": [
+    "Skywork"
+   ]
+  },
+  {
+   "owner": "meituan-longcat",
+   "aliases": [
+    "meituan-longcat"
+   ]
+  },
+  {
+   "owner": "Kwai-Kolors",
+   "aliases": [
+    "Kwai-Kolors"
+   ]
+  },
+  {
+   "owner": "iflytek",
+   "aliases": []
+  },
+  {
+   "owner": "OpenGVLab",
+   "aliases": [
+    "OpenGVLab"
+   ]
+  },
+  {
+   "owner": "Kwaipilot",
+   "aliases": [
+    "Kwaipilot"
    ]
   },
   {
