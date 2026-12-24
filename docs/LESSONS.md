@@ -136,3 +136,6 @@ An outside review (decision 116) found several places where a failed attempt ref
 
 ## A label is only as good as the gate in front of it
 The second review (decision 117) found "verified" could be granted with no pages and no quotes, and never removed on a downgrade. Labels that carry trust need a gate that checks evidence at the moment they're set, and a path that takes them away.
+
+## Same host is not same site
+Auto-research followed "Pricing" links on the same host name, so every GitHub-hosted app read github.com/pricing as its own. On shared hosts, a page belongs to a listing only under its own project path (`siteKey`).

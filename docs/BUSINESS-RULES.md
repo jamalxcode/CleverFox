@@ -253,6 +253,12 @@ From each runtime's documented platform support (`RUNTIMES` in `tools/build.mjs`
 
 **Main page.** Search also matches stated payment methods and publisher names; suggestion counts ignore the typed words they would replace. A language is listed when the browser can name it (Lao, Ewe, Ga, Luo count). Memory applies only to models and the country only to apps, hosts and models with access facts, so datasets are never held back by the setup. A save, unsave or data load counts only when the browser keeps it (read back), otherwise an error shows and nothing changes. An open comparison is rebuilt when any setup field changes.
 
+**Business-only ways to pay** (decision 118). A way to pay offered only to invoiced, enterprise or sales-arranged business accounts (`business_only: true`, or a note such as "only for API accounts on monthly invoicing", "enterprise … only", "arranged with sales", "contact sales", "by contract", "business accounts") is listed with 🏢 "(business accounts only)" but never counts as paying without a card. "By invoice" alone doesn't make a method business-only.
+
+**Shared hosts aren't the app's site** (decision 118). Auto-research reads pricing, plans and FAQ pages only on the app's own site; on a shared host (GitHub, Hugging Face, GitLab, Codeberg, F-Droid) only under the app's own project path, so `github.com/pricing` is never read as a GitHub-hosted app's prices. The build resets any stored free or payment fact of a researched app or host whose source is another site's page (a subdomain of the same company counts as its own site).
+
+**App sources retry** network failures and 5xx/429 answers twice (5 then 10 seconds apart); other HTTP errors are final. A source that still fails keeps its last results and is named on the status page ("failing: china (fetch failed) (last results kept)").
+
 ## 10. Access and payment (apps, APIs, hosting)
 
 - **One access block per listing** (global, not per country):

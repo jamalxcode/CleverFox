@@ -12,6 +12,11 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-24: follow-ups from the second review
+**Asked:** "do these": fill verification reviews for researched apps and hosts, look at Anthropic's "no card", the China register failure, X credits.
+**Outcome:** Business-only invoicing no longer counts as card-free (decision 118; Claude API now "needs a card"); found and fixed 57 GitHub-hosted apps quoting github.com/pricing (111 facts reset to unknown); app sources retry network failures; "Fetch pages for verification" started for 250 listings, then reviewed.
+**Open:** X API credits (owner).
+
 ## 2026-12-24: second outside code review, 30 more issues
 **Asked:** the same request for a second review's 30 findings, owner away.
 **Outcome:** All 30 confirmed and fixed (decision 117, BUSINESS-RULES 9b). Verification needs evidence and reaches imported apps and hosts; re-check covers 1,203 source pages instead of 224; Toolcall Fast is no longer "free"; DeepSeek and Kimi duplicates grouped; Qwen3.8-27B needs ~17 GB at 4-bit, not 67.5 GB; 84 store links no longer shown as web apps; "paypal" finds 12 apps.

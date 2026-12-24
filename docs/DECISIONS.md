@@ -770,6 +770,11 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 **Decision:** All 30 confirmed and fixed with offline tests (`tools/test-review2-*.mjs`); rules in BUSINESS-RULES 9b. Verification now needs fetched pages and quotes, and reviews of imported listings persist in `data/reviews/verifications.json` and lapse when the facts change.
 **Why:** "Verified" must mean evidence was read. Every other answer CleverFox gives leans on that label.
 
+### 118. Business-only invoicing and shared-host pricing pages
+**Situation:** Anthropic's Claude API showed "no card needed" because its bank transfer counted, though that is "only for API accounts on monthly invoicing and self-serve Enterprise". Looking for similar notes found a worse case: 57 GitHub-hosted apps took their "free" and "ways to pay" facts from github.com/pricing, GitHub's own plans.
+**Decision:** Ways to pay for business accounts only are shown, marked, and never count as card-free. Auto-research reads only the app's own project pages on shared hosts, and the build resets the 111 stored facts that came from another site's pages to unknown.
+**Why:** "Pay without a card" is for a person signing up today; an enterprise invoicing route doesn't help them. A fact from another company's page is a wrong fact, and unknown beats wrong.
+
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.
