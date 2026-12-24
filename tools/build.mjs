@@ -110,20 +110,11 @@ let records = sourceFiles.flatMap((f) => {
   return data;
 });
 // Verification reviews of imported listings (tools/apply-verification.mjs), kept while their facts are unchanged.
-// Researched apps and hosts: a free or payment fact read from a shared host's page outside the listing's own project
-// (e.g. github.com/pricing for a GitHub-hosted app) is that host's fact, not the app's: reset it to unknown.
+// Researched apps and hosts: a free or payment fact read from another site's page (e.g. github.com/pricing for a
+// GitHub-hosted app) is that site's fact, not the listing's: reset to unknown (decision 118).
 {
-  const { ownPage } = await import('./autoresearch.mjs');
-  let reset = 0;
-  for (const r of importedRecs) {
-    if (!['app', 'host'].includes(r.type) || !r.access) continue;
-    const base = (r.official_urls || [])[0];
-    for (const k of ['free', 'payment_methods']) {
-      const c = r.access[k]; const u = c?.source_url;
-      if (!base || !u || ownPage(u, base) || /apps\.apple\.com|play\.google\.com/.test(u)) continue;
-      r.access[k] = { value: 'unknown', source_url: null, source_type: null, observed_at: c.observed_at || null }; reset++;
-    }
-  }
+  const { resetForeignFacts } = await import('./autoresearch.mjs');
+  const reset = resetForeignFacts([...importedRecs].filter((r) => ['app', 'host'].includes(r.type)));
   if (reset) console.log(`Researched listings: ${reset} free/payment facts from another site's pages reset to unknown`);
 }
 {

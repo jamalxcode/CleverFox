@@ -119,6 +119,21 @@ export function billingLinks(html, base) {
 
 // Records fit the catalog's identity rules (decision 112): an app without a website names its App Store page as its
 // official URL; a name with no Latin letters (百度文库) gets its App Store id instead of the slug "x"; one record per id.
+// Free and payment facts whose source is another site's page (github.com/pricing for a GitHub-hosted app) are that
+// site's facts, not the listing's: reset to unknown. Used here before saving and by the build for older data.
+export function resetForeignFacts(records) {
+  let n = 0;
+  for (const r of records) {
+    const base = (r.official_urls || [])[0]; if (!r.access || !base) continue;
+    for (const k of ['free', 'payment_methods']) {
+      const c = r.access[k]; const u = c?.source_url;
+      if (!u || ownPage(u, base) || /apps\.apple\.com|play\.google\.com/.test(u)) continue;
+      r.access[k] = { value: 'unknown', source_url: null, source_type: null, observed_at: c.observed_at || null }; n++;
+    }
+  }
+  return n;
+}
+
 export function tidyRecords(records) {
   const seen = new Set(); const out = [];
   for (const r of records) {
@@ -364,6 +379,7 @@ async function main() {
   if (dups) console.log(`Auto-research: ${dups} listings share an App Store id with a hand-researched app (marked duplicate_of)`);
   // Records are never silently lost: earlier listings stay unless researched again.
   writeFileSync(STATE, JSON.stringify(state, null, 1) + '\n');
+  resetForeignFacts(records);
   writeFileSync(OUT, JSON.stringify(records, null, 1) + '\n');
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch((e) => { console.error(`Auto-research failed: ${e.message}`); process.exit(0); });

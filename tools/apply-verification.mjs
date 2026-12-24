@@ -137,6 +137,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const seeds = new Map();
   const load = (f) => { if (!seeds.has(f)) seeds.set(f, JSON.parse(readFileSync(join(root, 'data', 'seed', f), 'utf8'))); return seeds.get(f); };
   const imported = new Map(IMPORTED_FILES.map((f) => [f, existsSync(join(root, 'data', 'imported', f)) ? JSON.parse(readFileSync(join(root, 'data', 'imported', f), 'utf8')) : []]));
+  { const { resetForeignFacts } = await import('./autoresearch.mjs'); for (const recs of imported.values()) resetForeignFacts(recs); } // same facts the build publishes (decision 118)
   const findRecord = (rv) => {
     const name = String(rv.file || '').replace(/^.*\//, '');
     if (!String(rv.file || '').includes('imported') && existsSync(join(root, 'data', 'seed', name))) { const rec = load(name).find((r) => r.id === rv.id); if (rec) return { rec, kind: 'seed' }; }

@@ -183,6 +183,7 @@ async function main() {
   // (records researched before the seed existed stayed in the state).
   const seen = new Set(); const records = raw.filter((r) => { if (seen.has(r.id) || known({ name: r.name, site: r.launch_url || r.official_urls?.[0] })) return false; seen.add(r.id); return true; });
   writeFileSync(STATE, JSON.stringify(state, null, 1) + '\n');
+  (await import('./autoresearch.mjs')).resetForeignFacts(records);
   writeFileSync(OUT, JSON.stringify(records, null, 1) + '\n');
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch((e) => { console.error(`Host research failed: ${e.message}`); process.exit(0); });
