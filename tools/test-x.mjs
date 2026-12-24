@@ -152,3 +152,31 @@ console.log('All X monitoring tests passed.');
   if (R.xHandle('777') !== '' || R.xHandle('alice') !== '@alice') throw new Error('xHandle');
   console.log('No-expansions test passed');
 }
+
+// Review issue 30: the praise scan reads every seed file (as the build finds them), not four of them,
+// and a longer list still stays within the run's and the day's read share.
+{
+  const { listingsByPopularity, seedRecords } = await import('./x.mjs');
+  const { mkdtempSync, writeFileSync: wf, readdirSync, readFileSync: rf } = await import('node:fs');
+  const { tmpdir } = await import('node:os'); const { join: j } = await import('node:path');
+  const dir = mkdtempSync(j(tmpdir(), 'cf-x-seed-'));
+  wf(j(dir, 'apps-on-device.json'), JSON.stringify([{ id: 'cf:app:a/pocketpal', type: 'app', name: 'PocketPal AI' }]));
+  wf(j(dir, 'hosts-api.json'), JSON.stringify([{ id: 'cf:host:openrouter', type: 'host', name: 'OpenRouter' }]));
+  wf(j(dir, 'notes.txt'), 'not a seed file');
+  const got = listingsByPopularity({ importedDir: j(dir, 'none'), seedDir: dir }).map((r) => r.id).sort();
+  assert.deepEqual(got, ['cf:app:a/pocketpal', 'cf:host:openrouter']);
+  // The real seed: every record from every file is in the scan list.
+  const seedDir = new URL('../data/seed/', import.meta.url).pathname;
+  const all = readdirSync(seedDir).filter((f) => f.endsWith('.json')).flatMap((f) => JSON.parse(rf(j(seedDir, f), 'utf8')));
+  assert.equal(seedRecords().length, all.length);
+  const ids = new Set(listingsByPopularity({ importedDir: j(dir, 'none') }).map((r) => r.id));
+  for (const r of all) assert.ok(ids.has(r.id), `${r.id} is scanned`);
+  for (const id of ['cf:host:openrouter']) if (all.some((r) => r.id === id)) assert.ok(ids.has(id));
+  // Budget: the full list of listings doesn't raise the reads of a run.
+  const many = [...all, ...listings];
+  RULES.monthlyReads = 45 * 16;
+  const r = await run({ token: 't', fetchImpl, now: new Date('2026-11-15T12:00:00Z'), listings: many, log: () => {} });
+  RULES.monthlyReads = saved;
+  assert.ok(r.state.day_reads <= r.state.day_share && r.state.day_share <= 45, `within the day's share (${r.state.day_reads} of ${r.state.day_share})`);
+  console.log('Seed coverage test passed');
+}

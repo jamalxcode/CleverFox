@@ -7,7 +7,7 @@
 // Stores post ids, authors and counts only, never post text. Runs only with an X_BEARER_TOKEN secret.
 //
 // Usage: node tools/x.mjs     Env: X_BEARER_TOKEN, X_MONTHLY_READS (default 10000)
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -203,14 +203,18 @@ export function summarizeBuzz(posts, now = NOW()) {
   };
 }
 
-function listingsByPopularity() {
+// Every hand-researched seed file, found the way tools/build.mjs finds them (all data/seed/*.json, sorted).
+export function seedRecords(dir = join(root, 'data', 'seed')) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((f) => f.endsWith('.json')).sort().flatMap((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')));
+}
+
+export function listingsByPopularity({ importedDir = IMPORTED, seedDir } = {}) {
   const out = [];
   for (const f of ['models.json', 'datasets.json']) {
-    const p = join(IMPORTED, f); if (existsSync(p)) out.push(...JSON.parse(readFileSync(p, 'utf8')));
+    const p = join(importedDir, f); if (existsSync(p)) out.push(...JSON.parse(readFileSync(p, 'utf8')));
   }
-  for (const f of ['models.json', 'apps-global.json', 'apps-regional.json', 'hosts.json']) {
-    const p = join(root, 'data', 'seed', f); if (existsSync(p)) out.push(...JSON.parse(readFileSync(p, 'utf8')));
-  }
+  out.push(...seedRecords(seedDir));
   const pop = (r) => (r.popularity || []).reduce((n, p) => n + (p.downloads_30d || 0) + (p.likes || 0) * 50, 0) + (r.import_source ? 0 : 1e9); // hand-researched first
   return out.sort((a, b) => pop(b) - pop(a));
 }
