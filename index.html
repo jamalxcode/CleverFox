@@ -21,42 +21,54 @@
 <nav id="topbar" class="topbar" aria-label="Sections">
   <div class="wrap wide topbar-row">
     <a class="brand" href="./"><img src="img/fox-logo.webp?v=__BUILD__" alt="" width="40" height="40">CleverFox</a>
-    <div class="topnav"><a href="#start-h" data-i18n="mbFind">Find</a><a href="#browse" data-i18n="mbBrowse">Browse</a><a href="#you" id="mb-saved" hidden data-i18n="mbSaved">Saved</a><button type="button" id="mb-search" class="linkish" data-i18n="mbSearch">Search</button>
-      <details class="more-menu" id="more-menu"><summary>More</summary><div class="more-pop"><a href="new/">New this week</a><a href="guides/">Guides</a><a href="glossary/">Glossary</a><a href="status/">Status</a></div></details></div>
+    <div class="topnav"><a href="#start-h" data-i18n="mbFind">Find AI</a><a href="#search:t=app&amp;f.nocard=1&amp;s=free" id="nav-free" data-tip="Free plans first, then apps you can pay for without a card where you live.">Free AI</a><a href="#my-country" id="nav-country">My country</a><a href="#browse" data-i18n="mbBrowse">Browse</a><a href="#you" id="mb-saved" hidden data-i18n="mbSaved">Saved</a>
+      <details class="more-menu" id="more-menu"><summary>More</summary><div class="more-pop"><button type="button" id="mb-search" class="linkish" data-i18n="mbSearch">Search</button><a href="new/">New this week</a><a href="guides/">Guides</a><a href="glossary/">Glossary</a><a href="status/">Status</a></div></details></div>
     <div class="top-picks">
+      <label class="tb-pick tb-country" data-tip="Your country: where each listing works and how you can pay there."><span class="tb-face" aria-hidden="true"><span id="tb-flag">🌍</span><span class="tb-name" id="tb-cname">Country</span><span class="tb-caret">▾</span></span><select id="country" aria-label="Your country"><option value="">Choose your country…</option></select></label>
+      <label class="tb-pick tb-lang"><span class="tb-face" aria-hidden="true"><span>🌐</span><span class="tb-name" id="tb-lname">English</span><span class="tb-caret">▾</span></span><select id="lang" aria-label="Interface language"></select></label>
       <button type="button" id="look" class="icon-btn" data-tip="Change the look: Dark, In between or Light." aria-label="Look: Dark. Change the look"><span aria-hidden="true">🌙</span></button>
-      <label class="lang-pick"><span aria-hidden="true">🌐</span> <select id="lang" aria-label="Interface language"></select></label>
     </div>
   </div>
 </nav>
-<header class="top">
+<header class="top hero">
   <canvas id="cf-rain" aria-hidden="true"></canvas>
-  <div class="wrap wide intro">
-    <p class="tagline tagline-short" data-i18n="taglineShort">AI you can actually use, wherever you live.</p>
-    <p class="tagline tagline-long" data-i18n="tagline">AI models, datasets, apps and hosting from every source, and whether you can use them where you live: free options, paying without a card, local models and nearby data centers.</p>
-    <img class="mascot" src="img/fox.webp?v=__BUILD__" alt="CleverFox mascot: a smiling fox in sunglasses" width="104" height="120">
+  <div class="wrap wide intro hero-in">
+    <img class="mascot hero-fox" src="img/fox.webp?v=__BUILD__" alt="CleverFox mascot: a smiling fox in sunglasses" width="174" height="200" fetchpriority="low">
+    <div class="hero-text">
+      <h1 class="hero-h">AI you can actually use, <span class="warm">wherever you live.</span></h1>
+      <p class="tagline tagline-long" data-i18n="tagline">AI models, datasets, apps and hosting from every source, and whether you can use them where you live: free options, paying without a card, local models and nearby data centers.</p>
+    </div>
   </div>
 </header>
-<div id="country-bar" class="country-bar"><div class="wrap wide" id="country-bar-in"></div></div>
 <button type="button" id="to-top" class="to-top" aria-label="Back to top" hidden>↑</button>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <dialog id="keys" class="keys" aria-labelledby="keys-h"><h2 id="keys-h">Keyboard shortcuts</h2>
   <dl><dt><kbd>/</kbd></dt><dd>Search the catalog (↑ ↓ choose a suggestion, Backspace in an empty box removes the last choice)</dd><dt><kbd>f</kbd></dt><dd>All filters</dd><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next or previous listing</dd><dt><kbd>o</kbd></dt><dd>Open or close the listing's details</dd><dt><kbd>s</kbd></dt><dd>Save the listing</dd><dt><kbd>r</kbd></dt><dd>Surprise me</dd><dt><kbd>v</kbd></dt><dd>Switch between Cards and List</dd><dt><kbd>?</kbd></dt><dd>This help</dd></dl>
   <form method="dialog"><button class="share-btn">Close</button></form></dialog>
 
-<main class="wrap wide panes">
-<div class="pane-find">
+<main class="wrap wide find-first">
+<div class="find-area">
   <section class="start-here" aria-labelledby="start-h">
+   <div class="find-grid">
+    <div class="find-main">
     <div class="find-pin" id="find-pin">
       <div class="find-top"><h2 id="start-h" class="section-title" data-i18n="find">Find what to use</h2><button type="button" id="how-btn" class="icon-btn info-btn" aria-expanded="false" aria-controls="how-pop" data-tip="How picks are ordered" aria-label="How picks are ordered">ⓘ</button></div>
       <p id="lang-draft" class="muted start-note" hidden></p>
       <form class="start-q" id="start-q">
-        <label><span data-i18n="iwant">I want to</span> <select id="s-task" aria-label="What you want to do"></select></label>
-        <label><span data-i18n="on">on</span> <select id="s-device" aria-label="Where you'll use it" data-tip="My computer: download and run it. My phone. The web: nothing to download."><option value="computer" data-i18n="computer">my computer</option><option value="phone" data-i18n="phone">my phone</option><option value="online" data-i18n="web">the web</option></select></label>
-        <button id="s-go" class="go-btn go-small vh-focus" type="submit" data-i18n="go">Show my picks</button>
+        <label class="sq-field"><span class="sq-lbl" data-i18n="iwant">I want to</span> <select id="s-task" aria-label="What you want to do"></select></label>
+        <label class="sq-field"><span class="sq-lbl">On</span> <select id="s-device" aria-label="Where you'll use it" data-tip="My computer: download and run it. My phone. The web: nothing to download."><option value="computer" data-i18n="computer">my computer</option><option value="phone" data-i18n="phone">my phone</option><option value="online" data-i18n="web">the web</option></select></label>
+        <label class="sq-field" id="pick-ulang"><span class="sq-lbl">Language</span> <select id="ulang" aria-label="Language: the language the app's interface or the model works in" data-tip="Only apps whose interface is in this language, and models that handle it (stated by the listing; unknown doesn't count)."><option value="" data-i18n="anylang">Any language</option></select></label>
+        <button id="s-go" class="go-btn go-small sq-go" type="submit">Show my picks <span aria-hidden="true">→</span></button>
       </form>
       <div id="how-pop" class="how-pop" hidden><div class="how-head"><strong>How picks are ordered</strong> <button type="button" class="icon-btn hint-x" id="how-x" aria-label="Close how picks are ordered">✕</button></div><ul id="how-list"></ul></div>
     </div>
+    <div class="pay-row" role="group" aria-labelledby="pay-lbl"><span class="pay-lbl muted" id="pay-lbl">Payment</span>
+      <button type="button" class="pay-chip" data-pay="free" aria-pressed="false" data-tip="Only free apps and free plans, free downloads and free online use.">Free only</button>
+      <button type="button" class="pay-chip" data-pay="nocard" aria-pressed="false" data-tip="Free, or a way to pay without a card that works in your country (the maker's own, or Google Play's there).">Pay without a card</button>
+      <button type="button" class="pay-chip" data-pay="any" aria-pressed="true" data-tip="Any way to pay, cards included.">Any method</button>
+      <button type="button" class="linkish pay-more" id="pay-more" data-tip="Every way to pay, in the catalog's Cost filters, and the ways that work in your country.">More options</button>
+    </div>
+    <div class="find-extras">
     <div class="presets" id="presets" role="group" aria-label="Quick start"><span class="muted presets-lbl" aria-hidden="true">Quick start:</span>
       <button type="button" class="chip-btn" data-preset="phone" data-tip="Student with a phone: chat on a phone with 4 GB of memory." aria-label="Quick start: student with a phone (chat on a phone with 4 GB of memory)">📱 Student</button>
       <button type="button" class="chip-btn" data-preset="code16" data-tip="Coding on a 16 GB laptop: coding help that runs on it." aria-label="Quick start: coding on a 16 GB laptop">💻 Code on 16 GB</button>
@@ -71,13 +83,21 @@
         <label>Graphics card <select id="hw-gpu" aria-label="Your graphics card"><option value="">Not sure</option><option value="none">None (built-in graphics)</option><option value="nvidia">NVIDIA</option><option value="amd">AMD</option><option value="apple">Apple chip (uses its memory)</option></select></label>
         <label id="hw-vram-l" hidden>Graphics memory <select id="hw-vram" aria-label="Your graphics card's memory"><option value="0">Not sure</option><option value="4">4 GB</option><option value="6">6 GB</option><option value="8">8 GB</option><option value="10">10 GB</option><option value="12">12 GB</option><option value="16">16 GB</option><option value="20">20 GB</option><option value="24">24 GB</option><option value="32">32 GB</option><option value="48">48 GB</option><option value="80">80 GB</option></select></label>
       </fieldset>
-      <label class="pick" id="pick-country"><span data-i18n="country">Your country</span> <select id="country" aria-label="Your country"><option value="" data-i18n="choose">Choose…</option></select></label>
-      <span id="country-guess"></span>
-      <label class="pick" id="pick-ulang"><span data-i18n="aispeaks">AI that speaks</span> <select id="ulang" aria-label="The language you want AI to speak"><option value="" data-i18n="anylang">Any language</option></select></label>
     </div>
     </details>
+    </div>
     <div id="picks"></div>
     <p id="picks-said" class="vh" aria-live="polite"></p>
+    </div>
+    <aside class="find-side" aria-label="Your country and your data">
+    <section id="my-country" class="my-country" aria-labelledby="mc-h">
+      <div class="mc-head"><h2 id="mc-h" class="mc-title">My country</h2><button type="button" class="icon-btn mc-edit" id="mc-edit" aria-label="Change your country" data-tip="Change your country">✎</button></div>
+      <div id="mc-body"></div>
+      <div class="mc-data">
+        <label class="mc-budget"><span>My data budget</span> <select id="data-budget" aria-label="My data budget: how much you're happy to download on your connection"><option value="">Not set</option><option value="1">1 GB</option><option value="2">2 GB</option><option value="5">5 GB</option><option value="10">10 GB</option><option value="20">20 GB</option><option value="50">50 GB</option><option value="u">Unlimited</option></select></label>
+        <p class="muted mc-wifi" id="mc-wifi">Use Wi-Fi for large models and downloads. <button type="button" class="linkish" id="dl-open" aria-haspopup="dialog">Check a download →</button></p>
+      </div>
+    </section>
     <section id="you" class="you" hidden aria-labelledby="you-h">
       <details id="you-box">
         <summary><h2 id="you-h">⭐ Your CleverFox</h2><span id="you-sum" class="muted"></span><span class="you-caret" aria-hidden="true">▾</span></summary>
@@ -100,12 +120,15 @@
         <p class="muted you-note">Kept only in this browser; never sent anywhere.</p>
       </details>
     </section>
+    </aside>
+   </div>
   </section>
 </div>
-<div class="pane-browse">
+<div class="browse-area">
   <div class="section-head browse-head" id="browse">
     <h2 id="browse-h" class="section-title" data-i18n="browse">Browse the catalog</h2>
     <span id="browse-sub" class="muted browse-count"></span>
+    <div class="type-tabs" id="type-tabs" role="group" aria-label="What to browse"><button type="button" data-type-tab="model" aria-pressed="true"><span aria-hidden="true">🧠</span> Models</button><button type="button" data-type-tab="app" aria-pressed="false"><span aria-hidden="true">📱</span> Apps</button><button type="button" data-type-tab="dataset" aria-pressed="false"><span aria-hidden="true">🗂️</span> Datasets</button><button type="button" data-type-tab="host" aria-pressed="false"><span aria-hidden="true">🖥️</span> Hosting</button></div>
     <div id="today" class="today" aria-live="polite"></div>
     <button type="button" id="surprise" class="icon-btn dice" data-tip="Surprise me: opens a random listing that suits your setup." aria-label="Surprise me"><span aria-hidden="true">🎲</span></button>
   </div>
@@ -120,17 +143,22 @@
           <button type="button" role="menuitemradio" id="tab-host" data-type="host" aria-checked="false" tabindex="-1" data-tip="Places that rent you computers with graphics cards, or run models for you through an API." data-i18n="hosting">Hosting <span class="count"></span></button>
         </div>
       </div>
-      <span class="spot-ic" aria-hidden="true">🔍</span><div class="spot-pills" id="spot-pills"></div><input id="q" type="search" data-i18n-ph="search" placeholder="Search or describe…" aria-label="Search, or describe what you need" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list"><button type="button" id="spot-clear" class="linkish spot-clear" hidden>Clear all</button><button type="button" id="sticky-filters" class="share-btn sticky-filters" hidden>Filters</button>
+      <span class="spot-ic" aria-hidden="true">🔍</span><div class="spot-pills" id="spot-pills"></div><input id="q" type="search" data-i18n-ph="search" placeholder="Search or describe…" aria-label="Search, or describe what you need" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list"><button type="button" id="spot-clear" class="linkish spot-clear" hidden>Clear all</button>
       <ul id="suggest" class="suggest" role="listbox" aria-label="Choices" hidden></ul>
     </div>
+    <button type="button" id="allf-btn" class="allf-btn" aria-haspopup="dialog"><span aria-hidden="true">⚙️</span> All filters</button>
   </div>
-  <div id="fambar" class="fambar" role="group" aria-label="Filters"></div>
+  <div class="fam-row">
+    <div id="fambar" class="fambar" role="group" aria-label="Filters"></div>
+    <div class="result-tools fam-tools">
+      <select id="sort" aria-label="Sort by"><option value="">Best for you</option><option value="popular">Most popular</option><option value="new">Newest</option><option value="free">Free first</option></select>
+      <div class="view-btns" id="layout" role="group" aria-label="View"><button type="button" data-layout="" aria-pressed="true" data-tip="Cards: each listing with its key facts." aria-label="Cards">▦</button><button type="button" data-layout="list" aria-pressed="false" data-tip="List: one line per listing, to scan many at once; open a line for its card." aria-label="List">☰</button></div>
+    </div>
+  </div>
   <div id="popular" class="popular" role="group" aria-label="Popular choices"></div>
   <div class="result-bar">
     <p id="summary" class="summary" aria-live="polite"></p>
     <div class="result-tools">
-      <select id="sort" aria-label="Sort by"><option value="">Best for you</option><option value="popular">Most popular</option><option value="new">Newest</option><option value="free">Free first</option></select>
-      <div class="view-btns" id="layout" role="group" aria-label="View"><button type="button" data-layout="" aria-pressed="true" data-tip="Cards: each listing with its key facts." aria-label="Cards">▦</button><button type="button" data-layout="list" aria-pressed="false" data-tip="List: one line per listing, to scan many at once; open a line for its card." aria-label="List">☰</button></div>
       <button type="button" class="icon-btn" id="copy-link" data-tip="Copy a link to this search, with its choices." aria-label="Copy link to this search"><span aria-hidden="true">🔗</span></button>
       <button type="button" class="icon-btn keys-btn" id="keys-btn" data-tip="Keyboard shortcuts" aria-label="Keyboard shortcuts" aria-haspopup="dialog">?</button>
     </div>
@@ -146,6 +174,13 @@
 </main>
 
 <dialog id="fam-pop" class="fam-pop" aria-labelledby="fam-pop-h"></dialog>
+<dialog id="dl-check" class="sheet dl-check" aria-labelledby="dl-h">
+  <div class="sheet-head"><h2 id="dl-h">Check a download</h2><button type="button" class="icon-btn" id="dl-x" aria-label="Close check a download">✕</button></div>
+  <label class="dl-q-l" for="dl-q">A model or app's name</label>
+  <input id="dl-q" type="search" class="allf-q" placeholder="e.g. Llama 3.2, Gemma, ChatGPT" autocomplete="off" aria-describedby="dl-note">
+  <p id="dl-note" class="muted dl-note"></p>
+  <ul id="dl-res" class="dl-res" aria-live="polite"></ul>
+</dialog>
 <dialog id="allf" class="sheet" aria-labelledby="allf-h">
   <div class="sheet-head"><h2 id="allf-h">All filters</h2><button type="button" class="icon-btn" id="allf-x" aria-label="Close all filters">✕</button></div>
   <input id="allf-q" type="search" class="allf-q" placeholder="Find a filter (a language, a way to pay…)" aria-label="Find a filter" autocomplete="off">

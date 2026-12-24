@@ -12,6 +12,11 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-24: a mockup to borrow from
+**Where:** Claude Code session
+**Asked:** The owner shared a mockup and asked "what can we use out of this template for our purpose ? give me 20 suggestions", then chose 1, 2, 4–9, 12–14 and 16, then 18 and 19.
+**Outcome:** Built as decision 123 (INTERFACE-RULES 1b7, BUSINESS-RULES 10p): country and language in the top bar, intent navigation, labelled question, payment chips, three pick cards with checklists, limit line and two actions, My <country> with carrier billing operators from Google Play Help, a data budget with Check a download, a one-line Browse heading, App Store icons, a warm accent and a fox hero. The Find area now spans the page with Browse below (replacing decision 89's two panes).
+**Open:** app icons appear after the next scan records them; new text is English only; suggestions 3, 10, 11, 15, 17 and 20 not chosen.
 ## 2026-12-24: a shorter left pane
 **Where:** Claude Code session
 **Asked:** "can we make more info fit with less need of scrolling for the left pane, give me 20 suggestions", then "do it all".

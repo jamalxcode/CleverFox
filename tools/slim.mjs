@@ -49,7 +49,14 @@ export function slim(r) {
     stand_short: r.stand_short,
     power: r.power,
     online_from: onlineFrom(r.online),
+    dl_gb: smallestDownload(r),
   };
   return JSON.parse(JSON.stringify(o));
+}
+// The smallest download a model states, in GB (its sizes table, its files at the sources), for the data budget note
+// (decision 123); undefined when no size is stated.
+export function smallestDownload(r) {
+  const xs = [...(r.hardware?.options || []).map((o) => o?.download_gb), ...(r.distributions || []).map((d) => (d?.file_size_bytes ? d.file_size_bytes / 1e9 : null))].filter((x) => Number.isFinite(x) && x > 0);
+  return xs.length ? +Math.min(...xs).toFixed(2) : undefined;
 }
 function pullsN(s) { const m = String(s || '').match(/^([\d.]+)([KMB]?)$/); return m ? +m[1] * ({ K: 1e3, M: 1e6, B: 1e9 }[m[2]] || 1) : 0; }

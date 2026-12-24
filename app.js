@@ -1,8 +1,8 @@
 // CleverFox: loads the catalog one listing type at a time and renders it with filters.
 import { LANGS, t, pickLang, applyLang } from './i18n.js?v=__BUILD__';
-import { pickModelsLocal, pickModelsOnline, pickApps, pickOffline, TASKS, encodeStart, decodeStart, ORDERING, cardFreeRoutes, hasCardFreeRoute, langLabel, searchText, matchesWords, setupApplies, onlinePrice } from './picks.js?v=__BUILD__';
+import { pickModelsLocal, pickModelsOnline, pickApps, pickOffline, TASKS, encodeStart, decodeStart, ORDERING, cardFreeRoutes, hasCardFreeRoute, langLabel, searchText, matchesWords, setupApplies, onlinePrice, noCardOk, isGone } from './picks.js?v=__BUILD__';
 import * as you from './you.js?v=__BUILD__';
-import { verdictStrip, verdictChips, plainWhat, listRow, verdicts, shortVerdict, displayName, monogram } from './render.js?v=__BUILD__';
+import { verdictStrip, verdictChips, plainWhat, listRow, verdicts, shortVerdict, displayName, monogram, dataBudget, downloadGb, fmtGb, dataNote, speaks, modelCountryStatus, soldOnPlay, cardFree, shortPay, CARDS } from './render.js?v=__BUILD__';
 import { CAP_TIPS } from './render.js?v=__BUILD__';
 import { view, setCountries, esc, METHOD_LABELS, KIND_LABELS, AVAIL_LABELS, langName, countryName, flag, fmtDate, known, CAPS, popularity, availableIn, methodsOf, methodFor, recordAccesses, anyFree, card, detail, wireShare, suits, listingPath, FREE_TEXT, FREE_LABELS } from './render.js?v=__BUILD__';
 const $ = (sel) => document.querySelector(sel);
@@ -19,11 +19,11 @@ const TYPES = ['model', 'dataset', 'app', 'host'];
 const MEMORY_CHOICES = [4, 8, 16, 24, 32, 48, 64, 128];
 const TYPE_WORDS = { model: 'models', dataset: 'datasets', app: 'apps', host: 'hosting providers' };
 const PAGE = 50;
-const state = { type: 'model', q: '', caps: [], sort: '', layout: store.get('cf_layout') === 'list' ? 'list' : '', mem: +(store.get('mem') || 0), os: store.get('os') || '', gpu: store.get('gpu') || '', vram: +(store.get('vram') || 0), country: store.get('country') || '', ulang: store.get('ulang') || '', limit: PAGE, f: { model: {}, dataset: {}, app: {}, host: {} } };
+const state = { type: 'model', q: '', caps: [], sort: '', layout: store.get('cf_layout') === 'list' ? 'list' : '', mem: +(store.get('mem') || 0), os: store.get('os') || '', gpu: store.get('gpu') || '', vram: +(store.get('vram') || 0), country: store.get('country') || '', ulang: store.get('ulang') || '', data: store.get('data_gb') || '', limit: PAGE, f: { model: {}, dataset: {}, app: {}, host: {} } };
 const loaded = {}; // type -> records
 // The memory a model can use on this computer: a Mac's memory serves its chip; an NVIDIA or AMD card has its own.
 const effMem = () => (state.os === 'macos' || state.gpu === 'apple') ? state.mem : Math.max(state.mem, ['nvidia', 'amd'].includes(state.gpu) ? state.vram : 0);
-const syncView = () => { view.country = state.country; view.mem = effMem(); view.ram = state.mem; view.vram = state.vram; view.gpu = state.gpu; view.os = state.os; view.ulang = state.ulang; };
+const syncView = () => { view.country = state.country; view.mem = effMem(); view.ram = state.mem; view.vram = state.vram; view.gpu = state.gpu; view.os = state.os; view.ulang = state.ulang; view.data = dataBudget(state.data); };
 const OS_NAMES = { windows: 'Windows', macos: 'Mac', linux: 'Linux' };
 syncView();
 const recordsOf = (t) => loaded[t] || [];
@@ -179,13 +179,13 @@ function renderFilters() {
   const type = state.type; famsNow = families(type); countChoices(type, famsNow);
   const live = famsNow.map((f, fi) => ({ f, fi })).filter(({ f }) => famLive(f));
   const nOn = famsNow.reduce((a, f) => a + famActive(f), 0);
-  $('#fambar').innerHTML = `<button type="button" class="fam-btn fam-all" data-allf aria-haspopup="dialog"><span aria-hidden="true">⚙️</span> All filters${nOn ? ` <span class="fam-n">(${nOn})</span>` : ''}</button>`
-    + live.map(({ f, fi }) => { const n = famActive(f); const lbl = famShort[f.label] || f.label; return `<button type="button" class="fam-btn fam-${f.color}${n ? ' on' : ''}" data-fam="${fi}" aria-haspopup="dialog" aria-expanded="${popFam === fi && $('#fam-pop').open}" aria-controls="fam-pop">${esc(lbl)}${n ? ` <span class="fam-n">(${n})</span>` : ''}<span class="caret" aria-hidden="true"> ▾</span>${n ? `<span class="vh">, ${n} chosen</span>` : ''}</button>`; }).join('');
+  $('#fambar').innerHTML = live.map(({ f, fi }) => { const n = famActive(f); const lbl = famShort[f.label] || f.label; return `<button type="button" class="fam-btn fam-${f.color}${n ? ' on' : ''}" data-fam="${fi}" aria-haspopup="dialog" aria-expanded="${popFam === fi && $('#fam-pop').open}" aria-controls="fam-pop">${esc(lbl)}${n ? ` <span class="fam-n">(${n})</span>` : ''}<span class="caret" aria-hidden="true"> ▾</span>${n ? `<span class="vh">, ${n} chosen</span>` : ''}</button>`; }).join('');
   $('#popular').innerHTML = popularItems().map(({ f, it }) => chipHtml(f, it)).join('');
   renderPills(); fadeRows();
   if ($('#fam-pop').open) renderPop();
   if ($('#allf').open) renderAllf();
-  const sf = $('#sticky-filters'); sf.textContent = `Filters${nOn ? ` (${nOn})` : ''}`;
+  // All filters sits beside the search box (decision 123) and stays there when the search box sticks, with its count.
+  $('#allf-btn').innerHTML = `<span aria-hidden="true">⚙️</span> All filters${nOn ? ` <span class="fam-n">(${nOn})</span>` : ''}`;
 }
 // A row that scrolls sideways fades at the edge that has more, so the hidden buttons are noticed.
 function fadeRows() { for (const el of [$('#fambar'), $('#popular')]) { el.classList.toggle('more-r', el.scrollLeft + el.clientWidth < el.scrollWidth - 2); el.classList.toggle('more-l', el.scrollLeft > 2); } }
@@ -234,7 +234,7 @@ $('#fambar').addEventListener('click', (e) => {
 });
 $('#spot-pills').addEventListener('click', (e) => { const b = e.target.closest('.pill-x'); if (b) { toggleChoice(b.dataset.k, b.dataset.v); $('#q').focus(); } });
 $('#spot-clear').addEventListener('click', () => { clearFilters(); $('#q').focus(); });
-$('#sticky-filters').addEventListener('click', () => openAllf());
+$('#allf-btn').addEventListener('click', () => openAllf());
 
 // ---- a family's popover (a bottom sheet on phones): its choices with live counts; rare and empty ones on request;
 // long families (languages, countries, ways to pay) get a box to find one by typing ----
@@ -343,7 +343,7 @@ $('#allf-q').addEventListener('input', renderAllf);
 $('#allf-x').addEventListener('click', closeAllf);
 $('#allf-done').addEventListener('click', () => { closeAllf(); $('#browse').scrollIntoView({ block: 'start' }); });
 $('#allf-clear').addEventListener('click', () => { clearFilters(); $('#allf-q').focus(); });
-$('#allf').addEventListener('close', () => { const sf = $('#sticky-filters'); (sf.hidden ? $('#fambar [data-allf]') : sf)?.focus({ preventScroll: true }); });
+$('#allf').addEventListener('close', () => { $('#allf-btn').focus({ preventScroll: true }); });
 
 // ---- the worded search (decision 119): "free coding model in arabic" or "pay with mpesa" becomes choices (Free,
 // Coding, Arabic…) wherever a word names one; every other word stays as search text, never dropped ----
@@ -509,7 +509,7 @@ $('#copy-link').addEventListener('click', async () => { const s = searchLink(); 
 // "Filters (n)", which opens All filters ----
 new IntersectionObserver(([en]) => {
   const gone = !en.isIntersecting && en.boundingClientRect.top < 0;
-  $('#sticky-filters').hidden = !gone; $('#spot-wrap').classList.toggle('stuck', gone);
+  $('#spot-wrap').classList.toggle('stuck', gone);
 }, { rootMargin: `-${(document.getElementById('topbar')?.offsetHeight || 52) + 60}px 0px 0px 0px` }).observe($('#fambar'));
 
 // Search words per listing (names, maker, description, languages, country, ways to pay), worked out once per record.
@@ -546,6 +546,7 @@ function render() {
   // The switch shows the type's name as the menu item has it (translated), and its count.
   $('#type-lbl').textContent = ($(`#tab-${state.type}`).firstChild?.textContent || state.type).trim();
   $('#type-n').textContent = (catalog.counts[state.type] ?? '').toLocaleString('en');
+  for (const b of document.querySelectorAll('[data-type-tab]')) b.setAttribute('aria-pressed', String(b.dataset.typeTab === state.type));
   if (!loaded[state.type]) {
     $('#list').innerHTML = ''; $('#more-btn').hidden = true; $('#empty').hidden = true; $('#common').innerHTML = ''; $('#empty-help').innerHTML = '';
     $('#summary').innerHTML = loadFailed[state.type] ? `<span role="alert">⚠️ The ${esc(TYPE_WORDS[state.type])} list could not be loaded (a network or server problem, not an empty search).</span> <button type="button" class="share-btn" data-retry-load="${state.type}">Retry</button>` : 'Loading…';
@@ -666,7 +667,7 @@ $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; stat
   const top = $('#to-top'); const bar = $('#topbar');
   const onScroll = () => { const far = scrollY > innerHeight * 1.5; if (top.hidden === far) top.hidden = !far; };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  top.addEventListener('click', () => { const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; scrollTo({ top: 0, behavior: smooth }); document.querySelector('.pane-find')?.scrollTo({ top: 0, behavior: smooth }); });
+  top.addEventListener('click', () => { const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; scrollTo({ top: 0, behavior: smooth }); });
   // The bar's height, so the sticky Find pane and jumps to a section sit just below it.
   const fitBar = () => document.documentElement.style.setProperty('--bar-h', `${bar.offsetHeight}px`);
   fitBar(); new ResizeObserver(fitBar).observe(bar);
@@ -720,7 +721,10 @@ for (const [sel, key] of [['#hw-os', 'os'], ['#hw-gpu', 'gpu'], ['#hw-vram', 'vr
 $('#hw-os').value = state.os; $('#hw-gpu').value = state.gpu; $('#hw-vram').value = String(state.vram || 0); $('#hw-vram-l').hidden = !['nvidia', 'amd'].includes(state.gpu);
 $('#mem').addEventListener('change', (e) => { state.mem = +e.target.value; syncView(); store.set('mem', e.target.value === '0' ? '' : e.target.value); renderFilters(); render(); renderSetup(); if ($('#picks').childElementCount) showPicks(false); refreshCompare(); });
 $('#ulang').addEventListener('change', (e) => { state.ulang = e.target.value; syncView(); store.set('ulang', state.ulang); render(); renderSetup(); if ($('#picks').childElementCount) showPicks(false); refreshCompare(); });
-$('#country').addEventListener('change', (e) => { state.country = e.target.value; syncView(); store.set('country', state.country); renderFilters(); render(); renderSetup(); if ($('#picks').childElementCount) showPicks(false); refreshCompare(); });
+$('#country').addEventListener('change', (e) => { state.country = e.target.value; syncView(); store.set('country', state.country); renderFilters(); render(); renderSetup(); renderMyCountry(); if ($('#picks').childElementCount) showPicks(false); refreshCompare(); });
+// My data budget (decision 123): kept with Your setup in this browser; cards, picks and listing pages compare download sizes with it.
+$('#data-budget').value = state.data;
+$('#data-budget').addEventListener('change', (e) => { state.data = e.target.value; store.set('data_gb', state.data); syncView(); render(); renderMyCountry(); if ($('#picks').childElementCount) showPicks(false); try { window.goatcounter?.count?.({ path: `data-budget/${state.data || 'none'}`, event: true }); } catch {} });
 
 // Three looks: Dark ("Matrix", the default), In between (dim slate) and Light ("terminal paper"), stored as "look".
 // (The old "theme" setting from the first design is ignored, so everyone starts on Dark.)
@@ -839,13 +843,19 @@ function renderTasks() { const v = $('#s-task').value; $('#s-task').innerHTML = 
 $('#lang').innerHTML = Object.entries(LANGS).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('');
 $('#lang').value = pickLang(store.get('lang'));
 applyLang($('#lang').value); renderTasks();
-$('#lang').addEventListener('change', (e) => { store.set('lang', e.target.value); applyLang(e.target.value); renderTasks(); if (loaded[state.type]) render(); if ($('#picks').childElementCount) showPicks(false); refreshCompare(); });
+const syncLangFace = () => { $('#tb-lname').textContent = $('#lang').selectedOptions[0]?.textContent || 'English'; };
+syncLangFace();
+$('#lang').addEventListener('change', (e) => { store.set('lang', e.target.value); applyLang(e.target.value); syncLangFace(); renderTasks(); if (loaded[state.type]) render(); if ($('#picks').childElementCount) showPicks(false); refreshCompare(); });
 
-// "Free only" comes from a preset (Free AI in Arabic) or a shared link; changing the question clears it.
-let pickFree = false;
+// The payment chips (decision 123): Free only · Pay without a card · Any method, one at a time, remembered with the
+// question (Your CleverFox's picks) and carried in a #start= link. Presets (Free AI in Arabic) and shared links set them too.
+const PAYS = ['free', 'nocard', 'any'];
+let payMode = PAYS.includes(you.load().picks?.pay) ? you.load().picks.pay : 'any';
+function syncPay() { for (const b of document.querySelectorAll('[data-pay]')) b.setAttribute('aria-pressed', String(b.dataset.pay === payMode)); }
 let picksSeq = 0;
 async function showPicks(share = true, announce = share) {
-  const s = { task: $('#s-task').value, device: $('#s-device').value, mem: effMem(), vram: ['nvidia', 'amd'].includes(state.gpu) ? state.vram : 0, country: state.country, ulang: state.ulang, free: pickFree };
+  const s = { task: $('#s-task').value, device: $('#s-device').value, mem: effMem(), vram: ['nvidia', 'amd'].includes(state.gpu) ? state.vram : 0, country: state.country, ulang: state.ulang, free: payMode === 'free', ...(payMode === 'nocard' && { nocard: true }) };
+  syncPay();
   const seq = ++picksSeq;
   $('#picks').innerHTML = `<p class="muted">${esc(t('finding'))}</p>`;
   const ok = await Promise.all([ensureLoaded('model'), ensureLoaded('app')]);
@@ -858,11 +868,11 @@ async function showPicks(share = true, announce = share) {
   // Lanes in the order that suits the device: run it yourself first on a computer, apps first on a phone or the web;
   // the API lane ("For developers") always last, since it needs code.
   const cols = [];
-  if (s.device === 'computer') cols.push([t('runself'), pickModelsLocal(state.os ? models.filter((r) => !r.platforms || r.platforms[state.os]) : models, s), `${t('runNote')} ${s.mem ? `≤ ${s.mem} GB` : '(8 GB)'}`]);
-  cols.push([t('appsCol'), pickApps(apps, s), t('appsNote')]);
-  if (s.device === 'phone') cols.push([t('offline'), pickOffline(apps, s), t('offNote')]);
-  cols.push([t('online'), pickModelsOnline(models, s), t('onlineNote')]);
-  you.update((d) => { d.picks = { task: s.task, device: s.device }; });
+  if (s.device === 'computer') cols.push([t('runself'), pickModelsLocal(state.os ? models.filter((r) => !r.platforms || r.platforms[state.os]) : models, s), `${t('runNote')} ${s.mem ? `≤ ${s.mem} GB` : '(8 GB)'}`, 'local']);
+  cols.push([t('appsCol'), pickApps(apps, s), t('appsNote'), 'apps']);
+  if (s.device === 'phone') cols.push([t('offline'), pickOffline(apps, s), t('offNote'), 'apps']);
+  cols.push([t('online'), pickModelsOnline(models, s), t('onlineNote'), 'online']);
+  you.update((d) => { d.picks = { task: s.task, device: s.device, pay: payMode }; });
   pickRecs.clear();
   // The first pick of each lane is featured (plain description, its verdicts, a Start button); the others are compact,
   // with their two most telling reasons (no "no independent score yet" or provider counts).
@@ -873,13 +883,19 @@ async function showPicks(share = true, announce = share) {
   const start = (r) => `<a class="card-go pc-start" href="${esc(listingPath(r))}#start" aria-label="Start with ${esc(r.name)}">Start →</a>`;
   const desc = (r) => { const d = plainWhat(r) || ''; return d ? `<p class="pf-desc" title="${esc(d)}">${esc(d)}</p>` : ''; };
   const hereYes = (x) => x.state === 'yes' && /^Works in /.test(x.text);
-  const item = (p, i) => {
+  // Picks as equal cards (decision 123): icon, name, ☆; what it does; a checklist (where, language, price) from stated
+  // facts only; one grey limit line; How to start and Cost & access. Phones show picks 2 and 3 as one-line rows
+  // (decision 122) that open in place; the wide cards and the rows are the same picks, only one shown per width.
+  const item = (p, i, lane) => {
     pickRecs.set(p.r.id, p.r);
     const maker = shortMaker(p.r.publisher_name || p.r.publisher || '');
-    if (i === 0) return `<li class="pick-feat pcard"><div class="pc-head">${monogram(p.r)}<span class="pc-name"><a href="${esc(listingPath(p.r))}"><strong>${esc(p.r.name)}</strong></a>${maker ? ` <span class="muted pc-pub">${esc(maker)}</span>` : ''}</span>${save(p.r)}${start(p.r)}</div>${desc(p.r)}${verdictChips(p.r, 3, { tight: true })}</li>`;
+    const nm = `pk-${lane}-${i}`;
+    const cardHtml = `<li class="pk${i ? ' pk-wide' : ''}"><article class="pk-card" aria-labelledby="${nm}"><div class="pk-head">${monogram(p.r)}<span class="pk-title"><a id="${nm}" href="${esc(listingPath(p.r))}"><strong>${esc(p.r.name)}</strong></a>${maker && maker.toLowerCase() !== p.r.name.toLowerCase() ? ` <span class="muted pk-pub">${esc(maker)}</span>` : ''}</span>${save(p.r)}</div>${desc(p.r)}${pickChecks(p.r, lane)}${pickLimit(p.r)}
+      <div class="pk-acts"><a class="${i ? 'share-btn' : 'go-btn go-small'} pk-start" href="${esc(listingPath(p.r))}#start" aria-label="How to start with ${esc(p.r.name)}">How to start <span aria-hidden="true">→</span></a><a class="pk-cost" href="${esc(listingPath(p.r))}#cost" aria-label="Cost and access for ${esc(p.r.name)}${state.country ? ` in ${esc(countryName(state.country))}` : ''}">Cost &amp; access</a></div></article></li>`;
+    if (!i) return cardHtml;
     const why = p.reasons.filter((x) => !NOISE.test(x)).slice(0, 2);
-    return `<li class="pick-row"><details><summary><span class="pr-n" aria-hidden="true">${i + 1}.</span><span class="pr-name"><strong>${esc(p.r.name)}</strong>${maker ? ` <span class="muted">${esc(maker)}</span>` : ''}</span>${verdictChips(p.r, 2, { tight: true, inline: true, skip: hereYes })}<span class="pr-more" aria-hidden="true">›</span></summary>
-      <div class="pr-body"><div class="pc-head">${monogram(p.r)}<span class="pc-name"><a href="${esc(listingPath(p.r))}">${esc(p.r.name)}: its page</a></span>${save(p.r)}${start(p.r)}</div>${desc(p.r)}${why.length ? `<div class="why">${why.map((x) => `<span class="chip">${esc(x)}</span>`).join(' ')}</div>` : ''}</div></details></li>`;
+    return `${cardHtml}<li class="pick-row pk-narrow"><details><summary><span class="pr-n" aria-hidden="true">${i + 1}.</span><span class="pr-name"><strong>${esc(p.r.name)}</strong>${maker ? ` <span class="muted">${esc(maker)}</span>` : ''}</span>${verdictChips(p.r, 2, { tight: true, inline: true, skip: hereYes })}<span class="pr-more" aria-hidden="true">›</span></summary>
+      <div class="pr-body"><div class="pc-head">${monogram(p.r)}<span class="pc-name"><a href="${esc(listingPath(p.r))}">${esc(p.r.name)}: its page</a></span>${save(p.r)}${start(p.r)}</div>${desc(p.r)}${pickChecks(p.r, lane)}${pickLimit(p.r)}${why.length ? `<div class="why">${why.map((x) => `<span class="chip">${esc(x)}</span>`).join(' ')}</div>` : ''}<p class="pk-acts"><a class="pk-cost" href="${esc(listingPath(p.r))}#cost">Cost &amp; access</a></p></div></details></li>`;
   };
   // An empty column offers the nearest alternative instead of a dead end.
   const alt = (h) => h === t('runself') ? `<button type="button" class="share-btn" data-alt-device="online">${esc(t('web'))}</button>${state.mem && state.mem < 128 ? ' <span class="muted">or choose more memory above</span>' : ''}` : h === t('offline') ? `<button type="button" class="share-btn" data-alt-device="computer">${esc(t('computer'))}</button>` : `<button type="button" class="share-btn" data-alt-task="chat">${esc(t('t_chat'))}</button>`;
@@ -887,10 +903,9 @@ async function showPicks(share = true, announce = share) {
   if (laneIdx >= cols.length) laneIdx = 0;
   lastPicks = { s, cols };
   // An empty lane says what it required, rather than filling with listings that don't meet it.
-  const needs = [s.free && 'free', s.ulang && `in ${langName(s.ulang)}`].filter(Boolean);
-  const none = needs.length ? `None here are ${needs.join(' and ')} yet (${s.ulang ? 'only listings that state the language count' : 'only listings stated free count'}).` : t('nothing');
-  $('#picks').innerHTML = `<div class="lane-tabs" role="tablist" aria-label="Kinds of picks">${cols.map(([h, , note], i) => `<button type="button" role="tab" class="lane-tab" id="lane-t${i}" aria-controls="lane-p${i}" aria-selected="${i === laneIdx}" tabindex="${i === laneIdx ? 0 : -1}" data-lane="${i}" data-tip="${esc(note)}">${esc(noEmoji(h))} <span class="tab-i" aria-hidden="true">ⓘ</span></button>`).join('')}</div><div class="pick-cols">${cols.map(([h, list, note], ci) => `<div class="pick-col" role="tabpanel" id="lane-p${ci}" aria-labelledby="lane-t${ci}"${ci === laneIdx ? '' : ' hidden'}><p class="vh">${esc(note)}</p>${list.length ? `<ol class="pick-list">${list.map((p, i) => item(p, i)).join('')}</ol>` : `<p class="muted">${esc(none)}</p><p>Try: ${alt(h)}</p>`}</div>`).join('')}</div>
-    <div id="pick-next">${nextSteps(cols[laneIdx])}</div>
+  const needs = [s.free && 'free', s.nocard && 'payable without a card', s.ulang && `in ${langName(s.ulang)}`].filter(Boolean);
+  const none = needs.length ? `None here are ${needs.join(' and ')} yet (${s.ulang ? 'only listings that state the language count' : s.nocard ? 'only stated ways to pay that work in your country count' : 'only listings stated free count'}).` : t('nothing');
+  $('#picks').innerHTML = `<div class="picks-head"><h3 class="picks-h">Your picks</h3><div class="lane-tabs" role="tablist" aria-label="Kinds of picks">${cols.map(([h, , note], i) => `<button type="button" role="tab" class="lane-tab" id="lane-t${i}" aria-controls="lane-p${i}" aria-selected="${i === laneIdx}" tabindex="${i === laneIdx ? 0 : -1}" data-lane="${i}" data-tip="${esc(note)}">${esc(noEmoji(h))} <span class="tab-i" aria-hidden="true">ⓘ</span></button>`).join('')}</div><div id="pick-next" class="pick-tools">${nextSteps(cols[laneIdx])}</div></div><div class="pick-cols">${cols.map(([h, list, note, lane], ci) => `<div class="pick-col" role="tabpanel" id="lane-p${ci}" aria-labelledby="lane-t${ci}"${ci === laneIdx ? '' : ' hidden'}><p class="vh">${esc(note)}</p>${list.length ? `<ol class="pick-list pk-list">${list.map((p, i) => item(p, i, lane)).join('')}</ol>` : `<p class="muted">${esc(none)}</p><p>Try: ${alt(h)}</p>`}</div>`).join('')}</div>
     ${foxLine(s)}`;
   labelSaves($('#picks'));
   if (share) history.replaceState(null, '', encodeStart(s));
@@ -911,6 +926,47 @@ function foxLine(s) {
   const tip = tips.find(([k]) => !done.includes(k));
   return tip ? `<p class="fox-line" data-tipkey="${tip[0]}"><span aria-hidden="true">🦊</span> <span>${esc(tip[1])}</span> <button type="button" class="fox-x" data-fox-x aria-label="Dismiss this tip">✕</button></p>` : '';
 }
+// ---- a pick's checklist (decision 123): where it works, your language, the price; each ✓ / ✗ / ? from stated facts
+// only (availability lists and App Store storefronts; the App Store's interface languages or the listing's stated
+// languages; the stated free plan or price). Unknown stays "?", in muted style. ----
+const CK_ICON = { yes: '✓', no: '✗', maybe: '!', unk: '?', info: '•', ask: '→' };
+function pickChecks(r, lane) {
+  const c = state.country; const cn = c ? countryName(c) : ''; const L = state.ulang ? langName(state.ulang) : '';
+  const rows = [];
+  if (r.type === 'app') {
+    if (!c) rows.push(['ask', 'Choose your country to check', true]);
+    else { const a = availableIn(r.access, c); rows.push(a === 'yes' ? ['yes', `Available in ${cn}`] : a === 'no' ? ['no', `Not available in ${cn}`] : ['unk', `Available in ${cn}: not stated`]); }
+  } else if (lane === 'local') {
+    const f = verdicts(r)[0]; if (f) rows.push([f.state, f.text]);
+  } else {
+    const st = recordAccesses(r).map((a) => availableIn(a, c));
+    if (!c) rows.push(['ask', 'Choose your country to check', true]);
+    else rows.push(st.includes('yes') ? ['yes', `Online in ${cn}`] : st.length && st.every((x) => x === 'no') ? ['no', `Not online in ${cn}`] : ['unk', `Online in ${cn}: not stated`]);
+  }
+  const langs = r.type === 'app' ? r.interface_languages?.value : r.languages?.value;
+  if (L) {
+    const sp = speaks(r, state.ulang);
+    rows.push(r.type === 'app' ? (sp ? ['yes', `${L} interface`] : sp === false ? ['no', `No ${L} interface`] : ['unk', `${L} interface: not stated`]) : (sp ? ['yes', `Speaks ${L}`] : sp === false ? ['no', `${L} not listed`] : ['unk', `${L}: not stated`]));
+  } else if (Array.isArray(langs) && langs.length) { const n = new Set(langs).size; rows.push(['info', r.type === 'app' ? (n > 1 ? `Interface in ${n} languages` : `Interface in ${langName(langs[0])}`) : (n > 1 ? `Handles ${n} languages` : `Handles ${langName(langs[0])}`)]); }
+  else rows.push(['unk', r.type === 'app' ? 'Interface languages: not stated' : 'Languages: not stated']);
+  if (r.type === 'app') {
+    const fv = r.access?.free?.value;
+    rows.push(fv === 'free' ? ['yes', 'Free'] : fv === 'free_tier' ? ['yes', 'Free plan'] : fv === 'trial' ? ['maybe', 'Free trial'] : fv === 'paid_only' ? ['no', 'Paid'] : r.store_price?.free_download ? ['info', 'Free download; plans not stated'] : ['unk', 'Price: not stated']);
+  } else if (lane === 'local') rows.push(r.answers?.free === 'free_download' ? ['yes', 'Free download'] : r.answers?.free === 'paid' ? ['no', 'Paid'] : ['unk', 'Price: not stated']);
+  else { const p = onlinePrice(r); rows.push(p.free ? ['yes', 'Free online'] : p.from != null ? ['info', `From $${p.from} per million tokens`] : ['unk', 'Price: not stated']); }
+  return `<ul class="pk-checks">${rows.map(([st, txt, ask]) => `<li class="ck ck-${st}"><span class="ck-i" aria-hidden="true">${CK_ICON[st]}</span> ${ask ? `<button type="button" class="linkish" data-focus-country>${esc(txt)}</button>` : `<span class="vh">${st === 'yes' ? 'Yes: ' : st === 'no' ? 'No: ' : st === 'unk' ? 'Unknown: ' : st === 'maybe' ? 'Maybe: ' : ''}</span>${esc(txt)}`}</li>`).join('')}</ul>`;
+}
+// One grey line of the stated free limits, a few words, the full text in a tooltip and for screen readers (apps);
+// a model whose download is more than the data budget says so instead. Nothing when there's nothing stated.
+function pickLimit(r) {
+  const full = typeof r.access?.free_limits === 'string' ? r.access.free_limits.trim() : '';
+  if (full) {
+    let sh = full.split(/[.;:]\s/)[0].replace(/[.;:]$/, '');
+    if (sh.length > 44) sh = `${sh.slice(0, 44).replace(/[\s,]+\S*$/, '')}…`;
+    return `<p class="pk-limit" title="${esc(full)}"><span aria-hidden="true">${esc(sh)}</span><span class="vh">Free plan limits: ${esc(full)}</span></p>`;
+  }
+  return dataNote(r, 'pk-limit pk-warn');
+}
 // Makers for display only: "OpenRouter, Inc." → "OpenRouter" (the record keeps its full name).
 function shortMaker(m) {
   let s2 = String(m || '').trim(); let prev;
@@ -924,17 +980,16 @@ let lastPicks = null;
 const pageBase = () => location.href.split('#')[0];
 function nextSteps(col) {
   const list = col?.[1] || [];
-  const first = list[0];
-  if (!first) return `<p class="next-step"><button class="icon-btn" type="button" data-share-picks data-tip="${esc(noEmoji(t('share')))}" aria-label="${esc(noEmoji(t('share')))}"><span aria-hidden="true">🔗</span></button></p>`;
   const canCmp = list.length >= 2 && new Set(list.map((p) => p.r.type)).size === 1;
-  const go = `How to start with ${first.r.name} →`;
-  // One row (decision 122): the next step, then Compare (its count stays visible) and Share as icon buttons.
-  return `<p class="next-step"><strong>Next:</strong> <a class="go-btn go-small next-go" href="${esc(listingPath(first.r))}#start" title="${esc(go)}">${esc(go)}</a>${canCmp ? ` <button type="button" class="icon-btn" data-cmp-top="${esc(list.map((p) => p.r.id).join('|'))}" data-tip="Compare these ${list.length} picks side by side" aria-label="Compare these ${list.length} picks"><span aria-hidden="true">⚖️</span> ${list.length}</button>` : ''} <button class="icon-btn" type="button" data-share-picks data-tip="${esc(noEmoji(t('share')))}" aria-label="${esc(noEmoji(t('share')))}"><span aria-hidden="true">🔗</span></button></p>`;
+  // Decision 123: each pick has its own How to start (the first one filled: the one next step); Compare (its count
+  // stays visible) and Share sit at the right of the picks' heading.
+  return `${canCmp ? `<button type="button" class="icon-btn pk-cmp" data-cmp-top="${esc(list.map((p) => p.r.id).join('|'))}" data-tip="Compare these ${list.length} picks side by side" aria-label="Compare these ${list.length} picks"><span aria-hidden="true">⚖️</span><span class="pk-cmp-w" aria-hidden="true"> Compare</span> (${list.length})</button>` : ''}<button class="icon-btn" type="button" data-share-picks data-tip="${esc(noEmoji(t('share')))}" aria-label="${esc(noEmoji(t('share')))}"><span aria-hidden="true">🔗</span></button>`;
 }
 $('#picks').addEventListener('click', (e) => {
   const c = e.target.closest('[data-cmp-top]'); if (c) { cmp.length = 0; cmp.push(...c.dataset.cmpTop.split('|')); renderCompareBar(); showCompare(cmp); return; }
   const d = e.target.closest('[data-alt-device]'); if (d) { $('#s-device').value = d.dataset.altDevice; showPicks(); return; }
   const k = e.target.closest('[data-alt-task]'); if (k) { $('#s-task').value = k.dataset.altTask; showPicks(); return; }
+  if (e.target.closest('[data-focus-country]')) { focusCountry(); return; }
   const x = e.target.closest('[data-fox-x]'); if (x) { const line = x.closest('.fox-line'); tipDone(line.dataset.tipkey); const n = lastPicks && foxLine(lastPicks.s); line.outerHTML = n || ''; return; }
   const sh = e.target.closest('[data-share-picks]'); if (sh && lastPicks) sharePicks(lastPicks.s, sh);
 });
@@ -973,27 +1028,30 @@ $('#picks').addEventListener('click', (e) => {
 });
 $('#picks').addEventListener('keydown', (e) => { const b = e.target.closest('[data-lane]'); if (!b || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return; const all = [...$('#picks').querySelectorAll('[data-lane]')]; const n = all[(all.indexOf(b) + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length]; n.click(); n.focus(); });
 function renderSetup() {
-  // The pickers are the setup: each shows ✓ once set. The country suggested by the browser's language is one tap, never set by itself.
-  const guess = (navigator.language || '').split('-')[1]?.toUpperCase();
-  const known2 = guess && catalog.countries.some(([c]) => c === guess) ? guess : null;
   $('#pick-mem').classList.toggle('set', !!state.mem);
-  $('#pick-country').classList.toggle('set', !!state.country);
   $('#pick-ulang').classList.toggle('set', !!state.ulang);
-  // "Your setup: 8 GB · 🇰🇪 Kenya · Swahili ✎", folded once everything is set; open while something is missing.
+  // Decision 123: the country lives in the top bar and the language in the question, so Your setup is your computer:
+  // "💻 Mac 32 GB ✎", or "+ your computer" while it isn't set; the whole line opens the editor.
   const gpuWords = state.gpu === 'nvidia' || state.gpu === 'amd' ? `${state.gpu === 'nvidia' ? 'NVIDIA' : 'AMD'}${state.vram ? ` ${state.vram} GB` : ''}` : state.gpu === 'apple' ? 'Apple chip' : state.gpu === 'none' ? 'no graphics card' : '';
-  const bits = [state.mem ? [OS_NAMES[state.os], `${state.mem === 128 ? '128 GB+' : `${state.mem} GB`} memory`, gpuWords].filter(Boolean).join(', ') : '○ your computer', state.country ? `${flag(state.country)} ${esc(countryName(state.country))}` : '○ country', state.ulang ? `speaks ${esc(langName(state.ulang))}` : '○ any language'];
-  // An inviting line (decision 113): what to tell CleverFox for answers that fit, then what's set.
-  const ask = (x) => `<span class="setup-ask">+ ${x}</span>`;
-  const none = !state.mem && !state.country && !state.ulang;
-  // One line (decision 122): "🇰🇼 Kuwait · 32 GB · + language ✎"; the whole line opens the editor, the full wording is its tooltip.
+  const memLong = state.mem ? [OS_NAMES[state.os], `${state.mem === 128 ? '128 GB+' : `${state.mem} GB`} memory`, gpuWords].filter(Boolean).join(', ') : '';
   const memShort = state.mem ? [OS_NAMES[state.os], state.mem === 128 ? '128 GB+' : `${state.mem} GB`, (state.gpu === 'nvidia' || state.gpu === 'amd') ? `+ ${state.vram ? `${state.vram} GB ` : ''}GPU` : ''].filter(Boolean).join(' ') : '';
-  const full = none ? 'For answers that fit you, tell CleverFox your country, your computer and your language.' : `Your setup: ${[state.country ? countryName(state.country) : 'country not set', state.mem ? bits[0] : 'computer not set', state.ulang ? `AI that speaks ${langName(state.ulang)}` : 'any language'].join(' · ')}. Tap to change.`;
+  const full = state.mem ? `Your computer: ${memLong}. Tap to change.` : 'Tell CleverFox your computer (system, memory, graphics card) for models that fit it.';
   $('#setup-sum').dataset.tip = full;
-  $('#setup-sum').innerHTML = `<span class="vh">${esc(full)}</span><span class="setup-line" aria-hidden="true">${none ? `<span class="setup-lbl">Tell CleverFox:</span> ${[ask('your country'), ask('your computer'), ask('language')].join(' · ')}`
-    : [state.country ? `${flag(state.country)} ${esc(countryName(state.country))}` : ask('your country'), state.mem ? esc(memShort) : ask('your computer'), state.ulang ? esc(langName(state.ulang)) : ask('language')].join(' · ')}</span><span class="setup-edit" aria-hidden="true">✎</span>`;
-  renderCountryBar();
+  $('#setup-sum').innerHTML = `<span class="vh">${esc(full)}</span><span class="setup-line" aria-hidden="true"><span aria-hidden="true">💻</span> ${state.mem ? esc(memShort) : '<span class="setup-ask">+ your computer</span>'}</span><span class="setup-edit" aria-hidden="true">✎</span>`;
+  syncCountryFace();
   syncMemSlider();
-  $('#country-guess').innerHTML = !state.country && known2 ? `<button type="button" class="linkish" data-set-country="${known2}">${flag(known2)} ${esc(countryName(known2))}?</button>` : '';
+}
+// ---- the country in the top bar (decision 123): one picker for the whole page; its face shows the flag and name
+// (only the flag on phones); the native list opens on tap ----
+function syncCountryFace() {
+  $('#tb-flag').textContent = state.country ? flag(state.country) : '🌍';
+  $('#tb-cname').textContent = state.country ? countryName(state.country) : 'Country';
+  $('.tb-country').classList.toggle('unset', !state.country);
+  if ($('#country').value !== state.country) $('#country').value = state.country;
+}
+function focusCountry() {
+  const c = $('#country'); c.focus();
+  try { c.showPicker?.(); } catch { /* not allowed without a tap: focus is enough */ }
 }
 // ---- the country bar (decision 113): a guess from the browser's time zone, then its language region; one tap to use it ----
 const TZ_CC = { 'Asia/Kuwait': 'KW', 'Asia/Riyadh': 'SA', 'Asia/Dubai': 'AE', 'Asia/Qatar': 'QA', 'Asia/Bahrain': 'BH', 'Asia/Muscat': 'OM', 'Asia/Aden': 'YE', 'Asia/Baghdad': 'IQ', 'Asia/Amman': 'JO', 'Asia/Beirut': 'LB', 'Asia/Damascus': 'SY', 'Asia/Jerusalem': 'IL', 'Asia/Gaza': 'PS', 'Asia/Hebron': 'PS', 'Asia/Tehran': 'IR', 'Europe/Istanbul': 'TR', 'Africa/Cairo': 'EG', 'Africa/Tripoli': 'LY', 'Africa/Tunis': 'TN', 'Africa/Algiers': 'DZ', 'Africa/Casablanca': 'MA', 'Africa/Khartoum': 'SD',
@@ -1010,27 +1068,58 @@ function guessCountry() {
   for (const l of navigator.languages || [navigator.language || '']) { const c = has(String(l).split('-')[1]?.toUpperCase()); if (c) return c; }
   return null;
 }
-let cbarPicking = false;
-function renderCountryBar() {
-  const box = $('#country-bar-in'); if (!box) return;
-  const g = state.country ? null : guessCountry();
-  const opts = () => `<select id="cb-select" aria-label="Choose your country"><option value="">Choose your country…</option>${catalog.countries.map(([c, n]) => `<option value="${c}"${c === state.country ? ' selected' : ''}>${flag(c)} ${esc(n)}</option>`).join('')}</select>`;
-  box.innerHTML = state.country && !cbarPicking
-    ? `<span>Answers for <strong>${flag(state.country)} ${esc(countryName(state.country))}</strong>: where each app works and how you can pay there.</span> <button type="button" data-cb-change>Change</button>`
-    : `<span>${g ? `Are you in <strong>${flag(g)} ${esc(countryName(g))}</strong>? CleverFox can show where each app works and how to pay there.` : 'Where are you? CleverFox can show where each app works and how to pay there.'}</span>${g ? ` <button type="button" class="cb-yes" data-cb-set="${g}">Yes</button>` : ''} ${opts()}${cbarPicking ? ' <button type="button" data-cb-cancel>Cancel</button>' : ''}`;
-  $('#country-bar').hidden = false;
+const setCountry = (c) => { $('#country').value = c; $('#country').dispatchEvent(new Event('change')); };
+
+// ---- My <country> (decision 123): ways to pay that work there, grouped, from the facts already held (each app's
+// ways to pay that apply in that country, decision 111; Google Play's table per country, from Google Play Help, with
+// its carrier-billing operators), then the data budget. Without a country, it invites choosing one (with the guess). ----
+function renderMyCountry() {
+  const c = state.country; const box = $('#mc-body');
+  $('#mc-h').textContent = c ? `My ${countryName(c)}` : 'My country';
+  $('#mc-edit').hidden = !c;
+  if (!c) {
+    const g = guessCountry();
+    box.innerHTML = `<p class="mc-ask">Choose your country to see where each app works and how you can pay there.</p><p class="mc-ask-btns">${g ? `<button type="button" class="go-btn go-small" data-cb-set="${g}">${flag(g)} I'm in ${esc(countryName(g))}</button> ` : ''}<button type="button" class="linkish" data-mc-choose>${g ? 'Somewhere else' : 'Choose your country'}…</button></p>`;
+    return;
+  }
+  const cn = countryName(c);
+  const apps = (loaded.app || []).filter((r) => r.verification_status === 'verified' && r.warning === 'none' && !isGone(r) && availableIn(r.access, c) !== 'no');
+  const gp = view.storePayments?.google_play; const gpList = gp?.countries?.[c] || null;
+  const link = (q, text, tip) => `<a href="#search:${esc(q)}" data-mc-search="${esc(q)}"${tip ? ` title="${esc(tip)}"` : ''}>${text}</a>`;
+  const rows = [];
+  if (loaded.app) {
+    const nNo = apps.filter((r) => noCardOk(r, c)).length;
+    rows.push(`<li><span class="mc-ic" aria-hidden="true">🪙</span> <span><strong>No card:</strong> ${link('t=app&f.nocard=1&s=free', `${nNo} apps`, `Free, or a way to pay without a card that works in ${cn}`)} <span class="muted">free or card-free here</span></span></li>`);
+  }
+  // App-store billing: what Google Play takes in this country, carrier billing by operator (only operators the official page names).
+  if (gp) {
+    if (gpList) {
+      const ops = gpList.filter(([m]) => m === 'carrier_billing').map(([, n]) => n).filter(Boolean);
+      const other = [...new Set(gpList.filter(([m]) => m !== 'carrier_billing' && !CARDS.includes(m)).map(([m, n]) => n || METHOD_LABELS[m] || m))];
+      const nPlay = loaded.app ? apps.filter((r) => soldOnPlay(r)).length : 0;
+      const src = `<a class="src-i" href="${esc(gp.country_url.replace('{CC}', c))}" rel="noopener" target="_blank" title="Google Play Help, checked ${esc(fmtDate(gp.observed_at))}" aria-label="Source: Google Play Help, checked ${esc(fmtDate(gp.observed_at))}">ⓘ</a>`;
+      rows.push(`<li><span class="mc-ic" aria-hidden="true">🛒</span> <span><strong>Google Play${ops.length ? ' carrier billing' : ''}:</strong> ${ops.length ? `<span class="mc-ops">${ops.map((o) => `<span class="op-chip">${esc(o)}</span>`).join('')}</span>` : 'cards'}${other.length ? ` <span class="muted">· also ${esc(other.slice(0, 2).join(', '))}</span>` : ''}${src}${nPlay ? ` <span class="muted">· ${nPlay} app${nPlay > 1 ? 's' : ''} sold there</span>` : ''}</span></li>`);
+    } else rows.push(`<li><span class="mc-ic" aria-hidden="true">🛒</span> <span class="unknown">? Google Play's payment page doesn't list ${esc(cn)}</span></li>`);
+  }
+  if (loaded.app) {
+    // The maker's own ways, by kind: how many apps take each here (only ways that apply in this country).
+    const by = new Map();
+    for (const r of apps) for (const m of new Set(methodsOf(r.access).filter((m) => methodFor(m, c)).map((m) => m.method))) by.set(m, (by.get(m) || 0) + 1);
+    const kinds = [['mobile_money', '📱', 'Mobile money'], ['crypto', '₿', 'Crypto']];
+    for (const [k, ic, lbl] of kinds) if (by.get(k)) rows.push(`<li><span class="mc-ic" aria-hidden="true">${ic}</span> <span><strong>${lbl}:</strong> ${link(`t=app&f.method=${k}`, `${by.get(k)} app${by.get(k) > 1 ? 's' : ''}`)}</span></li>`);
+    const others = [...by].filter(([k]) => !['mobile_money', 'crypto', 'card_international', 'card_local', 'other', 'app_store_billing'].includes(k)).sort((a, b) => b[1] - a[1]).slice(0, 4);
+    if (others.length) rows.push(`<li><span class="mc-ic" aria-hidden="true">＋</span> <span><strong>Also:</strong> ${others.map(([k, n]) => link(`t=app&f.method=${k}`, `${esc(METHOD_LABELS[k] || k)} (${n})`)).join(', ')}</span></li>`);
+    const nCard = apps.filter((r) => methodsOf(r.access).some((m) => CARDS.includes(m.method) && methodFor(m, c))).length;
+    if (nCard) rows.push(`<li><span class="mc-ic" aria-hidden="true">💳</span> <span><strong>Card:</strong> ${link('t=app&f.method=card_international', `${nCard} apps`)}</span></li>`);
+  } else rows.push(`<li class="muted">Loading the ways to pay…</li>`);
+  box.innerHTML = `<p class="mc-sub muted">Ways to pay that work in ${esc(cn)}, from checked apps:</p><ul class="mc-list">${rows.join('')}</ul>`;
 }
-const setCountry = (c) => { cbarPicking = false; $('#country').value = c; $('#country').dispatchEvent(new Event('change')); };
-$('#country-bar').addEventListener('click', (e) => {
-  const y = e.target.closest('[data-cb-set]'); if (y) { setCountry(y.dataset.cbSet); return; }
-  if (e.target.closest('[data-cb-change]')) { cbarPicking = true; renderCountryBar(); $('#cb-select')?.focus(); return; }
-  if (e.target.closest('[data-cb-cancel]')) { cbarPicking = false; renderCountryBar(); }
+$('#my-country').addEventListener('click', (e) => {
+  const y = e.target.closest('[data-cb-set]'); if (y) { setCountry(y.dataset.cbSet); try { window.goatcounter?.count?.({ path: 'country/guess-yes', event: true }); } catch {} return; }
+  if (e.target.closest('[data-mc-choose]')) { focusCountry(); return; }
+  const a = e.target.closest('[data-mc-search]'); if (a) { e.preventDefault(); openSearch(a.dataset.mcSearch); }
 });
-$('#country-bar').addEventListener('change', (e) => { if (e.target.id === 'cb-select' && e.target.value) setCountry(e.target.value); });
-$('#country-guess').addEventListener('click', (e) => {
-  const c = e.target.closest('[data-set-country]'); if (!c) return;
-  $('#country').value = c.dataset.setCountry; $('#country').dispatchEvent(new Event('change'));
-});
+$('#mc-edit').addEventListener('click', focusCountry);
 
 // ---- your CleverFox: new for you, saved, recently viewed, reminders, your data ----
 const prevVisit = you.markVisit();
@@ -1104,7 +1193,7 @@ $('#you-clear').addEventListener('click', () => { if (confirm('Clear your saved 
 
 // The question answers itself (decision 122): picks update as either choice changes; Enter or the button (shown on
 // keyboard focus) asks again. Each change keeps what "Show my picks" did: the link, the saved question, the count event.
-$('#start-q').addEventListener('submit', (e) => { e.preventDefault(); pickFree = false; showPicks(); });
+$('#start-q').addEventListener('submit', (e) => { e.preventDefault(); showPicks(); });
 ['#s-task', '#s-device'].forEach((sel) => $(sel).addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#start-q').requestSubmit(); } }));
 // "How picks are ordered" (ⓘ by the heading): a small panel under the question.
 $('#how-list').innerHTML = [ORDERING.local, ORDERING.offline, ORDERING.apps, ORDERING.online, ORDERING.lang, ORDERING.not].map((x) => `<li>${esc(x)}</li>`).join('');
@@ -1117,7 +1206,7 @@ $('#how-pop').addEventListener('keydown', (e) => { if (e.key === 'Escape') setHo
 const PRESETS = { phone: { task: 'chat', device: 'phone', mem: 4 }, code16: { task: 'coding', device: 'computer', mem: 16 }, arabic: { task: 'chat', device: 'online', ulang: 'ar', free: true }, images: { task: 'images', device: 'online' } };
 $('#presets').addEventListener('click', (e) => {
   const p = PRESETS[e.target.closest('[data-preset]')?.dataset.preset]; if (!p) return;
-  $('#s-task').value = p.task; $('#s-device').value = p.device; pickFree = !!p.free;
+  $('#s-task').value = p.task; $('#s-device').value = p.device; if (p.free) payMode = 'free';
   if (p.mem && $('#mem').querySelector(`option[value="${p.mem}"]`)) { $('#mem').value = String(p.mem); $('#mem').dispatchEvent(new Event('change')); }
   if (p.ulang && $('#ulang').querySelector(`option[value="${p.ulang}"]`)) { $('#ulang').value = p.ulang; $('#ulang').dispatchEvent(new Event('change')); }
   showPicks();
@@ -1231,7 +1320,31 @@ function foxReact(kind) {
 // The fox's short notes: saved, or nothing to show.
 let toastTimer = null;
 function toast(text) { const el = $('#toast'); el.textContent = text; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 2600); }
-['#s-task', '#s-device'].forEach((s) => $(s).addEventListener('change', () => { pickFree = false; showPicks(); }));
+['#s-task', '#s-device'].forEach((s) => $(s).addEventListener('change', () => { showPicks(); }));
+// Payment chips: one at a time; picks follow at once. "More options" opens the catalog's Cost filters for apps.
+$('.pay-row').addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-pay]');
+  if (b) { payMode = b.dataset.pay; syncPay(); showPicks(); try { window.goatcounter?.count?.({ path: `pay/${payMode}`, event: true }); } catch {} return; }
+  if (e.target.closest('#pay-more')) {
+    if (state.type !== 'app') await setType('app');
+    $('#browse').scrollIntoView();
+    const fi = famsNow.findIndex((f) => /^Cost/.test(f.label)); const btn = $(`#fambar [data-fam="${fi}"]`);
+    if (btn) openPop(fi, btn); else openAllf();
+  }
+});
+// ---- the top bar's intent links (decision 123): Free AI opens a ready view of the catalog (a #search: link, decision
+// 119: free plans first, then apps payable without a card); My country jumps to its panel. The address bar is left as
+// it was (typed words never reach page-view counts). ----
+async function openSearch(q) {
+  readSearchLink(`#search:${q}`); state.limit = PAGE;
+  await setType(state.type); renderFilters(); render();
+  $('#browse').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}
+$('#nav-free').addEventListener('click', (e) => { e.preventDefault(); openSearch($('#nav-free').getAttribute('href').replace(/^#search:/, '')); try { window.goatcounter?.count?.({ path: 'nav/free-ai', event: true }); } catch {} });
+$('#nav-country').addEventListener('click', (e) => { e.preventDefault(); $('#my-country').scrollIntoView({ block: 'start' }); if (!state.country) focusCountry(); else $('#mc-edit').focus({ preventScroll: true }); });
+addEventListener('hashchange', () => { if (/^#search:/.test(location.hash)) openSearch(location.hash.slice(8)); });
+// The heading line's type tabs (wide screens) and the type switch in the search box (phones) are one control state.
+$('#type-tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-type-tab]'); if (b && b.dataset.typeTab !== state.type) setType(b.dataset.typeTab); });
 const cmpHash = location.hash.match(/^#compare=(.+)$/)?.[1];
 if (cmpHash) { cmp.push(...decodeURIComponent(cmpHash).split('|').slice(0, 3)); showCompare(cmp, false).then(renderCompareBar); }
 const started = decodeStart(location.hash);
@@ -1244,7 +1357,7 @@ if (!location.hash && youData.view) {
   for (const t of TYPES) if (v.f?.[t] && typeof v.f[t] === 'object') state.f[t] = v.f[t];
   if (state.f.model.fits) { state.f.model.local = true; delete state.f.model.fits; } delete state.f.model.os; // folded into "Runs on my computer"
 }
-renderSetup();
+renderSetup(); renderMyCountry(); syncPay();
 $('#setup').addEventListener('toggle', () => { setupTouched = true; });
 // Returning visitors skip the long intro (they know what CleverFox is).
 if (prevVisit) document.documentElement.classList.add('returning');
@@ -1259,7 +1372,7 @@ if (started) {
   if (started.country && !state.country) { state.country = started.country; $('#country').value = started.country; }
   // A shared link's language is part of its question (like the task): used for these picks, not saved as the visitor's own.
   if (started.ulang) { state.ulang = started.ulang; if (!$('#ulang').querySelector(`option[value="${CSS.escape(started.ulang)}"]`)) $('#ulang').insertAdjacentHTML('beforeend', `<option value="${esc(started.ulang)}">${esc(langName(started.ulang) || started.ulang)}</option>`); $('#ulang').value = started.ulang; }
-  pickFree = started.free;
+  payMode = started.free ? 'free' : started.nocard ? 'nocard' : 'any';
   syncView();
   showPicks(false);
 }
@@ -1268,6 +1381,28 @@ readSearchLink(location.hash);
 await setType(hashType || state.type);
 if (prevVisit) await Promise.all([ensureLoaded('model'), ensureLoaded('app')]);
 renderYou();
-// The pinned question (decision 122): on wide screens it stays at the top of the Find pane, so the pane scrolls focus
-// and jumps into view below it, never under it.
-{ const pin = $('#find-pin'); const pane = document.querySelector('.pane-find'); if (pin && pane && 'ResizeObserver' in window) new ResizeObserver(() => pane.style.setProperty('--pin-h', `${Math.ceil(pin.offsetHeight)}px`)).observe(pin); }
+ensureLoaded('app').then(() => renderMyCountry());
+// Decision 123: the Find area spans the page above Browse, so the question is no longer pinned in a side pane.
+// ---- Check a download (decision 123): type a model or app's name, see its stated download size against your data
+// budget, and a model's memory against your computer. Only stated sizes; unknown stays unknown. ----
+function renderDl() {
+  const q = norm($('#dl-q').value); const b = view.data; const mem = effMem();
+  $('#dl-note').textContent = `Your data budget: ${b ? (Number.isFinite(b) ? `${b} GB` : 'unlimited') : 'not set (set it under My country)'} · your computer: ${mem ? `${mem} GB of memory` : 'not set (Your setup)'}.`;
+  if (q.length < 2) { $('#dl-res').innerHTML = ''; return; }
+  const starts = (r) => (norm(r.name).startsWith(q) || norm(displayName(r)).startsWith(q) ? 0 : 1);
+  const hits = [...(loaded.model || []), ...(loaded.app || [])].filter((r) => !r.copy_of && (norm(r.name).includes(q) || norm(displayName(r)).includes(q)))
+    .sort((x, y) => starts(x) - starts(y) || popularity(y) - popularity(x)).slice(0, 6);
+  const li = (r) => {
+    const g = downloadGb(r); const out = [];
+    out.push(g == null ? '<span class="unknown">? download size not stated</span>' : !b ? `${esc(fmtGb(g))} download` : g <= b ? `<span class="yes">✓ ${esc(fmtGb(g))} download, within your data budget</span>` : `<span class="no">⚠ ${esc(fmtGb(g))} download, more than your ${Number.isFinite(b) ? `${b} GB ` : ''}data budget: use Wi-Fi</span>`);
+    if (r.type === 'model' && r.hardware) { const need = r.hardware.min_memory_gb; out.push(!mem ? `needs ~${need} GB of memory` : need <= mem * 0.8 ? `<span class="yes">✓ fits your ${mem} GB (needs ~${need} GB)</span>` : need <= mem ? `<span class="unknown">! tight on your ${mem} GB (needs ~${need} GB)</span>` : `<span class="no">✗ needs ~${need} GB, more than your ${mem} GB</span>`); }
+    else if (r.type === 'model') out.push(r.answers?.online ? 'online only: nothing to download' : '<span class="unknown">? memory needed not stated</span>');
+    return `<li>${monogram(r)}<span class="dl-main"><a href="${esc(listingPath(r))}"><strong>${esc(displayName(r))}</strong></a> <span class="muted">${r.type === 'app' ? 'app' : 'model'}</span><br>${out.join(' · ')}</span></li>`;
+  };
+  $('#dl-res').innerHTML = hits.length ? hits.map(li).join('') : '<li class="muted">Nothing by that name among models and apps.</li>';
+}
+$('#dl-open').addEventListener('click', async () => { $('#dl-check').showModal(); $('#dl-q').focus(); renderDl(); await Promise.all([ensureLoaded('model'), ensureLoaded('app')]); renderDl(); try { window.goatcounter?.count?.({ path: 'check-download', event: true }); } catch {} });
+$('#dl-x').addEventListener('click', () => $('#dl-check').close());
+$('#dl-check').addEventListener('click', (e) => { if (e.target === $('#dl-check')) $('#dl-check').close(); });
+$('#dl-q').addEventListener('input', renderDl);
+$('#dl-check').addEventListener('close', () => $('#dl-open').focus({ preventScroll: true }));

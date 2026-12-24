@@ -114,7 +114,9 @@ export function storeInfo(e) {
   if (!a || !(a.confirmed || a.ever_confirmed)) return null;
   const ok = a.found !== false && !!a.confirmed;
   const confirmedAt = a.confirmed_at || (ok ? a.checked_at : null);
-  return { seller: a.seller, url: a.url, rating: a.rating, ratings: a.ratings, checked_at: a.checked_at, lookup: { ok, at: a.checked_at, confirmed_at: confirmedAt || null } };
+  // icon: the app's own icon on Apple's servers (linked, never stored; decision 123); size_bytes: its App Store download size.
+  const icon = /^https:\/\/is\d+-ssl\.mzstatic\.com\//.test(a.icon || '') ? a.icon : undefined;
+  return { seller: a.seller, url: a.url, rating: a.rating, ratings: a.ratings, ...(icon && { icon }), ...(a.size_bytes > 0 && { size_bytes: a.size_bytes }), checked_at: a.checked_at, lookup: { ok, at: a.checked_at, confirmed_at: confirmedAt || null } };
 }
 // Countries whose App Store was looked up (found or not) and those that carry the app.
 export function storeCountries(e) {

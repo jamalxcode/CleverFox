@@ -86,7 +86,7 @@ test('25: 8 GB memory + 24 GB NVIDIA card: a 9 GB model fits', () => {
   assert.equal(R.effectiveMem({ mem: 16, os: 'macos', gpu: 'nvidia', vram: 24 }), 16);
   const src = readFileSync(new URL('./build.mjs', import.meta.url), 'utf8');
   assert.ok(/setupView\(Object\.fromEntries\(SETUP_KEYS/.test(src), 'the listing page restores every setup key');
-  assert.deepEqual([...R.SETUP_KEYS].sort(), ['country', 'gpu', 'mem', 'os', 'ulang', 'vram']);
+  assert.deepEqual([...R.SETUP_KEYS].sort(), ['country', 'data_gb', 'gpu', 'mem', 'os', 'ulang', 'vram']);
 });
 
 // ---- issue 26 ----

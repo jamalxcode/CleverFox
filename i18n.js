@@ -5,14 +5,14 @@ const RTL = new Set(['ar']);
 
 const S = {
   en: {
-    ulang: 'Your language', aispeaks: 'AI that speaks', look_dark: 'Dark', browse: 'Browse the catalog', taglineShort: 'AI you can actually use, wherever you live.', mbFind: 'Find', mbBrowse: 'Browse', mbSaved: 'Saved', mbSearch: 'Search', mbNew: 'New', mbGuides: 'Guides', mbGlossary: 'Glossary', mbStatus: 'Status', look_dim: 'In between', look_light: 'Light', anylang: 'Any language',
+    ulang: 'Your language', aispeaks: 'AI that speaks', look_dark: 'Dark', browse: 'Browse the catalog', taglineShort: 'AI you can actually use, wherever you live.', mbFind: 'Find AI', mbBrowse: 'Browse', mbSaved: 'Saved', mbSearch: 'Search', mbNew: 'New', mbGuides: 'Guides', mbGlossary: 'Glossary', mbStatus: 'Status', look_dim: 'In between', look_light: 'Light', anylang: 'Any language',
     device: 'Your device', country: 'Your country', memory: 'Memory…', choose: 'Choose…', language: 'Language',
     hint: "💡 Tell us your device's memory and your country: CleverFox then puts first, and highlights, the models that fit your machine and the apps and services that work in your country and accept a way you can pay.",
     tagline: 'AI models, datasets, apps and hosting from every source, and whether you can use them where you live: free options, paying without a card, local models and nearby data centers.',
     find: 'Find what to use', iwant: 'I want to', on: 'on', computer: 'my computer', phone: 'my phone', web: 'the web', go: 'Show my picks',
     note: 'Uses your device memory and country from the pickers above. Picks come from stated facts: memory fit, independent benchmarks, popularity, free options, country and ways to pay. Only checked apps and hosts.',
     models: 'Models', datasets: 'Datasets', apps: 'Apps', hosting: 'Hosting', search: 'Search or describe…', empty: 'Nothing matches these filters. Try removing one.',
-    newweek: '🆕 New this week', runself: '💻 Run it yourself', offline: '📱 Offline on your phone', appsCol: '📲 Apps', online: '🧑‍💻 For developers (API)',
+    newweek: '🆕 New this week', runself: '💻 Run locally', offline: '📱 Offline on your phone', appsCol: '📲 Apps', online: '🧑‍💻 For developers',
     runNote: 'Free, private, works offline.', offNote: 'Runs on the phone itself once a model is downloaded.', appsNote: 'Not shown if unavailable in your country.', onlineNote: 'Used from code or developer apps, with no download: pay per use through an API provider.',
     nothing: 'Nothing matches yet. Try another task or device.', share: '🔗 Share these picks', finding: 'Finding picks…', draft: '',
     t_chat: 'chat', t_writing: 'write', t_coding: 'code', t_reasoning: 'reason through problems', t_math: 'do maths', t_analytics: 'analyse data', t_images: 'make images', t_music: 'make music', t_movies: 'make films', t_vision: 'understand images', t_speech: 'work with speech', t_video: 'make video', t_translation: 'translate', t_search: 'search', t_tools: 'build agents and tools',

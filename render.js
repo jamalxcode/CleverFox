@@ -1,16 +1,34 @@
 // CleverFox shared rendering: used by the main page (app.js) and the build (tools/build.mjs),
 // which writes a static page for every listing. Pure string functions, no DOM.
-export const view = { country: '', mem: 0, ram: 0, vram: 0, gpu: '', os: '', ulang: '', site: '', base: '', runtimes: {}, storePayments: null, common: [] }; // common: verdicts every card in view shares, said once above the list (decision 113) // visitor's choices; site = absolute site URL; base = relative path to the site root
+export const view = { country: '', mem: 0, ram: 0, vram: 0, gpu: '', os: '', ulang: '', data: 0, site: '', base: '', runtimes: {}, storePayments: null, common: [] }; // common: verdicts every card in view shares, said once above the list (decision 113) // visitor's choices; site = absolute site URL; base = relative path to the site root
 // Your setup -> the view (issue 25): one calculation for the main page and every listing page. The memory a model can
 // use: a Mac's memory serves its chip; an NVIDIA or AMD card has its own (vram); otherwise ordinary memory.
 export const effectiveMem = ({ mem = 0, os = '', gpu = '', vram = 0 } = {}) => (os === 'macos' || gpu === 'apple') ? +mem || 0 : Math.max(+mem || 0, ['nvidia', 'amd'].includes(gpu) ? +vram || 0 : 0);
 export function setupView(s = {}) {
-  Object.assign(view, { country: s.country || '', ulang: s.ulang || '', ram: +s.mem || 0, vram: +s.vram || 0, gpu: s.gpu || '', os: s.os || '' });
+  Object.assign(view, { country: s.country || '', ulang: s.ulang || '', ram: +s.mem || 0, vram: +s.vram || 0, gpu: s.gpu || '', os: s.os || '', data: dataBudget(s.data_gb) });
   view.mem = effectiveMem(s);
   return view;
 }
-// The same choices as app.js keeps them in this browser (localStorage keys mem, os, gpu, vram, country, ulang).
-export const SETUP_KEYS = ['mem', 'os', 'gpu', 'vram', 'country', 'ulang'];
+// The same choices as app.js keeps them in this browser (localStorage keys mem, os, gpu, vram, country, ulang, data_gb).
+export const SETUP_KEYS = ['mem', 'os', 'gpu', 'vram', 'country', 'ulang', 'data_gb'];
+// My data budget (decision 123): GB a visitor is happy to download on their connection, kept only in this browser
+// ("data_gb": a number, or "u" for unlimited). 0 = not set; Infinity = unlimited.
+export const DATA_CHOICES = [1, 2, 5, 10, 20, 50];
+export const dataBudget = (v) => v === 'u' ? Infinity : DATA_CHOICES.includes(+v) ? +v : 0;
+// The smallest download a listing states, in GB, or null when no size is known (never guessed): a model's own download
+// sizes (its sizes table, its files at the sources; the list records carry it as dl_gb), an app's App Store size.
+export function downloadGb(r) {
+  if (Number.isFinite(r?.dl_gb)) return r.dl_gb;
+  const xs = [...(r?.hardware?.options || []).map((o) => o?.download_gb), ...(r?.distributions || []).map((d) => d?.file_size_bytes ? d.file_size_bytes / 1e9 : null), r?.official_store?.size_bytes ? r.official_store.size_bytes / 1e9 : null].filter((x) => Number.isFinite(x) && x > 0);
+  return xs.length ? +Math.min(...xs).toFixed(2) : null;
+}
+export const fmtGb = (g) => g < 1 ? `${Math.round(g * 1000)} MB` : `${+g.toFixed(1)} GB`;
+// "⚠ 4.7 GB download, more than your data budget": only when a size is stated and a budget is set and smaller.
+export function dataNote(r, cls = 'data-note') {
+  const g = downloadGb(r); const b = view.data;
+  if (!b || !Number.isFinite(b) || g == null || g <= b) return '';
+  return `<p class="${cls}"><span aria-hidden="true">⚠</span> ${esc(fmtGb(g))} download, more than your ${esc(String(b))} GB data budget<span class="muted"> · use Wi-Fi</span></p>`;
+}
 let countryNames = new Map();
 export const setCountries = (list) => { countryNames = new Map(list); };
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -365,12 +383,17 @@ export function verdictChips(r, max = 5, opts = {}) {
   return v.length ? `<${wrap} class="vchips${opts.tight ? ' vchips-tight' : ''}">${v.map((x) => (!opts.inline && x.fit && fitChip(r, x)) || (() => { const sh = x.short && !opts.tight ? x.short : (opts.tight ? pickShort : chipShort)(x.short && opts.tight ? x.short : x.text); const ic = CHIP_ICON[sh] || V_ICON[x.state]; return `<${item} class="vc v-${x.state}" title="${esc(x.text + (termTip(x.text.match(TERM_RE)?.[0] || '') ? `: ${termTip(x.text.match(TERM_RE)[0])}` : ''))}"><span aria-hidden="true"><span class="v-ic">${ic}</span> ${esc(sh)}</span><span class="vh">${esc(x.text)}</span></${item}>`; })()).join('')}</${wrap}>` : '';
 }
 // A small coloured circle with the maker's initials, built here (no outside images), so long lists are easier to scan.
+// Apps (decision 123): the app's own icon from its official App Store listing, linked (never stored here), lazy, decorative
+// (the name is next to it); it covers the monogram, which shows again if the image fails (the image removes itself).
+const ICON_OK = /^https:\/\/is\d+-ssl\.mzstatic\.com\//;
+export const appIcon = (r) => r?.type === 'app' && ICON_OK.test(r.official_store?.icon || '') ? r.official_store.icon : '';
 export function monogram(r) {
   const who = String(r.publisher_name || r.publisher || '?');
   const words = who.replace(/[^\p{L}\p{N} ]+/gu, ' ').trim().split(/\s+/).filter(Boolean);
   const ini = (words.length > 1 ? words[0][0] + words[1][0] : (words[0] || '?').slice(0, 2)).toUpperCase();
   let h = 0; for (const ch of who.toLowerCase()) h = (h * 31 + ch.codePointAt(0)) >>> 0;
-  return `<span class="mono mono-${h % 8}" aria-hidden="true">${esc(ini)}</span>`;
+  const ic = appIcon(r);
+  return `<span class="mono mono-${h % 8}${ic ? ' has-ic' : ''}" aria-hidden="true">${esc(ini)}${ic ? `<img class="app-ic" src="${esc(ic)}" alt="" width="40" height="40" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('has-ic');this.remove()">` : ''}</span>`;
 }
 // What makes a listing interesting right now: new this week, trending, talked about on X, reviewed on YouTube, verified.
 // Small icons in the card's name line (decision 120); each says what it means as a tooltip and to screen readers.
@@ -795,7 +818,7 @@ export function listingInner(r) {
     ${view.base ? jumpBar(r) : ''}
     <p class="desc">${esc(plainWhat(r))}</p>${plainWhat(r) !== r.description ? `<p class="desc-src muted">${esc(r.description)}</p>` : ''}
     ${answerLine(r)}
-    ${verdictStrip(r)}
+    ${verdictStrip(r)}${dataNote(r)}
     <div class="badges">${cardBadges(r)}</div>
     ${metaLine(r)}
     ${detail(r)}`;
@@ -824,6 +847,9 @@ export function detail(r) {
   let ub = '';
   if (r.type === 'app' || r.type === 'host') ub += usingBox(r);
   if (r.type === 'model') for (const d of (r.distributions || []).filter((x) => x.access)) ub += usingBox(r, d.access, `the ${SOURCE_LABELS[d.source] || d.source}`);
+  // "Cost & access" (decision 123) jumps here on listing pages: where it works and the ways to pay, or for models the
+  // ways to use it online with their prices.
+  if (view.base) h += '<span id="cost" class="anchor"></span>';
   h += view.base && ub ? `<div id="using">${ub}</div>` : ub;
   if (r.access_check?.changed?.length) h += `<p class="ln note-ln">ℹ️ A pricing or payment page changed on ${esc(fmtDate(r.access_check.changed[0].changed_at))}, after these facts were checked: check the official page before paying.</p>`;
   h += onlineLine(r);
@@ -883,7 +909,7 @@ function cardBody(r) {
   const pw = powerShort(r);
   return `<p class="desc">${esc(what)}${pw ? `<span class="sep" aria-hidden="true"> · </span>${pw}` : ''}</p>
     ${standoutShort(r)}
-    <div class="crow">${verdictChips(r, 3)}${cardBadges(r)}${cardMeta(r)}</div>`;
+    <div class="crow">${verdictChips(r, 3)}${cardBadges(r)}${cardMeta(r)}</div>${dataNote(r)}`;
 }
 export function card(r) {
   // The main button sits outside the summary (no link inside the summary's button), placed in the header line by CSS;

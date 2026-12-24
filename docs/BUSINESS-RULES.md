@@ -328,7 +328,17 @@ From each runtime's documented platform support (`RUNTIMES` in `tools/build.mjs`
 - **☁️ Use it online**: models that claim the task with API providers. Score: benchmark as above, log of popularity × 0.6, free online +2, a provider that takes payment without a card +1.5, providers (up to 6) × 0.3, your language +3.
 - Model picks without an independent benchmark say "📊 no independent score yet", so popularity isn't read as quality.
 - **Memory estimates:** a figure from the parameter count only is a rough estimate: the card says "≈ May fit your N GB (estimate)" instead of "✓ Fits", and "recommended" shows "≈ … (estimate)".
-- **Sharing:** the choice is kept in the link (`#start=<task>,<device>,<memory>,<country>`); opening it shows the same picks.
+- **Sharing:** the choice is kept in the link (`#start=<task>,<device>,<memory>,<country>[,<language>[,free|nocard]]`); opening it shows the same picks.
+
+## 10p. Payment chips, checklist, data budget, carrier billing and icons (decision 123)
+
+- **Payment chips** (picks): *Free only* = the old free choice (free plans, free downloads, free online); *Pay without a card* = apps with a free plan or tier, or a card-free way to pay that applies in the chosen country (own methods or Google Play's there); local models only with a free download; online models free online or with a provider that takes payment without a card; *Any method* (default) = no filter. Remembered in `cf_you.picks.pay`; in the link as `#start=…,free` or `…,nocard`.
+- **Pick checklist:** "Available in <country>" from the listing's availability facts for that country (✓ / ✗ / ? when not stated, "Choose your country" when none is chosen); "<language> interface" only from the listing's stated languages (`speaks`): ✓ when it lists the language, ✗ only when the listing states its languages and that one isn't among them, otherwise "? … not stated"; cost from `access.free` (Free plan, Free trial, Free download, Paid, or ? unknown).
+- **Limit line:** `access.free_limits`, first clause, at most 44 characters with "…"; full text as tooltip and hidden text. None → no line.
+- **Data budget:** 1, 2, 5, 10, 20, 50 GB or unlimited (`data_gb`; anything else counts as not set). The download size is the smallest stated one: `dl_gb` in slim records (smallest of hardware options' `download_gb` and distributions' `file_size_bytes`), or the App Store's `fileSizeBytes`. The warning shows only when a budget is set and a stated size is larger. Unknown size: nothing said on cards; "? download size not stated" in Check a download. Never estimated from parameters.
+- **Carrier billing operators:** only the operators named in `data/store-payments.json` (Google Play Help, official) for that country, with its source link and observation date. None listed → "? not listed". Never from other sources or guesses.
+- **My <country> counts:** apps (published, not gone) with each kind of way to pay that applies there; "No card" = `noCardOk` (free or free tier, or a card-free route that applies there).
+- **App icons:** `artworkUrl100` (else `artworkUrl60`) from the App Store lookup of a confirmed official listing, kept only if it is an `https://is*-ssl.mzstatic.com/` address; linked, never stored or copied.
 
 ## 10e. App Store check (`tools/appstore.mjs`)
 

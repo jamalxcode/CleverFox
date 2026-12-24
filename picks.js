@@ -26,6 +26,9 @@ export function cardFreeRoutes(r, country) {
   return { direct: uniq(direct), play: uniq(playNoCard(r, country)) };
 }
 export const hasCardFreeRoute = (r, country) => { const x = cardFreeRoutes(r, country); return x.direct.length > 0 || x.play.length > 0; };
+// "Pay without a card" for an app (decision 123's payment chips, as the catalog's No card choice): a free plan needs no
+// card, or a card-free way to pay that applies in the chosen country (the maker's own, or Google Play's there).
+export const noCardOk = (r, country) => ['free', 'free_tier'].includes(r.answers?.free) || ['free', 'free_tier'].includes(r.access?.free?.value) || hasCardFreeRoute(r, country);
 
 const eciOf = (r) => { const b = (r.independent_benchmarks || []).find((x) => x.id === 'epoch_eci' || x.id === 'aa_intelligence'); const n = b ? parseFloat(b.display) : NaN; return Number.isFinite(n) ? { n, id: b.id, applies_to: b.applies_to } : null; };
 
@@ -118,10 +121,10 @@ function top(list, n = 3) {
 const benchReason = (e) => e ? (e.id === 'epoch_eci' ? `🧠 ECI ${e.n} (Epoch AI)` : `🧠 AA index ${e.n}`) : '📊 no independent score yet';
 const benchScore = (e) => e ? Math.max(0, (e.n - 100) / 8) : 0;
 
-export function pickModelsLocal(models, { task, mem, vram, ulang, free }) {
+export function pickModelsLocal(models, { task, mem, vram, ulang, free, nocard }) {
   const m = mem || 8;
   // Figures from the download size must fit in 80% of memory; rough estimates from the parameter count in 50%.
-  const c = models.filter((r) => okModel(r) && r.local_ready && r.hardware && fitsTask(r, task) && speaksIt(r, ulang) && (!free || r.answers?.free === 'free_download') && r.hardware.min_memory_gb <= m * (isEst(r) ? 0.5 : 0.8));
+  const c = models.filter((r) => okModel(r) && r.local_ready && r.hardware && fitsTask(r, task) && speaksIt(r, ulang) && (!(free || nocard) || r.answers?.free === 'free_download') && r.hardware.min_memory_gb <= m * (isEst(r) ? 0.5 : 0.8));
   return top(c.map((r) => {
     const { e, other } = benchForFit(r, m * (isEst(r) ? 0.5 : 0.8)); const need = r.hardware.min_memory_gb;
     // With a graphics card (NVIDIA or AMD), a model that fits its memory runs fast; one that doesn't runs slower from memory.
@@ -133,8 +136,8 @@ export function pickModelsLocal(models, { task, mem, vram, ulang, free }) {
   }));
 }
 
-export function pickModelsOnline(models, { task, ulang, free }) {
-  const c = models.filter((r) => okModel(r) && r.answers?.online && fitsTask(r, task) && speaksIt(r, ulang) && (!free || isFreeOnline(r)));
+export function pickModelsOnline(models, { task, ulang, free, nocard }) {
+  const c = models.filter((r) => okModel(r) && r.answers?.online && fitsTask(r, task) && speaksIt(r, ulang) && (!free || isFreeOnline(r)) && (!nocard || isFreeOnline(r) || !!r.answers?.online_no_card));
   return top(c.map((r) => {
     const e = eciOf(r); const price = onlinePrice(r);
     const reasons = [price.free ? '🆓 free online' : price.from != null ? `☁️ from $${price.from} per million output tokens` : '☁️ online through API providers', r.answers.online_no_card && '🪙 a provider takes payment without a card', benchReason(e), `${r.answers.online} provider${r.answers.online > 1 ? 's' : ''}`, langReason(r, ulang)].filter(Boolean);
@@ -143,8 +146,8 @@ export function pickModelsOnline(models, { task, ulang, free }) {
   }));
 }
 
-export function pickApps(apps, { task, device, country, ulang, free }) {
-  const c = apps.filter((r) => !isGone(r) && speaksIt(r, ulang) && (!free || ['free', 'free_tier'].includes(r.answers?.free)) && r.verification_status === 'verified' && r.warning === 'none' && !r.possibly_discontinued && (r.answers?.good_for || []).includes(task) && availableIn(r.access, country) !== 'no' && (device !== 'phone' || r.on_device || (r.app_store_urls || []).length || r.official_store));
+export function pickApps(apps, { task, device, country, ulang, free, nocard }) {
+  const c = apps.filter((r) => !isGone(r) && speaksIt(r, ulang) && (!free || ['free', 'free_tier'].includes(r.answers?.free)) && (!nocard || noCardOk(r, country)) && r.verification_status === 'verified' && r.warning === 'none' && !r.possibly_discontinued && (r.answers?.good_for || []).includes(task) && availableIn(r.access, country) !== 'no' && (device !== 'phone' || r.on_device || (r.app_store_urls || []).length || r.official_store));
   return top(c.map((r) => {
     const here = country ? availableIn(r.access, country) : 'unknown';
     const local = country && r.publisher_region?.value === country;
@@ -157,8 +160,8 @@ export function pickApps(apps, { task, device, country, ulang, free }) {
   }));
 }
 
-export function pickOffline(apps, { task, country, ulang, free }) {
-  const c = apps.filter((r) => !isGone(r) && speaksIt(r, ulang) && (!free || ['free', 'free_tier'].includes(r.answers?.free)) && r.on_device && r.verification_status === 'verified' && r.warning === 'none' && !r.possibly_discontinued && availableIn(r.access, country) !== 'no' && (r.answers?.good_for || []).includes(task));
+export function pickOffline(apps, { task, country, ulang, free, nocard }) {
+  const c = apps.filter((r) => !isGone(r) && speaksIt(r, ulang) && (!free || ['free', 'free_tier'].includes(r.answers?.free)) && (!nocard || noCardOk(r, country)) && r.on_device && r.verification_status === 'verified' && r.warning === 'none' && !r.possibly_discontinued && availableIn(r.access, country) !== 'no' && (r.answers?.good_for || []).includes(task));
   return top(c.map((r) => {
     const free = r.answers?.free;
     const reasons = ['📱 runs offline on your phone', free === 'free' ? '🆓 free' : free === 'free_tier' ? '🆓 free tier' : free === 'paid_only' ? 'paid' : null, /github\.com/.test((r.official_urls || []).join(' ')) && '🔓 open source', langReason(r, ulang)].filter(Boolean);
@@ -168,14 +171,16 @@ export function pickOffline(apps, { task, country, ulang, free }) {
 }
 
 export const TASKS = Object.keys(CAPS);
-// Shareable state: #start=<task>,<device>,<memory>,<country>[,<language>[,free]] (older 4-part links still open).
+// Shareable state: #start=<task>,<device>,<memory>,<country>[,<language>[,free|nocard]] (older 4-part links still open).
+// The last part is the payment chip (decision 123): "free" (Free only) or "nocard" (Pay without a card).
 export const encodeStart = (s) => {
   const parts = [s.task, s.device, s.mem || 0, s.country || ''];
-  if (s.ulang || s.free) parts.push(s.ulang || '');
-  if (s.free) parts.push('free');
+  const pay = s.free ? 'free' : s.nocard ? 'nocard' : '';
+  if (s.ulang || pay) parts.push(s.ulang || '');
+  if (pay) parts.push(pay);
   return `#start=${parts.join(',')}`;
 };
 export function decodeStart(hash) {
-  const m = String(hash || '').match(/^#start=([a-z]+),(phone|computer|online),(\d+),([A-Z]{0,2})(?:,([a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*)?(?:,(free))?)?$/);
-  return m && TASKS.includes(m[1]) ? { task: m[1], device: m[2], mem: +m[3], country: m[4], ulang: m[5] || '', free: !!m[6] } : null;
+  const m = String(hash || '').match(/^#start=([a-z]+),(phone|computer|online),(\d+),([A-Z]{0,2})(?:,([a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*)?(?:,(free|nocard))?)?$/);
+  return m && TASKS.includes(m[1]) ? { task: m[1], device: m[2], mem: +m[3], country: m[4], ulang: m[5] || '', free: m[6] === 'free', ...(m[6] === 'nocard' && { nocard: true }) } : null;
 }

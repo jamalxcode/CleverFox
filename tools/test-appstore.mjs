@@ -19,7 +19,7 @@ const fetchImpl = async (url) => {
   const u = new URL(url); const cc = u.searchParams.get('country');
   if (u.pathname === '/lookup') {
     const ids = u.searchParams.get('id').split(',').map(Number);
-    const all = { 1: { trackId: 1, trackName: 'ChatGPT', sellerName: 'OpenAI OpenAI, L.L.C.', trackViewUrl: 'https://apps.apple.com/us/app/chatgpt/id1?uo=4', averageUserRating: 4.79, userRatingCount: 1000 },
+    const all = { 1: { trackId: 1, trackName: 'ChatGPT', sellerName: 'OpenAI OpenAI, L.L.C.', trackViewUrl: 'https://apps.apple.com/us/app/chatgpt/id1?uo=4', averageUserRating: 4.79, userRatingCount: 1000, artworkUrl100: 'https://is1-ssl.mzstatic.com/image/thumb/x/100x100bb.jpg', fileSizeBytes: '123456789' },
       2: { trackId: 2, trackName: 'Fakeapp', sellerName: 'Someone Else LLC' } };
     const results = ids.filter((i) => all[i] && !(i === 1 && cc === 'cn')).map((i) => all[i]);
     return { ok: true, status: 200, json: async () => ({ results }) };
@@ -31,6 +31,13 @@ const fetchImpl = async (url) => {
 const out = await run({ apps, fetchImpl, sleep: async () => {}, log: () => {}, now: 'T1', prev: { cursor: { country: 0, brand: 0 } } });
 assert.equal(out.apps['cf:app:openai/chatgpt'].apple.confirmed, true);
 assert.equal(out.apps['cf:app:openai/chatgpt'].apple.url, 'https://apps.apple.com/us/app/chatgpt/id1');
+assert.equal(out.apps['cf:app:openai/chatgpt'].apple.icon, 'https://is1-ssl.mzstatic.com/image/thumb/x/100x100bb.jpg', 'the icon is kept as a link');
+assert.equal(out.apps['cf:app:openai/chatgpt'].apple.size_bytes, 123456789);
+{ // the build passes only Apple's own image host on (decision 123)
+  const { storeInfo } = await import('./build-rules.mjs');
+  assert.equal(storeInfo(out.apps['cf:app:openai/chatgpt']).icon, 'https://is1-ssl.mzstatic.com/image/thumb/x/100x100bb.jpg');
+  assert.equal(storeInfo({ apple: { ...out.apps['cf:app:openai/chatgpt'].apple, icon: 'https://evil.example/x.png' } }).icon, undefined);
+}
 assert.equal(out.apps['cf:app:x/fake'].apple.confirmed, false, 'seller mismatch is rejected');
 assert.equal(out.apps['cf:app:x/gone'].apple.found, false);
 assert.deepEqual(out.apps['cf:app:openai/chatgpt'].countries, { AE: true, AF: true, AG: true });
