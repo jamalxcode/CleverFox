@@ -58,7 +58,7 @@ export function flags(now, row, history, name) {
   if (!row.quiet && median != null && median >= RULES.minMedian && row.count < median * RULES.dropBelow) out.push(`dropped to ${row.count} (usually about ${median})`);
   const hours = row.at ? (now - new Date(row.at)) / 3600000 : Infinity;
   if (hours > RULES.staleHours[row.every === 'daily' ? 'daily' : 'scan']) out.push(row.at ? `not refreshed for ${Math.round(hours)} h` : 'never refreshed');
-  if (row.bad) out.push(name === 'Official torrents' ? 'an official page failed (last magnets kept)' : `${row.count} record(s) left out by validation`);
+  if (row.bad) out.push(name === 'Official torrents' ? 'an official page failed (last magnets kept)' : /failing: /.test(row.note || '') ? `failing: ${row.note.split('failing: ')[1]} (last results kept)` : `${row.count} record(s) left out by validation`);
   return out;
 }
 
