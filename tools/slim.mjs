@@ -46,6 +46,7 @@ export function slim(r) {
     variants: r.variants?.length ? r.variants.length : undefined,
     signals: r.signals,
     stand_out: r.stand_out,
+    stand_short: r.stand_short,
     power: r.power,
     online_from: onlineFrom(r.online),
   };

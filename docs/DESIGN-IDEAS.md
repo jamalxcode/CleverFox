@@ -8,6 +8,7 @@ A catalog of AI you can actually use where you live. Every model, app and host c
 
 ## Built
 
+- **Compact cards** (120): maker beside the name, source id only when it differs, signals as icons, one line of what it does and how capable, a short "sets it apart" line, the memory bar inside the fit chip, sizes and downloads on the chip row, buttons in the header, two or three columns, cards sized to content, List as the expandable one-line view, and a one-time tip suggesting List. Owner's 20 suggestions, all built (no separate Compact view: List is it).
 - **A compact search area** (119): type switch in the search box, family buttons with popovers (bottom sheets on phones), a Popular row, one result line with Copy link, worded search ("free coding model in arabic" → choices), rotating examples, a language finder, All filters sheet, sticky search with Filters (n). Owner's 20 suggestions, all built.
 - **Music and Movies choices** (110): 🎵 Music and 🎞️ Movies in "What do you need?" for apps and models, from each listing's own words; the import reads music-making (text-to-audio) and image-to-video models, and the App Store is searched for "AI music" and "AI movie".
 - **NostrFace** (109): a second checked source of community torrents, the first for datasets, shown as "also indexed" where OpenFace has the same torrent; its open models and datasets CleverFox lacks are imported.

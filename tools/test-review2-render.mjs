@@ -64,7 +64,7 @@ test('17: DeepSeek R1: 2,379,148 downloads, likes not counted', () => {
   const r = model({ popularity: [{ source: 'huggingface', downloads_30d: 2379148, likes: 13741 }] });
   assert.equal(R.downloadCount(r), 2379148);
   assert.ok(R.popularity(r) > R.downloadCount(r), 'the sorting score may still weigh likes');
-  assert.ok(R.listRow(r).includes('⬇ 2.4M') && !R.listRow(r).includes('3.1M'));
+  assert.ok(R.listRow(r).includes('2.4M ⬇') && !R.listRow(r).includes('3.1M'));
   assert.equal(R.downloadCount(model({ popularity: [{ source: 'ollama', pulls: '1.2M' }] })), 1.2e6);
 });
 

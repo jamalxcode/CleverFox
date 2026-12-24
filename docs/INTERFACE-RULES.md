@@ -45,7 +45,7 @@ How CleverFox's pages look and behave. Follow these when changing `index.html`, 
 
 - **Cards lead with short verdict chips** (two or three words, same icon and colour roles as the full verdicts). Each chip keeps its full sentence for screen readers (`.vh`) and as a hover title; the full verdict strip is in Details and on listing pages.
 - **Each card and row has a maker monogram** (initials in one of 8 colours that pass AA with white text) and **signals**: 🆕 new this week, 🔥 trending, 💬 X posts, ▶️ YouTube videos, ✓ verified. Signals only show what was collected.
-- **Cards / List switch:** List is one line per listing linking to its page; on phones a row wraps to three lines. The choice is remembered with the view.
+- **Cards / List switch:** List is one line per listing; on phones a row wraps to three lines. The choice is remembered. Since decision 120 a List line opens in place into the full card (section 1b5).
 - **Setup is one folded line** with ✓/○ per choice and "✎ change"; the pickers open on tap. Returning visitors don't see the intro.
 - **Today:** one line under the catalog title: "🦊 Today's pick" (the same all day for a given setup, never random on reload) and "N new this week →" (decision 93).
 - **Quick-start presets wrap** onto new lines instead of scrolling sideways (owner's request, 30 November).
@@ -82,12 +82,27 @@ The same search, choices and counts as decision 98 in about 40% of the height (5
 - **Chips are smaller** (about 13.5 px, counts in the muted colour, AA in all three looks).
 - **Phones (≤ 480 px):** family buttons and Popular are one sideways row each (the page never scrolls sideways); popovers become bottom sheets (modal, a tap outside closes).
 
+## 1b5. Compact cards (decision 120)
+
+- **Same facts, less height.** A card is four short parts: a header line, one line of what it does and how capable it is, one short "sets it apart" line, and one chip row. Every fact the card used to show is still on it, in its tooltip (and visually hidden text for screen readers), or in Details.
+- **Header line:** a 28 px maker monogram, the name, the maker and flag ("Llama 3.2 ⭐ · Meta Platforms 🇺🇸"), then signals as small icons (🆕 🔥 💬 🧲 ▶️ ✓) each with its meaning as `aria-label` (`role="img"`) and tooltip. The main button ("Download ↗", "Use it online ↗"…) and "Details ▾" sit at the right of this line; the button is outside the summary (no link inside the summary's button), placed over a float that keeps room for it on the first line only; "Details ▾" lets clicks through to the summary. On narrow cards and phones the name wraps under them.
+- **Source id only when it says something new:** "llama3.2" is not shown under "Llama 3.2" (case, spaces, dots, dashes, colons and slashes are set aside when comparing); it is in Details as "Name at its source", and on listing pages under the title.
+- **What it does · how capable:** "Chats and writes; also uses tools (agents) · ⚡ Light". The long wording ("Light: quick, best for simple tasks", "judged by its size") is the tooltip, visually hidden text, and the full power line in Details.
+- **Sets it apart:** short forms written by the build next to the full sentences (`stand_short` beside `stand_out`): "#1 chat download · 128K context", "Quantized", "Built on …". Never cut from the full text. One line with an ellipsis; the full sentences are the tooltip, screen-reader text and in Details. Size-only entries have no short form (the size is on the chip row).
+- **Chip row:** up to 3 verdict chips (about 13 px), then warnings and notes, then the quiet facts in muted text at the end ("1B–3B · 90.3M ⬇", languages, versions), each with its full words as tooltip and hidden text. No "very popular:" on the card (it stays in the tooltip). Wordier chips use shorter words or an icon: "! License" (full "Custom license…" in tooltip and for screen readers), "🐍 Python".
+- **The fit chip carries the memory bar:** "✓ Fits · 2.5 of 32 GB" with a thin bar along the chip's bottom (colour by fit: ok, tight, too big), under the text so it never clips or lowers contrast. Its state words and colours are the fit verdict's ("Tight fit", "May fit", "Too big"). It stays on the card even when every card shares its verdict, since its numbers are the card's own.
+- **Free is said once:** free to download and free online make one "✓ Free" chip ("Free to download, and also free online" in full).
+- **Whole card opens Details:** the closed card is all summary, so a click anywhere (except the main button) opens it; the summary stays the keyboard target, with a visible focus ring.
+- **Columns follow the space the list has** (a container query on the list): one column under 620 px, two from 620 px (laptops, about 780 px in the two-pane layout at 1,280 px), three from 940 px (the two-pane layout from about 1,500 px, or a wide single pane). Gap 10 px, card padding 11–14 px, line height 1.35. Cards size to their content: no stretched rows, no empty space at the bottom.
+- **List view (the one-line view):** name, maker and how capable; fit, free and license chips; size and downloads; signals; ▾. A line opens in place into the card (what it does, sets it apart, warnings, the main button and "Its page") and its Details. There is no separate "Compact" view: List already was one line per listing, so it became the expandable one-line view.
+- **The List tip:** people who scroll past about 30 cards see a small tip once ("Lots to scan? List shows one line per listing", Try List, ✕). It never comes back after it is dismissed or List is used. The view is remembered (`cf_layout` in localStorage) whatever link the page opens with; a `#search:` link with a view still sets it.
+
 ## 1c. Picks, cards and getting around (decision 88)
 
 - **Picks:** lanes are tabs (one at a time, arrow keys between tabs; decision 93): a featured pick (description, up to 3 short chips, Start and Save) and the rest behind "+N more". Lanes follow the device; the API lane is "For developers" and comes last.
-- **Cards:** one outlined action ("Get it →" and the like) to the listing's "How to start", and "Details ▾" to open the card. Two columns at 1,000 px and wider (in the two-pane layout, from 1,300 px), and an opened card spans both.
+- **Cards:** one outlined action ("Get it →" and the like) to the listing's "How to start", and "Details ▾" to open the card. An opened card spans every column. Columns and the button row since decision 120: section 1b5.
 - **Getting around:** the top bar (decision 89), back to top after 1.5 screens, and a visible sort menu.
-- **Fun:** presets, Surprise me, the fox's tips and toasts, the memory bar and the save pop. Never points, streaks or anything that rewards time spent.
+- **Fun:** presets, Surprise me, the fox's tips and toasts, the memory bar (inside the fit chip since decision 120) and the save pop. Never points, streaks or anything that rewards time spent.
 
 ## 2. One primary action per screen
 

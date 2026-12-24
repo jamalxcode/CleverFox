@@ -72,6 +72,16 @@ export function powerLine(r) {
   const tip2 = `Sizes from ${TIER[p.from][0].toLowerCase()} to ${TIER[p.to][0].toLowerCase()}: small ones are quick, big ones handle harder tasks. ${tip}`;
   return `<p class="power" data-tip="${tip2}" aria-description="${tip2}"><span class="pw-ic" aria-hidden="true">⚡</span> Several sizes, ${TIER[p.from][0].toLowerCase()} to ${TIER[p.to][0].toLowerCase()} <span class="muted">(by size)</span></p>`;
 }
+// The power line folded into the card's first line (decision 120): "⚡ Light", "⚡ Light to large", "🧠 Smarter than 80%";
+// the full wording is the tooltip and is read by screen readers.
+export function powerShort(r) {
+  const p = r.power; if (!p) return '';
+  let ic = '⚡'; let short; let full;
+  if (p.eci) { const on = scoreSize(r, p.applies_to || (r.independent_benchmarks || []).find((x) => x.applies_to)?.applies_to); ic = '🧠'; short = `Smarter than ${p.pct}%`; full = `Smarter than ${p.pct}% of the scored models ${p.local ? 'you can run yourself' : 'here'} (ECI ${p.eci}, Epoch AI${on ? `; ${on}` : ''}): an independent score.`; }
+  else if (p.tier) { const [n, w] = TIER[p.tier]; short = n; full = `${n}: ${w}. Judged by its size (number of parameters): a rough guide, not a test score.`; }
+  else { short = `${TIER[p.from][0]} to ${TIER[p.to][0].toLowerCase()}`; full = `Several sizes, ${TIER[p.from][0].toLowerCase()} to ${TIER[p.to][0].toLowerCase()}: small ones are quick, big ones handle harder tasks. Judged by size: a rough guide, not a test score.`; }
+  return `<span class="pw" title="${esc(full)}"><span aria-hidden="true">${ic} ${esc(short)}</span><span class="vh">${esc(full)}</span></span>`;
+}
 export const FREE_TEXT = { free_download: 'Free download', free: 'Free', free_tier: 'Free tier', trial: 'Free trial', paid: 'Paid', unknown: 'Price unknown' };
 export const DEVICES = [[4, 'a phone or Raspberry Pi (4 GB)'], [8, 'a basic laptop with 8 GB'], [16, 'a 16 GB laptop or Mac, or a 12–16 GB graphics card'], [24, 'a 24 GB graphics card (e.g. RTX 3090/4090) or a 32 GB Mac'], [48, 'a 48 GB graphics card or a 64 GB Mac or PC'], [96, 'a 128 GB Mac or several graphics cards'], [Infinity, 'a server with several data-center GPUs']];
 export const deviceFor = (gb) => DEVICES.find(([m]) => gb <= m)[1];
@@ -104,6 +114,10 @@ export function displayName(r) {
   return out.length >= 2 ? out : n;
 }
 export const nameIdLine = (r) => displayName(r) !== r.name ? `<span class="rid" title="Its name at the source">${esc(r.name)}</span>` : '';
+// Cards show the source id only when it says something the name doesn't (decision 120): "llama3.2" is "Llama 3.2"
+// once case, spaces, dots and dashes are set aside, so it stays in Details; "gemma-3-27b-it-qat" vs a shorter name shows.
+export const sameName = (a, b) => String(a || '').toLowerCase().replace(/[\s._\-:/]+/g, '') === String(b || '').toLowerCase().replace(/[\s._\-:/]+/g, '');
+export const cardIdLine = (r) => sameName(displayName(r), r.name) ? '' : `<span class="rid" title="Its name at the source">${esc(r.name)}</span>`;
 // Jargon explained where it appears (decision 113): a short meaning on hover, and a link to the glossary.
 const TERMS = {
   'custom license': ['open-weights', 'The maker wrote its own terms: read them before using it for work'],
@@ -266,7 +280,7 @@ export function verdicts(r) {
     const h = r.hardware; const f = onlineFrom(r);
     if (h) {
       const need = h.min_memory_gb; const est = isEstimate(h);
-      if (view.mem) out.push(fitVerdict(need, est));
+      if (view.mem) out.push({ ...fitVerdict(need, est), fit: true });
       else if (need > HOME_MAX_GB) out.push(V('no', `Too big to run at home: needs ~${need} GB (server hardware)${est ? ', estimate' : ''}`));
       else out.push(V('info', `Runs on your own device, ${h.recommended_gb || need} GB memory or more${est ? ' (estimate)' : ''}`));
     } else if (r.local_ready) out.push(V('yes', 'Runs on your own device'));
@@ -309,13 +323,6 @@ export function verdicts(r) {
   return out.slice(0, 6);
 }
 const V_ICON = { yes: '✓', no: '✗', maybe: '!', unk: '?', info: '•', ask: '→' };
-// How much of the visitor's memory a model needs, as a small bar (only once their device memory is set).
-export function memBar(r) {
-  const need = r.hardware?.min_memory_gb; if (r.type !== 'model' || !need || !view.mem) return '';
-  const pct = Math.min(100, Math.round((need / view.mem) * 100));
-  const cls = need <= view.mem * 0.8 ? 'ok' : need <= view.mem ? 'tight' : 'no';
-  return `<div class="membar membar-${cls}" role="img" aria-label="Needs about ${need} GB of your ${view.mem} GB"><span style="width:${pct}%"></span><em>${need} GB of your ${view.mem} GB</em></div>`;
-}
 // $ / $$ / $$$ for online prices (per million output tokens): up to $0.50, up to $3, more.
 export const priceScale = (f) => !Number.isFinite(f) || f <= 0 ? '' : f <= 0.5 ? '$' : f <= 3 ? '$$' : '$$$';
 const SHORT = [
@@ -330,9 +337,26 @@ const SHORT = [
   [/^Paid plans take cards only$/, 'Cards only'], [/^Custom license.*/, 'Custom license'], [/^Gated: .*|^Sign-in needed.*/, 'Sign-in needed'], [/^Works offline on your phone$/, 'Offline'], [/^No (.+) listed$/, 'No $1'],
 ];
 export const shortVerdict = (t) => { for (const [re, s] of SHORT) if (re.test(t)) return t.replace(re, s); return t.length > 26 ? `${t.slice(0, 24).trim()}…` : t; };
+// Wordier chips get shorter words or an icon on cards (decision 120); the full sentence stays in the tooltip and for screen readers.
+const CHIP_SHORT = [[/^Custom license$/, 'License'], [/^Python setup$/, 'Python']];
+const CHIP_ICON = { Python: '🐍' };
+const chipShort = (t) => { let s2 = shortVerdict(t); for (const [re, x] of CHIP_SHORT) if (re.test(s2)) s2 = s2.replace(re, x); return s2; };
+// The fit chip carries the memory bar (decision 120): "✓ Fits · 2.5 of 32 GB" with a thin bar inside the chip.
+function fitChip(r, x) {
+  const need = r.hardware?.min_memory_gb; if (!need || !view.mem) return null;
+  const pct = Math.max(3, Math.min(100, Math.round((need / view.mem) * 100)));
+  const bar = need <= view.mem * 0.8 ? 'ok' : need <= view.mem ? 'tight' : 'no';
+  const sh = shortVerdict(x.text).replace(/^Fits [\d.]+ GB/, 'Fits').replace(/^Needs [\d.]+ GB$/, 'Too big');
+  return `<li class="vc v-${x.state} vc-fit bar-${bar}" style="--pct:${pct}%" title="${esc(`${x.text}. Needs about ${need} GB of your ${view.mem} GB`)}"><span aria-hidden="true"><span class="v-ic">${V_ICON[x.state]}</span> ${esc(sh)} <span class="fit-n">· ${esc(need)} of ${esc(view.mem)} GB</span></span><span class="vh">${esc(`${x.text}. Needs about ${need} GB of your ${view.mem} GB.`)}</span></li>`;
+}
 export function verdictChips(r, max = 5) {
-  const v = verdicts(r).filter((x) => !view.common.includes(x.text)).slice(0, max);
-  return v.length ? `<ul class="vchips">${v.map((x) => `<li class="vc v-${x.state}" title="${esc(x.text + (termTip(x.text.match(TERM_RE)?.[0] || '') ? `: ${termTip(x.text.match(TERM_RE)[0])}` : ''))}"><span aria-hidden="true"><span class="v-ic">${V_ICON[x.state]}</span> ${esc(shortVerdict(x.text))}</span><span class="vh">${esc(x.text)}</span></li>`).join('')}</ul>` : '';
+  // The fit chip stays even when every card shares its verdict: its numbers are this listing's own.
+  let all = verdicts(r).filter((x) => x.fit || !view.common.includes(x.text));
+  // "Free" is said once: free to download and also free online make one chip.
+  const fd = all.find((x) => x.text === 'Free to download'); const fo = all.find((x) => /^Also free online$/.test(x.text));
+  if (fd && fo) { all = all.filter((x) => x !== fo); fd.text = 'Free to download, and also free online'; fd.short = 'Free'; }
+  const v = all.slice(0, max);
+  return v.length ? `<ul class="vchips">${v.map((x) => (x.fit && fitChip(r, x)) || (() => { const sh = x.short || chipShort(x.text); const ic = CHIP_ICON[sh] || V_ICON[x.state]; return `<li class="vc v-${x.state}" title="${esc(x.text + (termTip(x.text.match(TERM_RE)?.[0] || '') ? `: ${termTip(x.text.match(TERM_RE)[0])}` : ''))}"><span aria-hidden="true"><span class="v-ic">${ic}</span> ${esc(sh)}</span><span class="vh">${esc(x.text)}</span></li>`; })()).join('')}</ul>` : '';
 }
 // A small coloured circle with the maker's initials, built here (no outside images), so long lists are easier to scan.
 export function monogram(r) {
@@ -343,15 +367,17 @@ export function monogram(r) {
   return `<span class="mono mono-${h % 8}" aria-hidden="true">${esc(ini)}</span>`;
 }
 // What makes a listing interesting right now: new this week, trending, talked about on X, reviewed on YouTube, verified.
+// Small icons in the card's name line (decision 120); each says what it means as a tooltip and to screen readers.
+const sig = (icon, label, cls = '', count = '') => `<span class="sig${cls}" role="img" aria-label="${esc(label)}" title="${esc(label)}">${icon}${count ? `<span class="sig-n" aria-hidden="true">${esc(count)}</span>` : ''}</span>`;
 export function signals(r, now = Date.now()) {
   const s = r.signals || {}; const out = [];
-  if (s.new_at) { const d = Math.max(0, Math.floor((now - new Date(s.new_at)) / 86400000)); if (d <= 7) out.push(`<span class="sig sig-new" title="Added to CleverFox ${d ? `${d} day${d > 1 ? 's' : ''} ago` : 'today'}">🆕 ${d ? `${d}d` : 'today'}</span>`); }
-  if (s.trending) out.push('<span class="sig" title="Trending on Hugging Face when we found it">🔥 trending</span>');
-  if (s.x) out.push(`<span class="sig" title="${s.x} recent post${s.x > 1 ? 's' : ''} on X${s.xl ? `, ${s.xl} likes` : ''}">💬 ${fmtK(s.x)}</span>`);
-  if (s.torrent === 1) out.push('<span class="sig" title="The maker publishes an official torrent for the weights">🧲 torrent</span>');
-  else if (s.torrent === 2) out.push('<span class="sig" title="A community torrent mirror whose files CleverFox checked against the maker\'s original">🧲 mirror</span>');
-  if (s.yt) out.push(`<span class="sig" title="${s.yt} YouTube video${s.yt > 1 ? 's' : ''} about it">▶️ ${s.yt}</span>`);
-  if ((r.type === 'app' || r.type === 'host') && r.verification_status === 'verified') out.push(`<span class="sig sig-ok" title="${verifiedHow(r) === 'automated' ? 'Facts read automatically from the official pages; not checked by hand' : 'Facts checked at the official pages, with quotes'}">✓ verified</span>`);
+  if (s.new_at) { const d = Math.max(0, Math.floor((now - new Date(s.new_at)) / 86400000)); if (d <= 7) out.push(sig('🆕', `New: added to CleverFox ${d ? `${d} day${d > 1 ? 's' : ''} ago` : 'today'}`, ' sig-new')); }
+  if (s.trending) out.push(sig('🔥', 'Trending on Hugging Face when we found it'));
+  if (s.x) out.push(sig('💬', `${s.x} recent post${s.x > 1 ? 's' : ''} on X${s.xl ? `, ${s.xl} likes` : ''}`, '', fmtK(s.x)));
+  if (s.torrent === 1) out.push(sig('🧲', 'Official torrent: the maker publishes a torrent for the weights'));
+  else if (s.torrent === 2) out.push(sig('🧲', 'Community torrent mirror whose files CleverFox checked against the maker\'s original'));
+  if (s.yt) out.push(sig('▶️', `${s.yt} YouTube video${s.yt > 1 ? 's' : ''} about it`, '', String(s.yt)));
+  if ((r.type === 'app' || r.type === 'host') && r.verification_status === 'verified') out.push(sig('✓', `Verified: ${verifiedHow(r) === 'automated' ? 'facts read automatically from the official pages; not checked by hand' : 'facts checked at the official pages, with quotes'}`, ' sig-ok'));
   return out.length ? `<span class="sigs">${out.join('')}</span>` : '';
 }
 export function verdictStrip(r, max = 6) {
@@ -503,6 +529,39 @@ export function metaLine(r) {
   return m.length ? `<p class="meta">${m.map(withTerms).join('<span class="sep"> · </span>')}</p>` : '';
 }
 
+// The card's quiet facts, short, at the end of its chip row (decision 120): "1B–3B · 90.3M ⬇", each with its full words.
+export function cardMeta(r) {
+  const m = []; const a = r.answers || {}; const add = (short, full = short) => m.push(`<span title="${esc(full)}"><span aria-hidden="true">${esc(short)}</span><span class="vh">${esc(full)}</span></span>`);
+  if (r.type === 'model') {
+    if (known(r.availability) && r.availability.value !== 'downloadable') add(AVAIL_LABELS[r.availability.value] || r.availability.value);
+    if (known(r.parameters)) { const ps = String(r.parameters.value).split(/\s*,\s*/).filter(Boolean).map((x) => x.replace(/(\d)([kmbt])\b/g, (q, d, u) => d + u.toUpperCase())); add(ps.length > 1 ? `${ps[0]}–${ps[ps.length - 1]}` : ps[0], ps.length > 1 ? `${ps.length} sizes: ${ps.join(', ')} parameters` : `${ps[0]} parameters`); }
+    const langs = Array.isArray(r.languages?.value) ? r.languages.value : [];
+    if (langs.length && !(langs.length === 1 && langs[0] === 'en') && !TEMPLATED.test(r.description || '')) add(langs.length > 3 ? `${langs.length} languages` : langs.map(langName).join(', '));
+    const dl = downloadCount(r); if (dl) add(`${fmtNum(dl)} ⬇`, `${dl >= 1e7 ? 'Very popular: ' : dl >= 1e6 ? 'Popular: ' : ''}${fmtNum(dl)} downloads`);
+    const runs = (r.popularity || []).reduce((n, p) => n + (p.runs || 0), 0); if (runs) add(`${fmtNum(runs)} runs`, `${fmtNum(runs)} runs on Replicate`);
+    if (a.benchmarks && !r.independent_benchmarks?.length) add(`${a.benchmarks} self-reported`, `${a.benchmarks} self-reported benchmark${a.benchmarks > 1 ? 's' : ''}`);
+  } else if (r.type === 'dataset') {
+    if (r.size_category && !DS_TEMPLATE.test(r.description || '')) add(r.size_category.replace('n<', '< ').replace('<n<', ' to ').replace('K', 'K rows').replace('M', 'M rows'));
+    const langs = Array.isArray(r.languages?.value) ? r.languages.value : [];
+    if (langs.length && !(langs.length === 1 && langs[0] === 'en') && !DS_TEMPLATE.test(r.description || '')) add(langs.length > 3 ? `${langs.length} languages` : langs.map(langName).join(', '));
+    const dl = downloadCount(r); if (dl) add(`${fmtNum(dl)} ⬇`, `${fmtNum(dl)} downloads`);
+    if (r.paper_urls?.length) add('paper', 'Has a paper');
+  } else {
+    if (r.categories?.length) add(r.categories.slice(0, 3).join(', '));
+    if (r.type === 'host' && Array.isArray(r.data_centers?.value)) { const cs = [...new Set(r.data_centers.value.map((d) => d.country))]; if (cs.length) add(cs.slice(0, 6).map(flag).join('') + (cs.length > 6 ? ` +${cs.length - 6}` : ''), `Data centers in ${cs.map(countryName).join(', ')}`); }
+    if (r.official_store?.rating) add(`⭐ ${r.official_store.rating}`, `${r.official_store.rating} stars on the App Store`);
+  }
+  const nv = Array.isArray(r.variants) ? r.variants.length : r.variants; if (nv) add(`+${nv} version${nv > 1 ? 's' : ''}`, `${nv} other version${nv > 1 ? 's' : ''}`);
+  const nc = Array.isArray(r.copies) ? r.copies.length : r.copies; if (nc) add(`+${nc} community`, `${nc} community version${nc > 1 ? 's' : ''}`);
+  if (r.copy_of) add(`version of ${typeof r.copy_of === 'object' ? r.copy_of.name : 'a listed model'}`, `Community version of ${typeof r.copy_of === 'object' ? r.copy_of.name : 'a listed model'}`);
+  return m.length ? `<span class="cmeta">${m.join('<span class="sep" aria-hidden="true"> · </span>')}</span>` : '';
+}
+// What sets it apart, as one short line (decision 120); the full sentences are the tooltip, for screen readers and in Details.
+export function standoutShort(r) {
+  const full = r.stand_out || []; if (!full.length) return '';
+  const short = (r.stand_short || full).filter(Boolean); if (!short.length) return '';
+  return `<p class="standout" title="${esc(full.join(' · '))}"><span aria-hidden="true">${short.map(esc).join(' · ')}</span><span class="vh">${esc(full.join('. '))}.</span></p>`;
+}
 // Source as a small ⓘ link: hover or long-press shows where the fact came from and when.
 // Where it runs: 🪟 Windows · 🍎 macOS · 🐧 Linux · 📱 Phone · ☁️ Cloud, each from its runtimes.
 export const PLATFORMS = { windows: ['🪟', 'Windows'], macos: ['🍎', 'macOS'], linux: ['🐧', 'Linux'], phone: ['📱', 'Phone'], cloud: ['☁️', 'Cloud'] };
@@ -751,6 +810,8 @@ export function detail(r) {
   h += shareRow(r);
   if (!view.base) h += `${answerLine(r)}<div class="detail-verdicts">${verdictStrip(r)}</div>`; // the card shows short chips; here, the full sentences
   h += view.base ? `<div id="start">${startBlock(r)}</div>` : startBlock(r);
+  // The card's short words in full (decision 120): how capable, what sets it apart, the quiet facts, and its name at the source.
+  if (!view.base) h += `<div class="card-more">${powerLine(r)}${r.stand_out?.length ? `<p class="standout-full">✦ ${r.stand_out.map(esc).join('<span class="sep" aria-hidden="true"> · </span>')}</p>` : ''}${metaLine(r)}${displayName(r) !== r.name ? `<p class="ln muted">Name at its source: <code class="src-id">${esc(r.name)}</code></p>` : ''}</div>`;
   h += torrentBlock(r);
   h += mirrorBlock(r); // an anchor on listing pages ("How to start →" links here)
   h += moreDownloads(r);
@@ -806,30 +867,37 @@ export function suits(r) {
 // One clear action per card, leading to the listing's "How to start".
 // One main button (decision 113): "Download" for models that run on your own device, otherwise "Use it online" or "How to get it".
 const goLabel = (r) => r.type === 'app' ? 'Open app' : r.type === 'host' ? 'See plans' : r.type === 'dataset' ? 'Get the data' : r.local_ready ? 'Download' : r.answers?.online ? 'Use it online' : 'How to get it';
+// Compact cards (decision 120): one header line (monogram, name, maker, signals, main button, Details), one line of
+// what it does and how capable it is, one short "sets it apart" line, then one chip row ending in size and downloads.
+const cardCls = (r) => `${suits(r) === 0 && (view.mem || view.country) ? ' best' : ''}${(r.type === 'app' || r.type === 'host') && r.verification_status !== 'verified' ? ' candidate' : ''}`;
+const pubHtml = (r) => `${esc(r.publisher_name || r.publisher)}${known(r.publisher_region) ? ` ${flag(r.publisher_region.value)}` : ''}`;
+const goBtn = (r) => `<a class="card-go" href="${esc(view.base + listingPath(r))}#start">${esc(goLabel(r))} ↗</a>`;
+function cardBody(r) {
+  const what = String(plainWhat(r, true) || '').replace(/\.\s*$/, '');
+  const pw = powerShort(r);
+  return `<p class="desc">${esc(what)}${pw ? `<span class="sep" aria-hidden="true"> · </span>${pw}` : ''}</p>
+    ${standoutShort(r)}
+    <div class="crow">${verdictChips(r, 3)}${cardBadges(r)}${cardMeta(r)}</div>`;
+}
 export function card(r) {
-  const region = known(r.publisher_region) ? ` ${flag(r.publisher_region.value)}` : '';
-  return `<li class="card${suits(r) === 0 && (view.mem || view.country) ? ' best' : ''}${(r.type === 'app' || r.type === 'host') && r.verification_status !== 'verified' ? ' candidate' : ''}" id="${esc(r.id.replace(/[:/]/g, '-'))}"><details><summary>
-    <div class="card-head">${monogram(r)}<div class="card-title"><h2>${esc(displayName(r))}</h2>${nameIdLine(r)}<span class="pub">${esc(r.publisher_name || r.publisher)}${region}</span></div>${signals(r)}</div>
-    <p class="desc">${esc(plainWhat(r, true))}</p>
-    ${powerLine(r)}
-    ${r.stand_out?.length ? `<p class="standout">${r.stand_out.map(esc).join('<span class="sep" aria-hidden="true"> · </span>')}</p>` : ''}
-    ${verdictChips(r, 3)}
-    ${memBar(r)}
-    <div class="badges">${cardBadges(r)}</div>
-    ${metaLine(r)}
-    <div class="card-foot"><a class="card-go" href="${esc(view.base + listingPath(r))}#start">${esc(goLabel(r))} →</a><span class="more">Details ▾</span></div>
+  // The main button sits outside the summary (no link inside the summary's button), placed in the header line by CSS;
+  // "Details ▾" there lets clicks through to the summary under it.
+  return `<li class="card${cardCls(r)}" id="${esc(r.id.replace(/[:/]/g, '-'))}"><span class="card-acts">${goBtn(r)}<span class="more" aria-hidden="true">Details ▾</span></span><details><summary>
+    <div class="card-head">${monogram(r)}<div class="card-title"><h2>${esc(displayName(r))}</h2>${cardIdLine(r)}<span class="pub"><span class="sep" aria-hidden="true">· </span>${pubHtml(r)}</span>${signals(r)}</div></div>
+    ${cardBody(r)}
   </summary><div class="detail-slot" data-id="${esc(r.id)}"></div></details></li>`;
 }
 
-
-// The List view (listRow): one line per listing, linking to its page.
+// The List view (decision 120): one line per listing (name, maker, how capable, fit, free, license, size, downloads);
+// a line opens in place into the full card and its details.
 export function listRow(r) {
-  const region = known(r.publisher_region) ? ` ${flag(r.publisher_region.value)}` : '';
   const dl = downloadCount(r);
-  const size = r.type === 'model' && known(r.parameters) ? r.parameters.value : r.type === 'dataset' && r.size_category ? r.size_category : '';
-  return `<li class="lrow${suits(r) === 0 && (view.mem || view.country) ? ' best' : ''}${(r.type === 'app' || r.type === 'host') && r.verification_status !== 'verified' ? ' candidate' : ''}" id="${esc(r.id.replace(/[:/]/g, '-'))}">${monogram(r)}
-    <span class="lmain"><a class="lname" href="${esc(view.base + listingPath(r))}" title="${esc(r.name)}">${esc(displayName(r))}</a> <span class="pub">${esc(r.publisher_name || r.publisher)}${region}</span></span>
-    ${verdictChips(r, 3)}<span class="lmeta">${[size, dl ? `⬇ ${fmtNum(dl)}` : ''].filter(Boolean).map(esc).join(' · ')}</span>${signals(r)}</li>`;
+  const ps = r.type === 'model' && known(r.parameters) ? String(r.parameters.value).split(/\s*,\s*/).filter(Boolean).map((x) => x.replace(/(\d)([kmbt])\b/g, (q, d, u) => d + u.toUpperCase())) : [];
+  const size = ps.length ? (ps.length > 1 ? `${ps[0]}–${ps[ps.length - 1]}` : ps[0]) : r.type === 'dataset' && r.size_category ? r.size_category : '';
+  return `<li class="lrow${cardCls(r)}" id="${esc(r.id.replace(/[:/]/g, '-'))}"><details><summary class="lsum">${monogram(r)}
+    <span class="lmain"><span class="lname">${esc(displayName(r))}</span> <span class="pub">${pubHtml(r)}</span>${powerShort(r) ? ` <span class="lpw">${powerShort(r)}</span>` : ''}</span>
+    ${verdictChips(r, 3)}<span class="lmeta">${[size ? `<span title="${esc(ps.length > 1 ? `${ps.length} sizes: ${ps.join(', ')} parameters` : ps.length ? `${ps[0]} parameters` : 'Size')}">${esc(size)}</span>` : '', dl ? `<span title="${esc(`${fmtNum(dl)} downloads`)}">${esc(fmtNum(dl))} ⬇</span>` : ''].filter(Boolean).join(' · ')}</span>${signals(r)}<span class="lmore" aria-hidden="true">▾</span></summary>
+    <div class="lcard">${cardBody(r)}<p class="lacts">${goBtn(r)} <a class="lpage" href="${esc(view.base + listingPath(r))}">Its page</a></p></div><div class="detail-slot" data-id="${esc(r.id)}"></div></details></li>`;
 }
 
 // ---- links: its own page, X reactions, sharing ----

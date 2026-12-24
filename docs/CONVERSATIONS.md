@@ -12,6 +12,12 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-24: more listings on screen
+**Where:** Claude Code session
+**Asked:** from a screenshot of two-column model cards on a laptop (about 380 px each, a clipped memory bar reading "of vour"): "how can we make the cells contain the same info but in a more compact form so more can be fitted on screen, give me 20 suggestions", then "do it all".
+**Outcome:** All 20 built (decision 120, INTERFACE-RULES 1b5). Cards 312 → 164 px at 1,280 px (2 → 8 fully in view), 337 → 186 px at 1,600 px (4 → 10), 360 → 182 px on a phone (1 → 3). The memory bar lives inside the fit chip, under its text. No separate Compact view: List already was one line per listing, so it became the one-line view that opens in place. The card's main button moved outside the summary, which also cleared an old axe nested-interactive finding.
+**Open:** the new text is English only; short "sets it apart" forms cover the current sentence kinds, and a new kind added to the build needs its short form too.
+
 ## 2026-12-24: a smaller, easier search
 **Where:** Claude Code session
 **Asked:** from a screenshot of "Browse the catalog" on a laptop: "how can we preserve all the search functions but make this search take up less space and be easier and more intuitive to use, give me 20 suggestions", then "do it all".

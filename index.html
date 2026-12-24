@@ -118,13 +118,14 @@
     <p id="summary" class="summary" aria-live="polite"></p>
     <div class="result-tools">
       <select id="sort" aria-label="Sort by"><option value="">Best for you</option><option value="popular">Most popular</option><option value="new">Newest</option><option value="free">Free first</option></select>
-      <div class="view-btns" id="layout" role="group" aria-label="View"><button type="button" data-layout="" aria-pressed="true" data-tip="Cards: each listing with its key facts." aria-label="Cards">▦</button><button type="button" data-layout="list" aria-pressed="false" data-tip="List: one line per listing, to scan many at once." aria-label="List">☰</button></div>
+      <div class="view-btns" id="layout" role="group" aria-label="View"><button type="button" data-layout="" aria-pressed="true" data-tip="Cards: each listing with its key facts." aria-label="Cards">▦</button><button type="button" data-layout="list" aria-pressed="false" data-tip="List: one line per listing, to scan many at once; open a line for its card." aria-label="List">☰</button></div>
       <button type="button" class="icon-btn" id="copy-link" data-tip="Copy a link to this search, with its choices." aria-label="Copy link to this search"><span aria-hidden="true">🔗</span></button>
       <button type="button" class="icon-btn keys-btn" id="keys-btn" data-tip="Keyboard shortcuts" aria-label="Keyboard shortcuts" aria-haspopup="dialog">?</button>
     </div>
   </div>
   <p id="common" class="common-line muted"></p>
-  <ul id="list" class="list"></ul>
+  <div class="list-box"><ul id="list" class="list"></ul></div>
+  <div id="list-hint" class="list-hint" role="status" hidden><span>Lots to scan? <strong>List</strong> shows one line per listing; open a line for its card.</span> <button type="button" class="share-btn" data-hint-list>Try List</button> <button type="button" class="icon-btn hint-x" data-hint-x aria-label="Dismiss this tip">✕</button></div>
   <div id="empty" class="empty" hidden><img src="img/fox.webp?v=__BUILD__" alt="" width="96" height="110" loading="lazy"><p data-i18n="empty">Nothing matches these filters. Try removing one.</p><div id="empty-help" class="empty-help"></div></div>
   <div id="compare-bar" class="compare-bar" hidden><span id="compare-names"></span> <button id="compare-go" class="go-btn" type="button">⚖️ Compare</button> <button id="compare-clear" class="linkish" type="button">clear</button></div>
   <section id="compare" class="compare" hidden aria-labelledby="compare-h"><h2 id="compare-h">⚖️ Compare</h2><div id="compare-table"></div></section>
