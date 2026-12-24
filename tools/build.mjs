@@ -110,6 +110,14 @@ let records = sourceFiles.flatMap((f) => {
 const seenIds = new Set();
 const seenDist = new Map();
 const seenDomain = new Map();
+// The identity check skips listings the corrections file hides or merges (they never publish on their own), and
+// accepts two apps on one site when `distinct` says they are separate products, or when both have App Store
+// listings with different ids (Grok Build and Grok Bot on grok.com).
+const CORR = existsSync(join(root, 'data', 'corrections.json')) ? JSON.parse(readFileSync(join(root, 'data', 'corrections.json'), 'utf8')) : {};
+const notOwn = new Set([...(CORR.hide || []), ...(CORR.merge || [])].map((c) => c.id));
+const distinctIds = new Set((CORR.distinct || []).map((c) => c.id));
+const appleIds = (r) => new Set((r.app_store_urls || []).map((u) => String(u).match(/apps\.apple\.com\/.*\/id(\d+)/)?.[1]).filter(Boolean));
+const separateStoreApps = (a, b) => { const x = appleIds(a); const y = appleIds(b); return x.size > 0 && y.size > 0 && ![...x].some((i) => y.has(i)); };
 for (const r of records) {
   const id = r.id || '(no id)';
   if (r.schema_version !== 1) err(id, 'schema_version must be 1');
@@ -165,8 +173,9 @@ for (const r of records) {
     const dom = siteKey(site);
     if (!dom) err(id, 'missing or invalid site URL');
     const dkey = `${r.type}:${dom}`;
-    if (dom && seenDomain.has(dkey)) err(id, `same site domain as ${seenDomain.get(dkey)}`);
-    if (dom) seenDomain.set(dkey, id);
+    const prev = dom && !notOwn.has(id) ? seenDomain.get(dkey) : null;
+    if (prev && !distinctIds.has(id) && !distinctIds.has(prev.id) && !separateStoreApps(prev, r)) err(id, `same site domain as ${prev.id}`);
+    if (dom && !notOwn.has(id) && !prev) seenDomain.set(dkey, r);
   }
   if (r.type === 'app') {
     if (!Array.isArray(r.categories) || !r.categories.length) err(id, 'app needs categories');
@@ -227,7 +236,7 @@ const prepared = records.map((r) => {
 // ---- curation: corrections file, dataset quality bar, re-uploads grouped under their original ----
 // Nothing is silently lost: hidden and grouped listings are recorded in catalog.json, and their old
 // pages say where they went.
-const CORRECTIONS = existsSync(join(root, 'data', 'corrections.json')) ? JSON.parse(readFileSync(join(root, 'data', 'corrections.json'), 'utf8')) : {};
+const CORRECTIONS = CORR;
 const FORMAT_TAG = /^(fp8|fp16|bf16|fp4|nvfp4|mxfp4|int4|int8|w4a16|w8a8|gguf|awq|gptq|exl2|exl3|mlx|onnx|openvino|ov|\d+bit|q\d\w*|iq\d\w*|dynamic|quantized|quant)$/i;
 const normName = (n) => n.toLowerCase().split(/[-_\s.]+/).filter(Boolean);
 export function datasetQuality(r) {

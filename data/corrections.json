@@ -1,5 +1,5 @@
 {
- "_about": "Hand corrections applied by tools/build.mjs. hide: [{id, reason}] removes a listing (its page says why). merge: [{id, into, reason}] lists one as another version of another. keep: [{id, reason}] lists a dataset despite the quality bar. Every entry needs a reason.",
+ "_about": "Hand corrections applied by tools/build.mjs. hide: [{id, reason}] removes a listing (its page says why). merge: [{id, into, reason}] lists one as another version of another. keep: [{id, reason}] lists a dataset despite the quality bar. distinct: [{id, reason}] lists an app as its own product although another listing shares its site. Every entry needs a reason.",
  "hide": [
   {
    "id": "cf:app:university-of-helsinki/e",
@@ -108,9 +108,60 @@
   {
    "id": "cf:host:minimax-io",
    "reason": "GB300 appeared only in a benchmark comparison with another maker's model in MiniMax's own blog post; MiniMax doesn't rent GPUs (decision 112). Its API belongs with the API providers once its pricing page is read."
+  },
+  {
+   "id": "cf:app:meta-platforms-inc/facebook",
+   "reason": "a social network, found in the App Store charts; not an AI app"
+  },
+  {
+   "id": "cf:app:notion-com/notion-ai",
+   "reason": "Notion AI is part of Notion, already listed (cf:app:notion-labs-incorporated/notion); same site"
+  },
+  {
+   "id": "cf:app:runway-com/runway",
+   "reason": "the same app as cf:app:runway-ai-inc/runway (same site, runway.com)"
+  },
+  {
+   "id": "cf:app:fliki-ai/fliki",
+   "reason": "the same app as cf:app:nine-thirty-five-llc/fliki (same site, fliki.ai)"
+  },
+  {
+   "id": "cf:app:tidio-com/tidio",
+   "reason": "Tidio's AI is Lyro, already listed (cf:app:tidio-com/lyro); the rest of Tidio is a customer-service platform"
   }
  ],
- "merge": [],
+ "merge": [
+  {
+   "id": "cf:app:google-llc/google-gemini",
+   "into": "cf:app:google/gemini",
+   "reason": "its App Store download page"
+  },
+  {
+   "id": "cf:app:devin-ai/devin-desktop-next-beta",
+   "into": "cf:app:devin-ai/devin-desktop",
+   "reason": "its beta version"
+  },
+  {
+   "id": "cf:app:devin-ai/windsurf",
+   "into": "cf:app:devin-ai/devin-desktop",
+   "reason": "listed under this name; its link leads to Devin Desktop's page (devin.ai/desktop)"
+  },
+  {
+   "id": "cf:app:notebook-google/notebooklm",
+   "into": "cf:app:google-llc/gemini-notebook",
+   "reason": "listed under this name; same page (notebook.google)"
+  },
+  {
+   "id": "cf:app:hermesagent-com/hermes-agent",
+   "into": "cf:app:nous-research-inc/hermes-agent-by-nous-research",
+   "reason": "the same agent, from its website (hermesagent.com)"
+  },
+  {
+   "id": "cf:app:hermesagent-com/hermes-agent-desktop",
+   "into": "cf:app:nous-research-inc/hermes-agent-by-nous-research",
+   "reason": "its desktop app"
+  }
+ ],
  "keep": [
   {
    "id": "cf:dataset:harborframework/terminal-bench-3.0",
@@ -119,6 +170,16 @@
   {
    "id": "cf:dataset:sunblaze-ucb/cybergym",
    "reason": "published security benchmark; sparse dataset card"
+  }
+ ],
+ "distinct": [
+  {
+   "id": "cf:app:devin-ai/devin",
+   "reason": "Devin, Cognition's autonomous software engineer (devin.ai), is a separate product from Devin Desktop, its IDE (devin.ai/desktop)"
+  },
+  {
+   "id": "cf:app:picsart-com/picsart-ai-playground",
+   "reason": "Picsart AI Playground is a separate desktop app (picsart.com/ai-playground/desktop) from the Picsart photo and video editor"
   }
  ]
 }

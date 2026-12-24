@@ -220,7 +220,7 @@ function matches(r, skip) {
   // Community versions sit under their original ("+N community versions") unless asked for, or a search is typed.
   if (r.copy_of && !f.versions && !f.uncensored && !state.q && idsOf(r.type).has(r.copy_of)) return false; // uncensored copies show when asked for
   if (state.q) {
-    const hay = [r.name, displayName(r), r.publisher, r.description, r.family, ...(r.categories || []), ...(r.tasks || []),
+    const hay = [r.name, displayName(r), ...(Array.isArray(r.variants) && r.type !== 'model' ? r.variants.map((v) => v.name) : []), r.publisher, r.description, r.family, ...(r.categories || []), ...(r.tasks || []),
       ...(Array.isArray(r.languages?.value) ? r.languages.value.map(langName) : []),
       known(r.publisher_region) ? countryName(r.publisher_region.value) : ''].join(' ').toLowerCase();
     if (!state.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
@@ -307,7 +307,7 @@ function emptyHelp() {
     + (other.length ? `<p>Or look in ${other.map(([t, n]) => `<button type="button" class="share-btn" data-goto="${t}">${esc(TYPE_WORDS[t])} (${n})</button>`).join(' ')}</p>` : '')
     + (act.length > 1 ? '<p><button type="button" class="linkish" data-clear-all>Clear all filters</button></p>' : '');
 }
-const matchesText = (r) => { const hay = [r.name, displayName(r), r.publisher, r.description, r.family].join(' ').toLowerCase(); return state.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w)); };
+const matchesText = (r) => { const hay = [r.name, displayName(r), ...(Array.isArray(r.variants) && r.type !== 'model' ? r.variants.map((v) => v.name) : []), r.publisher, r.description, r.family].join(' ').toLowerCase(); return state.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w)); };
 function clearFilters(key) {
   if (!key || key === 'q') { state.q = ''; $('#q').value = ''; }
   if (!key || key === 'cap') state.caps = [];

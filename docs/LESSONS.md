@@ -127,3 +127,6 @@ MiniMax became a "GPU host" because its blog compared its model, run on other ch
 
 ## Commit as each part is done, not at the end
 The friendlier page (decision 113) and the admin page (decision 114) were finished and checked, then lost: the cloud session moved to a new container before anything was committed, and uncommitted files don't move with it. Both had to be rebuilt. Lesson: in a cloud session, commit and push each finished part (code first, docs after) instead of saving one commit for the end.
+
+## A green run can hide a stuck record
+Fourteen apps sat in quarantine for weeks while every run passed: the status page counted them ("14 records left out"), but a steady count looked like noise. Hand corrections couldn't help, because they ran after the check that quarantined them. Lesson: a quarantine count that never changes is a backlog, not a blip; read its reasons, and apply corrections before the checks they are meant to settle.

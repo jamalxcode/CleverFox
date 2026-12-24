@@ -12,6 +12,11 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-24: is pulling working, and the quarantined apps
+**Asked:** "review cleverfox pulling, is it working?", then "Fix quarantined apps".
+**Outcome:** 39 of the last 41 runs succeeded (the 2 failures were GitHub's publish step, fixed by the next run); every source answered on 24 December except X, which has read nothing since 19 December (402: credits depleted; on the owner's Needs-you list). Decision 115: the 14 quarantined apps are listed, merged or hidden with reasons; a `distinct` correction and an App Store id rule for apps sharing a site.
+**Open:** buy X API credits; Windsurf and NotebookLM merges rest on their records, not their own pages (sites outside this session's network).
+
 ## 2026-12-14: a friendlier page, and an admin page
 **Asked:** "how can we make the web page more friendly and understandable but not lose the depth of information shown, give me 15 suggestions", then "do it all"; and "i need a separate admin dashboard / status page, showing the sources of the feeds, what's been updated from our own x and youtube updates, reverse chronological starting from today".
 **Outcome:** decision 113 (country bar, "In short" line, ways to pay by country with regional ones folded, App Store availability, friendly names, jargon tips, plain sizes, calm notes and "How we checked this", shared facts said once, one main button, jump bar, sources by name, small choices folded, an inviting setup line, ✔ ~ ? marks) and decision 114 (`admin/`: sources table and a 30-day activity timeline, unlisted).

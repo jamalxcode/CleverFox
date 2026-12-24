@@ -752,6 +752,14 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 
 **Why:** the status page answers "is anything broken"; the owner also needs "what came in, and from where", day by day. GitHub Pages can't hide a page, so until the custom domain allows an admin-only page it is unlisted, not private; it shows nothing the public data doesn't already hold.
 
+### 115. Apps that share a site: separate products listed, duplicates merged
+
+**Situation:** asked whether pulling works, the review found 14 apps held in quarantine for months, each because another listing shares its site. Some were the same app (Runway, Fliki, Google Gemini's download page), some were separate products (Grok Build next to Grok Bot, Devin next to Devin Desktop, Picsart AI Playground), and the hand corrections that could have settled them ran only after the check, so a hidden or merged duplicate stayed quarantined.
+
+**Decision:** the identity check skips listings that the corrections file hides or merges, and accepts two apps on one site when a new `distinct` correction names one of them, or when both have App Store listings with different ids. Corrections, each with a reason: Devin and Picsart AI Playground are `distinct`; Google Gemini (download page) merges into Gemini, Devin Desktop Next (Beta) and Windsurf (its link and facts are Devin Desktop's page) into Devin Desktop, NotebookLM (same page as Gemini Notebook) into Gemini Notebook, Hermes Agent and Hermes Agent Desktop into Hermes Agent by Nous Research; Facebook (not an AI app), Notion AI (part of Notion), Tidio (its AI is Lyro, listed), and the second Runway and Fliki are hidden. Grok Build lists on its own (different App Store id). Search finds an app by the names merged into it ("Windsurf" finds Devin Desktop).
+
+**Why:** one listing per product keeps facts in one place, but a shared site isn't proof of one product; the App Store id is, and where there's none a stated reason is. Windsurf and NotebookLM couldn't be read here (their sites are outside this session's network), so they're merged by what their records show, and can be split with a `distinct` entry if their own pages say otherwise.
+
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.
