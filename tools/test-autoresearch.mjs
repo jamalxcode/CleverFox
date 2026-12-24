@@ -98,3 +98,8 @@ console.log('All auto-research tests passed.');
   ok(recs[2].access.payment_methods.value === 'unknown', 'nothing left: unknown');
   console.log('Foreign and negated fact tests passed.');
 }
+
+{ const { resetForeignFacts } = await import('./autoresearch.mjs');
+  const r = { official_urls: ['https://github.com/a/b'], access: { free: { value: 'free_tier', source_url: 'https://github.com/pricing', source_type: 'official' }, free_limits: 'GitHub Copilot Get started for free with up to 2,000 completions per month.' } };
+  resetForeignFacts([r]);
+  if (r.access.free.value !== 'unknown' || r.access.free_limits !== null) { console.error('FAIL: free_limits copied from GitHub pricing should go with the free fact'); process.exit(1); } }

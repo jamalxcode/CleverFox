@@ -130,6 +130,9 @@ export function resetForeignFacts(records) {
       if (!u || ownPage(u, base) || /apps\.apple\.com|play\.google\.com/.test(u)) continue;
       r.access[k] = { value: 'unknown', source_url: null, source_type: null, observed_at: c.observed_at || null }; n++;
     }
+    // The free-limits note (plain text, no source of its own) belongs to the free fact: with free unknown (or just reset
+    // as another site's), the note goes too, e.g. GitHub Copilot's "2,000 completions per month" on GitHub-hosted apps.
+    if (typeof r.access.free_limits === 'string' && (r.access.free?.value ?? 'unknown') === 'unknown') { r.access.free_limits = null; n++; }
     // Older records read "no credit card required" as card support (the negation rule came later): a card method
     // whose only quote is such a sentence is dropped; with nothing left, ways to pay are unknown.
     const pm = r.access.payment_methods; const NOCARD = /\b(?:no|without|not|never)\b[^.|]{0,25}\b(?:credit[- ]?)?cards?\b/i;

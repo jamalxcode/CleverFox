@@ -128,6 +128,18 @@
   {
    "id": "cf:app:tidio-com/tidio",
    "reason": "Tidio's AI is Lyro, already listed (cf:app:tidio-com/lyro); the rest of Tidio is a customer-service platform"
+  },
+  {
+   "id": "cf:app:felix-lindner/higgsfield",
+   "reason": "Look-alike: \"Higgsfield: AI Video Maker\" sold by an individual (Felix Lindner, support at higgsfield.rest), not the Higgsfield company (verification review 2026-12-24)"
+  },
+  {
+   "id": "cf:app:cer-invest-s-r-o/d-l-i-assistant-helper",
+   "reason": "Look-alike: named \"Dola AI\" in Cyrillic letters imitating Dola, from an unrelated developer (CER INVEST) (verification review 2026-12-24)"
+  },
+  {
+   "id": "cf:app:zlab-art-culture-limited/app-6829651652",
+   "reason": "Look-alike: uses Alibaba's 通义万相 name but is published by ZLAB ART & CULTURE LIMITED; a user review calls it a scam (verification review 2026-12-24)"
   }
  ],
  "merge": [
