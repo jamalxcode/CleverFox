@@ -1,10 +1,10 @@
 // CleverFox: loads the catalog one listing type at a time and renders it with filters.
 import { LANGS, t, pickLang, applyLang } from './i18n.js?v=__BUILD__';
-import { pickModelsLocal, pickModelsOnline, pickApps, pickOffline, TASKS, encodeStart, decodeStart, ORDERING } from './picks.js?v=__BUILD__';
+import { pickModelsLocal, pickModelsOnline, pickApps, pickOffline, TASKS, encodeStart, decodeStart, ORDERING, cardFreeRoutes, hasCardFreeRoute } from './picks.js?v=__BUILD__';
 import * as you from './you.js?v=__BUILD__';
 import { verdictStrip, verdictChips, plainWhat, listRow, verdicts, shortVerdict, displayName } from './render.js?v=__BUILD__';
 import { CAP_TIPS } from './render.js?v=__BUILD__';
-import { view, setCountries, esc, METHOD_LABELS, KIND_LABELS, AVAIL_LABELS, langName, countryName, flag, fmtDate, known, CAPS, popularity, availableIn, methodsOf, methodFor, recordAccesses, anyNoCard, payNoCard, anyFree, card, detail, wireShare, suits, listingPath, FREE_TEXT, FREE_LABELS } from './render.js?v=__BUILD__';
+import { view, setCountries, esc, METHOD_LABELS, KIND_LABELS, AVAIL_LABELS, langName, countryName, flag, fmtDate, known, CAPS, popularity, availableIn, methodsOf, methodFor, recordAccesses, anyFree, card, detail, wireShare, suits, listingPath, FREE_TEXT, FREE_LABELS } from './render.js?v=__BUILD__';
 const $ = (sel) => document.querySelector(sel);
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -104,7 +104,9 @@ const PRED = {
   free: (r) => (r.type === 'app' ? anyFree(r) : ['free_download', 'free', 'free_tier'].includes(r.answers?.free)),
   nobar: (r) => !!r.answers?.no_barriers, xp: (r) => !!r.answers?.x_praised, online: (r) => !!r.answers?.online, offline: (r) => !!r.on_device,
   uncensored: (r) => !!r.answers?.uncensored, bench: (r) => !!(r.answers?.benchmarks || r.answers?.independent),
-  nogate: (r) => r.availability?.value !== 'gated', nocard: (r) => (r.type === 'host' ? payNoCard(r.access, state.country) : anyNoCard(r)),
+  nogate: (r) => r.availability?.value !== 'gated',
+  // The same card-free routes as the cards (ways to pay that apply in the chosen country, then Google Play's there); an app's free plan also needs no card.
+  nocard: (r) => (r.type === 'app' && anyFree(r)) || hasCardFreeRoute(r, state.country),
   here: (r) => availableIn(r.access, state.country) === 'yes', versions: () => true,
 };
 const chosenOf = (key) => (key === 'cap' ? state.caps : vals(state.f[state.type][key]));
@@ -209,7 +211,6 @@ $('#q').addEventListener('keydown', (e) => {
   else if (e.key === 'Enter' && suggAt >= 0) { e.preventDefault(); pickSuggest(suggAt); }
   else if (e.key === 'Escape') { $('#suggest').hidden = true; }
 });
-$('#q').addEventListener('input', renderSuggest);
 $('#q').addEventListener('blur', () => setTimeout(() => { $('#suggest').hidden = true; }, 120));
 $('#spot').addEventListener('click', (e) => { if (!e.target.closest('button')) $('#q').focus(); });
 
@@ -246,7 +247,11 @@ function render() {
     tab.setAttribute('aria-selected', String(t === state.type));
     tab.querySelector('.count').textContent = catalog.counts[t] ?? '';
   }
-  if (!loaded[state.type]) { $('#list').innerHTML = ''; $('#summary').textContent = 'Loading…'; $('#more-btn').hidden = true; return; }
+  if (!loaded[state.type]) {
+    $('#list').innerHTML = ''; $('#more-btn').hidden = true; $('#empty').hidden = true; $('#common').innerHTML = ''; $('#empty-help').innerHTML = '';
+    $('#summary').innerHTML = loadFailed[state.type] ? `<span role="alert">⚠️ The ${esc(TYPE_WORDS[state.type])} list could not be loaded (a network or server problem, not an empty search).</span> <button type="button" class="share-btn" data-retry-load="${state.type}">Retry</button>` : 'Loading…';
+    return;
+  }
   const all = recordsOf(state.type);
   const recs = all.filter(matches);
   const weight = (r) => (r.warning === 'dont_touch' ? 2 : 0) + (r.verification_status === 'verified' ? 0 : 1);
@@ -318,6 +323,8 @@ document.addEventListener('click', (e) => {
   const u = e.target.closest('[data-unfilter]'); if (u) return clearFilters(u.dataset.unfilter);
   if (e.target.closest('[data-clear-all]')) return clearFilters();
   const g = e.target.closest('[data-goto]'); if (g) setType(g.dataset.goto);
+  const rl = e.target.closest('[data-retry-load]'); if (rl) retryLoad(rl.dataset.retryLoad);
+  const rp = e.target.closest('[data-retry-picks]'); if (rp) showPicks(false);
 });
 // ---- accumulating value: resume the last tab, search and filters ----
 let viewTimer = null;
@@ -325,13 +332,26 @@ function rememberView() {
   clearTimeout(viewTimer);
   viewTimer = setTimeout(() => you.update((d) => { d.view = { type: state.type, q: state.q, caps: state.caps, sort: state.sort, layout: state.layout, f: state.f }; }), 600);
 }
+// A list that failed to download is not an empty list: nothing is cached, the error is shown with Retry, and the
+// next look at the tab (or the picks) tries again.
+const loadFailed = {}; const loading = {};
 async function ensureLoaded(t) {
-  if (loaded[t]) return;
-  try { loaded[t] = await (await fetch(`data/${t}s.json`)).json(); } catch { loaded[t] = []; $('#summary').textContent = 'This list could not be loaded. Try reloading the page.'; }
+  if (loaded[t]) return true;
+  loading[t] ||= (async () => {
+    try {
+      const res = await fetch(`data/${t}s.json`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!Array.isArray(data)) throw new Error('not a list');
+      loaded[t] = data; delete loadFailed[t]; return true;
+    } catch { loadFailed[t] = true; return false; } finally { delete loading[t]; }
+  })();
+  return loading[t];
 }
+function retryLoad(t) { delete loadFailed[t]; if (t === state.type) setType(t); }
 
 // ---- events ----
-async function setType(t) { state.type = t; state.limit = PAGE; render(); await ensureLoaded(t); if (state.type === t) { renderFilters(); render(); } }
+async function setType(t) { state.type = t; state.limit = PAGE; delete loadFailed[t]; render(); await ensureLoaded(t); if (state.type === t) { renderFilters(); render(); } }
 $('.tabs').addEventListener('click', (e) => { const b = e.target.closest('button[data-type]'); if (b) setType(b.dataset.type); });
 $('.tabs').addEventListener('keydown', (e) => {
   const i = TYPES.indexOf(state.type);
@@ -340,7 +360,8 @@ $('.tabs').addEventListener('keydown', (e) => {
     setType(t); $(`#tab-${t}`).focus();
   }
 });
-$('#q').addEventListener('input', (e) => { state.q = e.target.value.trim(); state.limit = PAGE; render(); renderPills(); });
+// Typing narrows the list and the choices' counts together (both use matches()), then the suggestions read the new counts.
+$('#q').addEventListener('input', (e) => { state.q = e.target.value.trim(); state.limit = PAGE; renderFilters(); render(); renderSuggest(); });
 $('#more-btn').addEventListener('click', () => { state.limit += PAGE; render(); });
 $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; state.limit = PAGE; render(); });
 // ---- getting around a long page: a slim sticky bar once the top has scrolled away, and back to top ----
@@ -363,18 +384,34 @@ $('#list').addEventListener('toggle', (e) => {
   if (!e.target.open || !slot || slot.childElementCount) return;
   const rec = recordsOf(state.type).find((r) => r.id === slot.dataset.id);
   if (!rec) return;
-  slot.innerHTML = '<p class="muted loading">Loading details…</p>';
   you.addRecent(rec, listingPath(rec)); renderYou();
+  loadDetail(slot, rec);
+}, true);
+// A failed download shows an error with Retry (never the slim record dressed up as the full one).
+function loadDetail(slot, rec) {
+  slot.innerHTML = '<p class="muted loading">Loading details…</p>';
   fullRecord(rec).then((full) => {
     slot.innerHTML = detail(full);
     labelSaves(slot);
     if (navigator.share) slot.querySelectorAll('[data-act="share"]').forEach((b) => { b.hidden = false; });
+  }, () => {
+    slot.innerHTML = `<p class="load-err" role="alert">⚠️ The details could not be loaded. <button type="button" class="share-btn" data-retry-detail="${esc(rec.id)}">Retry</button> <a href="${esc(listingPath(rec))}">or open its page</a></p>`;
   });
-}, true);
+}
+$('#list').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-retry-detail]'); if (!b) return;
+  const slot = b.closest('.detail-slot'); const rec = recordsOf(state.type).find((r) => r.id === b.dataset.retryDetail);
+  if (slot && rec) loadDetail(slot, rec);
+});
 // The list holds slim records; the full one (sources, links, hardware table) sits next to the listing's page.
+// Only successful downloads are kept: a failed one is dropped from the cache so the next try fetches again.
 const fullCache = new Map();
 async function fullRecord(rec) {
-  if (!fullCache.has(rec.id)) fullCache.set(rec.id, fetch(`${listingPath(rec)}record.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => rec));
+  if (!fullCache.has(rec.id)) {
+    const p = fetch(`${listingPath(rec)}record.json`).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
+    fullCache.set(rec.id, p);
+    p.catch(() => { if (fullCache.get(rec.id) === p) fullCache.delete(rec.id); });
+  }
   return fullCache.get(rec.id);
 }
 for (const [sel, key] of [['#hw-os', 'os'], ['#hw-gpu', 'gpu'], ['#hw-vram', 'vram']]) $(sel).addEventListener('change', (e) => {
@@ -446,6 +483,14 @@ function renderCompareBar() {
     if (b.textContent !== t) b.textContent = t;
   });
 }
+// The compare table's card-free answer, from the same routes as the cards (Google Play's labelled as such).
+function cmpNoCard(r) {
+  const { direct, play } = cardFreeRoutes(r, state.country);
+  if (direct.length) return `✓ ${esc(direct.slice(0, 3).join(', '))}`;
+  if (play.length) return `✓ via Google Play: ${esc(play.slice(0, 3).join(', '))}`;
+  if (r.type === 'model' && r.answers?.online_no_card) return '✓ through an API provider';
+  return recordAccesses(r).some((a) => methodsOf(a).length) ? '✗' : '—';
+}
 function compareTable(recs) {
   const yes = (v) => v === true ? '✓' : v === false ? '✗' : '—';
   const rows = [
@@ -458,7 +503,7 @@ function compareTable(recs) {
     ['Independent benchmark', (r) => esc((r.independent_benchmarks || []).map((b) => `${b.id === 'epoch_eci' ? 'ECI' : 'AA'} ${b.display}`).join(', ') || '—')],
     ['License', (r) => esc(r.license?.value || '—')],
     [state.country ? `Available in ${countryName(state.country)}` : 'Available in your country', (r) => state.country ? esc(r.type === 'model' && (r.distributions || []).some((d) => d.availability === 'downloadable') ? 'download' : availableIn(r.access, state.country)) : 'choose your country'],
-    ['Pay without a card', (r) => yes(r.access ? payNoCard(r.access, state.country) : (r.answers?.online_no_card || null))],
+    [state.country ? `Pay without a card in ${countryName(state.country)}` : 'Pay without a card', (r) => cmpNoCard(r)],
     ['Offline on a phone', (r) => r.type === 'app' ? yes(!!r.on_device) : '—'],
     ['Praised on X', (r) => yes(!!r.answers?.x_praised)],
   ];
@@ -471,8 +516,10 @@ async function showCompare(ids, push = true) {
   if (!recs.length) return;
   $('#compare').hidden = false;
   $('#compare-table').innerHTML = compareTable(recs) + `<p class="share"><button class="share-btn" type="button" id="cmp-share">🔗 Share this comparison</button></p>`;
-  if (push) history.replaceState(null, '', `#compare=${recs.map((r) => r.id).join('|')}`);
-  $('#cmp-share').addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); $('#cmp-share').textContent = '✓ Link copied'; } catch { prompt('Copy this link:', location.href); } });
+  const hash = `#compare=${recs.map((r) => r.id).join('|')}`;
+  if (push) history.replaceState(null, '', hash);
+  const url = pageBase() + hash; // this comparison's own link, whatever the address bar shows now
+  $('#cmp-share').addEventListener('click', async () => { try { await navigator.clipboard.writeText(url); $('#cmp-share').textContent = '✓ Link copied'; } catch { prompt('Copy this link:', url); } });
   $('#compare').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 $('#list').addEventListener('click', (e) => {
@@ -493,11 +540,20 @@ $('#lang').value = pickLang(store.get('lang'));
 applyLang($('#lang').value); renderTasks();
 $('#lang').addEventListener('change', (e) => { store.set('lang', e.target.value); applyLang(e.target.value); renderTasks(); if ($('#picks').childElementCount) showPicks(false); });
 
+// "Free only" comes from a preset (Free AI in Arabic) or a shared link; changing the question clears it.
+let pickFree = false;
+let picksSeq = 0;
 async function showPicks(share = true) {
-  const s = { task: $('#s-task').value, device: $('#s-device').value, mem: effMem(), vram: ['nvidia', 'amd'].includes(state.gpu) ? state.vram : 0, country: state.country, ulang: state.ulang };
+  const s = { task: $('#s-task').value, device: $('#s-device').value, mem: effMem(), vram: ['nvidia', 'amd'].includes(state.gpu) ? state.vram : 0, country: state.country, ulang: state.ulang, free: pickFree };
+  const seq = ++picksSeq;
   $('#picks').innerHTML = `<p class="muted">${esc(t('finding'))}</p>`;
-  await Promise.all([ensureLoaded('model'), ensureLoaded('app')]);
-  const models = loaded.model || []; const apps = loaded.app || [];
+  const ok = await Promise.all([ensureLoaded('model'), ensureLoaded('app')]);
+  if (seq !== picksSeq) return; // a newer question was asked meanwhile
+  if (!ok.every(Boolean)) {
+    $('#picks').innerHTML = `<p role="alert">⚠️ The picks could not be loaded (the catalog didn't download). <button type="button" class="share-btn" data-retry-picks>Retry</button></p>`;
+    return;
+  }
+  const models = loaded.model; const apps = loaded.app;
   // Lanes in the order that suits the device: run it yourself first on a computer, apps first on a phone or the web;
   // the API lane ("For developers") always last, since it needs code.
   const cols = [];
@@ -522,16 +578,21 @@ async function showPicks(share = true) {
   const alt = (h) => h === t('runself') ? `<button type="button" class="share-btn" data-alt-device="online">${esc(t('web'))}</button>${state.mem && state.mem < 128 ? ' <span class="muted">or choose more memory above</span>' : ''}` : h === t('offline') ? `<button type="button" class="share-btn" data-alt-device="computer">${esc(t('computer'))}</button>` : `<button type="button" class="share-btn" data-alt-task="chat">${esc(t('t_chat'))}</button>`;
   for (const [h, list] of cols) if (!list.length) try { window.goatcounter?.count?.({ path: `picks-empty/${h.replace(/^\S+\s/, '')}/${s.task}/${s.device}/${s.country || 'any'}/${s.ulang || 'any'}`, title: 'No picks', event: true }); } catch {}
   if (laneIdx >= cols.length) laneIdx = 0;
-  $('#picks').innerHTML = `<div class="lane-tabs" role="tablist" aria-label="Kinds of picks">${cols.map(([h], i) => `<button type="button" role="tab" class="lane-tab" id="lane-t${i}" aria-controls="lane-p${i}" aria-selected="${i === laneIdx}" tabindex="${i === laneIdx ? 0 : -1}" data-lane="${i}">${esc(noEmoji(h))}</button>`).join('')}</div><div class="pick-cols">${cols.map(([h, list, note], ci) => `<div class="pick-col" role="tabpanel" id="lane-p${ci}" aria-labelledby="lane-t${ci}"${ci === laneIdx ? '' : ' hidden'}><p class="muted pick-note">${esc(note)}</p>${list.length ? `<ol class="pick-list">${item(list[0], 0)}</ol>${list.length > 1 ? `<details class="pick-rest"><summary>+${list.length - 1} more</summary><ol class="pick-list">${list.slice(1).map((p) => item(p, 1)).join('')}</ol></details>` : ''}` : `<p class="muted">${esc(t('nothing'))}</p><p>Try: ${alt(h)}</p>`}</div>`).join('')}</div>
+  lastPicks = { s, cols };
+  // An empty lane says what it required, rather than filling with listings that don't meet it.
+  const needs = [s.free && 'free', s.ulang && `in ${langName(s.ulang)}`].filter(Boolean);
+  const none = needs.length ? `None here are ${needs.join(' and ')} yet (${s.ulang ? 'only listings that state the language count' : 'only listings stated free count'}).` : t('nothing');
+  $('#picks').innerHTML = `<div class="lane-tabs" role="tablist" aria-label="Kinds of picks">${cols.map(([h], i) => `<button type="button" role="tab" class="lane-tab" id="lane-t${i}" aria-controls="lane-p${i}" aria-selected="${i === laneIdx}" tabindex="${i === laneIdx ? 0 : -1}" data-lane="${i}">${esc(noEmoji(h))}</button>`).join('')}</div><div class="pick-cols">${cols.map(([h, list, note], ci) => `<div class="pick-col" role="tabpanel" id="lane-p${ci}" aria-labelledby="lane-t${ci}"${ci === laneIdx ? '' : ' hidden'}><p class="muted pick-note">${esc(note)}</p>${list.length ? `<ol class="pick-list">${item(list[0], 0)}</ol>${list.length > 1 ? `<details class="pick-rest"><summary>+${list.length - 1} more</summary><ol class="pick-list">${list.slice(1).map((p) => item(p, 1)).join('')}</ol></details>` : ''}` : `<p class="muted">${esc(none)}</p><p>Try: ${alt(h)}</p>`}</div>`).join('')}</div>
     ${foxTip(s, cols)}
-    ${nextSteps(cols)}
-    <details class="pick-how"><summary>How picks are ordered</summary><ul>${[ORDERING.local, ORDERING.offline, ORDERING.apps, ORDERING.online, ORDERING.not].map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>
+    <div id="pick-next">${nextSteps(cols[laneIdx])}</div>
+    <details class="pick-how"><summary>How picks are ordered</summary><ul>${[ORDERING.local, ORDERING.offline, ORDERING.apps, ORDERING.online, ORDERING.lang, ORDERING.not].map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>
     <p class="share pick-share"><button class="share-btn" type="button" id="s-share">${esc(t('share'))}</button></p>`;
   labelSaves($('#picks'));
   $('#s-go').classList.add('go-quiet'); // the picks' own next step is now the one primary action
   if (share) history.replaceState(null, '', encodeStart(s));
+  // The link is built from these picks' own question, never from the address bar (which may show a comparison).
   $('#s-share').addEventListener('click', async () => {
-    const url = location.href;
+    const url = pageBase() + encodeStart(s);
     try { if (navigator.share) await navigator.share({ title: 'My CleverFox picks', url }); else { await navigator.clipboard.writeText(url); $('#s-share').textContent = '✓ Link copied'; } } catch { /* cancelled */ }
   });
   try { window.goatcounter?.count?.({ path: `picks/${s.task}/${s.device}`, event: true }); } catch {}
@@ -546,12 +607,16 @@ function foxTip(s, cols) {
   return `<p class="fox-tip">🦊 ${esc(tip)}</p>`;
 }
 // ---- clear next steps after picks: one main suggestion, then quieter ones; a clear stopping point ----
+// Built from the lane in view, and rebuilt when the visitor switches lanes.
 const pickRecs = new Map();
-function nextSteps(cols) {
-  const col = cols.find(([, list]) => list.length >= 2 && new Set(list.map((p) => p.r.type)).size === 1);
-  const first = cols.find(([, list]) => list.length)?.[1][0];
+let lastPicks = null;
+const pageBase = () => location.href.split('#')[0];
+function nextSteps(col) {
+  const list = col?.[1] || [];
+  const first = list[0];
   if (!first) return '';
-  return `<p class="next-step"><strong>Next:</strong> <a class="go-btn go-small" href="${esc(listingPath(first.r))}#start">How to start with ${esc(first.r.name)} →</a>${col ? ` <button type="button" class="share-btn" data-cmp-top="${esc(col[1].map((p) => p.r.id).join('|'))}">⚖️ Compare ${col[1].length}</button>` : ''} <span class="muted">· ☆ save the ones you like to find them later</span></p>`;
+  const canCmp = list.length >= 2 && new Set(list.map((p) => p.r.type)).size === 1;
+  return `<p class="next-step"><strong>Next:</strong> <a class="go-btn go-small" href="${esc(listingPath(first.r))}#start">How to start with ${esc(first.r.name)} →</a>${canCmp ? ` <button type="button" class="share-btn" data-cmp-top="${esc(list.map((p) => p.r.id).join('|'))}">⚖️ Compare ${list.length}</button>` : ''} <span class="muted">· ☆ save the ones you like to find them later</span></p>`;
 }
 $('#picks').addEventListener('click', (e) => {
   const c = e.target.closest('[data-cmp-top]'); if (c) { cmp.length = 0; cmp.push(...c.dataset.cmpTop.split('|')); renderCompareBar(); showCompare(cmp); return; }
@@ -580,7 +645,11 @@ let setupTouched = false;
 // Words without their leading emoji (task chips, pick lanes): the page keeps emojis for signals only.
 const noEmoji = (s) => String(s).replace(/^[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\uFE0F\u200D]+\s*/u, '');
 let laneIdx = 0;
-$('#picks').addEventListener('click', (e) => { const b = e.target.closest('[data-lane]'); if (!b) return; laneIdx = +b.dataset.lane; for (const x of $('#picks').querySelectorAll('[data-lane]')) { const on = x === b; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; $(`#lane-p${x.dataset.lane}`).hidden = !on; } });
+$('#picks').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-lane]'); if (!b) return; laneIdx = +b.dataset.lane;
+  for (const x of $('#picks').querySelectorAll('[data-lane]')) { const on = x === b; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; $(`#lane-p${x.dataset.lane}`).hidden = !on; }
+  const nx = $('#pick-next'); if (nx && lastPicks) nx.innerHTML = nextSteps(lastPicks.cols[laneIdx]);
+});
 $('#picks').addEventListener('keydown', (e) => { const b = e.target.closest('[data-lane]'); if (!b || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return; const all = [...$('#picks').querySelectorAll('[data-lane]')]; const n = all[(all.indexOf(b) + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length]; n.click(); n.focus(); });
 function renderSetup() {
   // The pickers are the setup: each shows ✓ once set. The country suggested by the browser's language is one tap, never set by itself.
@@ -680,12 +749,13 @@ $('#you-import').addEventListener('change', async (e) => {
 });
 $('#you-clear').addEventListener('click', () => { if (confirm('Clear your saved listings, history and reminder choice from this browser?')) { you.clearAll(); you.markVisit(); renderYou(); labelSaves(document); } });
 
-$('#s-go').addEventListener('click', () => showPicks());
+$('#s-go').addEventListener('click', () => { pickFree = false; showPicks(); });
 // Quick-start presets: one tap fills the question (and memory or language where it matters) and shows picks.
-const PRESETS = { phone: { task: 'chat', device: 'phone', mem: 4 }, code16: { task: 'coding', device: 'computer', mem: 16 }, arabic: { task: 'chat', device: 'online', ulang: 'ar' }, images: { task: 'images', device: 'online' } };
+// "Free AI in Arabic" requires both: only listings that state Arabic and are free (picks.js).
+const PRESETS = { phone: { task: 'chat', device: 'phone', mem: 4 }, code16: { task: 'coding', device: 'computer', mem: 16 }, arabic: { task: 'chat', device: 'online', ulang: 'ar', free: true }, images: { task: 'images', device: 'online' } };
 $('#presets').addEventListener('click', (e) => {
   const p = PRESETS[e.target.closest('[data-preset]')?.dataset.preset]; if (!p) return;
-  $('#s-task').value = p.task; $('#s-device').value = p.device;
+  $('#s-task').value = p.task; $('#s-device').value = p.device; pickFree = !!p.free;
   if (p.mem && $('#mem').querySelector(`option[value="${p.mem}"]`)) { $('#mem').value = String(p.mem); $('#mem').dispatchEvent(new Event('change')); }
   if (p.ulang && $('#ulang').querySelector(`option[value="${p.ulang}"]`)) { $('#ulang').value = p.ulang; $('#ulang').dispatchEvent(new Event('change')); }
   showPicks();
@@ -785,7 +855,7 @@ function foxReact(kind) {
 // The fox's short notes: saved, or nothing to show.
 let toastTimer = null;
 function toast(text) { const el = $('#toast'); el.textContent = text; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 2600); }
-['#s-task', '#s-device'].forEach((s) => $(s).addEventListener('change', () => $('#s-go').classList.remove('go-quiet')));
+['#s-task', '#s-device'].forEach((s) => $(s).addEventListener('change', () => { pickFree = false; $('#s-go').classList.remove('go-quiet'); }));
 const cmpHash = location.hash.match(/^#compare=(.+)$/)?.[1];
 if (cmpHash) { cmp.push(...decodeURIComponent(cmpHash).split('|').slice(0, 3)); showCompare(cmp, false).then(renderCompareBar); }
 const started = decodeStart(location.hash);
@@ -811,6 +881,9 @@ if (started) {
   $('#s-task').value = started.task; $('#s-device').value = started.device;
   if (started.mem && !state.mem) { state.mem = started.mem; $('#mem').value = String(started.mem); }
   if (started.country && !state.country) { state.country = started.country; $('#country').value = started.country; }
+  // A shared link's language is part of its question (like the task): used for these picks, not saved as the visitor's own.
+  if (started.ulang) { state.ulang = started.ulang; if (!$('#ulang').querySelector(`option[value="${CSS.escape(started.ulang)}"]`)) $('#ulang').insertAdjacentHTML('beforeend', `<option value="${esc(started.ulang)}">${esc(langName(started.ulang) || started.ulang)}</option>`); $('#ulang').value = started.ulang; }
+  pickFree = started.free;
   syncView();
   showPicks(false);
 }
