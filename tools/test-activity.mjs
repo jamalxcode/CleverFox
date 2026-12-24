@@ -111,3 +111,25 @@ assert.equal(capped.entries, RULES.maxEntries); assert.ok(capped.truncated > 0);
 assert.equal(capped.days[0].day, '2026-12-14');
 
 console.log('activity: all tests passed');
+
+// Decision 121: free launch sources get sub-rows (pages, accounts) and their launches show in the timeline; a paused X
+// is shown as paused, not failed.
+{
+  const now = new Date('2026-12-24T12:00:00Z');
+  const disc = {
+    model_lists: { checked_at: '2026-12-24T10:00:00Z', pages: { Anthropic: { url: 'https://platform.claude.com/docs/en/models/overview', status: 'ok', count: 4, names: ['a'], new_names: ['claude-x-1'], checked_at: '2026-12-24T10:00:00Z' }, OpenAI: { url: 'https://developers.openai.com/x', status: 'HTTP 403', tried_at: '2026-12-24T10:00:00Z' } } },
+    bluesky: { checked_at: '2026-12-24T10:00:00Z', diag: { 'hf.co': { items: 30, recent: 5, kept: 2 }, 'nobody.test': 'HTTP 400: Profile not found' } },
+    launch_signals: [{ key: 'hf:acme/acme-9b', source: 'hf-maker', sources: ['hf-maker', 'bluesky'], maker: 'Acme', name: 'Acme-9B', hf_id: 'acme/Acme-9B', url: 'https://huggingface.co/acme/Acme-9B', at: '2026-12-23T08:00:00Z' }],
+  };
+  const health = { rows: { X: { count: 3, at: '2026-12-19T00:00:00Z', note: '' }, 'API model lists': { count: 1, at: '2026-12-24T10:00:00Z' }, Bluesky: { count: 2 } }, flagged: { X: ['paused: X paused: its credits are used up (HTTP 402)'], 'API model lists': [], Bluesky: [] } };
+  const rows = sourceRows({ disc, health }, now);
+  assert.equal(rows.find((r) => r.name === 'X').status, 'skipped', 'paused X is not a failure');
+  assert.match(rows.find((r) => r.name === 'X').reason, /^X paused/);
+  const ant = rows.find((r) => r.name === 'Anthropic' && r.parent === 'API model lists');
+  assert.ok(ant && ant.status === 'ok' && /claude-x-1/.test(ant.reason));
+  assert.equal(rows.find((r) => r.name === 'OpenAI' && r.parent === 'API model lists').status, 'failed');
+  assert.equal(rows.find((r) => r.name === 'nobody.test' && r.parent === 'Bluesky').status, 'failed');
+  const items = collect({ disc }, now).filter((i) => i.key.startsWith('sig:'));
+  assert.equal(items.length, 1); assert.equal(items[0].title, 'Acme: Acme-9B'); assert.match(items[0].meta[0], /hf-maker, bluesky/);
+  console.log('activity: free launch sources tests passed');
+}

@@ -9,6 +9,7 @@ A catalog of AI you can actually use where you live. Every model, app and host c
 ## Built
 
 - **Compact cards** (120): maker beside the name, source id only when it differs, signals as icons, one line of what it does and how capable, a short "sets it apart" line, the memory bar inside the fit chip, sizes and downloads on the chip row, buttons in the header, two or three columns, cards sized to content, List as the expandable one-line view, and a one-time tip suggesting List. Owner's 20 suggestions, all built (no separate Compact view: List is it).
+- **Free launch sources; X only to confirm** (121): API providers' model pages, ~280 makers' Hugging Face organisations, changelogs and docs sitemaps, Bluesky accounts, Techmeme, Google News (if its robots.txt allows) and Chinese labs' GitHub find launches for free; X looks each up once on the maker's account and reads reactions only for the week's new listings; X pauses plainly when its budget or credits run out.
 - **A compact search area** (119): type switch in the search box, family buttons with popovers (bottom sheets on phones), a Popular row, one result line with Copy link, worded search ("free coding model in arabic" → choices), rotating examples, a language finder, All filters sheet, sticky search with Filters (n). Owner's 20 suggestions, all built.
 - **Music and Movies choices** (110): 🎵 Music and 🎞️ Movies in "What do you need?" for apps and models, from each listing's own words; the import reads music-making (text-to-audio) and image-to-video models, and the App Store is searched for "AI music" and "AI movie".
 - **NostrFace** (109): a second checked source of community torrents, the first for datasets, shown as "also indexed" where OpenFace has the same torrent; its open models and datasets CleverFox lacks are imported.
@@ -20,7 +21,7 @@ A catalog of AI you can actually use where you live. Every model, app and host c
 - **Answers people ask** (45, 47, 49, 50, 52): good for, runs locally, platforms, hardware estimates, free, pay without a card, independent benchmarks, barriers, uncensored variants.
 - **Fit for you** (54, 103): Your computer (system, memory, graphics card and its memory), country and language pickers that sort and highlight what suits you; cards say whether a model runs fast on your graphics card or slower from memory.
 - **Trust signals** (60, 64, 66, 67): verified versus not yet verified, a daily re-check of access pages, an App Store check, Google Play payments per country, and a freshness line.
-- **Discovery** (55, 65, 68, 70, 71, 75, 83): X 3 times a day, Hugging Face new releases, llm-releases.com, GitHub new projects and releases, YouTube, Replicate (waiting on its token). With no sign-up: OpenRouter's new models, AI makers' news feeds, Hugging Face Daily Papers, Hacker News launches, Bluesky, App Store searches in 20 countries (a research queue), and Ollama's newest in quick scans.
+- **Discovery** (55, 65, 68, 70, 71, 75, 83, 121): X 3 times a day (since 121, only to confirm), Hugging Face new releases, llm-releases.com, GitHub new projects and releases, YouTube, Replicate (waiting on its token). With no sign-up: OpenRouter's new models, AI makers' news feeds, Hugging Face Daily Papers, Hacker News launches, Bluesky (makers' and researchers' accounts since 121), App Store searches in 20 countries (a research queue), and Ollama's newest in quick scans.
 - **Pipeline safety and health** (86): listings never dropped, bad imported records quarantined, a status page, the X re-check, makers' news on listings, community versions grouped.
 - **A sleeker, calmer page** (93): one typeface, fewer emojis, a More menu, one toolbar row, one Today line, no repeated facts, picks as tabs, shadows instead of borders.
 - **Denser cards, List view and daily extras** (92): short verdict chips, maker monograms, signals, Cards/List, a folded setup line, Today's pick, newest arrivals, a memory slider (replaced by Your computer, 103), keyboard shortcuts and fox reactions.
@@ -67,6 +68,10 @@ A catalog of AI you can actually use where you live. Every model, app and host c
 - **Hardware fit for phones** beyond the offline apps list: phone memory and model sizes.
 
 ## Considered and turned down
+
+- **Bluesky's Jetstream with a keyword filter** (121): the filter runs on our side, so a day's replay means downloading every post on the network (millions a day). The makers' and researchers' accounts are read through their author feeds instead.
+- **Reading WeChat and Weibo for Chinese launches** (121): closed to programs; the labs' Hugging Face, ModelScope and GitHub accounts carry the same launches.
+- **Polling X for anything new** (121): the broad searches used most of the credits; X now only confirms launches found elsewhere.
 
 - **Task chips in a single scrolling row, and a strict 3-size type scale** (93): offered in the sleek pass; not chosen this time. (Since 119 the family buttons and Popular row are single sideways rows on phones.)
 

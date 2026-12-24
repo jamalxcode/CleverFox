@@ -503,6 +503,10 @@ function xAnnouncements(kind) {
     for (const p of disc.hf_papers?.papers || []) for (const id of (kind === 'models' ? p.models : p.datasets) || []) if (!out.has(id)) out.set(id, { source: 'hf-papers', url: p.url, created_at: disc.hf_papers.checked_at, title: p.title });
     if (kind === 'models') for (const m of disc.openrouter?.models || []) if (m.hf_id && !out.has(m.hf_id)) out.set(m.hf_id, { source: 'openrouter', url: m.url, created_at: m.created });
     for (const l of disc.hacker_news?.launches || []) for (const id of (kind === 'models' ? l.links?.models : l.links?.datasets) || []) if (!out.has(id)) out.set(id, { source: 'hackernews', url: l.hn_url, created_at: l.created_at, points: l.points });
+    // Free launch sources (decision 121): new models of watched makers' Hugging Face organisations, and Hugging Face
+    // links in Bluesky posts from makers' own (domain-verified) accounts or with 25+ likes.
+    if (kind === 'models') for (const m of disc.hf_makers?.models || []) if (!out.has(m.id)) out.set(m.id, { source: 'huggingface-new', url: `${HF}/${m.id}`, likes: m.likes, created_at: m.created_at, why: 'watched maker' });
+    for (const p of disc.bluesky?.posts || []) if (p.trusted || (p.likes || 0) >= 25) for (const id of (kind === 'models' ? p.links?.models : p.links?.datasets) || []) if (!out.has(id)) out.set(id, { source: 'bluesky', url: p.url, author: p.author, likes: p.likes, created_at: p.created_at });
   }
   return out;
 }

@@ -39,3 +39,24 @@ assert.deepEqual(needsYou({ site: 'https://cleverfox.sala.company/' }), []);
 const html = statusPage({ at: new Date().toISOString(), rows: {}, flagged: {}, problems: 0 }, [], new Date(), l);
 assert.match(html, /Needs you/); assert.match(html, /1 thing\(s\)|8 thing\(s\)|6 thing\(s\)/);
 console.log('health tests passed');
+
+// Decision 121: X paused by its budget or by credits (402) is a calm state, not a failure, and the page says so.
+{
+  const { measure, report, xPaused, flags } = await import('./health.mjs');
+  const now = new Date('2026-12-24T12:00:00Z');
+  const st = { reads: 705, day_reads: 0, day_share: 161, last_scan: '2026-12-19T00:13:50Z', last_error: { at: '2026-12-24T12:18:57Z', status: 402, message: 'X rejected the request (402: Payment Required: credits depleted)' }, paused: { reason: 'credits', since: '2026-12-20T00:00:00Z', retry_at: '2026-12-25T12:00:00Z' } };
+  assert.match(xPaused(st, now), /^X paused: its credits are used up \(HTTP 402\) since 20 December; tried again once a day/);
+  assert.match(xPaused({ paused: { reason: 'budget', until: '2027-01-01T00:00:00Z' } }, now), /^X paused until 1 January: this month's read budget is used/);
+  assert.equal(xPaused({}, now), null);
+  const rows = measure({ xState: st, disc: { launch_signals: [{ at: '2026-12-23T00:00:00Z' }, { at: '2026-12-01T00:00:00Z' }], model_lists: { checked_at: now.toISOString(), pages: { A: { status: 'ok' }, B: { status: 'HTTP 403' } }, signals: [] } } });
+  assert.deepEqual(flags(now, rows.X, [], 'X'), [`paused: ${rows.X.paused}`]);
+  assert.match(rows.X.note, /launches meanwhile from free sources: 1 this week/);
+  assert.equal(rows['API model lists'].count, 1); assert.match(rows['API model lists'].note, /not read: B \(HTTP 403\)/);
+  const rep = report({ now, rows: { X: rows.X }, history: [] });
+  assert.equal(rep.problems, 0, 'a paused X is not a problem');
+  const page = statusPage(rep, [], now, []);
+  assert.match(page, /⏸️ X paused: its credits are used up/); assert.match(page, /New launches still come in from the free sources \(1 this week\)/);
+  const n = needsYou({ xState: st });
+  assert.equal(n[0].title, 'X is paused: its credits are used up'); assert.equal(n[0].optional, true, 'optional: free sources cover launches');
+  console.log('X paused health tests passed');
+}

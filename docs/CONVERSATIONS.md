@@ -12,6 +12,11 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-24: X running out
+**Where:** Claude Code session
+**Asked:** "i keep geting the X running out, but a lot of new AI announcements are on X, how can we mitigate that and read from X for free, give me 10 suggestions"; then "give me better suggestions"; then "do it all" to the ten: API providers' model lists, makers' Hugging Face organisations, Bluesky, changelog pages, Techmeme, Google News, Chinese labs, X only to confirm, per-listing X searches only for the week's launches, and spreading the X budget with a plain "X paused" on the status page.
+**Outcome:** All ten built (decision 121, BUSINESS-RULES 10o, `tools/launches.mjs`): free sources write one list of launch signals; X looks each launch up once on the maker's account (at most 4 a scan) and reads reactions only for listings launched in the last week; X pauses until the 1st when the month's budget is used, or tries once a day after a 402; health shows it paused, not failed. No provider publishes a keyless model list (and the workflow has no keys for them), so their models documentation pages are watched. 282 maker organisations seeded from the catalog; nine more ModelScope accounts. Jetstream replay wasn't built (a keyword filter means downloading every post).
+**Open:** this session's network reached only Hugging Face, ModelScope and three providers' docs (Anthropic, DeepSeek, Kimi; plus Alibaba Cloud), so the other model pages, Bluesky handles, Techmeme, Google News's robots.txt and the labs' GitHub accounts are first checked by the next scan on GitHub; the admin page shows each one's result. The listing page's "Found" row has no wording yet for launches found only by the new sources other than Bluesky and Hugging Face.
 ## 2026-12-24: more listings on screen
 **Where:** Claude Code session
 **Asked:** from a screenshot of two-column model cards on a laptop (about 380 px each, a clipped memory bar reading "of vour"): "how can we make the cells contain the same info but in a more compact form so more can be fitted on screen, give me 20 suggestions", then "do it all".

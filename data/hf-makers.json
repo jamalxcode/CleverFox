@@ -1,0 +1,1697 @@
+{
+"_about": "Makers' Hugging Face organisations read for their newest models (decision 121; tools/launches.mjs hfMakers): 150 a scan in turn, so each is read about every other scan. Seeded on 24 December 2026 from the makers in launch-makers.json, every organisation in publisher-map.json, then the organisations with the most models in the catalog; accounts that are people (Hugging Face's organisation page answers 404) and quantizers and uncensoring or role-play re-uploaders are left out. core: a maker in launch-makers.json, whose new models count at once; models from other organisations need 5+ likes before they become candidates (re-read every other scan, so likes can build up within the 14 days). models: listings from it in the catalog when seeded. Add an organisation to watch it; new public models with a supported task become import candidates like Hugging Face new releases.",
+"orgs": [
+{
+"org": "openai",
+"why": "maker list (launch-makers.json)",
+"models": 10,
+"core": true
+},
+{
+"org": "google",
+"why": "maker list (launch-makers.json)",
+"models": 36,
+"core": true
+},
+{
+"org": "meta-llama",
+"why": "maker list (launch-makers.json)",
+"models": 8,
+"core": true
+},
+{
+"org": "facebook",
+"why": "maker list (launch-makers.json)",
+"models": 28,
+"core": true
+},
+{
+"org": "mistralai",
+"why": "maker list (launch-makers.json)",
+"models": 9,
+"core": true
+},
+{
+"org": "xai-org",
+"why": "maker list (launch-makers.json)",
+"models": 0,
+"core": true
+},
+{
+"org": "microsoft",
+"why": "maker list (launch-makers.json)",
+"models": 49,
+"core": true
+},
+{
+"org": "nvidia",
+"why": "maker list (launch-makers.json)",
+"models": 33,
+"core": true
+},
+{
+"org": "HuggingFaceTB",
+"why": "maker list (launch-makers.json)",
+"models": 8,
+"core": true
+},
+{
+"org": "huggingface",
+"why": "maker list (launch-makers.json)",
+"models": 0,
+"core": true
+},
+{
+"org": "allenai",
+"why": "maker list (launch-makers.json)",
+"models": 31,
+"core": true
+},
+{
+"org": "CohereLabs",
+"why": "maker list (launch-makers.json)",
+"models": 6,
+"core": true
+},
+{
+"org": "CohereForAI",
+"why": "maker list (launch-makers.json)",
+"models": 0,
+"core": true
+},
+{
+"org": "ibm-granite",
+"why": "maker list (launch-makers.json)",
+"models": 24,
+"core": true
+},
+{
+"org": "stabilityai",
+"why": "maker list (launch-makers.json)",
+"models": 14,
+"core": true
+},
+{
+"org": "black-forest-labs",
+"why": "maker list (launch-makers.json)",
+"models": 17,
+"core": true
+},
+{
+"org": "LiquidAI",
+"why": "maker list (launch-makers.json)",
+"models": 7,
+"core": true
+},
+{
+"org": "NousResearch",
+"why": "maker list (launch-makers.json)",
+"models": 8,
+"core": true
+},
+{
+"org": "perplexity-ai",
+"why": "maker list (launch-makers.json)",
+"models": 7,
+"core": true
+},
+{
+"org": "RekaAI",
+"why": "maker list (launch-makers.json)",
+"models": 0,
+"core": true
+},
+{
+"org": "ai21labs",
+"why": "maker list (launch-makers.json)",
+"models": 0,
+"core": true
+},
+{
+"org": "Qwen",
+"why": "maker list (launch-makers.json)",
+"models": 178,
+"core": true
+},
+{
+"org": "deepseek-ai",
+"why": "maker list (launch-makers.json)",
+"models": 48,
+"core": true
+},
+{
+"org": "zai-org",
+"why": "maker list (launch-makers.json)",
+"models": 52,
+"core": true
+},
+{
+"org": "THUDM",
+"why": "maker list (launch-makers.json)",
+"models": 0,
+"core": true
+},
+{
+"org": "moonshotai",
+"why": "maker list (launch-makers.json)",
+"models": 18,
+"core": true
+},
+{
+"org": "MiniMaxAI",
+"why": "maker list (launch-makers.json)",
+"models": 18,
+"core": true
+},
+{
+"org": "baichuan-inc",
+"why": "maker list (launch-makers.json)",
+"models": 12,
+"core": true
+},
+{
+"org": "stepfun-ai",
+"why": "maker list (launch-makers.json)",
+"models": 28,
+"core": true
+},
+{
+"org": "01-ai",
+"why": "maker list (launch-makers.json)",
+"models": 3,
+"core": true
+},
+{
+"org": "tencent",
+"why": "maker list (launch-makers.json)",
+"models": 69,
+"core": true
+},
+{
+"org": "baidu",
+"why": "maker list (launch-makers.json)",
+"models": 9,
+"core": true
+},
+{
+"org": "ByteDance-Seed",
+"why": "maker list (launch-makers.json)",
+"models": 3,
+"core": true
+},
+{
+"org": "ByteDance",
+"why": "maker list (launch-makers.json)",
+"models": 1,
+"core": true
+},
+{
+"org": "XiaomiMiMo",
+"why": "maker list (launch-makers.json)",
+"models": 19,
+"core": true
+},
+{
+"org": "openbmb",
+"why": "maker list (launch-makers.json)",
+"models": 35,
+"core": true
+},
+{
+"org": "internlm",
+"why": "maker list (launch-makers.json)",
+"models": 6,
+"core": true
+},
+{
+"org": "OpenGVLab",
+"why": "maker list (launch-makers.json)",
+"models": 4,
+"core": true
+},
+{
+"org": "inclusionAI",
+"why": "maker list (launch-makers.json)",
+"models": 21,
+"core": true
+},
+{
+"org": "meituan-longcat",
+"why": "maker list (launch-makers.json)",
+"models": 11,
+"core": true
+},
+{
+"org": "Skywork",
+"why": "maker list (launch-makers.json)",
+"models": 3,
+"core": true
+},
+{
+"org": "Wan-AI",
+"why": "maker list (launch-makers.json)",
+"models": 11,
+"core": true
+},
+{
+"org": "Kwai-Kolors",
+"why": "maker list (launch-makers.json)",
+"models": 0,
+"core": true
+},
+{
+"org": "KwaiVGI",
+"why": "maker list (launch-makers.json)",
+"models": 0,
+"core": true
+},
+{
+"org": "FunAudioLLM",
+"why": "maker list (launch-makers.json)",
+"models": 6,
+"core": true
+},
+{
+"org": "BAAI",
+"why": "maker list (launch-makers.json)",
+"models": 29,
+"core": true
+},
+{
+"org": "ai4bharat",
+"why": "publisher map",
+"models": 7,
+"core": false
+},
+{
+"org": "Alibaba-NLP",
+"why": "publisher map",
+"models": 4,
+"core": false
+},
+{
+"org": "cais",
+"why": "publisher map",
+"models": 0,
+"core": false
+},
+{
+"org": "cardiffnlp",
+"why": "publisher map",
+"models": 2,
+"core": false
+},
+{
+"org": "coqui",
+"why": "publisher map",
+"models": 1,
+"core": false
+},
+{
+"org": "EleutherAI",
+"why": "publisher map",
+"models": 77,
+"core": false
+},
+{
+"org": "google-t5",
+"why": "publisher map",
+"models": 5,
+"core": false
+},
+{
+"org": "Helsinki-NLP",
+"why": "publisher map",
+"models": 21,
+"core": false
+},
+{
+"org": "HuggingFaceFW",
+"why": "publisher map",
+"models": 8,
+"core": false
+},
+{
+"org": "HuggingFaceH4",
+"why": "publisher map",
+"models": 1,
+"core": false
+},
+{
+"org": "HuggingFaceM4",
+"why": "publisher map",
+"models": 0,
+"core": false
+},
+{
+"org": "jinaai",
+"why": "publisher map",
+"models": 8,
+"core": false
+},
+{
+"org": "laion",
+"why": "publisher map",
+"models": 2,
+"core": false
+},
+{
+"org": "lerobot",
+"why": "publisher map",
+"models": 0,
+"core": false
+},
+{
+"org": "Lightricks",
+"why": "publisher map",
+"models": 6,
+"core": false
+},
+{
+"org": "mixedbread-ai",
+"why": "publisher map",
+"models": 2,
+"core": false
+},
+{
+"org": "nanonets",
+"why": "publisher map",
+"models": 2,
+"core": false
+},
+{
+"org": "ncbi",
+"why": "publisher map",
+"models": 1,
+"core": false
+},
+{
+"org": "nomic-ai",
+"why": "publisher map",
+"models": 3,
+"core": false
+},
+{
+"org": "nyu-mll",
+"why": "publisher map",
+"models": 0,
+"core": false
+},
+{
+"org": "PaddlePaddle",
+"why": "publisher map",
+"models": 21,
+"core": false
+},
+{
+"org": "Qdrant",
+"why": "publisher map",
+"models": 3,
+"core": false
+},
+{
+"org": "ResembleAI",
+"why": "publisher map",
+"models": 2,
+"core": false
+},
+{
+"org": "Salesforce",
+"why": "publisher map",
+"models": 3,
+"core": false
+},
+{
+"org": "ServiceNow-AI",
+"why": "publisher map",
+"models": 2,
+"core": false
+},
+{
+"org": "Snowflake",
+"why": "publisher map",
+"models": 1,
+"core": false
+},
+{
+"org": "Systran",
+"why": "publisher map",
+"models": 8,
+"core": false
+},
+{
+"org": "thinkingmachines",
+"why": "publisher map",
+"models": 7,
+"core": false
+},
+{
+"org": "tiiuae",
+"why": "publisher map",
+"models": 5,
+"core": false
+},
+{
+"org": "Tongyi-MAI",
+"why": "publisher map",
+"models": 2,
+"core": false
+},
+{
+"org": "pfnet",
+"why": "publisher map",
+"models": 4,
+"core": false
+},
+{
+"org": "poolside",
+"why": "publisher map",
+"models": 3,
+"core": false
+},
+{
+"org": "Comfy-Org",
+"why": "publisher map",
+"models": 16,
+"core": false
+},
+{
+"org": "KoboldAI",
+"why": "models in the catalog",
+"models": 19,
+"core": false
+},
+{
+"org": "OpenMOSS-Team",
+"why": "models in the catalog",
+"models": 11,
+"core": false
+},
+{
+"org": "sentence-transformers",
+"why": "models in the catalog",
+"models": 11,
+"core": false
+},
+{
+"org": "knowledgator",
+"why": "models in the catalog",
+"models": 10,
+"core": false
+},
+{
+"org": "codefuse-ai",
+"why": "models in the catalog",
+"models": 9,
+"core": false
+},
+{
+"org": "iapp",
+"why": "models in the catalog",
+"models": 9,
+"core": false
+},
+{
+"org": "ACE-Music",
+"why": "models in the catalog",
+"models": 8,
+"core": false
+},
+{
+"org": "IFM",
+"why": "models in the catalog",
+"models": 8,
+"core": false
+},
+{
+"org": "nex-agi",
+"why": "models in the catalog",
+"models": 8,
+"core": false
+},
+{
+"org": "ornith-ai",
+"why": "models in the catalog",
+"models": 8,
+"core": false
+},
+{
+"org": "gradium",
+"why": "models in the catalog",
+"models": 7,
+"core": false
+},
+{
+"org": "IndexTeam",
+"why": "models in the catalog",
+"models": 7,
+"core": false
+},
+{
+"org": "sensenova",
+"why": "models in the catalog",
+"models": 7,
+"core": false
+},
+{
+"org": "togethercomputer",
+"why": "models in the catalog",
+"models": 7,
+"core": false
+},
+{
+"org": "cortexso",
+"why": "models in the catalog",
+"models": 6,
+"core": false
+},
+{
+"org": "kandinskylab",
+"why": "models in the catalog",
+"models": 6,
+"core": false
+},
+{
+"org": "adventists-ai",
+"why": "models in the catalog",
+"models": 5,
+"core": false
+},
+{
+"org": "ai-sage",
+"why": "models in the catalog",
+"models": 5,
+"core": false
+},
+{
+"org": "ARTeLab",
+"why": "models in the catalog",
+"models": 5,
+"core": false
+},
+{
+"org": "autotrust",
+"why": "models in the catalog",
+"models": 5,
+"core": false
+},
+{
+"org": "baselabs",
+"why": "models in the catalog",
+"models": 5,
+"core": false
+},
+{
+"org": "Cloudflare",
+"why": "models in the catalog",
+"models": 5,
+"core": false
+},
+{
+"org": "XingChen-AGI",
+"why": "models in the catalog",
+"models": 5,
+"core": false
+},
+{
+"org": "Aleph-Alpha",
+"why": "models in the catalog",
+"models": 4,
+"core": false
+},
+{
+"org": "anthracite-org",
+"why": "models in the catalog",
+"models": 4,
+"core": false
+},
+{
+"org": "Cactus-Compute",
+"why": "models in the catalog",
+"models": 4,
+"core": false
+},
+{
+"org": "dots-studio",
+"why": "models in the catalog",
+"models": 4,
+"core": false
+},
+{
+"org": "fishaudio",
+"why": "models in the catalog",
+"models": 4,
+"core": false
+},
+{
+"org": "galilai-group",
+"why": "models in the catalog",
+"models": 4,
+"core": false
+},
+{
+"org": "gpustack",
+"why": "models in the catalog",
+"models": 4,
+"core": false
+},
+{
+"org": "ideogram-ai",
+"why": "models in the catalog",
+"models": 4,
+"core": false
+},
+{
+"org": "Linkup-Platform",
+"why": "models in the catalog",
+"models": 4,
+"core": false
+},
+{
+"org": "openai-community",
+"why": "models in the catalog",
+"models": 4,
+"core": false
+},
+{
+"org": "qvac",
+"why": "models in the catalog",
+"models": 4,
+"core": false
+},
+{
+"org": "voxnexusai",
+"why": "models in the catalog",
+"models": 4,
+"core": false
+},
+{
+"org": "Zyphra",
+"why": "models in the catalog",
+"models": 4,
+"core": false
+},
+{
+"org": "BILGEM-AI",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "fixie-ai",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "grafanalabs",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "KORMo-VL",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "llamaindex",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "m-a-p",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "meta-models",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "minishlab",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "mispeech",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "NAMAA-Space",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "Nanbeige",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "One-RL-to-See-Them-All",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "opendatalab",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "OVHaiLLM",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "pyannote",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "sarvamai",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "software-mansion",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "SupersonicLabs",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "SupraLabs",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "swiss-ai",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "tokenaii",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "Unbabel",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "VAGOsolutions",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "zgcagi",
+"why": "models in the catalog",
+"models": 3,
+"core": false
+},
+{
+"org": "Amazon-FMR",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "apple",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "bodhan-ai",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "BSC-LT",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "buddhist-nlp",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "CompVis",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "datalab-to",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "DISLab",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "distilbert",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "dphn",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "ernie-research",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "fal",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "Falconsai",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "FrontiersMind",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "game2player",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "gevaertlab",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "GigaCode",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "GSAI-ML",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "hkunlp",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "incoai",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "JetBrains",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "KittenML",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "KRAFTON",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "krea",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "LGAI-EXAONE",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "LibreYOLO",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "LoyalAI",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "LumineResearch",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "McGill-NLP",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "MinimaLabs",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "moondream",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "MSALabPKU",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "NaturalScale",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "netease-youdao",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "NexaAI",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "numind",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "OpenFormosa",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "Pika-Labs",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "PrimeIntellect",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "RadixArk",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "RecursiveSI",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "reflection",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "Riksarkivet",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "salesforce-sovereign-intelligence",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "sand-ai",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "Sandflow",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "SEBIS",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "Solstice-AI",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "speridlabs",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "TeskesLab",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "thelamapi",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "third-intelligence",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "Trelis",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "trl-internal-testing",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "VietAI",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "Viggle",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "vllm-sr",
+"why": "models in the catalog",
+"models": 2,
+"core": false
+},
+{
+"org": "ADSKAILab",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "AI71ai",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "ALDRISE",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "ali-vilab",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "alibaba-pai",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "AlmawaveLabs",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "amazon",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "AminiTech",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "Amphion",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "ampixa",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "ANZ-Innovation",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "apodex",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "AQ-MedAI",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "arcee-ai",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "ArcheOne-AI",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "argmaxinc",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "Arkheon",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "ARTPARK-IISc",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "ATH-MaaS",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "AuroraAI-Research",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "AxiomicLabs",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "benchflow",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "bharatgenai",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "bigcode",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "bigscience",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "bkai-foundation-models",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "bosonai",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "bottlecapai",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "BreezeBlue",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "byte-ai-sa",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "bytedance-research",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "cagliostrolab",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "CATIE-AQ",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "caveman-so",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "chatrlabs",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "cis-lmu",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "csebuetnlp",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "Cyclade-AI",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "D-OCR",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "DataifyResearch",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "datasocietyco",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "DatologyAI",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "dc-ai",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "ddcnb",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "DeepNarra",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "dena-ai",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "desert-ant-labs",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "ecogpt",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "Edge0",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "EdgeInstant",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "Efficient-Large-Model",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "ELEJOAI",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "EmbeddedLLM",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "EssentialAI",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "fastino",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "FastVideo",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "fihriaLab",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "finanfa-tech",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "FineEnvs",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "FixedSeed",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "FluidVoice-Labs",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "freyavoice",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "FunAILab",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "GeneralReasoning",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "genmo",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "GensPI",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "GenuX-Tech",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "H3-Tiny",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "Hcompany",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "HemmingwayAI",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "hindsight-ai",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "HuggingFaceSwarms",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "ieasybooks-org",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "IEITYuan",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "illuin",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "indonesian-nlp",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "InfiX-ai",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "InnovatorLab",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "Intel",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "interfaze-ai",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "IOTEverythin",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "ishiki-labs",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "issai",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "jdopensource",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "k2-fsa",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+},
+{
+"org": "kaitchup",
+"why": "models in the catalog",
+"models": 1,
+"core": false
+}
+]
+}

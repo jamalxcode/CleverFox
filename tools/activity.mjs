@@ -87,6 +87,15 @@ const ABOUT = {
   'Verified mirrors (OpenFace)': ["Community torrents checked against the maker's files", 'openface.co catalog'],
   'Verified mirrors (NostrFace)': ["Signed torrent index, checked against the maker's files", 'nostrface.co/api/catalog.json'],
   Catalog: ['All published listings after the build', 'data/catalog.json (tools/build.mjs)'],
+  // Decision 121: free launch sources (tools/launches.mjs).
+  'API model lists': ["API providers' public models pages; a new model name is a launch", 'pages in data/model-lists.json'],
+  Changelogs: ["Makers' changelogs, release notes and docs sitemaps; a change is a launch signal", 'pages in data/changelogs.json'],
+  "Makers' Hugging Face": ["Newest models of ~300 makers' Hugging Face organisations, 150 a scan", 'huggingface.co API (data/hf-makers.json)'],
+  Bluesky: ["AI makers' and researchers' posts (links and counts only)", 'public.api.bsky.app (data/bluesky-accounts.json)'],
+  Techmeme: ['AI launch stories, matched to makers', 'techmeme.com/feed.xml'],
+  'Google News': ['AI launch stories naming a known maker (only if robots.txt allows)', 'news.google.com/rss/search'],
+  "Labs' GitHub": ["New repositories and releases of Chinese labs' GitHub accounts", 'api.github.com (data/launch-makers.json)'],
+  'Launch signals (free sources)': ['Every launch the free sources found, merged; X looks each up once', 'discover.json launch_signals'],
 };
 const APP_SOURCES = {
   charts: ['App Store top charts', 'Top charts in 20 countries', 'itunes.apple.com charts'],
@@ -107,7 +116,23 @@ export function sourceRows(inp = {}, now = new Date()) {
   const rows = [];
   const health = obj(inp.health); const hRows = obj(health.rows); const flagged = obj(health.flagged);
   const disc = obj(inp.disc);
-  const sub = { "Makers' news feeds": [], YouTube: [], 'App sources': [] };
+  const sub = { "Makers' news feeds": [], YouTube: [], 'App sources': [], 'API model lists': [], Changelogs: [], Bluesky: [], "Labs' GitHub": [] };
+  safe(() => { // decision 121: one row per watched page, Bluesky account and GitHub account
+    for (const [key, parent, about] of [['model_lists', 'API model lists', 'Models page'], ['changelogs', 'Changelogs', 'Changelog or sitemap']]) {
+      const m = obj(disc[key]);
+      for (const [name, pg] of Object.entries(obj(m.pages))) {
+        const ok = pg?.status === 'ok';
+        sub[parent].push({ name, about: `${about}${pg?.baseline ? ' (first read: a baseline)' : ''}`, from: host(pg?.url) || str(pg?.url), at: toDate(pg?.checked_at || pg?.tried_at), count: ok ? num(pg.count) ?? arr(pg.names).length : null, status: ok ? 'ok' : /robots/.test(str(pg?.status)) ? 'skipped' : 'failed', reason: ok ? [arr(pg.new_names).length ? `new: ${arr(pg.new_names).join(', ')}` : '', arr(pg.new_pages).length ? `${arr(pg.new_pages).length} new page(s)` : '', pg.changed ? 'changed this scan' : ''].filter(Boolean).join(' · ') : str(pg?.status), sub: true });
+      }
+    }
+    for (const [key, parent, about, from] of [['bluesky', 'Bluesky', 'Bluesky account', (k) => `bsky.app/profile/${k}`], ['lab_github', "Labs' GitHub", 'GitHub account', (k) => `github.com/${k}`]]) {
+      const b = obj(disc[key]); const at = toDate(b.checked_at);
+      for (const [k, v] of Object.entries(obj(b.diag))) {
+        const bad = typeof v === 'string';
+        sub[parent].push({ name: k, about, from: from(k), at, count: bad ? null : num(v?.kept ?? v?.new_repos), status: bad ? 'failed' : 'ok', reason: bad ? str(v) : key === 'bluesky' ? `${num(v?.recent) ?? 0} recent, ${num(v?.kept) ?? 0} with links` : `${num(v?.new_repos) ?? 0} new repos, ${num(v?.releases) ?? 0} releases`, sub: true });
+      }
+    }
+  });
 
   safe(() => { // makers' news feeds, one row each
     const mf = obj(disc.maker_feeds); const diag = obj(mf.diag); const at = toDate(mf.checked_at);
@@ -156,12 +181,12 @@ export function sourceRows(inp = {}, now = new Date()) {
   // The status page's sources, in its order, each followed by its own sub-rows.
   for (const [name, r0] of Object.entries(hRows)) {
     const r = obj(r0); const f = arr(flagged[name]).map(str);
-    const real = f.filter((x) => !x.startsWith('skipped'));
+    const real = f.filter((x) => !x.startsWith('skipped') && !x.startsWith('paused'));
     let status = 'ok';
     if (f.length && !real.length) status = 'skipped';
     else if (real.length) status = !r.at || /last error|never refreshed/.test(`${real.join(' ')} ${str(r.note)}`) ? 'failed' : 'look';
     const [about, from] = ABOUT[name] || ['', ''];
-    rows.push({ name, about, note: str(r.note), from, at: toDate(r.at), count: num(r.count), status, reason: f.map((x) => x.replace(/^skipped: /, '')).join('; '), sub: false });
+    rows.push({ name, about, note: str(r.note), from, at: toDate(r.at), count: num(r.count), status, reason: f.map((x) => x.replace(/^(skipped|paused): /, '')).join('; '), sub: false });
     for (const s of sub[name] || []) rows.push({ ...s, parent: name });
     delete sub[name];
   }
@@ -201,7 +226,7 @@ export const KINDS = {
   github: { label: 'GitHub', one: 'GitHub', icon: '🐙' },
   launch: { label: 'Other launches', one: 'Launch', icon: '🚀' },
 };
-const FOUND_BY = { 'huggingface-new': 'Hugging Face new releases', 'hf-papers': 'Hugging Face Daily Papers', nostrface: 'NostrFace', openface: 'OpenFace', 'llm-releases': 'llm-releases.com', replicate: 'Replicate', openrouter: 'OpenRouter', modelscope: 'ModelScope', x: 'X', youtube: 'YouTube', 'maker-blog': "its maker's news", hackernews: 'Hacker News', 'product-hunt': 'Product Hunt', 'ollama-new': 'Ollama', 'app-store': 'App Store searches', 'app-store-charts': 'App Store charts', cac: "China's AI register", 'model-maker': "its maker's own apps", 'same-developer': 'a listed developer', 'hf-spaces': 'Hugging Face Spaces', homebrew: 'Homebrew', fdroid: 'F-Droid', wikidata: 'Wikidata', 'awesome-list': 'an awesome list', 'host-watch': 'the host watch list' };
+const FOUND_BY = { bluesky: 'Bluesky', 'huggingface-new': 'Hugging Face new releases', 'hf-papers': 'Hugging Face Daily Papers', nostrface: 'NostrFace', openface: 'OpenFace', 'llm-releases': 'llm-releases.com', replicate: 'Replicate', openrouter: 'OpenRouter', modelscope: 'ModelScope', x: 'X', youtube: 'YouTube', 'maker-blog': "its maker's news", hackernews: 'Hacker News', 'product-hunt': 'Product Hunt', 'ollama-new': 'Ollama', 'app-store': 'App Store searches', 'app-store-charts': 'App Store charts', cac: "China's AI register", 'model-maker': "its maker's own apps", 'same-developer': 'a listed developer', 'hf-spaces': 'Hugging Face Spaces', homebrew: 'Homebrew', fdroid: 'F-Droid', wikidata: 'Wikidata', 'awesome-list': 'an awesome list', 'host-watch': 'the host watch list' };
 const IMPORTED = { huggingface: 'Hugging Face import', ollama: 'Ollama import', modelscope: 'ModelScope', replicate: 'Replicate', openrouter: 'OpenRouter' };
 
 // Items: { kind, at: Date, dateOnly, seen, title, url, listing: {path, name}, meta: [strings], key }
@@ -366,6 +391,15 @@ export function collect(inp = {}, now = new Date()) {
     const lr = obj(disc.llm_releases);
     for (const a of arr(lr.announcements)) { const u = safeUrl(a?.url); if (u) add('launch', null, { title: `${host(u)}${safe(() => new URL(u).pathname, '')}`.replace(/\/$/, ''), url: u, key: `llr:${u}`, meta: ['llm-releases.com'] }, lr.checked_at); }
     for (const id of arr(lr.hf_models)) { const s = str(id); if (s) add('launch', null, { title: s, url: `${HF}/${s}`, listings: [lk(byHf.get(s.toLowerCase()))], key: `llrm:${s}`, meta: ['llm-releases.com', 'Hugging Face model'] }, lr.checked_at); }
+  });
+
+  // Decision 121: launches found by the free sources (one per launch, with every source that saw it).
+  safe(() => {
+    for (const sg of arr(disc.launch_signals)) {
+      const url = safeUrl(sg?.url); const hfId = str(sg?.hf_id);
+      const title = sg?.title ? str(sg.title) : [sg?.maker ? str(sg.maker) : '', sg?.name ? str(sg.name) : 'page changed'].filter(Boolean).join(': ');
+      add('launch', sg?.at, { title, url, listings: hfId ? [lk(byHf.get(hfId.toLowerCase()))] : [], key: `sig:${str(sg?.key) || url}`, meta: [`found by ${arr(sg?.sources).length ? arr(sg.sources).join(', ') : str(sg?.source)}`, sg?.via ? `via ${str(sg.via)}` : ''] });
+    }
   });
 
   // One item per key (the newest wins), and only days in range.

@@ -1,0 +1,18 @@
+{
+ "_about": "API providers' published model lists, watched for new model names (decision 121; tools/launches.mjs modelLists). None of these providers publishes a model list readable without a key, and the workflow holds no key for them, so each provider's public models documentation page is read instead (robots.txt respected): model names are taken from the page's visible text with the provider's pattern, and a name not seen on an earlier run is a launch signal. The first read of a page is a baseline (no signals). OpenRouter's keyless list is read by tools/discover.mjs and not repeated here. checked: the page was fetched from a Claude session on that date and its pattern found names; unchecked pages are reported in diagnostics by the first scan. host: true for providers that serve other makers' models (a new name there means a model became available there, not necessarily a new model).",
+ "providers": [
+  { "name": "Anthropic", "maker": "Anthropic", "url": "https://platform.claude.com/docs/en/models/overview", "pattern": "claude-(?:opus|sonnet|haiku|fable|mythos)-\\d[a-z0-9-]*", "checked": "2026-12-24" },
+  { "name": "OpenAI", "maker": "OpenAI", "url": "https://developers.openai.com/api/docs/models", "pattern": "(?:gpt-\\d[a-z0-9.-]*|gpt-oss-[a-z0-9-]+|o\\d(?:-[a-z]+)+|sora-\\d[a-z0-9-]*|gpt-image-[a-z0-9.-]+|codex-[a-z0-9.-]+)" },
+  { "name": "Google Gemini", "maker": "Google DeepMind", "url": "https://ai.google.dev/gemini-api/docs/models", "pattern": "(?:gemini|gemma|imagen|veo|lyria)-\\d[a-z0-9.-]*" },
+  { "name": "Mistral AI", "maker": "Mistral AI", "url": "https://docs.mistral.ai/getting-started/models/", "pattern": "(?:mistral|magistral|devstral|codestral|ministral|pixtral|voxtral)-[a-z0-9.-]*\\d[a-z0-9.-]*" },
+  { "name": "DeepSeek", "maker": "DeepSeek", "url": "https://api-docs.deepseek.com/quick_start/pricing", "pattern": "deepseek-(?:chat|reasoner|flash|pro|v\\d[a-z0-9.-]*|r\\d[a-z0-9.-]*|coder[a-z0-9.-]*)", "checked": "2026-12-24" },
+  { "name": "xAI", "maker": "xAI", "url": "https://docs.x.ai/docs/models", "pattern": "grok-\\d[a-z0-9.-]*" },
+  { "name": "Moonshot AI (Kimi)", "maker": "Moonshot AI", "url": "https://platform.kimi.ai/docs/models", "pattern": "(?:kimi-k\\d[a-z0-9.-]*|moonshot-v\\d[a-z0-9.-]*)", "checked": "2026-12-24" },
+  { "name": "Zhipu AI (Z.ai)", "maker": "Zhipu AI", "url": "https://docs.bigmodel.cn/cn/guide/start/model-overview", "pattern": "(?:glm|cogview|cogvideox|codegeex)-[a-z0-9.-]*\\d[a-z0-9.-]*" },
+  { "name": "MiniMax", "maker": "MiniMax", "url": "https://platform.minimax.io/docs/guides/models-intro", "pattern": "(?:minimax-[a-z0-9.-]*\\d[a-z0-9.-]*|speech-\\d[a-z0-9.-]*|hailuo-[a-z0-9.-]*\\d[a-z0-9.-]*)" },
+  { "name": "Alibaba Model Studio (DashScope)", "maker": "Qwen", "url": "https://www.alibabacloud.com/help/en/model-studio/models", "pattern": "(?:qwen\\d?[a-z0-9.]*-[a-z0-9.-]+|qwq-[a-z0-9.-]+|qvq-[a-z0-9.-]+|wan\\d[a-z0-9.]*-[a-z0-9.-]+)" },
+  { "name": "Groq", "host": true, "url": "https://console.groq.com/docs/models", "pattern": "(?:llama|qwen|gpt-oss|kimi|deepseek|whisper|mistral|gemma|compound|allam|playai)[a-z0-9./-]*\\d[a-z0-9.-]*" },
+  { "name": "Together AI", "host": true, "url": "https://docs.together.ai/docs/serverless-models", "pattern": "@makers" },
+  { "name": "Fireworks AI", "host": true, "url": "https://fireworks.ai/models", "pattern": "accounts/fireworks/models/([a-z0-9][a-z0-9.-]*\\d[a-z0-9.-]*)" }
+ ]
+}

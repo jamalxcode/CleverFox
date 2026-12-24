@@ -92,10 +92,10 @@ const goodReview = { id: 'cf:app:a/a', file: 'apps.json', verdict: 'verified', c
   const tweet = (id) => ({ id, author_id: 'u', text: 'hi', created_at: '2026-11-14T09:00:00Z', public_metrics: { like_count: 1 }, entities: { urls: [] } });
   let n = 0;
   const fetchImpl = async () => (++n === 1 ? new Response(JSON.stringify({ data: Array.from({ length: 10 }, (_, i) => tweet(String(i))) }), { status: 200 }) : new Response(JSON.stringify({ title: 'CreditsDepleted' }), { status: 402 }));
-  const saved = XRULES.monthlyReads; XRULES.monthlyReads = 10000;
+  const saved = XRULES.monthlyReads; XRULES.monthlyReads = 10000; const savedBroad = XRULES.broadSearch; XRULES.broadSearch = true; // decision 121 turned broad searches off; this checks read counting
   let err = null;
   try { await xrun({ token: 't', fetchImpl, now: new Date('2026-11-15T12:00:00Z'), listings: [], log: () => {} }); } catch (e) { err = e; }
-  XRULES.monthlyReads = saved;
+  XRULES.monthlyReads = saved; XRULES.broadSearch = savedBroad;
   assert.ok(err && err.status === 402); assert.equal(err.state.reads, 10); assert.equal(err.state.day_reads, 10);
 }
 
