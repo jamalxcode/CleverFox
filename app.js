@@ -1040,7 +1040,12 @@ function newForYou() {
   const recs = [...(loaded.model || []), ...(loaded.app || [])].filter((r) => r.first_seen_at && r.first_seen_at > prevVisit && r.warning === 'none' && !r.answers?.uncensored);
   const forTask = task ? recs.filter((r) => (r.answers?.good_for || []).includes(task)) : recs;
   return (forTask.length ? forTask : recs).filter((r) => r.type !== 'model' || !state.mem || !r.hardware || r.hardware.min_memory_gb <= state.mem || r.answers?.online)
-    .filter((r) => r.type !== 'app' || !state.country || availableIn(r.access, state.country) !== 'no').sort((a, b) => popularity(b) - popularity(a));
+    .filter((r) => r.type !== 'app' || !state.country || availableIn(r.access, state.country) !== 'no')
+    // Same bar as Today's pick: no community copies, nothing uncensored or removed at source; no LoRAs or adapters
+    // (add-ons that need a base model); one entry per name (re-uploads of the same model by different accounts).
+    .filter((r) => !r.copy_of && !/uncensor|abliterat/i.test(r.name) && r.listing_status?.value !== 'removed_at_source' && !/(^|[-_ .])(q?lora|adapter)s?([-_ .]|$)/i.test(r.name))
+    .sort((a, b) => popularity(b) - popularity(a))
+    .filter((r, i, a) => a.findIndex((x) => x.name.toLowerCase() === r.name.toLowerCase()) === i);
 }
 // Your CleverFox (decision 122): folded into one line by default (remembered), small tabs New · Saved · Recent with
 // one-line entries, empty tabs left out, and the reminder, RSS and data controls on one row of icon buttons.
