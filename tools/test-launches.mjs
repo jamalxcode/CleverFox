@@ -134,7 +134,7 @@ assert.equal(robotsAllows('User-agent: *\nDisallow: /api', '/docs/models'), true
   assert.deepEqual(t.items.map((i) => i.url), ['https://www.techmeme.com/261223/p3', 'https://www.techmeme.com/261223/p1'], 'AI stories only');
   assert.deepEqual(t.items[1].makers, ['Acme']); assert.equal(t.items[1].launch, true);
   assert.deepEqual(makersIn('Zeta Labs unveils model', makers), ['Zeta']); assert.deepEqual(makersIn('Acmes and others', makers), [], 'whole words only');
-  { const off = await googleNews({ now, fetchImpl: async () => { throw new Error('must not be read'); }, makers, wait }); assert.match(off.skipped, /terms/, 'Google News is off by default'); }
+  RULES.googleNews = false; { const off = await googleNews({ now, fetchImpl: async () => { throw new Error('must not be read'); }, makers, wait }); assert.match(off.skipped, /terms/, 'Google News is off by default'); }
   RULES.googleNews = true;
   await assert.rejects(googleNews({ now, fetchImpl: async () => { throw new Error('offline'); }, makers, wait }), /robots\.txt could not be reached/, 'no robots.txt answer: not read');
   const blocked = await googleNews({ now, fetchImpl: web({ 'https://news.google.com/robots.txt': res(200, 'User-agent: *\nDisallow: /rss/search') }), makers, wait });

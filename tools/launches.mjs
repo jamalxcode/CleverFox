@@ -23,8 +23,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const UA = 'CleverFox/1.0 (+https://jamalxcode.github.io/CleverFox/)';
 const HF = 'https://huggingface.co';
 export const RULES = {
-  // Google News is off until the owner reviews Google's terms for its news feeds (robots.txt alone isn't enough).
-  googleNews: false,
+  // Google News: turned on by the owner (24 Dec 2026); still read only if its robots.txt allows /rss/search.
+  googleNews: true,
   newDays: 14, keepDays: 14, signalDays: 14, maxSignals: 400,
   hfBatch: 150, hfPerOrg: 20, hfGapMs: 150, hfStopAfter429: 3, hfMinLikes: 5,
   bskyPerAccount: 30, bskyMinLikes: 25, bskyMaxPosts: 200,
