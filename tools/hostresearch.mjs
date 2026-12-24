@@ -11,13 +11,14 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fetchPage, visibleText, quoteAround, PAY_TERMS } from './autoresearch.mjs';
+import { fetchPage, visibleText, quoteAround, affirmedQuote, PAY_TERMS, registrableDomain, carryOver, keepFailed, isDue } from './autoresearch.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'data', 'imported');
 const OUT = join(outDir, 'hosts-researched.json');
 const STATE = join(outDir, 'hostresearch-state.json');
-export const RULES = { version: 2, newPerRun: 10, refreshDays: 14, pagesPerHost: 4 };
+// retryDays: a refresh that failed (site down) is tried again after this many days, the last good record kept.
+export const RULES = { version: 2, newPerRun: 10, refreshDays: 14, retryDays: 1, pagesPerHost: 4 };
 
 // GPU and accelerator names, longest first so "RTX PRO 6000" wins over "RTX 6000".
 export const GPUS = ['GB300', 'GB200', 'B300', 'B200', 'H200', 'H100', 'H800', 'H20', 'A800', 'A100', 'A40', 'A30', 'A10G', 'A10', 'L40S', 'L40', 'L20', 'L4', 'T4', 'V100',
@@ -69,10 +70,10 @@ export function hostFacts(pages) {
     if (/bare[- ]metal/i.test(t)) f.kinds.add('bare_metal');
     if (/per (1m|1 ?million|million) (input |output )?tokens|\/ ?(1m|m) tokens|per mtok|\/ ?mtok|tokens? per million|百万tokens|千tokens/i.test(t)) f.kinds.add('inference_endpoint');
     if (/virtual machines?|cloud servers?|\bvps\b/i.test(t) && f.gpus.length) f.kinds.add('vm');
-    if (!f.free) { const q = quoteAround(t, FREE_TIER); if (q) f.free = { value: /trial/i.test(q) ? 'trial' : 'free_tier', quote: q, url: p.url }; }
+    if (!f.free) { const q = affirmedQuote(t, FREE_TIER); if (q) f.free = { value: /trial/i.test(q) ? 'trial' : 'free_tier', quote: q, url: p.url }; }
     if (p.billing) for (const [method, words] of Object.entries({ ...PAY_TERMS, ...Object.fromEntries(Object.entries(PAY_MORE).map(([k, v]) => [k, [...(PAY_TERMS[k] || []), ...v]])) })) {
       if (f.payment_methods.some((x) => x.method === method) || method === 'app_store_billing') continue;
-      for (const w of words) { const q = quoteAround(t, wordRe(w)); if (q) { f.payment_methods.push({ method, note: `"${q}"`, url: p.url }); break; } }
+      for (const w of words) { const q = affirmedQuote(t, wordRe(w)); if (q) { f.payment_methods.push({ method, note: `"${q}"`, url: p.url }); break; } }
     }
   }
   return f;
@@ -121,23 +122,26 @@ export function hostRecord({ cand, site, pages, f, now }) {
 
 export async function research({ queue, known, prev = {}, fetchImpl = fetch, now = new Date().toISOString(), log = console.log } = {}) {
   const state = { ...(prev.hosts || {}) }; const robots = {};
-  const due = queue.filter((c) => !known(c) && (!state[c.key] || state[c.key].v !== RULES.version || (Date.parse(now) - Date.parse(state[c.key].at)) / 86400000 >= RULES.refreshDays))
+  const due = queue.filter((c) => !known(c) && isDue(state[c.key], now, RULES))
     .sort((a, b) => (a.from === 'host-watch' ? 0 : 1) - (b.from === 'host-watch' ? 0 : 1)).slice(0, RULES.newPerRun);
   for (const c of due) {
+    // A failed read (site down, HTTP 503) keeps the last good record, flagged and retried; with nothing to keep, skipped.
+    const before = state[c.key]?.record ? state[c.key] : null;
+    const fail = (reason) => { state[c.key] = before ? keepFailed(before, now, reason, RULES.version) : { at: now, v: RULES.version, skipped: reason }; };
     const home = await fetchPage(c.site, fetchImpl, robots);
-    if (!home.html) { state[c.key] = { at: now, v: RULES.version, skipped: home.skipped || 'not readable' }; continue; }
+    if (!home.html) { fail(home.skipped || 'not readable'); continue; }
     const pages = [{ url: home.url, text: visibleText(home.html), billing: /pric|billing|pay/i.test(home.url) }];
     // Product pages named in the watch list come first: big clouds and telcos rarely show AI hosting on their home page.
     const extra = [...(c.pages || []), ...hostLinks(home.html, home.url)].filter((u, i, a) => a.indexOf(u) === i).slice(0, RULES.pagesPerHost - 1 + (c.pages || []).length);
     for (const l of extra) { const p = await fetchPage(l, fetchImpl, robots); if (p.html) pages.push({ url: p.url, text: visibleText(p.html), billing: true }); }
     const f = hostFacts(pages);
-    if (!isHosting(f, c)) { state[c.key] = { at: now, v: RULES.version, skipped: 'no AI hosting found on its pages' }; continue; }
-    const rec = hostRecord({ cand: c, site: home.url, pages, f, now });
+    if (!isHosting(f, c)) { fail('no AI hosting found on its pages'); continue; }
+    const rec = carryOver(hostRecord({ cand: c, site: home.url, pages, f, now }), before?.record);
     state[c.key] = { at: now, v: RULES.version, id: rec.id, record: rec };
   }
   const records = Object.values(state).map((s) => s.record).filter(Boolean);
   const run = due.map((c) => state[c.key]);
-  log(`Host research: ${due.length} read this run, ${run.filter((s) => s.record).length} listed, ${run.filter((s) => s.skipped).length} skipped (${[...new Set(run.map((s) => s.skipped).filter(Boolean))].join('; ') || 'none'}); ${records.length} researched hosts in all`);
+  log(`Host research: ${due.length} read this run, ${run.filter((s) => s.record && !s.check_failed).length} listed, ${run.filter((s) => s.check_failed).length} kept after a failed check, ${run.filter((s) => s.skipped).length} skipped (${[...new Set(run.map((s) => s.skipped).filter(Boolean))].join('; ') || 'none'}); ${records.length} researched hosts in all`);
   return { state: { checked_at: now, hosts: state }, records };
 }
 
@@ -149,7 +153,7 @@ export function queueFrom({ watch = [], openrouter = [], x = [] }) {
   for (const a of x) for (const h of a.links?.sites || []) q.push({ key: `x:${h}`, from: 'x', name: null, site: `https://${h}/`, source_url: a.url, created_at: a.created_at });
   return q;
 }
-const siteOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, '').split('.').slice(-2).join('.'); } catch { return null; } };
+const siteOf = (u) => { try { return registrableDomain(new URL(u).hostname); } catch { return null; } };
 // Already listed: a hosting provider by its name or site (registrable domain); an app only by its exact host name,
 // so a company's cloud (intl.cloud.baidu.com) isn't mistaken for its chat app (yiyan.baidu.com).
 const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return null; } };

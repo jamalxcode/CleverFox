@@ -18,7 +18,8 @@ const OUT = join(outDir, 'apps-researched.json');
 const STATE = join(outDir, 'autoresearch-state.json');
 const UA = 'CleverFox/1.0 (+https://jamalxcode.github.io/CleverFox/)';
 // version: bump when the rules change, so apps researched under older rules are researched again.
-export const RULES = { version: 3, newPerRun: 25, refreshDays: 14, pagesPerApp: 3, timeoutMs: 20000, quoteChars: 200 };
+// retryDays: a refresh that failed (site or App Store down) is tried again after this many days, the last good record kept.
+export const RULES = { version: 3, newPerRun: 25, refreshDays: 14, retryDays: 1, pagesPerApp: 3, timeoutMs: 20000, quoteChars: 200, storefronts: 2 };
 
 // Ways to pay, by words that only mean payment (stricter than the re-check's lists: no bare "card", "wire" or
 // "app store", which also appear as download badges and in unrelated text).
@@ -40,22 +41,44 @@ export const visibleText = (html) => String(html || '').replace(/<script[\s\S]*?
   .replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
 // The sentence around a match, trimmed to quoteChars: the quote kept with the fact.
 export function quoteAround(text, re) {
-  const m = re.exec(text); if (!m) return null;
-  const s = Math.max(text.lastIndexOf('. ', m.index) + 2, m.index - 120, 0); const e = Math.min(text.indexOf('. ', m.index + m[0].length) + 1 || text.length, s + RULES.quoteChars);
+  const m = re.exec(text); return m ? quoteAt(text, m.index, m[0].length) : null;
+}
+export function quoteAt(text, index, len) {
+  const s = Math.max(text.lastIndexOf('. ', index) + 2, index - 120, 0); const e = Math.min(text.indexOf('. ', index + len) + 1 || text.length, s + RULES.quoteChars);
   return text.slice(s, e).trim();
+}
+// Negative statements are not facts: "No free plan", "We do not accept PayPal", "No credit card required",
+// "PayPal is not supported", "crypto isn't accepted", "coming soon". A match counts only when the few words before it in
+// its own sentence hold no negation and the words after it don't say it is unavailable. Anything else stays unknown.
+const NEG_BEFORE = /(^|[^a-z'])(no|not|non|don't|doesn't|didn't|isn't|aren't|wasn't|won't|can't|cannot|never|without|nor|neither|unable|except|excluding|unavailable)([^a-z']|$)/i;
+const NEG_AFTER = /^[^a-z]*([a-z]+[^a-z]+){0,3}?(is|are|currently|still|yet)?[^a-z]*(not|isn't|aren't|no longer)[^a-z]+(yet[^a-z]+)?(available|supported|accepted|offered|included|possible|enabled)|^[^a-z]*([a-z]+[^a-z]+){0,3}?(unavailable|unsupported|coming soon|soon)([^a-z]|$)/i;
+export function negatedAt(text, index, len) {
+  const t = text.replace(/[’‘]/g, "'");
+  const before = t.slice(Math.max(0, index - 200), index + 1); // + the char a whole-word match starts with
+  const clause = before.split(/[.!?;:]\s|[\n•|]/).pop();
+  const lastWords = clause.split(/\s+/).filter(Boolean).slice(-5).join(' ');
+  if (NEG_BEFORE.test(lastWords)) return true;
+  const after = t.slice(index + len, index + len + 80).split(/[.!?;:](\s|$)|[\n•|]/)[0];
+  return NEG_AFTER.test(after);
+}
+// The quote around the first match that isn't negated, or null.
+export function affirmedQuote(text, re) {
+  const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g');
+  for (const m of text.matchAll(g)) if (!negatedAt(text, m.index, m[0].length)) return quoteAt(text, m.index, m[0].length);
+  return null;
 }
 // Facts from official pages: { free, payment_methods, signup }, each with a quote and the page it came from.
 export function extractFacts(pages) {
   const facts = { free: null, payment_methods: [], signup: null };
   for (const p of pages) {
     const t = p.text;
-    if (!facts.free) { const q = quoteAround(t, FREE_TIER); if (q) facts.free = { value: 'free_tier', quote: q, url: p.url }; }
-    if (!facts.free) { const q = quoteAround(t, TRIAL); if (q) facts.free = { value: 'trial', quote: q, url: p.url }; }
+    if (!facts.free) { const q = affirmedQuote(t, FREE_TIER); if (q) facts.free = { value: 'free_tier', quote: q, url: p.url }; }
+    if (!facts.free) { const q = affirmedQuote(t, TRIAL); if (q) facts.free = { value: 'trial', quote: q, url: p.url }; }
     if (!facts.signup) { const q = quoteAround(t, SIGNUP); if (q) facts.signup = { value: q, url: p.url }; }
     if (!p.billing) continue; // ways to pay only from pricing / plans / billing / FAQ pages
     for (const [method, words] of Object.entries(PAY_TERMS)) {
       if (facts.payment_methods.some((x) => x.method === method)) continue;
-      for (const w of words) { const q = quoteAround(t, wordRe(w)); if (q) { facts.payment_methods.push({ method, note: `"${q}"`, url: p.url }); break; } }
+      for (const w of words) { const q = affirmedQuote(t, wordRe(w)); if (q) { facts.payment_methods.push({ method, note: `"${q}"`, url: p.url }); break; } }
     }
   }
   return facts;
@@ -159,44 +182,89 @@ export async function fetchPage(url, fetchImpl, robotsCache) {
   } catch (e) { return { url, skipped: `failed: ${String(e.message || e).slice(0, 40)}` }; } finally { clearTimeout(t); }
 }
 
+// The App Store storefronts to look an app up in: where it was found (a CAC app's China store, the chart or search
+// country, the storefront in its store link), at most RULES.storefronts of them, then the US store as the fallback.
+export function storefronts(a = {}) {
+  const out = []; const add = (c) => { c = String(c || '').toLowerCase(); if (/^[a-z]{2}$/.test(c) && !out.includes(c)) out.push(c); };
+  add(a.country);
+  for (const c of a.countries || []) add(c);
+  for (const c of a.charts || []) add(String(c).split(/\s/)[0]);
+  add(String(a.source_url || '').match(/apps\.apple\.com\/([a-z]{2})\//i)?.[1]);
+  return [...out.slice(0, RULES.storefronts).filter((c) => c !== 'us'), 'us'];
+}
+// A refresh keeps what doesn't change with it: the stable id, the first-seen day and the first discovery date; the
+// content-change date moves only when the content did.
+const DATE_KEYS = new Set(['first_seen_at', 'last_content_change_at', 'observed_at', 'at', 'created_at', 'verification_status', 'check_failed']);
+export const contentKey = (r) => JSON.stringify(r, (k, v) => (DATE_KEYS.has(k) ? undefined : v));
+export function carryOver(rec, old) {
+  if (!old) return rec;
+  rec.id = old.id || rec.id;
+  rec.first_seen_at = old.first_seen_at || rec.first_seen_at;
+  if (rec.discovered_via && old.discovered_via?.created_at) rec.discovered_via.created_at = old.discovered_via.created_at;
+  if (old.last_content_change_at && contentKey(rec) === contentKey(old)) rec.last_content_change_at = old.last_content_change_at;
+  return rec;
+}
+// A refresh that couldn't read the sources keeps the last good record, marked "the last check failed", for a retry.
+export function keepFailed(prevState, now, reason, version) {
+  const since = prevState.check_failed?.since || now;
+  const check_failed = { at: now, since, reason };
+  return { ...prevState, at: now, v: version, check_failed, record: { ...prevState.record, verification_status: 'check_failed', research: { ...prevState.record.research, check_failed } } };
+}
+export const isDue = (s, now, rules) => !s || s.v !== rules.version || (Date.parse(now) - Date.parse(s.at)) / 86400000 >= (s.check_failed ? rules.retryDays : rules.refreshDays);
+
 export async function research({ queue, known, prev = {}, fetchImpl = fetch, now = new Date().toISOString(), log = console.log } = {}) {
   const state = { ...(prev.apps || {}) };
   const robotsCache = {};
-  const due = queue.filter((a) => !known(a) && (!state[a.key] || state[a.key].v !== RULES.version || (Date.parse(now) - Date.parse(state[a.key].at)) / 86400000 >= RULES.refreshDays)).slice(0, RULES.newPerRun);
-  // App Store details for the ones with an id, in one lookup.
-  // App Store details for the ones with an id, one lookup per storefront (apps found in China's store may be China-only).
-  const store = {};
-  const byCountry = {}; for (const a of due) if (a.apple_id) (byCountry[a.country || 'us'] ||= []).push(a.apple_id);
-  for (const [cc, ids] of Object.entries(byCountry)) {
-    try {
-      const lookup = `https://itunes.apple.com/lookup?id=${ids.join(',')}&country=${cc}&entity=software`;
-      const res = await fetchImpl(lookup, { headers: { 'user-agent': UA } });
-      if (res.ok) for (const x of (await res.json()).results || []) store[String(x.trackId)] = { trackName: x.trackName, sellerName: x.sellerName || x.artistName, url: String(x.trackViewUrl || '').split('?')[0], website: x.sellerUrl || null, price: x.price ?? null, formattedPrice: x.formattedPrice || null, description: x.description || '', languages: (x.languageCodesISO2A || []).map((l) => String(l).toLowerCase()), lookup: `https://itunes.apple.com/lookup?id=${x.trackId}${cc === 'us' ? '' : `&country=${cc}`}` };
-    } catch (e) { log(`Auto-research: App Store lookup failed (${e.message})`); }
+  const due = queue.filter((a) => !known(a) && isDue(state[a.key], now, RULES)).slice(0, RULES.newPerRun);
+  // App Store details for the ones with an id: first in the storefront each app was found in (an India-only or
+  // China-only app isn't in the US store), then the US store; one lookup per storefront and round.
+  const store = {}; const lookupFailed = new Set();
+  const tries = new Map(due.filter((a) => a.apple_id).map((a) => [String(a.apple_id), storefronts(a)]));
+  for (let round = 0; ; round++) {
+    const byCountry = {}; for (const [id, cs] of tries) if (!store[id] && cs[round]) (byCountry[cs[round]] ||= []).push(id);
+    if (!Object.keys(byCountry).length) break;
+    for (const [cc, ids] of Object.entries(byCountry)) {
+      try {
+        const lookup = `https://itunes.apple.com/lookup?id=${ids.join(',')}&country=${cc}&entity=software`;
+        const res = await fetchImpl(lookup, { headers: { 'user-agent': UA } });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        for (const x of (await res.json()).results || []) store[String(x.trackId)] = { trackName: x.trackName, sellerName: x.sellerName || x.artistName, url: String(x.trackViewUrl || '').split('?')[0], website: x.sellerUrl || null, price: x.price ?? null, formattedPrice: x.formattedPrice || null, description: x.description || '', languages: (x.languageCodesISO2A || []).map((l) => String(l).toLowerCase()), lookup: `https://itunes.apple.com/lookup?id=${x.trackId}${cc === 'us' ? '' : `&country=${cc}`}` };
+      } catch (e) { log(`Auto-research: App Store lookup failed in ${cc} (${e.message})`); for (const id of ids) lookupFailed.add(id); }
+    }
   }
-  // The same app can come from several sources: one listing per App Store id and per website.
-  const done = Object.values(state).filter((s) => s.record);
-  const haveIds = new Set(done.flatMap((s) => (s.record.app_store_urls || []).map((u) => String(u).match(/id(\d{6,})/)?.[1]).filter(Boolean)));
-  const haveSites = new Set(done.map((s) => s.site && s.site.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')).filter(Boolean));
+  // The same app can come from several sources: one listing per App Store id and per website. Each id and website
+  // belongs to the queue entry that listed it, so an app refreshing is never a duplicate of itself.
+  const norm = (u) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+  const idOwner = new Map(); const siteOwner = new Map();
+  for (const [k, s] of Object.entries(state)) if (s.record) {
+    for (const u of s.record.app_store_urls || []) { const id = String(u).match(/id(\d{6,})/)?.[1]; if (id && !idOwner.has(id)) idOwner.set(id, k); }
+    if (s.site && !siteOwner.has(norm(s.site))) siteOwner.set(norm(s.site), k);
+  }
+  const takenBy = (map, v, key) => map.has(v) && map.get(v) !== key;
   for (const app of due) {
-    if (app.apple_id && haveIds.has(String(app.apple_id))) { state[app.key] = { at: now, v: RULES.version, skipped: 'already researched from another source' }; continue; }
+    const before = state[app.key]?.record ? state[app.key] : null;
+    // A failed read keeps the last good record (flagged, retried); with nothing to keep, the app is skipped for now.
+    const fail = (reason) => { state[app.key] = before ? keepFailed(before, now, reason, RULES.version) : { at: now, v: RULES.version, skipped: reason }; };
+    const skip = (reason) => { state[app.key] = { at: now, v: RULES.version, skipped: reason }; };
+    if (app.apple_id && takenBy(idOwner, String(app.apple_id), app.key)) { skip('already researched from another source'); continue; }
     const st = app.apple_id ? store[String(app.apple_id)] : null;
+    if (!st && app.apple_id && lookupFailed.has(String(app.apple_id)) && before) { fail('App Store lookup failed'); continue; }
     let site = st?.website || app.website || null;
-    if (site && haveSites.has(site.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))) { state[app.key] = { at: now, v: RULES.version, skipped: 'already researched from another source' }; continue; }
-    if (site && known.site?.(site)) { state[app.key] = { at: now, v: RULES.version, skipped: 'already listed (same website)' }; continue; }
+    if (site && takenBy(siteOwner, norm(site), app.key)) { skip('already researched from another source'); continue; }
+    if (site && known.site?.(site)) { skip('already listed (same website)'); continue; }
     const pages = [];
     if (site) {
       const home = await fetchPage(site, fetchImpl, robotsCache);
       if (home.html) {
         site = home.url.replace(/\/$/, '/');
-        if (known.site?.(site)) { state[app.key] = { at: now, v: RULES.version, skipped: 'already listed (same website)' }; continue; }
+        if (known.site?.(site)) { skip('already listed (same website)'); continue; }
         pages.push({ url: home.url, text: visibleText(home.html), billing: /pric|plan|billing|faq/i.test(new URL(home.url).pathname) });
         for (const link of billingLinks(home.html, home.url)) { const p = await fetchPage(link, fetchImpl, robotsCache); if (p.html) pages.push({ url: p.url, text: visibleText(p.html), billing: true }); }
-      }
+      } else if (before?.pages_read) { fail(`website not readable (${home.skipped || 'failed'})`); continue; } // its facts came from the website
     }
-    if (!st && !pages.length) { state[app.key] = { at: now, v: RULES.version, skipped: site ? 'website not readable' : 'no website' }; continue; }
+    if (!st && !pages.length) { fail(site ? 'website not readable' : app.apple_id ? 'not found in the App Store' : 'no website'); continue; }
     // Without an App Store listing, the app's own pages must say it is an AI app (lists and registers can be wide).
-    if (!st && !SAYS_AI.test(pages.map((p) => p.text.slice(0, 20000)).join(' '))) { state[app.key] = { at: now, v: RULES.version, skipped: 'its pages don\'t say AI' }; continue; }
+    if (!st && !SAYS_AI.test(pages.map((p) => p.text.slice(0, 20000)).join(' '))) { fail('its pages don\'t say AI'); continue; }
     const facts = extractFacts(pages);
     // Apple's app page (official): in-app purchases mean paying through the App Store.
     if (st?.url) {
@@ -205,13 +273,13 @@ export async function research({ queue, known, prev = {}, fetchImpl = fetch, now
       if (iap && !facts.payment_methods.some((m) => m.method === 'app_store_billing')) facts.payment_methods.push({ method: 'app_store_billing', note: `"${iap.quote}" (App Store listing)`, url: st.url });
       if (iap?.items.length) facts.iap = iap.items;
     }
-    const rec = appRecord({ app, store: st, site: pages[0]?.url || site, pages, facts, now });
-    if (st?.url) haveIds.add(String(app.apple_id)); if (site) haveSites.add(site.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''));
+    const rec = carryOver(appRecord({ app, store: st, site: pages[0]?.url || site, pages, facts, now }), before?.record);
+    if (st?.url) idOwner.set(String(app.apple_id), app.key); if (site) siteOwner.set(norm(site), app.key);
     state[app.key] = { at: now, v: RULES.version, id: rec.id, pages_read: pages.length, site, record: rec };
   }
   const records = Object.values(state).map((s) => s.record).filter(Boolean);
   const run = due.map((a) => state[a.key]).filter(Boolean);
-  log(`Auto-research: this run ${run.filter((s) => s.record).length} listed, ${run.filter((s) => s.skipped).length} skipped (${[...new Set(run.map((s) => s.skipped).filter(Boolean))].join('; ') || 'none'}), websites read for ${run.filter((s) => s.pages_read).length}, ${run.reduce((n, s) => n + (s.pages_read || 0), 0)} pages`);
+  log(`Auto-research: this run ${run.filter((s) => s.record && !s.check_failed).length} listed, ${run.filter((s) => s.check_failed?.at === now).length} kept after a failed check (${[...new Set(run.map((s) => s.check_failed?.at === now && s.check_failed.reason).filter(Boolean))].join('; ') || 'none'}), ${run.filter((s) => s.skipped).length} skipped (${[...new Set(run.map((s) => s.skipped).filter(Boolean))].join('; ') || 'none'}), websites read for ${run.filter((s) => s.pages_read).length}, ${run.reduce((n, s) => n + (s.pages_read || 0), 0)} pages`);
   log(`Auto-research: ${due.length} researched this run, ${records.length} listings in all (${records.filter((r) => r.access.free.value !== 'unknown').length} with a free plan stated, ${records.filter((r) => Array.isArray(r.access.payment_methods.value)).length} with ways to pay)`);
   return { state: { checked_at: now, apps: state }, records };
 }
@@ -221,7 +289,7 @@ export async function research({ queue, known, prev = {}, fetchImpl = fetch, now
 export const PH_REDIRECT = /^https?:\/\/(www\.)?producthunt\.com\/r\//;
 export function queueFrom(disc, sources = {}) {
   const lists = [];
-  lists.push((disc.app_store?.apps || []).map((a) => ({ key: `apple:${a.id}`, from: 'app_store', apple_id: a.id, name: a.name, seller: a.seller, source_url: a.url, created_at: disc.app_store.checked_at })));
+  lists.push((disc.app_store?.apps || []).map((a) => ({ key: `apple:${a.id}`, from: 'app_store', apple_id: a.id, name: a.name, seller: a.seller, source_url: a.url, countries: a.countries || [], created_at: disc.app_store.checked_at })));
   // Product Hunt gives websites only as its own /r/ redirect links, which its robots.txt closes: those can't be read.
   lists.push((disc.product_hunt?.launches || []).filter((l) => l.website && !PH_REDIRECT.test(l.website)).map((l) => ({ key: `ph:${l.url}`, from: 'product_hunt', name: l.name, tagline: l.tagline, website: l.website, source_url: l.url, created_at: l.created_at })));
   for (const s of Object.values(sources.sources || {})) lists.push((s.candidates || []).map((c) => ({ ...c, created_at: c.created_at || s.checked_at })));
@@ -230,7 +298,19 @@ export function queueFrom(disc, sources = {}) {
   return q;
 }
 // Already listed (hand-researched): by App Store id or name.
-const siteOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, '').split('.').slice(-2).join('.'); } catch { return null; } };
+// The registrable domain of a host name (alpha.co.za, not co.za), with no dependency: a two-letter country code under
+// a generic second level (co, com, net, org, ac, gov, edu, ...) is a public suffix, and so are a few shared hosting
+// domains whose subdomains belong to different people (user.github.io).
+const SECOND_LEVEL = new Set(['co', 'com', 'net', 'org', 'ac', 'gov', 'edu', 'or', 'ne', 'go', 'gob', 'gen', 'ltd', 'plc', 'nic', 'mil', 'sch', 'biz', 'info', 'nom', 'web', 'gv', 'per']);
+const SHARED = new Set(['github.io', 'gitlab.io', 'vercel.app', 'netlify.app', 'pages.dev', 'workers.dev', 'herokuapp.com', 'hf.space', 'web.app', 'firebaseapp.com', 'azurewebsites.net', 'onrender.com', 'fly.dev', 'replit.app', 'streamlit.app', 'blogspot.com', 'wordpress.com', 'notion.site', 'framer.website', 'webflow.io', 'carrd.co']);
+export function registrableDomain(host) {
+  const l = String(host || '').toLowerCase().replace(/\.$/, '').replace(/^www\./, '').split('.').filter(Boolean);
+  if (l.length <= 2) return l.join('.') || null;
+  const two = l.slice(-2).join('.');
+  const n = SHARED.has(two) || (l.at(-1).length === 2 && SECOND_LEVEL.has(l.at(-2))) ? 3 : 2;
+  return l.slice(-n).join('.');
+}
+const siteOf = (u) => { try { return registrableDomain(new URL(u).hostname); } catch { return null; } };
 export function knownCheck(dir = join(root, 'data')) {
   const ids = new Set(); const names = new Set(); const sites = new Set();
   for (const f of readdirSync(join(dir, 'seed')).filter((x) => x.endsWith('.json'))) for (const r of JSON.parse(readFileSync(join(dir, 'seed', f), 'utf8'))) {
