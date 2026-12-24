@@ -47,20 +47,23 @@
 <main class="wrap wide panes">
 <div class="pane-find">
   <section class="start-here" aria-labelledby="start-h">
-    <h2 id="start-h" class="section-title" data-i18n="find">Find what to use</h2>
-    <p id="lang-draft" class="muted start-note" hidden></p>
-    <div class="start-q">
-      <label><span data-i18n="iwant">I want to</span> <select id="s-task" aria-label="What you want to do"></select></label>
-      <label><span data-i18n="on">on</span> <select id="s-device" aria-label="Where you'll use it"><option value="computer" data-i18n="computer">my computer</option><option value="phone" data-i18n="phone">my phone</option><option value="online" data-i18n="web">the web (no download)</option></select></label>
-      <button id="s-go" class="go-btn" type="button" data-i18n="go">Show my picks</button>
+    <div class="find-pin" id="find-pin">
+      <div class="find-top"><h2 id="start-h" class="section-title" data-i18n="find">Find what to use</h2><button type="button" id="how-btn" class="icon-btn info-btn" aria-expanded="false" aria-controls="how-pop" data-tip="How picks are ordered" aria-label="How picks are ordered">ⓘ</button></div>
+      <p id="lang-draft" class="muted start-note" hidden></p>
+      <form class="start-q" id="start-q">
+        <label><span data-i18n="iwant">I want to</span> <select id="s-task" aria-label="What you want to do"></select></label>
+        <label><span data-i18n="on">on</span> <select id="s-device" aria-label="Where you'll use it" data-tip="My computer: download and run it. My phone. The web: nothing to download."><option value="computer" data-i18n="computer">my computer</option><option value="phone" data-i18n="phone">my phone</option><option value="online" data-i18n="web">the web</option></select></label>
+        <button id="s-go" class="go-btn go-small vh-focus" type="submit" data-i18n="go">Show my picks</button>
+      </form>
+      <div id="how-pop" class="how-pop" hidden><div class="how-head"><strong>How picks are ordered</strong> <button type="button" class="icon-btn hint-x" id="how-x" aria-label="Close how picks are ordered">✕</button></div><ul id="how-list"></ul></div>
     </div>
-    <div class="presets" id="presets"><span class="muted">Quick start:</span>
-      <button type="button" class="chip-btn" data-preset="phone" data-tip="Chat on a phone with 4 GB of memory: shows what works.">Student with a phone</button>
-      <button type="button" class="chip-btn" data-preset="code16" data-tip="Coding help on a laptop with 16 GB of memory.">Coding on a 16 GB laptop</button>
-      <button type="button" class="chip-btn" data-preset="arabic" data-tip="Free AI that chats in Arabic, online.">Free AI in Arabic</button>
-      <button type="button" class="chip-btn" data-preset="images" data-tip="Make pictures online, no download.">Make images online</button>
+    <div class="presets" id="presets" role="group" aria-label="Quick start"><span class="muted presets-lbl" aria-hidden="true">Quick start:</span>
+      <button type="button" class="chip-btn" data-preset="phone" data-tip="Student with a phone: chat on a phone with 4 GB of memory." aria-label="Quick start: student with a phone (chat on a phone with 4 GB of memory)">📱 Student</button>
+      <button type="button" class="chip-btn" data-preset="code16" data-tip="Coding on a 16 GB laptop: coding help that runs on it." aria-label="Quick start: coding on a 16 GB laptop">💻 Code on 16 GB</button>
+      <button type="button" class="chip-btn" data-preset="arabic" data-tip="Free AI in Arabic: free AI that chats in Arabic, online." aria-label="Quick start: free AI in Arabic, online">🌍 Free Arabic</button>
+      <button type="button" class="chip-btn" data-preset="images" data-tip="Make images online: make pictures on the web, no download." aria-label="Quick start: make images online, no download">🎨 Images online</button>
     </div>
-    <details class="setup" id="setup"><summary id="setup-sum">Your setup</summary>
+    <details class="setup" id="setup"><summary id="setup-sum" data-tip="Your setup: your country, computer and language. Tap to change.">Your setup</summary>
     <div class="start-you">
       <fieldset class="pick pick-hw" id="pick-mem"><legend><span>Your computer</span></legend>
         <label>System <select id="hw-os" aria-label="Your computer's system"><option value="">Any system</option><option value="windows">Windows</option><option value="macos">Mac (Apple chip)</option><option value="linux">Linux</option></select></label>
@@ -73,21 +76,30 @@
       <label class="pick" id="pick-ulang"><span data-i18n="aispeaks">AI that speaks</span> <select id="ulang" aria-label="The language you want AI to speak"><option value="" data-i18n="anylang">Any language</option></select></label>
     </div>
     </details>
-    <div id="picks" aria-live="polite"></div>
-  </section>
-
-  <section id="you" class="you" hidden aria-labelledby="you-h">
-    <details id="you-box">
-      <summary><h2 id="you-h">⭐ Your CleverFox</h2> <span id="you-sum" class="muted"></span></summary>
-      <div id="you-new"></div>
-      <div id="you-saved"></div>
-      <div id="you-recent"></div>
-      <div class="you-tools">
-        <p><label>🔔 Remind me to check what's new: <select id="you-remind" aria-label="Reminder frequency"><option value="off">off</option><option value="weekly">weekly</option><option value="monthly">monthly</option></select></label> <button id="you-ics" class="share-btn" type="button" hidden>📅 Add to my calendar</button> <a id="you-feed" class="share-btn" href="feed.xml">📰 RSS for new listings</a></p>
-        <p id="you-remind-note" class="muted" hidden>The reminder goes into your own calendar; delete the event there to stop it. CleverFox never sends you anything.</p>
-        <p class="muted">Kept only in this browser: <button id="you-export" class="linkish" type="button">download my data</button> · <label class="linkish" for="you-import">load it on another device</label><input id="you-import" type="file" accept="application/json" hidden> · <button id="you-clear" class="linkish" type="button">clear it</button></p>
-      </div>
-    </details>
+    <div id="picks"></div>
+    <p id="picks-said" class="vh" aria-live="polite"></p>
+    <section id="you" class="you" hidden aria-labelledby="you-h">
+      <details id="you-box">
+        <summary><h2 id="you-h">⭐ Your CleverFox</h2><span id="you-sum" class="muted"></span><span class="you-caret" aria-hidden="true">▾</span></summary>
+        <div id="you-tabs" class="you-tabs" role="tablist" aria-label="Your CleverFox"></div>
+        <p id="you-hint" class="muted you-hint" hidden>Tap ☆ on any pick or listing to keep it here.</p>
+        <div id="you-new" class="you-panel" role="tabpanel" aria-labelledby="you-t-new" hidden></div>
+        <div id="you-saved" class="you-panel" role="tabpanel" aria-labelledby="you-t-saved" hidden></div>
+        <div id="you-recent" class="you-panel" role="tabpanel" aria-labelledby="you-t-recent" hidden></div>
+        <div class="you-tools">
+          <label class="you-remind" data-tip="Remind me to check what's new: a calendar event you add to your own calendar."><span aria-hidden="true">🔔</span> <select id="you-remind" aria-label="Remind me to check what's new"><option value="off">Off</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option></select></label>
+          <button id="you-ics" class="icon-btn" type="button" hidden data-tip="Add the reminder to my calendar" aria-label="Add the reminder to my calendar"><span aria-hidden="true">📅</span></button>
+          <a id="you-feed" class="icon-btn you-rss" href="feed.xml" data-tip="RSS feed of new listings" aria-label="RSS feed of new listings"><span aria-hidden="true">📰</span> RSS</a>
+          <span class="you-data" role="group" aria-label="Your data, kept only in this browser">
+            <button id="you-export" class="icon-btn" type="button" data-tip="Download my data (kept only in this browser)" aria-label="Download my data"><span aria-hidden="true">⬇️</span></button>
+            <button id="you-import-btn" class="icon-btn" type="button" data-tip="Load my data on this device from a downloaded file" aria-label="Load my data from a file"><span aria-hidden="true">⬆️</span></button><input id="you-import" type="file" accept="application/json" hidden>
+            <button id="you-clear" class="icon-btn" type="button" data-tip="Clear my data from this browser" aria-label="Clear my data from this browser"><span aria-hidden="true">🗑️</span></button>
+          </span>
+        </div>
+        <p id="you-remind-note" class="muted you-note" hidden>The reminder goes into your own calendar; delete the event there to stop it. CleverFox never sends you anything.</p>
+        <p class="muted you-note">Kept only in this browser; never sent anywhere.</p>
+      </details>
+    </section>
   </section>
 </div>
 <div class="pane-browse">

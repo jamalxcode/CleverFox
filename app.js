@@ -2,7 +2,7 @@
 import { LANGS, t, pickLang, applyLang } from './i18n.js?v=__BUILD__';
 import { pickModelsLocal, pickModelsOnline, pickApps, pickOffline, TASKS, encodeStart, decodeStart, ORDERING, cardFreeRoutes, hasCardFreeRoute, langLabel, searchText, matchesWords, setupApplies, onlinePrice } from './picks.js?v=__BUILD__';
 import * as you from './you.js?v=__BUILD__';
-import { verdictStrip, verdictChips, plainWhat, listRow, verdicts, shortVerdict, displayName } from './render.js?v=__BUILD__';
+import { verdictStrip, verdictChips, plainWhat, listRow, verdicts, shortVerdict, displayName, monogram } from './render.js?v=__BUILD__';
 import { CAP_TIPS } from './render.js?v=__BUILD__';
 import { view, setCountries, esc, METHOD_LABELS, KIND_LABELS, AVAIL_LABELS, langName, countryName, flag, fmtDate, known, CAPS, popularity, availableIn, methodsOf, methodFor, recordAccesses, anyFree, card, detail, wireShare, suits, listingPath, FREE_TEXT, FREE_LABELS } from './render.js?v=__BUILD__';
 const $ = (sel) => document.querySelector(sel);
@@ -844,7 +844,7 @@ $('#lang').addEventListener('change', (e) => { store.set('lang', e.target.value)
 // "Free only" comes from a preset (Free AI in Arabic) or a shared link; changing the question clears it.
 let pickFree = false;
 let picksSeq = 0;
-async function showPicks(share = true) {
+async function showPicks(share = true, announce = share) {
   const s = { task: $('#s-task').value, device: $('#s-device').value, mem: effMem(), vram: ['nvidia', 'amd'].includes(state.gpu) ? state.vram : 0, country: state.country, ulang: state.ulang, free: pickFree };
   const seq = ++picksSeq;
   $('#picks').innerHTML = `<p class="muted">${esc(t('finding'))}</p>`;
@@ -867,13 +867,19 @@ async function showPicks(share = true) {
   // The first pick of each lane is featured (plain description, its verdicts, a Start button); the others are compact,
   // with their two most telling reasons (no "no independent score yet" or provider counts).
   const NOISE = /no independent score yet|^\d+ providers?$/i;
-  const save = (r) => `<button type="button" class="save-mini" data-save="${esc(r.id)}" aria-pressed="false" aria-label="Save ${esc(r.name)}">☆ Save</button>`;
+  // Compact picks (decision 122): the top pick as a compact card (name, maker, ☆ and Start on one line; one line of
+  // what it is; small chips), the others as one-line rows that open in place.
+  const save = (r) => `<button type="button" class="save-ic" data-save="${esc(r.id)}" aria-pressed="false" aria-label="Save ${esc(r.name)}">☆</button>`;
+  const start = (r) => `<a class="card-go pc-start" href="${esc(listingPath(r))}#start" aria-label="Start with ${esc(r.name)}">Start →</a>`;
+  const desc = (r) => { const d = plainWhat(r) || ''; return d ? `<p class="pf-desc" title="${esc(d)}">${esc(d)}</p>` : ''; };
+  const hereYes = (x) => x.state === 'yes' && /^Works in /.test(x.text);
   const item = (p, i) => {
     pickRecs.set(p.r.id, p.r);
-    const head = `<a href="${esc(listingPath(p.r))}"><strong>${esc(p.r.name)}</strong></a> <span class="muted">${esc(p.r.publisher_name || p.r.publisher || '')}</span>`;
-    if (i === 0) return `<li class="pick-feat"><div class="pf-head">${head}</div><p class="pf-desc">${esc(plainWhat(p.r))}</p>${verdictChips(p.r, 3)}<p class="pf-act"><a class="share-btn" href="${esc(listingPath(p.r))}#start">Start →</a> ${save(p.r)}</p></li>`;
+    const maker = shortMaker(p.r.publisher_name || p.r.publisher || '');
+    if (i === 0) return `<li class="pick-feat pcard"><div class="pc-head">${monogram(p.r)}<span class="pc-name"><a href="${esc(listingPath(p.r))}"><strong>${esc(p.r.name)}</strong></a>${maker ? ` <span class="muted pc-pub">${esc(maker)}</span>` : ''}</span>${save(p.r)}${start(p.r)}</div>${desc(p.r)}${verdictChips(p.r, 3, { tight: true })}</li>`;
     const why = p.reasons.filter((x) => !NOISE.test(x)).slice(0, 2);
-    return `<li>${head} ${save(p.r)}${why.length ? `<div class="why">${why.map((x) => `<span class="chip">${esc(x)}</span>`).join(' ')}</div>` : ''}</li>`;
+    return `<li class="pick-row"><details><summary><span class="pr-n" aria-hidden="true">${i + 1}.</span><span class="pr-name"><strong>${esc(p.r.name)}</strong>${maker ? ` <span class="muted">${esc(maker)}</span>` : ''}</span>${verdictChips(p.r, 2, { tight: true, inline: true, skip: hereYes })}<span class="pr-more" aria-hidden="true">›</span></summary>
+      <div class="pr-body"><div class="pc-head">${monogram(p.r)}<span class="pc-name"><a href="${esc(listingPath(p.r))}">${esc(p.r.name)}: its page</a></span>${save(p.r)}${start(p.r)}</div>${desc(p.r)}${why.length ? `<div class="why">${why.map((x) => `<span class="chip">${esc(x)}</span>`).join(' ')}</div>` : ''}</div></details></li>`;
   };
   // An empty column offers the nearest alternative instead of a dead end.
   const alt = (h) => h === t('runself') ? `<button type="button" class="share-btn" data-alt-device="online">${esc(t('web'))}</button>${state.mem && state.mem < 128 ? ' <span class="muted">or choose more memory above</span>' : ''}` : h === t('offline') ? `<button type="button" class="share-btn" data-alt-device="computer">${esc(t('computer'))}</button>` : `<button type="button" class="share-btn" data-alt-task="chat">${esc(t('t_chat'))}</button>`;
@@ -883,29 +889,33 @@ async function showPicks(share = true) {
   // An empty lane says what it required, rather than filling with listings that don't meet it.
   const needs = [s.free && 'free', s.ulang && `in ${langName(s.ulang)}`].filter(Boolean);
   const none = needs.length ? `None here are ${needs.join(' and ')} yet (${s.ulang ? 'only listings that state the language count' : 'only listings stated free count'}).` : t('nothing');
-  $('#picks').innerHTML = `<div class="lane-tabs" role="tablist" aria-label="Kinds of picks">${cols.map(([h], i) => `<button type="button" role="tab" class="lane-tab" id="lane-t${i}" aria-controls="lane-p${i}" aria-selected="${i === laneIdx}" tabindex="${i === laneIdx ? 0 : -1}" data-lane="${i}">${esc(noEmoji(h))}</button>`).join('')}</div><div class="pick-cols">${cols.map(([h, list, note], ci) => `<div class="pick-col" role="tabpanel" id="lane-p${ci}" aria-labelledby="lane-t${ci}"${ci === laneIdx ? '' : ' hidden'}><p class="muted pick-note">${esc(note)}</p>${list.length ? `<ol class="pick-list">${item(list[0], 0)}</ol>${list.length > 1 ? `<details class="pick-rest"><summary>+${list.length - 1} more</summary><ol class="pick-list">${list.slice(1).map((p) => item(p, 1)).join('')}</ol></details>` : ''}` : `<p class="muted">${esc(none)}</p><p>Try: ${alt(h)}</p>`}</div>`).join('')}</div>
-    ${foxTip(s, cols)}
+  $('#picks').innerHTML = `<div class="lane-tabs" role="tablist" aria-label="Kinds of picks">${cols.map(([h, , note], i) => `<button type="button" role="tab" class="lane-tab" id="lane-t${i}" aria-controls="lane-p${i}" aria-selected="${i === laneIdx}" tabindex="${i === laneIdx ? 0 : -1}" data-lane="${i}" data-tip="${esc(note)}">${esc(noEmoji(h))} <span class="tab-i" aria-hidden="true">ⓘ</span></button>`).join('')}</div><div class="pick-cols">${cols.map(([h, list, note], ci) => `<div class="pick-col" role="tabpanel" id="lane-p${ci}" aria-labelledby="lane-t${ci}"${ci === laneIdx ? '' : ' hidden'}><p class="vh">${esc(note)}</p>${list.length ? `<ol class="pick-list">${list.map((p, i) => item(p, i)).join('')}</ol>` : `<p class="muted">${esc(none)}</p><p>Try: ${alt(h)}</p>`}</div>`).join('')}</div>
     <div id="pick-next">${nextSteps(cols[laneIdx])}</div>
-    <details class="pick-how"><summary>How picks are ordered</summary><ul>${[ORDERING.local, ORDERING.offline, ORDERING.apps, ORDERING.online, ORDERING.lang, ORDERING.not].map((x) => `<li>${esc(x)}</li>`).join('')}</ul></details>
-    <p class="share pick-share"><button class="share-btn" type="button" id="s-share">${esc(t('share'))}</button></p>`;
+    ${foxLine(s)}`;
   labelSaves($('#picks'));
-  $('#s-go').classList.add('go-quiet'); // the picks' own next step is now the one primary action
   if (share) history.replaceState(null, '', encodeStart(s));
-  // The link is built from these picks' own question, never from the address bar (which may show a comparison).
-  $('#s-share').addEventListener('click', async () => {
-    const url = pageBase() + encodeStart(s);
-    try { if (navigator.share) await navigator.share({ title: 'My CleverFox picks', url }); else { await navigator.clipboard.writeText(url); $('#s-share').textContent = '✓ Link copied'; } } catch { /* cancelled */ }
-  });
+  // Picks change as the question changes; screen readers hear what was found (the visible button is gone, decision 122).
+  if (announce) { const top = cols[laneIdx]?.[1] || []; $('#picks-said').textContent = top.length ? `Picks for ${t('t_' + s.task).toLowerCase()} on ${$('#s-device').selectedOptions[0]?.textContent || s.device}: ${top.slice(0, 3).map((p) => p.r.name).join(', ')}.` : `No picks for ${t('t_' + s.task).toLowerCase()} here yet.`; }
   try { window.goatcounter?.count?.({ path: `picks/${s.task}/${s.device}`, event: true }); } catch {}
 }
-// A short tip from the fox under the picks: what to do next, or why the first lane is worth a look.
-function foxTip(s, cols) {
-  const tip = !s.country ? 'Tell me your country above and I\'ll check where each one works and how you can pay.'
-    : !s.mem && s.device === 'computer' ? 'Set your device memory and I\'ll only pick models that fit.'
-    : s.device === 'computer' ? 'Psst: models you run yourself are free and private, and keep working offline.'
-    : s.device === 'phone' ? 'Psst: the offline phone apps keep working with no signal.'
-    : 'Tap ☆ Save on anything you like, and it waits for you in Your CleverFox.';
-  return `<p class="fox-tip">🦊 ${esc(tip)}</p>`;
+// The fox's tips (decision 122): one at a time, as a slim line with ✕; a dismissed tip never comes back (cf_tips).
+const TIPS_KEY = 'cf_tips';
+const tipsDone = () => { try { const x = JSON.parse(store.get(TIPS_KEY) || '[]'); return Array.isArray(x) ? x : []; } catch { return []; } };
+const tipDone = (k) => store.set(TIPS_KEY, JSON.stringify([...new Set([...tipsDone(), k])]));
+function foxLine(s) {
+  const done = tipsDone();
+  const tips = [!s.country && ['country', 'Tell me your country and I\'ll check where each one works and how you can pay.'],
+    !s.mem && s.device === 'computer' && ['memory', 'Set your computer\'s memory and I\'ll only pick models that fit.'],
+    s.device === 'computer' && ['local', 'Models you run yourself are free and private, and keep working offline.'],
+    s.device === 'phone' && ['offline', 'The offline phone apps keep working with no signal.']].filter(Boolean);
+  const tip = tips.find(([k]) => !done.includes(k));
+  return tip ? `<p class="fox-line" data-tipkey="${tip[0]}"><span aria-hidden="true">🦊</span> <span>${esc(tip[1])}</span> <button type="button" class="fox-x" data-fox-x aria-label="Dismiss this tip">✕</button></p>` : '';
+}
+// Makers for display only: "OpenRouter, Inc." → "OpenRouter" (the record keeps its full name).
+function shortMaker(m) {
+  let s2 = String(m || '').trim(); let prev;
+  do { prev = s2; s2 = s2.replace(/[\s,]*\(?\b(?:inc|incorporated|ltd|limited|llc|l\.l\.c|gmbh|corp|corporation|co|s\.a|sas|ag|plc|pty|b\.v|bv|pte|s\.r\.l|srl|oy|ab|kk|k\.k)\b\.?\)?\.?$/i, '').trim(); } while (s2 !== prev && s2);
+  return s2 || String(m || '');
 }
 // ---- clear next steps after picks: one main suggestion, then quieter ones; a clear stopping point ----
 // Built from the lane in view, and rebuilt when the visitor switches lanes.
@@ -915,21 +925,30 @@ const pageBase = () => location.href.split('#')[0];
 function nextSteps(col) {
   const list = col?.[1] || [];
   const first = list[0];
-  if (!first) return '';
+  if (!first) return `<p class="next-step"><button class="icon-btn" type="button" data-share-picks data-tip="${esc(noEmoji(t('share')))}" aria-label="${esc(noEmoji(t('share')))}"><span aria-hidden="true">🔗</span></button></p>`;
   const canCmp = list.length >= 2 && new Set(list.map((p) => p.r.type)).size === 1;
-  return `<p class="next-step"><strong>Next:</strong> <a class="go-btn go-small" href="${esc(listingPath(first.r))}#start">How to start with ${esc(first.r.name)} →</a>${canCmp ? ` <button type="button" class="share-btn" data-cmp-top="${esc(list.map((p) => p.r.id).join('|'))}">⚖️ Compare ${list.length}</button>` : ''} <span class="muted">· ☆ save the ones you like to find them later</span></p>`;
+  const go = `How to start with ${first.r.name} →`;
+  // One row (decision 122): the next step, then Compare (its count stays visible) and Share as icon buttons.
+  return `<p class="next-step"><strong>Next:</strong> <a class="go-btn go-small next-go" href="${esc(listingPath(first.r))}#start" title="${esc(go)}">${esc(go)}</a>${canCmp ? ` <button type="button" class="icon-btn" data-cmp-top="${esc(list.map((p) => p.r.id).join('|'))}" data-tip="Compare these ${list.length} picks side by side" aria-label="Compare these ${list.length} picks"><span aria-hidden="true">⚖️</span> ${list.length}</button>` : ''} <button class="icon-btn" type="button" data-share-picks data-tip="${esc(noEmoji(t('share')))}" aria-label="${esc(noEmoji(t('share')))}"><span aria-hidden="true">🔗</span></button></p>`;
 }
 $('#picks').addEventListener('click', (e) => {
   const c = e.target.closest('[data-cmp-top]'); if (c) { cmp.length = 0; cmp.push(...c.dataset.cmpTop.split('|')); renderCompareBar(); showCompare(cmp); return; }
   const d = e.target.closest('[data-alt-device]'); if (d) { $('#s-device').value = d.dataset.altDevice; showPicks(); return; }
-  const k = e.target.closest('[data-alt-task]'); if (k) { $('#s-task').value = k.dataset.altTask; showPicks(); }
+  const k = e.target.closest('[data-alt-task]'); if (k) { $('#s-task').value = k.dataset.altTask; showPicks(); return; }
+  const x = e.target.closest('[data-fox-x]'); if (x) { const line = x.closest('.fox-line'); tipDone(line.dataset.tipkey); const n = lastPicks && foxLine(lastPicks.s); line.outerHTML = n || ''; return; }
+  const sh = e.target.closest('[data-share-picks]'); if (sh && lastPicks) sharePicks(lastPicks.s, sh);
 });
+// The link is built from these picks' own question, never from the address bar (which may show a comparison).
+async function sharePicks(s, btn) {
+  const url = pageBase() + encodeStart(s);
+  try { if (navigator.share) await navigator.share({ title: 'My CleverFox picks', url }); else { await navigator.clipboard.writeText(url); toast('🔗 Link to these picks copied'); btn.setAttribute('aria-label', 'Link copied. Share these picks'); } } catch { /* cancelled */ }
+}
 
 // ---- saving listings (☆ / ★) in the list, the details and the picks ----
 function labelSaves(root) {
   root.querySelectorAll('[data-save]').forEach((b) => {
     const on = you.isSaved(b.dataset.save); b.hidden = false; b.setAttribute('aria-pressed', String(on));
-    b.textContent = on ? '★ Saved' : '☆ Save';
+    if (b.classList.contains('save-ic')) { b.textContent = on ? '★' : '☆'; b.title = on ? 'Saved (tap to remove)' : 'Save'; } else b.textContent = on ? '★ Saved' : '☆ Save';
   });
 }
 document.addEventListener('click', (e) => {
@@ -937,7 +956,7 @@ document.addEventListener('click', (e) => {
   const id = b.dataset.save; const r = pickRecs.get(id) || recById(id) || you.load().saved.find((x) => x.id === id);
   if (!r) return;
   // A refused save shows why and leaves the button as it was (☆ Save), so the visitor can try again.
-  try { if (you.toggleSave(r, r.path || listingPath(r))) { toast('⭐ Saved! Find it in Your CleverFox.'); foxReact('happy'); } } catch (err) { toast(`⚠️ Not saved. ${err.message}`); }
+  try { if (you.toggleSave(r, r.path || listingPath(r))) { toast('⭐ Saved! Find it in Your CleverFox.'); foxReact('happy'); tipDone('save'); } } catch (err) { toast(`⚠️ Not saved. ${err.message}`); }
   document.querySelectorAll(`[data-save="${CSS.escape(id)}"]`).forEach((x) => labelSaves(x.parentElement));
   renderYou();
 });
@@ -966,8 +985,12 @@ function renderSetup() {
   // An inviting line (decision 113): what to tell CleverFox for answers that fit, then what's set.
   const ask = (x) => `<span class="setup-ask">+ ${x}</span>`;
   const none = !state.mem && !state.country && !state.ulang;
-  $('#setup-sum').innerHTML = none ? `<span class="setup-lbl">For answers that fit you, tell CleverFox:</span> ${[ask('your country'), ask('your computer'), ask('your language')].join(' · ')}`
-    : `<span class="setup-lbl">Your setup:</span> ${[state.country ? `${flag(state.country)} ${esc(countryName(state.country))}` : ask('your country'), state.mem ? esc(bits[0]) : ask('your computer'), state.ulang ? bits[2] : ask('your language')].join(' · ')} <span class="setup-edit">Change</span>`;
+  // One line (decision 122): "🇰🇼 Kuwait · 32 GB · + language ✎"; the whole line opens the editor, the full wording is its tooltip.
+  const memShort = state.mem ? [OS_NAMES[state.os], state.mem === 128 ? '128 GB+' : `${state.mem} GB`, (state.gpu === 'nvidia' || state.gpu === 'amd') ? `+ ${state.vram ? `${state.vram} GB ` : ''}GPU` : ''].filter(Boolean).join(' ') : '';
+  const full = none ? 'For answers that fit you, tell CleverFox your country, your computer and your language.' : `Your setup: ${[state.country ? countryName(state.country) : 'country not set', state.mem ? bits[0] : 'computer not set', state.ulang ? `AI that speaks ${langName(state.ulang)}` : 'any language'].join(' · ')}. Tap to change.`;
+  $('#setup-sum').dataset.tip = full;
+  $('#setup-sum').innerHTML = `<span class="vh">${esc(full)}</span><span class="setup-line" aria-hidden="true">${none ? `<span class="setup-lbl">Tell CleverFox:</span> ${[ask('your country'), ask('your computer'), ask('language')].join(' · ')}`
+    : [state.country ? `${flag(state.country)} ${esc(countryName(state.country))}` : ask('your country'), state.mem ? esc(memShort) : ask('your computer'), state.ulang ? esc(langName(state.ulang)) : ask('language')].join(' · ')}</span><span class="setup-edit" aria-hidden="true">✎</span>`;
   renderCountryBar();
   syncMemSlider();
   $('#country-guess').innerHTML = !state.country && known2 ? `<button type="button" class="linkish" data-set-country="${known2}">${flag(known2)} ${esc(countryName(known2))}?</button>` : '';
@@ -1019,28 +1042,51 @@ function newForYou() {
   return (forTask.length ? forTask : recs).filter((r) => r.type !== 'model' || !state.mem || !r.hardware || r.hardware.min_memory_gb <= state.mem || r.answers?.online)
     .filter((r) => r.type !== 'app' || !state.country || availableIn(r.access, state.country) !== 'no').sort((a, b) => popularity(b) - popularity(a));
 }
+// Your CleverFox (decision 122): folded into one line by default (remembered), small tabs New · Saved · Recent with
+// one-line entries, empty tabs left out, and the reminder, RSS and data controls on one row of icon buttons.
+const YOU_OPEN = 'cf_you_open';
+let youTab = '';
+let recentAll = false;
 function renderYou() {
   const d = you.load(); const fresh = newForYou();
   const box = $('#you');
   box.hidden = !(d.saved.length || d.recent.length || fresh.length || prevVisit);
   if (box.hidden) return;
-  const link = (x) => `<a href="${esc(x.path)}">${esc(x.name)}</a> <span class="muted">${esc(x.publisher || '')}</span>`;
-  $('#you-sum').textContent = [d.saved.length && `${d.saved.length} saved`, d.recent.length && `${d.recent.length} viewed`, fresh.length && `${fresh.length} new for you`].filter(Boolean).join(' · ');
-  $('#you-new').innerHTML = prevVisit ? `<h3>🆕 New for you since ${esc(fmtDate(prevVisit))}${d.picks?.task ? ` <span class="muted">(${esc(t('t_' + d.picks.task))})</span>` : ''}</h3>${fresh.length ? `<ul class="you-list">${fresh.slice(0, 6).map((r) => `<li>${link({ name: r.name, path: listingPath(r), publisher: r.publisher_name || r.publisher })}</li>`).join('')}</ul>${fresh.length > 6 ? `<p class="muted">+${fresh.length - 6} more · <a href="new/">everything new this week</a></p>` : ''}` : '<p class="muted">Nothing new for you since then. <a href="new/">Everything new this week</a></p>'}` : '';
-  $('#you-saved').innerHTML = `<h3>☆ Saved</h3>${d.saved.length ? `<ul class="you-list">${d.saved.map((x) => `<li>${link(x)} <button type="button" class="linkish" data-unsave="${esc(x.id)}" aria-label="Remove ${esc(x.name)}">remove</button></li>`).join('')}</ul>${d.saved.length >= 2 && new Set(d.saved.map((x) => x.type)).size === 1 ? `<p><button type="button" class="share-btn" data-cmp-saved>⚖️ Compare ${Math.min(3, d.saved.length)}</button></p>` : ''}` : '<p class="muted">Tap ☆ Save on any listing or pick to keep it here.</p>'}`;
-  $('#you-recent').innerHTML = d.recent.length ? `<h3>🕘 Pick up where you left off</h3><ul class="you-list">${d.recent.slice(0, 8).map((x) => `<li>${link(x)}</li>`).join('')}</ul>` : '';
+  const one = (x) => { const m = shortMaker(x.publisher); return `<li><a href="${esc(x.path)}" title="${esc(`${x.name}${x.publisher ? ` · ${x.publisher}` : ''}`)}">${esc(x.name)}</a>${m && m.toLowerCase() !== String(x.name).toLowerCase() ? ` <span class="muted">· ${esc(m)}</span>` : ''}`; };
+  $('#you-sum').textContent = [d.saved.length && `${d.saved.length} saved`, d.recent.length && `${d.recent.length} viewed`, fresh.length && `${fresh.length} new`].filter(Boolean).map((x) => ` · ${x}`).join('');
+  const since = prevVisit ? `<p class="muted you-since">Since ${esc(fmtDate(prevVisit))}${d.picks?.task ? ` (${esc(t('t_' + d.picks.task).toLowerCase())})` : ''}</p>` : '';
+  $('#you-new').innerHTML = `${since}${fresh.length ? `<ul class="you-list">${fresh.slice(0, 6).map((r) => `${one({ name: r.name, path: listingPath(r), publisher: r.publisher_name || r.publisher })}</li>`).join('')}</ul>` : '<p class="muted">Nothing new for you since then.</p>'}<p class="muted you-more">${fresh.length > 6 ? `+${fresh.length - 6} more · ` : ''}<a href="new/">everything new this week</a></p>`;
+  $('#you-saved').innerHTML = d.saved.length ? `<ul class="you-list">${d.saved.map((x) => `${one(x)} <button type="button" class="fox-x" data-unsave="${esc(x.id)}" aria-label="Remove ${esc(x.name)} from saved" title="Remove">✕</button></li>`).join('')}</ul>${d.saved.length >= 2 && new Set(d.saved.map((x) => x.type)).size === 1 ? `<p class="you-more"><button type="button" class="icon-btn" data-cmp-saved>⚖️ Compare ${Math.min(3, d.saved.length)}</button></p>` : ''}` : '';
+  const R = 5;
+  $('#you-recent').innerHTML = d.recent.length ? `<ul class="you-list">${d.recent.slice(0, recentAll ? 8 : R).map((x) => `${one(x)}</li>`).join('')}</ul>${!recentAll && Math.min(8, d.recent.length) > R ? `<p class="you-more"><button type="button" class="linkish" data-recent-more aria-expanded="false">+${Math.min(8, d.recent.length) - R} more</button></p>` : ''}` : '';
+  // Tabs: only the ones with something in them; New stays when it's the only one, so the box is never empty.
+  const tabs = [['new', '🆕 New', fresh.length], ['saved', '☆ Saved', d.saved.length], ['recent', '🕘 Recent', d.recent.length]].filter(([k, , n]) => n || (k === 'new' && prevVisit && !d.saved.length && !d.recent.length));
+  if (!tabs.some(([k]) => k === youTab)) youTab = (tabs.find(([k]) => k === 'new' && fresh.length) || tabs.find(([k]) => k === 'recent') || tabs[0])?.[0] || '';
+  $('#you-tabs').innerHTML = tabs.map(([k, l, n]) => `<button type="button" role="tab" class="lane-tab you-tab" id="you-t-${k}" aria-controls="you-${k}" aria-selected="${k === youTab}" tabindex="${k === youTab ? 0 : -1}" data-you-tab="${k}">${l} <span class="count">${n}</span></button>`).join('');
+  for (const k of ['new', 'saved', 'recent']) $(`#you-${k}`).hidden = k !== youTab;
+  // The save hint, until the first save (the fox's tips remember it).
+  $('#you-hint').hidden = !!d.saved.length || tipsDone().includes('save');
   $('#you-remind').value = d.remind || 'off';
   $('#you-ics').hidden = $('#you-remind-note').hidden = (d.remind || 'off') === 'off';
   const task = d.picks?.task;
+  const feedWords = task ? `RSS feed: new for ${t('t_' + task).toLowerCase()}` : 'RSS feed of new listings';
   $('#you-feed').href = task ? `feeds/${task}.xml` : 'feed.xml';
-  $('#you-feed').textContent = task ? `📰 RSS: new for ${t('t_' + task).toLowerCase()}` : '📰 RSS for new listings';
-  if (fresh.length && !box.dataset.opened) { $('#you-box').open = true; box.dataset.opened = '1'; }
+  $('#you-feed').setAttribute('aria-label', feedWords); $('#you-feed').dataset.tip = feedWords;
+  $('#you-box').open = store.get(YOU_OPEN) === '1';
 }
+$('#you-box').addEventListener('toggle', () => store.set(YOU_OPEN, $('#you-box').open ? '1' : ''));
+$('#you-tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-you-tab]'); if (!b) return; youTab = b.dataset.youTab; renderYou(); $(`#you-t-${youTab}`)?.focus(); });
+$('#you-tabs').addEventListener('keydown', (e) => {
+  if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return; const all = [...$('#you-tabs').querySelectorAll('[data-you-tab]')]; const i = all.indexOf(e.target.closest('[data-you-tab]')); if (i < 0) return;
+  e.preventDefault(); const n = e.key === 'Home' ? all[0] : e.key === 'End' ? all.at(-1) : all[(i + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length]; n.click();
+});
 $('#you').addEventListener('click', (e) => {
   const u = e.target.closest('[data-unsave]');
-  if (u) { const x = you.load().saved.find((s) => s.id === u.dataset.unsave); if (x) { try { you.toggleSave(x, x.path); } catch (err) { toast(`⚠️ Not removed. ${err.message}`); } } renderYou(); labelSaves(document); return; }
+  if (u) { const x = you.load().saved.find((s) => s.id === u.dataset.unsave); if (x) { try { you.toggleSave(x, x.path); } catch (err) { toast(`⚠️ Not removed. ${err.message}`); } } renderYou(); labelSaves(document); $('#you-tabs [aria-selected="true"]')?.focus(); return; }
+  if (e.target.closest('[data-recent-more]')) { recentAll = true; renderYou(); $('#you-recent li:nth-child(6) a')?.focus(); return; }
   if (e.target.closest('[data-cmp-saved]')) { const ids = you.load().saved.slice(0, 3).map((s) => s.id); cmp.length = 0; cmp.push(...ids); renderCompareBar(); showCompare(cmp); }
 });
+$('#you-import-btn').addEventListener('click', () => $('#you-import').click());
 $('#you-remind').addEventListener('change', (e) => { you.update((d) => { d.remind = e.target.value; }); renderYou(); });
 $('#you-ics').addEventListener('click', () => you.reminderFile(you.load().remind, view.site));
 $('#you-export').addEventListener('click', () => you.exportFile());
@@ -1051,7 +1097,16 @@ $('#you-import').addEventListener('change', async (e) => {
 });
 $('#you-clear').addEventListener('click', () => { if (confirm('Clear your saved listings, history and reminder choice from this browser?')) { you.clearAll(); you.markVisit(); renderYou(); labelSaves(document); } });
 
-$('#s-go').addEventListener('click', () => { pickFree = false; showPicks(); });
+// The question answers itself (decision 122): picks update as either choice changes; Enter or the button (shown on
+// keyboard focus) asks again. Each change keeps what "Show my picks" did: the link, the saved question, the count event.
+$('#start-q').addEventListener('submit', (e) => { e.preventDefault(); pickFree = false; showPicks(); });
+['#s-task', '#s-device'].forEach((sel) => $(sel).addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); $('#start-q').requestSubmit(); } }));
+// "How picks are ordered" (ⓘ by the heading): a small panel under the question.
+$('#how-list').innerHTML = [ORDERING.local, ORDERING.offline, ORDERING.apps, ORDERING.online, ORDERING.lang, ORDERING.not].map((x) => `<li>${esc(x)}</li>`).join('');
+const setHow = (open, refocus = false) => { $('#how-pop').hidden = !open; $('#how-btn').setAttribute('aria-expanded', String(open)); if (refocus) $('#how-btn').focus(); };
+$('#how-btn').addEventListener('click', () => setHow($('#how-pop').hidden));
+$('#how-x').addEventListener('click', () => setHow(false, true));
+$('#how-pop').addEventListener('keydown', (e) => { if (e.key === 'Escape') setHow(false, true); });
 // Quick-start presets: one tap fills the question (and memory or language where it matters) and shows picks.
 // "Free AI in Arabic" requires both: only listings that state Arabic and are free (picks.js).
 const PRESETS = { phone: { task: 'chat', device: 'phone', mem: 4 }, code16: { task: 'coding', device: 'computer', mem: 16 }, arabic: { task: 'chat', device: 'online', ulang: 'ar', free: true }, images: { task: 'images', device: 'online' } };
@@ -1171,7 +1226,7 @@ function foxReact(kind) {
 // The fox's short notes: saved, or nothing to show.
 let toastTimer = null;
 function toast(text) { const el = $('#toast'); el.textContent = text; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 2600); }
-['#s-task', '#s-device'].forEach((s) => $(s).addEventListener('change', () => { pickFree = false; $('#s-go').classList.remove('go-quiet'); }));
+['#s-task', '#s-device'].forEach((s) => $(s).addEventListener('change', () => { pickFree = false; showPicks(); }));
 const cmpHash = location.hash.match(/^#compare=(.+)$/)?.[1];
 if (cmpHash) { cmp.push(...decodeURIComponent(cmpHash).split('|').slice(0, 3)); showCompare(cmp, false).then(renderCompareBar); }
 const started = decodeStart(location.hash);
@@ -1208,3 +1263,6 @@ readSearchLink(location.hash);
 await setType(hashType || state.type);
 if (prevVisit) await Promise.all([ensureLoaded('model'), ensureLoaded('app')]);
 renderYou();
+// The pinned question (decision 122): on wide screens it stays at the top of the Find pane, so the pane scrolls focus
+// and jumps into view below it, never under it.
+{ const pin = $('#find-pin'); const pane = document.querySelector('.pane-find'); if (pin && pane && 'ResizeObserver' in window) new ResizeObserver(() => pane.style.setProperty('--pin-h', `${Math.ceil(pin.offsetHeight)}px`)).observe(pin); }

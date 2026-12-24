@@ -46,9 +46,9 @@ How CleverFox's pages look and behave. Follow these when changing `index.html`, 
 - **Cards lead with short verdict chips** (two or three words, same icon and colour roles as the full verdicts). Each chip keeps its full sentence for screen readers (`.vh`) and as a hover title; the full verdict strip is in Details and on listing pages.
 - **Each card and row has a maker monogram** (initials in one of 8 colours that pass AA with white text) and **signals**: 🆕 new this week, 🔥 trending, 💬 X posts, ▶️ YouTube videos, ✓ verified. Signals only show what was collected.
 - **Cards / List switch:** List is one line per listing; on phones a row wraps to three lines. The choice is remembered. Since decision 120 a List line opens in place into the full card (section 1b5).
-- **Setup is one folded line** with ✓/○ per choice and "✎ change"; the pickers open on tap. Returning visitors don't see the intro.
+- **Setup is one folded line** ("🇰🇼 Kuwait · 32 GB · + language ✎" since decision 122); the pickers open on tap. Returning visitors don't see the intro.
 - **Today:** one line under the catalog title: "🦊 Today's pick" (the same all day for a given setup, never random on reload) and "N new this week →" (decision 93).
-- **Quick-start presets wrap** onto new lines instead of scrolling sideways (owner's request, 30 November).
+- **Quick-start presets** are one sideways row with short labels since decision 122 (they wrapped onto new lines from 30 November to decision 122).
 - **Call-outs explain choices** (decision 94): they close on leaving the choice or the window, on any press, and when the choice is no longer on the page or pointed at; resting the pointer on a task chip, a tab, a preset or a toolbar button (or tabbing to it) shows a short plain-words explanation after a pause, in one box kept on screen. Screen readers get the same words (`aria-description`). Not on touch screens, where nothing hovers. The words live in `CAP_TIPS` (`render.js`) and `data-tip` attributes.
 - **Other places to download (decision 105):** after the torrent blocks: "📦 On ModelScope" (link and `modelscope download` command; "uploaded by …" when it's a copy uploader), "🧲 Also on Pirate Face" (a link only, "a community torrent index, not the maker", "CleverFox hasn't checked this copy itself"), and a "From mainland China" fold (ModelScope's .cn site, hf-mirror.com's command, "not by Hugging Face"), open when the country is China. Unchecked copies never look like checked ones.
 - **NostrFace (decision 109):** a NostrFace torrent shown on its own reads "🧲 Community torrent mirror indexed by NostrFace in a signed public record, not by the maker", with the same checks line; where OpenFace has a mirror, one muted line says the same torrent (or another checked copy) is also indexed on NostrFace, linked to its page.
@@ -97,18 +97,36 @@ The same search, choices and counts as decision 98 in about 40% of the height (5
 - **List view (the one-line view):** name, maker and how capable; fit, free and license chips; size and downloads; signals; ▾. A line opens in place into the card (what it does, sets it apart, warnings, the main button and "Its page") and its Details. There is no separate "Compact" view: List already was one line per listing, so it became the expandable one-line view.
 - **The List tip:** people who scroll past about 30 cards see a small tip once ("Lots to scan? List shows one line per listing", Try List, ✕). It never comes back after it is dismissed or List is used. The view is remembered (`cf_layout` in localStorage) whatever link the page opens with; a `#search:` link with a view still sets it.
 
+## 1b6. A compact Find pane (decision 122)
+
+- **The question is one line:** "I want to [make images ▾] on [the web ▾]". Picks update as either choice changes, and each change does what "Show my picks" did (the `#start=` link, the remembered question, the `picks/` count event). Enter on a choice asks again; the "Show my picks" button stays for keyboards and appears over the pin's corner only while focused. A visually hidden `aria-live` line says what was found ("Picks for make images on the web: ChatGPT, Messenger, Canva.").
+- **ⓘ by the heading** opens "How picks are ordered" under the question (`aria-expanded`; ✕ or Escape closes it and returns focus).
+- **Quick start** is one sideways row of short labels ("📱 Student", "💻 Code on 16 GB", "🌍 Free Arabic", "🎨 Images online"; a globe, never a flag, for a language); the full words are the tooltip and the label.
+- **Your setup** is one line, "🇰🇼 Kuwait · 32 GB · + language ✎", cut with an ellipsis if it must be; the whole line opens the editor and its full wording is the tooltip and screen-reader text. Unset parts say "+ your country", "+ your computer", "+ language".
+- **Lane tabs** are small; each lane's note ("Not shown if unavailable in your country.") is the tab's ⓘ tooltip and hidden text in its panel.
+- **The top pick is a compact card:** monogram, name, maker (shortened), ☆ and "Start →" on one line; one line of what it is (ellipsis; full text as tooltip, read whole by screen readers, and on its page); up to 3 small chips in pick words ("✓ Kuwait", "✓ Free", "✓ No card"), full sentences as tooltip and hidden text.
+- **☆ Save is an icon button** (`aria-label` "Save <name>", `aria-pressed`; ★ when saved).
+- **Other picks are one-line rows** ("2. Messenger Meta Platforms ✓ Free ✓ No card ›") that open in place into their page link, ☆, Start, description and reasons. The summary holds no link or button. "✓ <your country>" is left out of rows (every pick in the lane works there).
+- **One row after the picks:** "Next: How to start with <top pick> →" (cut with an ellipsis, full text as tooltip), ⚖️ with the number of picks, and 🔗 Share these picks; both icon buttons have their words as label and tooltip.
+- **The save tip appears once:** only as a short line in Your CleverFox until the first save; no fox box or extra line under the picks.
+- **The fox's tips** are one slim line with ✕ ("Dismiss this tip"), one at a time; a dismissed tip never comes back (`cf_tips` in localStorage).
+- **Your CleverFox is folded** into one line ("⭐ Your CleverFox · 1 saved · 8 viewed · 19 new ▾"), at the end of the Find box; open or closed is remembered (`cf_you_open`).
+- **Inside it, tabs:** 🆕 New · ☆ Saved · 🕘 Recent with counts (`role="tablist"`, arrow keys, Home, End). Tabs with nothing in them are left out (New stays when it's the only one). Entries are one line: the name, then the maker in grey, cut short, with company endings (Inc., Ltd, LLC, GmbH…) left out for display and no maker when it repeats the name. Recent shows 5 and "+N more".
+- **One row of tools:** 🔔 Off/Weekly/Monthly ▾ · 📅 (when on) · 📰 RSS · ⬇️ ⬆️ 🗑️, each with its words as `aria-label` and tooltip; then "Kept only in this browser; never sent anywhere." and, with a reminder on, its note.
+- **Wide screens (two panes):** the heading and question are pinned at the top of the Find pane while the rest scrolls under them; the pane's `scroll-padding-top` follows the pin's height so focused items never sit under it. Phones keep a normal section.
+
 ## 1c. Picks, cards and getting around (decision 88)
 
-- **Picks:** lanes are tabs (one at a time, arrow keys between tabs; decision 93): a featured pick (description, up to 3 short chips, Start and Save) and the rest behind "+N more". Lanes follow the device; the API lane is "For developers" and comes last.
+- **Picks:** lanes are tabs (one at a time, arrow keys between tabs; decision 93): since decision 122 the top pick is a compact card and the rest are one-line rows that open in place (section 1b6). Lanes follow the device; the API lane is "For developers" and comes last.
 - **Cards:** one outlined action ("Get it →" and the like) to the listing's "How to start", and "Details ▾" to open the card. An opened card spans every column. Columns and the button row since decision 120: section 1b5.
 - **Getting around:** the top bar (decision 89), back to top after 1.5 screens, and a visible sort menu.
 - **Fun:** presets, Surprise me, the fox's tips and toasts, the memory bar (inside the fit chip since decision 120) and the save pop. Never points, streaks or anything that rewards time spent.
 
 ## 2. One primary action per screen
 
-- **Main page:** the question bar ("I want to … on …", then "Show my picks") is the main action, right under a one-sentence intro. Device, country and AI language are its setup pickers. The interface language is a small 🌐 in the header, kept apart from "AI that speaks". Picks show on every visit without a link. Browsing the tabs is secondary.
+- **Main page:** the question bar ("I want to … on …"; picks update as it changes, decision 122) is the main action, right under a one-sentence intro. Device, country and AI language are its setup pickers. The interface language is a small 🌐 in the header, kept apart from "AI that speaks". Picks show on every visit without a link. Browsing the tabs is secondary.
 - **Filters fold:** the search box, the family buttons and a Popular row are visible; every choice sits one tap away in a family's popover or All filters (decision 119).
-- **After picks:** the one main step is "How to start with <top pick> →", which links to `#start` on its page. "Show my picks" turns into a quiet outline button until the question changes. Compare and ☆ Save are secondary buttons.
+- **After picks:** the one main step is "How to start with <top pick> →", which links to `#start` on its page. Compare (⚖️ with its count) and Share (🔗) are icon buttons on the same row, and ☆ Save is an icon button by each pick's name (decision 122).
 - **Details and listing pages:** the order is the action row (☆ Save · ⚖️ Compare · 📤 Share ▾ · More ▾), then How to start, then "🌍 Using it in [country]", then the labelled facts, then links and sources. The X and YouTube summaries appear once: in the side panels on listing pages, and in the details on the main page.
 - **Listing pages redraw for the visitor** using their stored device, country and language. The "Using it in" box has its own country picker, so nobody is sent back to the main page.
 - **Primary styling:** the bright filled button (`.go-btn`) is for the one primary action only. Everything else uses `.share-btn` (outlined) or `.linkish` (text).
@@ -135,7 +153,7 @@ The same search, choices and counts as decision 98 in about 40% of the height (5
 ## 6. Personal data stays with the person
 
 - **Personal things live only in localStorage:** saved listings, recently viewed, visits and reminders, in `cf_you` (`you.js`). Device, country, language and look each have their own key. Nothing personal is sent to analytics or anywhere else.
-- **The visitor controls their data:** "Download my data", "load it on another device" and "clear it" are always available in "Your CleverFox".
+- **The visitor controls their data:** "Download my data", "load it on another device" and "clear it" are always available in "Your CleverFox" (since decision 122 as ⬇️ ⬆️ 🗑️ buttons with those words as labels and tooltips, under the line "Kept only in this browser; never sent anywhere.").
 - **Analytics:** GoatCounter counts page views and a few anonymous events (picks shown, empty searches with the filters used). Never the words typed, and never anything about the person.
 - **Third-party content loads only on request:** X posts after "Show the posts", YouTube after "▶ Play here" (youtube-nocookie.com). Thumbnails and widgets don't load by themselves.
 - **Reminders are the visitor's own:** a calendar event (.ics) and RSS feeds. CleverFox has no accounts and sends nothing.

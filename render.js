@@ -349,14 +349,20 @@ function fitChip(r, x) {
   const sh = shortVerdict(x.text).replace(/^Fits [\d.]+ GB/, 'Fits').replace(/^Needs [\d.]+ GB$/, 'Too big');
   return `<li class="vc v-${x.state} vc-fit bar-${bar}" style="--pct:${pct}%" title="${esc(`${x.text}. Needs about ${need} GB of your ${view.mem} GB`)}"><span aria-hidden="true"><span class="v-ic">${V_ICON[x.state]}</span> ${esc(sh)} <span class="fit-n">· ${esc(need)} of ${esc(view.mem)} GB</span></span><span class="vh">${esc(`${x.text}. Needs about ${need} GB of your ${view.mem} GB.`)}</span></li>`;
 }
-export function verdictChips(r, max = 5) {
+// Picks in the Find pane use still shorter words (decision 122): "✓ Kuwait · ✓ Free · ✓ No card"; the full sentence stays.
+const PICK_SHORT = [[/^Works in (.+)$/, '$1'], [/^Free plan$/, 'Free'], [/^Free online$/, 'Free'], [/^Free app$/, 'Free'], [/^No card needed$/, 'No card'], [/^Speaks (.+)$/, '$1']];
+const pickShort = (t) => { let s2 = chipShort(t); for (const [re, x] of PICK_SHORT) if (re.test(s2)) s2 = s2.replace(re, x); return s2; };
+// opts.tight: the pick words above; opts.inline: spans instead of a list (inside a pick row's summary); opts.skip: verdicts to leave out.
+export function verdictChips(r, max = 5, opts = {}) {
   // The fit chip stays even when every card shares its verdict: its numbers are this listing's own.
   let all = verdicts(r).filter((x) => x.fit || !view.common.includes(x.text));
+  if (opts.skip) all = all.filter((x) => !opts.skip(x));
   // "Free" is said once: free to download and also free online make one chip.
   const fd = all.find((x) => x.text === 'Free to download'); const fo = all.find((x) => /^Also free online$/.test(x.text));
   if (fd && fo) { all = all.filter((x) => x !== fo); fd.text = 'Free to download, and also free online'; fd.short = 'Free'; }
   const v = all.slice(0, max);
-  return v.length ? `<ul class="vchips">${v.map((x) => (x.fit && fitChip(r, x)) || (() => { const sh = x.short || chipShort(x.text); const ic = CHIP_ICON[sh] || V_ICON[x.state]; return `<li class="vc v-${x.state}" title="${esc(x.text + (termTip(x.text.match(TERM_RE)?.[0] || '') ? `: ${termTip(x.text.match(TERM_RE)[0])}` : ''))}"><span aria-hidden="true"><span class="v-ic">${ic}</span> ${esc(sh)}</span><span class="vh">${esc(x.text)}</span></li>`; })()).join('')}</ul>` : '';
+  const [wrap, item] = opts.inline ? ['span', 'span'] : ['ul', 'li'];
+  return v.length ? `<${wrap} class="vchips${opts.tight ? ' vchips-tight' : ''}">${v.map((x) => (!opts.inline && x.fit && fitChip(r, x)) || (() => { const sh = x.short && !opts.tight ? x.short : (opts.tight ? pickShort : chipShort)(x.short && opts.tight ? x.short : x.text); const ic = CHIP_ICON[sh] || V_ICON[x.state]; return `<${item} class="vc v-${x.state}" title="${esc(x.text + (termTip(x.text.match(TERM_RE)?.[0] || '') ? `: ${termTip(x.text.match(TERM_RE)[0])}` : ''))}"><span aria-hidden="true"><span class="v-ic">${ic}</span> ${esc(sh)}</span><span class="vh">${esc(x.text)}</span></${item}>`; })()).join('')}</${wrap}>` : '';
 }
 // A small coloured circle with the maker's initials, built here (no outside images), so long lists are easier to scan.
 export function monogram(r) {

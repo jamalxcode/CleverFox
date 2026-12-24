@@ -9,7 +9,7 @@ const S = {
     device: 'Your device', country: 'Your country', memory: 'Memory…', choose: 'Choose…', language: 'Language',
     hint: "💡 Tell us your device's memory and your country: CleverFox then puts first, and highlights, the models that fit your machine and the apps and services that work in your country and accept a way you can pay.",
     tagline: 'AI models, datasets, apps and hosting from every source, and whether you can use them where you live: free options, paying without a card, local models and nearby data centers.',
-    find: 'Find what to use', iwant: 'I want to', on: 'on', computer: 'my computer', phone: 'my phone', web: 'the web (no download)', go: 'Show my picks',
+    find: 'Find what to use', iwant: 'I want to', on: 'on', computer: 'my computer', phone: 'my phone', web: 'the web', go: 'Show my picks',
     note: 'Uses your device memory and country from the pickers above. Picks come from stated facts: memory fit, independent benchmarks, popularity, free options, country and ways to pay. Only checked apps and hosts.',
     models: 'Models', datasets: 'Datasets', apps: 'Apps', hosting: 'Hosting', search: 'Search or describe…', empty: 'Nothing matches these filters. Try removing one.',
     newweek: '🆕 New this week', runself: '💻 Run it yourself', offline: '📱 Offline on your phone', appsCol: '📲 Apps', online: '🧑‍💻 For developers (API)',

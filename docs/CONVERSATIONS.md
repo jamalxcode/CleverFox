@@ -12,6 +12,11 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-24: a shorter left pane
+**Where:** Claude Code session
+**Asked:** "can we make more info fit with less need of scrolling for the left pane, give me 20 suggestions", then "do it all".
+**Outcome:** All 20 built (decision 122, INTERFACE-RULES 1b6): the question on one line with live picks, presets in one row, setup on one line, the top pick as a compact card and the rest as one-line rows, one row for Next, Compare and Share, an ⓘ for how picks are ordered, slim dismissible fox tips, Your CleverFox folded with New · Saved · Recent tabs and one row of icon buttons, and the question pinned on wide screens. Returning visitor's pane 1,863 → 482 px on a laptop, 2,014 → 456 px on a phone.
+**Open:** the new text is English only; touch screens see a lane's note only through screen-reader text (no hover).
 ## 2026-12-24: X running out
 **Where:** Claude Code session
 **Asked:** "i keep geting the X running out, but a lot of new AI announcements are on X, how can we mitigate that and read from X for free, give me 10 suggestions"; then "give me better suggestions"; then "do it all" to the ten: API providers' model lists, makers' Hugging Face organisations, Bluesky, changelog pages, Techmeme, Google News, Chinese labs, X only to confirm, per-listing X searches only for the week's launches, and spreading the X budget with a plain "X paused" on the status page.
