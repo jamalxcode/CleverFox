@@ -2,7 +2,7 @@
 // (memory fit, independent benchmarks, popularity, praise on X, free status, country availability,
 // payment without a card); every pick carries the reasons it was picked. No hidden quality score.
 import * as R from './render.js?v=__BUILD__';
-const { availableIn, popularity, countryName, fmtNum, CAPS, speaks, langName, playNoCard, shortPay, recordAccesses, methodsOf, cardFree, methodFor } = R;
+const { availableIn, popularity, countryName, fmtNum, CAPS, speaks, langName, playNoCard, shortPay, recordAccesses, methodsOf, cardFree, methodFor, paramsNum, METHOD_LABELS } = R;
 const langReason = (r, l) => speaks(r, l) ? `🗣️ ${langName(l)}` : null;
 // A language chosen for the picks is a requirement: only listings that state they handle it (unknown doesn't count).
 const speaksIt = (r, l) => !l || speaks(r, l) === true;
@@ -27,7 +27,74 @@ export function cardFreeRoutes(r, country) {
 }
 export const hasCardFreeRoute = (r, country) => { const x = cardFreeRoutes(r, country); return x.direct.length > 0 || x.play.length > 0; };
 
-const eciOf = (r) => { const b = (r.independent_benchmarks || []).find((x) => x.id === 'epoch_eci' || x.id === 'aa_intelligence'); const n = b ? parseFloat(b.display) : NaN; return Number.isFinite(n) ? { n, id: b.id } : null; };
+const eciOf = (r) => { const b = (r.independent_benchmarks || []).find((x) => x.id === 'epoch_eci' || x.id === 'aa_intelligence'); const n = b ? parseFloat(b.display) : NaN; return Number.isFinite(n) ? { n, id: b.id, applies_to: b.applies_to } : null; };
+
+// Free online means a provider route that is free on both input and output (the build's online_free, or a full
+// record's online routes marked free). A route that only charges for input (output price 0) is NOT free.
+export const isFreeOnline = (r) => r.answers?.online_free === true || (Array.isArray(r.online) && r.online.some((p) => p && p.free === true));
+// The online price line: free, "from $X" when a paid route has a price above 0, else no price claimed.
+export function onlinePrice(r) {
+  if (isFreeOnline(r)) return { free: true, from: 0 };
+  const from = r.online_from;
+  return { free: false, from: Number.isFinite(from) && from > 0 ? from : null };
+}
+
+// A size in billions of parameters, from a number (already in B) or a label like "1.5b", "70B", "8x7B".
+const toB = (x) => { if (x == null || x === '') return NaN; if (typeof x === 'number') return x; const n = paramsNum(x); return Number.isFinite(n) ? n / 1e9 : NaN; };
+const near = (a, b) => Number.isFinite(a) && Number.isFinite(b) && Math.abs(a - b) <= 0.1 * Math.max(a, b);
+// The sizes a parameter claim names ("7B, 13B, 70B"; an "active" count is not a size).
+const claimSizes = (r) => String(r.parameters?.value || '').split(/,\s*/).filter((x) => x && !/\bactiv(e|ated)\b|\bper token\b/i.test(x)).map(toB).filter(Number.isFinite);
+// The independent score to rank a listing by when `limit` GB is the memory it may use, or why there is none.
+// A score counts only for the version that fits: the one it measured (benchmark applies_to; without it, the largest
+// size, which is what independent benchmarks test). A listing whose fitting version is a smaller one (DeepSeek R1's
+// 1.5B on 4 GB, scored as the 671B) gets no score: { e: null, other: true }. Unknown sizes: the score is kept.
+export function benchForFit(r, limit) {
+  const e = eciOf(r); if (!e) return { e: null, other: false };
+  const opts = (r.hardware?.options || []).filter((o) => Number.isFinite(o?.memory_gb)).map((o) => ({ label: String(o.label || ''), b: toB(o.label), mem: o.memory_gb }));
+  const sizes = [...claimSizes(r), ...opts.map((o) => o.b).filter(Number.isFinite)];
+  const largestB = sizes.length ? Math.max(...sizes) : NaN;
+  const appliesB = toB(e.applies_to);
+  if (opts.length) {
+    const fit = opts.filter((o) => o.mem <= limit).sort((a, b) => b.mem - a.mem)[0];
+    if (!fit) return { e: null, other: true };
+    const fitB = Number.isFinite(fit.b) ? fit.b : largestB; // a repo-named option ("org/Model") is the full model
+    if (e.applies_to != null && e.applies_to !== '') {
+      const same = (Number.isFinite(appliesB) && near(appliesB, fitB)) || String(e.applies_to).toLowerCase() === fit.label.toLowerCase();
+      return same ? { e, other: false } : { e: null, other: true };
+    }
+    const maxMem = Math.max(...opts.map((o) => o.mem));
+    // No stated size: the score is the largest version's; it counts only when that version is the one that fits.
+    return fit.mem === maxMem || near(fitB, largestB) ? { e, other: false } : { e: null, other: true };
+  }
+  // Slim records (no per-size table): a size fits when its 4-bit weights (0.5 GB per billion parameters) fit.
+  const measured = Number.isFinite(appliesB) ? appliesB : largestB;
+  if (!Number.isFinite(measured)) return { e, other: false }; // nothing to tell: keep the score
+  return measured * 0.5 <= Math.max(limit, (r.hardware?.min_memory_gb || 0) * 1.5) ? { e, other: false } : { e: null, other: true };
+}
+
+// Main-page helpers kept here so they can be tested offline (app.js is tied to the page).
+// A language's English name, or null when the browser can't name it (it gives the code back). Short real names such as
+// Lao, Ewe, Ga and Luo are names, not codes.
+// Intl.DisplayNames gives the code itself (as written or in canonical form) when it has no name; "luo" -> "Luo" is a name.
+const canon = (c) => { try { return Intl.getCanonicalLocales(c)[0]; } catch { return c; } };
+export const langLabel = (c) => { if (!c || typeof c !== 'string') return null; const n = langName(c); return n && n.trim() && n !== c && n !== canon(c) ? n : null; };
+// The words a listing is found by in the search box: names, maker, description, categories, tasks, languages,
+// publisher country, and the ways to pay it states (so "PayPal" finds the apps that take PayPal).
+export function searchText(r, extra = []) {
+  const pay = recordAccesses(r).flatMap((a) => methodsOf(a).filter((m) => m.method && m.method !== 'other').flatMap((m) => [m.method, METHOD_LABELS[m.method]]));
+  return [r.name, ...extra, ...(Array.isArray(r.variants) && r.type !== 'model' ? r.variants.map((v) => v.name) : []), r.publisher, r.publisher_name, r.description, r.family, ...(r.categories || []), ...(r.tasks || []),
+    ...(Array.isArray(r.languages?.value) ? r.languages.value.map((c) => langLabel(c) || c) : []),
+    r.publisher_region?.value && r.publisher_region.value !== 'unknown' ? countryName(r.publisher_region.value) : '',
+    ...pay.map((x) => (x ? String(x).replace(/_/g, ' ') : ''))].filter(Boolean).join(' ').toLowerCase();
+}
+export const matchesWords = (hay, q) => String(q || '').toLowerCase().split(/\s+/).filter(Boolean).every((w) => hay.includes(w));
+// Whether the visitor's setup says anything about a listing: memory only about models, the country only about
+// listings with access facts (apps, hosts, models with paid access). Datasets: neither, so they are never held back.
+export function setupApplies(r, v) {
+  if (v.mem && r.type === 'model') return true;
+  if (v.country && (r.type === 'app' || r.type === 'host' || (r.distributions || []).some((d) => d.access))) return true;
+  return false;
+}
 const pop = (r) => Math.log10(1 + popularity(r));
 const famKey = (r) => (r.family || r.name).toLowerCase().replace(/[-_\s.]+/g, ' ').split(' ').slice(0, 2).join(' ');
 // Only listings that themselves claim the task count for it.
@@ -56,10 +123,10 @@ export function pickModelsLocal(models, { task, mem, vram, ulang, free }) {
   // Figures from the download size must fit in 80% of memory; rough estimates from the parameter count in 50%.
   const c = models.filter((r) => okModel(r) && r.local_ready && r.hardware && fitsTask(r, task) && speaksIt(r, ulang) && (!free || r.answers?.free === 'free_download') && r.hardware.min_memory_gb <= m * (isEst(r) ? 0.5 : 0.8));
   return top(c.map((r) => {
-    const e = eciOf(r); const need = r.hardware.min_memory_gb;
+    const { e, other } = benchForFit(r, m * (isEst(r) ? 0.5 : 0.8)); const need = r.hardware.min_memory_gb;
     // With a graphics card (NVIDIA or AMD), a model that fits its memory runs fast; one that doesn't runs slower from memory.
     const onGpu = vram ? need <= vram * 0.9 : null;
-    const reasons = [isEst(r) ? `≈ needs about ${need} GB (rough estimate from its size)` : `✓ fits ${mem ? `your ${m} GB` : `${m} GB`} (needs ~${need} GB)`, onGpu === true && `⚡ fits your ${vram} GB graphics card (fast)`, onGpu === false && `slower: too big for your ${vram} GB graphics card`, benchReason(e), popularity(r) ? `↓ ${fmtNum(Math.round(popularity(r)))} downloads / pulls` : null, r.answers?.free === 'free_download' && '🆓 free download', langReason(r, ulang)].filter(Boolean);
+    const reasons = [isEst(r) ? `≈ needs about ${need} GB (rough estimate from its size)` : `✓ fits ${mem ? `your ${m} GB` : `${m} GB`} (needs ~${need} GB)`, onGpu === true && `⚡ fits your ${vram} GB graphics card (fast)`, onGpu === false && `slower: too big for your ${vram} GB graphics card`, other ? '📊 its independent score is for a larger version, not the one that fits' : benchReason(e), popularity(r) ? `↓ ${fmtNum(Math.round(popularity(r)))} downloads / pulls` : null, r.answers?.free === 'free_download' && '🆓 free download', langReason(r, ulang)].filter(Boolean);
     // Using more of the available memory usually means a stronger model (not counted for rough estimates).
     const score = benchScore(e) * 1.5 + pop(r) + (isEst(r) ? 0 : (need / m) * 2) + (onGpu ? 2 : 0);
     return { r, score, reasons, key: famKey(r) };
@@ -67,11 +134,11 @@ export function pickModelsLocal(models, { task, mem, vram, ulang, free }) {
 }
 
 export function pickModelsOnline(models, { task, ulang, free }) {
-  const c = models.filter((r) => okModel(r) && r.answers?.online && fitsTask(r, task) && speaksIt(r, ulang) && (!free || r.online_from === 0 || r.answers?.online_free === true));
+  const c = models.filter((r) => okModel(r) && r.answers?.online && fitsTask(r, task) && speaksIt(r, ulang) && (!free || isFreeOnline(r)));
   return top(c.map((r) => {
-    const e = eciOf(r); const from = r.online_from;
-    const reasons = [from === 0 ? '🆓 free online' : Number.isFinite(from) ? `☁️ from $${from} per million tokens` : '☁️ online through API providers', r.answers.online_no_card && '🪙 a provider takes payment without a card', benchReason(e), `${r.answers.online} provider${r.answers.online > 1 ? 's' : ''}`, langReason(r, ulang)].filter(Boolean);
-    const score = benchScore(e) * 1.5 + pop(r) * 0.6 + (from === 0 ? 2 : 0) + (r.answers.online_no_card ? 1.5 : 0) + Math.min(r.answers.online, 6) * 0.3;
+    const e = eciOf(r); const price = onlinePrice(r);
+    const reasons = [price.free ? '🆓 free online' : price.from != null ? `☁️ from $${price.from} per million output tokens` : '☁️ online through API providers', r.answers.online_no_card && '🪙 a provider takes payment without a card', benchReason(e), `${r.answers.online} provider${r.answers.online > 1 ? 's' : ''}`, langReason(r, ulang)].filter(Boolean);
+    const score = benchScore(e) * 1.5 + pop(r) * 0.6 + (price.free ? 2 : 0) + (r.answers.online_no_card ? 1.5 : 0) + Math.min(r.answers.online, 6) * 0.3;
     return { r, score, reasons, key: famKey(r) };
   }));
 }

@@ -50,14 +50,25 @@ export function load() {
     return out;
   } catch { return blank(); }
 }
-function write(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { /* storage unavailable: features still work for this visit */ } return d; }
-export function update(fn) { const d = load(); fn(d); return write(d); }
+// Writes the data and reads it back: true only when the browser really kept it (storage full, turned off or private
+// browsing can refuse a write, sometimes without an error).
+export function write(d) {
+  const text = JSON.stringify(d);
+  try { localStorage.setItem(KEY, text); return localStorage.getItem(KEY) === text; } catch { return false; }
+}
+// A save the browser refused: callers show an error and leave the choice as it was, so the visitor can try again.
+export class StorageError extends Error { constructor() { super('Your browser did not let CleverFox store this (its storage may be full, turned off or in private mode). Nothing was changed; please try again.'); this.name = 'StorageError'; } }
+// Background updates (view, picks, visits): a refused write only loses the convenience, so it is not an error.
+export function update(fn) { const d = load(); fn(d); write(d); return d; }
 
 const brief = (r, path) => ({ id: r.id, name: r.name, type: r.type, publisher: r.publisher_name || r.publisher || '', path, at: new Date().toISOString() });
 export const isSaved = (id) => load().saved.some((s) => s.id === id);
+// Saves or unsaves a listing; returns true when it is now saved. Throws StorageError when the browser refused the
+// change (nothing changed then: the listing keeps its old state, so the visitor can try again).
 export function toggleSave(r, path) {
-  let on = false;
-  update((d) => { const i = d.saved.findIndex((s) => s.id === r.id); if (i >= 0) d.saved.splice(i, 1); else { d.saved.unshift(brief(r, path)); on = true; } });
+  const d = load(); let on = false;
+  const i = d.saved.findIndex((s) => s.id === r.id); if (i >= 0) d.saved.splice(i, 1); else { d.saved.unshift(brief(r, path)); on = true; }
+  if (!write(d)) throw new StorageError();
   return on;
 }
 export function addRecent(r, path) {
@@ -83,7 +94,9 @@ export function importText(text) {
   try { d = JSON.parse(text); } catch { throw new Error('This is not a CleverFox data file (it could not be read). Your current data is unchanged.'); }
   const bad = problems(d);
   if (bad.length) throw new Error(`${bad[0] === 'This is not a CleverFox data file.' ? bad[0] : `This file has problems, so nothing was loaded: ${bad.slice(0, 3).join('; ')}${bad.length > 3 ? ` (and ${bad.length - 3} more)` : ''}.`} Your current data is unchanged.`);
-  return write(clean(d));
+  const out = clean(d);
+  if (!write(out)) throw new StorageError();
+  return out;
 }
 export function clearAll() { try { localStorage.removeItem(KEY); } catch {} }
 
@@ -104,5 +117,8 @@ export function wireListingPage(r, path, root = document) {
   const b = root.querySelector('[data-act="save"]'); if (!b) return;
   const label = () => { const on = isSaved(r.id); b.textContent = on ? '★ Saved' : '☆ Save'; b.setAttribute('aria-pressed', String(on)); };
   b.hidden = false; label();
-  b.addEventListener('click', () => { toggleSave(r, path); label(); });
+  b.addEventListener('click', () => {
+    try { toggleSave(r, path); } catch (e) { alert(e.message); } // refused: the button keeps its old label, ready to try again
+    label();
+  });
 }

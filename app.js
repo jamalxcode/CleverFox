@@ -1,6 +1,6 @@
 // CleverFox: loads the catalog one listing type at a time and renders it with filters.
 import { LANGS, t, pickLang, applyLang } from './i18n.js?v=__BUILD__';
-import { pickModelsLocal, pickModelsOnline, pickApps, pickOffline, TASKS, encodeStart, decodeStart, ORDERING, cardFreeRoutes, hasCardFreeRoute } from './picks.js?v=__BUILD__';
+import { pickModelsLocal, pickModelsOnline, pickApps, pickOffline, TASKS, encodeStart, decodeStart, ORDERING, cardFreeRoutes, hasCardFreeRoute, langLabel, searchText, matchesWords, setupApplies, onlinePrice } from './picks.js?v=__BUILD__';
 import * as you from './you.js?v=__BUILD__';
 import { verdictStrip, verdictChips, plainWhat, listRow, verdicts, shortVerdict, displayName } from './render.js?v=__BUILD__';
 import { CAP_TIPS } from './render.js?v=__BUILD__';
@@ -33,8 +33,9 @@ function options(values, labeler = (v) => v) {
   return [...new Set(values.filter(Boolean))].map((v) => [v, labeler(v)]).sort((a, b) => a[1].localeCompare(b[1]));
 }
 // Languages: one entry per language (several codes, such as ay/aym/ayr, name the same one), only codes the
-// browser can name (bare codes like "atj" are left out), with how many listings have it. The value is the name.
-const langOf = (c) => { const n = langName(c); return n && !/^[a-z]{2,3}([-_][a-z0-9]+)*$/i.test(n) ? n : null; };
+// browser can name (codes it can't name come back unchanged and are left out; short names such as Lao, Ewe, Ga and
+// Luo are kept), with how many listings have it. The value is the name.
+const langOf = langLabel;
 const langCache = new WeakMap(); // each listing's language names, worked out once (recomputing them per choice made taps take seconds)
 const langsOf = (r) => { let s = langCache.get(r); if (!s) { s = new Set((Array.isArray(r.languages?.value) ? r.languages.value : []).map(langOf).filter(Boolean)); langCache.set(r, s); } return s; };
 function langOptions(recs) {
@@ -196,7 +197,11 @@ $('#spot-clear').addEventListener('click', () => { clearFilters(); $('#q').focus
 let sugg = []; let suggAt = -1;
 function renderSuggest() {
   const q = $('#q').value.trim().toLowerCase(); const box = $('#suggest');
-  sugg = q.length < 2 ? [] : famsNow.flatMap((f) => f.items.map((it) => ({ f, it }))).filter(({ it }) => !isOn(it) && (it.n == null || it.n > 0) && it.label.toLowerCase().includes(q)).sort((a, b) => (b.it.n ?? 0) - (a.it.n ?? 0)).slice(0, 7);
+  // Counted without the typed words: choosing a suggestion replaces them (typing "PayPal" offers the PayPal choice
+  // with every listing that takes it, even when no listing's text says PayPal).
+  const cands = q.length < 2 ? [] : famsNow.flatMap((f) => f.items.map((it) => ({ f, it }))).filter(({ it }) => !isOn(it) && it.label.toLowerCase().includes(q));
+  const counted = cands.map(({ f, it }) => ({ f, it: { ...it, n: it.n == null || it.special || !PRED[it.key] ? it.n : without('q', () => recordsOf(state.type).filter((r) => matches(r, it.key) && PRED[it.key](r, it.val)).length) } }));
+  sugg = counted.filter(({ it }) => it.n == null || it.n > 0).sort((a, b) => (b.it.n ?? 0) - (a.it.n ?? 0)).slice(0, 7);
   suggAt = sugg.length ? 0 : -1;
   box.hidden = !sugg.length; $('#q').setAttribute('aria-expanded', String(!!sugg.length));
   box.innerHTML = sugg.map(({ f, it }, i) => `<li role="option" id="sg-${i}" class="sg${i === suggAt ? ' on' : ''}" aria-selected="${i === suggAt}" data-i="${i}"><span class="sg-fam fam-${f.color}">${esc(f.label)}</span> ${esc(it.label)}${it.n != null ? ` <span class="muted">${it.n}</span>` : ''}</li>`).join('');
@@ -214,18 +219,16 @@ $('#q').addEventListener('keydown', (e) => {
 $('#q').addEventListener('blur', () => setTimeout(() => { $('#suggest').hidden = true; }, 120));
 $('#spot').addEventListener('click', (e) => { if (!e.target.closest('button')) $('#q').focus(); });
 
+// Search words per listing (names, maker, description, languages, country, ways to pay), worked out once per record.
+const hayCache = new WeakMap();
+const hayOf = (r) => { let h = hayCache.get(r); if (h === undefined) { h = searchText(r, [displayName(r)]); hayCache.set(r, h); } return h; };
 const idCache = new Map();
 const idsOf = (t) => { const list = recordsOf(t); const c = idCache.get(t); if (c && c.list === list) return c.ids; const ids = new Set(list.map((x) => x.id)); idCache.set(t, { list, ids }); return ids; };
 function matches(r, skip) {
   const f = state.f[r.type];
   // Community versions sit under their original ("+N community versions") unless asked for, or a search is typed.
   if (r.copy_of && !f.versions && !f.uncensored && !state.q && idsOf(r.type).has(r.copy_of)) return false; // uncensored copies show when asked for
-  if (state.q) {
-    const hay = [r.name, displayName(r), ...(Array.isArray(r.variants) && r.type !== 'model' ? r.variants.map((v) => v.name) : []), r.publisher, r.description, r.family, ...(r.categories || []), ...(r.tasks || []),
-      ...(Array.isArray(r.languages?.value) ? r.languages.value.map(langName) : []),
-      known(r.publisher_region) ? countryName(r.publisher_region.value) : ''].join(' ').toLowerCase();
-    if (!state.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w))) return false;
-  }
+  if (state.q && !matchesWords(hayOf(r), state.q)) return false;
   if (skip !== 'cap' && state.caps.length && r.type !== 'host' && !state.caps.some((c) => PRED.cap(r, c))) return false;
   for (const [k, v] of Object.entries(f)) {
     if (k === skip || !PRED[k] || k === 'versions') continue;
@@ -312,7 +315,7 @@ function emptyHelp() {
     + (other.length ? `<p>Or look in ${other.map(([t, n]) => `<button type="button" class="share-btn" data-goto="${t}">${esc(TYPE_WORDS[t])} (${n})</button>`).join(' ')}</p>` : '')
     + (act.length > 1 ? '<p><button type="button" class="linkish" data-clear-all>Clear all filters</button></p>' : '');
 }
-const matchesText = (r) => { const hay = [r.name, displayName(r), ...(Array.isArray(r.variants) && r.type !== 'model' ? r.variants.map((v) => v.name) : []), r.publisher, r.description, r.family].join(' ').toLowerCase(); return state.q.toLowerCase().split(/\s+/).every((w) => hay.includes(w)); };
+const matchesText = (r) => matchesWords(hayOf(r), state.q);
 function clearFilters(key) {
   if (!key || key === 'q') { state.q = ''; $('#q').value = ''; }
   if (!key || key === 'cap') state.caps = [];
@@ -418,12 +421,12 @@ for (const [sel, key] of [['#hw-os', 'os'], ['#hw-gpu', 'gpu'], ['#hw-vram', 'vr
   state[key] = key === 'vram' ? +e.target.value : e.target.value; store.set(key, key === 'vram' && !state.vram ? '' : String(state[key]));
   if (key === 'gpu' && state.gpu === 'apple' && !state.os) { state.os = 'macos'; store.set('os', 'macos'); $('#hw-os').value = 'macos'; }
   $('#hw-vram-l').hidden = !['nvidia', 'amd'].includes(state.gpu);
-  syncView(); renderFilters(); render(); renderSetup(); if ($('#picks').childElementCount) showPicks(false);
+  syncView(); renderFilters(); render(); renderSetup(); if ($('#picks').childElementCount) showPicks(false); refreshCompare();
 });
 $('#hw-os').value = state.os; $('#hw-gpu').value = state.gpu; $('#hw-vram').value = String(state.vram || 0); $('#hw-vram-l').hidden = !['nvidia', 'amd'].includes(state.gpu);
-$('#mem').addEventListener('change', (e) => { state.mem = +e.target.value; syncView(); store.set('mem', e.target.value === '0' ? '' : e.target.value); renderFilters(); render(); renderSetup(); if ($('#picks').childElementCount) showPicks(false); });
-$('#ulang').addEventListener('change', (e) => { state.ulang = e.target.value; syncView(); store.set('ulang', state.ulang); render(); renderSetup(); if ($('#picks').childElementCount) showPicks(false); });
-$('#country').addEventListener('change', (e) => { state.country = e.target.value; syncView(); store.set('country', state.country); renderFilters(); render(); renderSetup(); if ($('#picks').childElementCount) showPicks(false); });
+$('#mem').addEventListener('change', (e) => { state.mem = +e.target.value; syncView(); store.set('mem', e.target.value === '0' ? '' : e.target.value); renderFilters(); render(); renderSetup(); if ($('#picks').childElementCount) showPicks(false); refreshCompare(); });
+$('#ulang').addEventListener('change', (e) => { state.ulang = e.target.value; syncView(); store.set('ulang', state.ulang); render(); renderSetup(); if ($('#picks').childElementCount) showPicks(false); refreshCompare(); });
+$('#country').addEventListener('change', (e) => { state.country = e.target.value; syncView(); store.set('country', state.country); renderFilters(); render(); renderSetup(); if ($('#picks').childElementCount) showPicks(false); refreshCompare(); });
 
 // Three looks: Dark ("Matrix", the default), In between (dim slate) and Light ("terminal paper"), stored as "look".
 // (The old "theme" setting from the first design is ignored, so everyone starts on Dark.)
@@ -458,7 +461,7 @@ $('#country').insertAdjacentHTML('beforeend', catalog.countries.map(([c, n]) => 
 // bare codes such as "aa" and repeats such as two "Akan" entries are left out. A saved choice is always kept.
 {
   const named = new Map();
-  for (const l of catalog.languages || []) { const n = langName(l); if ((n && !/^[a-z]{2,3}([-_][a-z0-9]+)*$/i.test(n) && !named.has(n)) || l === state.ulang) named.set(n || l, l); }
+  for (const l of catalog.languages || []) { const n = langLabel(l); if ((n && !named.has(n)) || l === state.ulang) named.set(n || l, l); }
   $('#ulang').insertAdjacentHTML('beforeend', [...named].sort((a, b) => a[0].localeCompare(b[0])).map(([n, l]) => `<option value="${l}"${l === state.ulang ? ' selected' : ''}>${esc(n)}</option>`).join(''));
 }
 const total = Object.values(catalog.counts).reduce((a, b) => a + b, 0);
@@ -499,7 +502,7 @@ function compareTable(recs) {
     ['Free', (r) => esc(FREE_TEXT[r.answers?.free] || FREE_LABELS[r.access?.free?.value] || 'unknown')],
     ['Runs locally', (r) => r.type === 'model' ? yes(!!r.local_ready) : '—'],
     ['Memory needed', (r) => r.hardware ? `~${r.hardware.min_memory_gb} GB (${r.hardware.recommended_gb} GB recommended)` : '—'],
-    ['Use it online', (r) => r.answers?.online ? (r.online_from === 0 ? 'free' : Number.isFinite(r.online_from) ? `from $${r.online_from} / M tokens` : 'yes') : '—'],
+    ['Use it online', (r) => { if (!r.answers?.online) return '—'; const p = onlinePrice(r); return p.free ? 'free' : p.from != null ? `from $${p.from} / M output tokens` : 'yes'; }],
     ['Independent benchmark', (r) => esc((r.independent_benchmarks || []).map((b) => `${b.id === 'epoch_eci' ? 'ECI' : 'AA'} ${b.display}`).join(', ') || '—')],
     ['License', (r) => esc(r.license?.value || '—')],
     [state.country ? `Available in ${countryName(state.country)}` : 'Available in your country', (r) => state.country ? esc(r.type === 'model' && (r.distributions || []).some((d) => d.availability === 'downloadable') ? 'download' : availableIn(r.access, state.country)) : 'choose your country'],
@@ -509,18 +512,22 @@ function compareTable(recs) {
   ];
   return `<div class="cmp-scroll"><table class="cmp"><thead><tr><th></th>${recs.map((r) => `<th><a href="${esc(listingPath(r))}">${esc(r.name)}</a></th>`).join('')}</tr></thead><tbody>${rows.map(([h, f]) => `<tr><th>${esc(h)}</th>${recs.map((r) => `<td>${f(r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
-async function showCompare(ids, push = true) {
+// The comparison on show (its ids), rebuilt when the setup changes so availability and paying follow the country.
+let cmpShown = [];
+function refreshCompare() { if (cmpShown.length && !$('#compare').hidden) showCompare(cmpShown, false, false); }
+async function showCompare(ids, push = true, scroll = true) {
   const types = [...new Set(ids.map((id) => id.split(':')[1]))];
   await Promise.all(types.filter((t) => TYPES.includes(t)).map(ensureLoaded));
   const recs = ids.map(recById).filter(Boolean);
   if (!recs.length) return;
+  cmpShown = recs.map((r) => r.id);
   $('#compare').hidden = false;
   $('#compare-table').innerHTML = compareTable(recs) + `<p class="share"><button class="share-btn" type="button" id="cmp-share">🔗 Share this comparison</button></p>`;
   const hash = `#compare=${recs.map((r) => r.id).join('|')}`;
   if (push) history.replaceState(null, '', hash);
   const url = pageBase() + hash; // this comparison's own link, whatever the address bar shows now
   $('#cmp-share').addEventListener('click', async () => { try { await navigator.clipboard.writeText(url); $('#cmp-share').textContent = '✓ Link copied'; } catch { prompt('Copy this link:', url); } });
-  $('#compare').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (scroll) $('#compare').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 $('#list').addEventListener('click', (e) => {
   const b = e.target.closest('[data-compare]'); if (!b) return;
@@ -529,7 +536,7 @@ $('#list').addEventListener('click', (e) => {
   renderCompareBar();
 });
 $('#compare-go').addEventListener('click', () => showCompare(cmp));
-$('#compare-clear').addEventListener('click', () => { cmp.length = 0; renderCompareBar(); $('#compare').hidden = true; });
+$('#compare-clear').addEventListener('click', () => { cmp.length = 0; cmpShown = []; renderCompareBar(); $('#compare').hidden = true; });
 new MutationObserver((ms) => { if (ms.some((m) => [...m.addedNodes].some((n) => n.nodeType === 1 && (n.matches?.('[data-compare]') || n.querySelector?.('[data-compare]'))))) renderCompareBar(); }).observe($('#list'), { childList: true, subtree: true });
 
 // ---- find what to use: top picks ----
@@ -538,7 +545,7 @@ function renderTasks() { const v = $('#s-task').value; $('#s-task').innerHTML = 
 $('#lang').innerHTML = Object.entries(LANGS).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join('');
 $('#lang').value = pickLang(store.get('lang'));
 applyLang($('#lang').value); renderTasks();
-$('#lang').addEventListener('change', (e) => { store.set('lang', e.target.value); applyLang(e.target.value); renderTasks(); if ($('#picks').childElementCount) showPicks(false); });
+$('#lang').addEventListener('change', (e) => { store.set('lang', e.target.value); applyLang(e.target.value); renderTasks(); if ($('#picks').childElementCount) showPicks(false); refreshCompare(); });
 
 // "Free only" comes from a preset (Free AI in Arabic) or a shared link; changing the question clears it.
 let pickFree = false;
@@ -635,7 +642,8 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-save]'); if (!b) return;
   const id = b.dataset.save; const r = pickRecs.get(id) || recById(id) || you.load().saved.find((x) => x.id === id);
   if (!r) return;
-  if (you.toggleSave(r, r.path || listingPath(r))) { toast('⭐ Saved! Find it in Your CleverFox.'); foxReact('happy'); }
+  // A refused save shows why and leaves the button as it was (☆ Save), so the visitor can try again.
+  try { if (you.toggleSave(r, r.path || listingPath(r))) { toast('⭐ Saved! Find it in Your CleverFox.'); foxReact('happy'); } } catch (err) { toast(`⚠️ Not saved. ${err.message}`); }
   document.querySelectorAll(`[data-save="${CSS.escape(id)}"]`).forEach((x) => labelSaves(x.parentElement));
   renderYou();
 });
@@ -736,7 +744,7 @@ function renderYou() {
 }
 $('#you').addEventListener('click', (e) => {
   const u = e.target.closest('[data-unsave]');
-  if (u) { const x = you.load().saved.find((s) => s.id === u.dataset.unsave); if (x) you.toggleSave(x, x.path); renderYou(); labelSaves(document); return; }
+  if (u) { const x = you.load().saved.find((s) => s.id === u.dataset.unsave); if (x) { try { you.toggleSave(x, x.path); } catch (err) { toast(`⚠️ Not removed. ${err.message}`); } } renderYou(); labelSaves(document); return; }
   if (e.target.closest('[data-cmp-saved]')) { const ids = you.load().saved.slice(0, 3).map((s) => s.id); cmp.length = 0; cmp.push(...ids); renderCompareBar(); showCompare(cmp); }
 });
 $('#you-remind').addEventListener('change', (e) => { you.update((d) => { d.remind = e.target.value; }); renderYou(); });
@@ -764,7 +772,7 @@ $('#presets').addEventListener('click', (e) => {
 // 🎲 Surprise me: a random listing that suits the visitor's setup (or, without one, a checked listing with no warnings).
 $('#surprise').addEventListener('click', async () => {
   await ensureLoaded(state.type);
-  const pool = recordsOf(state.type).filter((r) => r.warning === 'none' && !r.copy_of && !r.answers?.uncensored && r.listing_status?.value !== 'removed_at_source' && ((view.mem || view.country) ? suits(r) === 0 : r.verification_status === 'verified'));
+  const pool = recordsOf(state.type).filter((r) => r.warning === 'none' && !r.copy_of && !r.answers?.uncensored && r.listing_status?.value !== 'removed_at_source' && (setupApplies(r, view) ? suits(r) === 0 : r.verification_status === 'verified'));
   const pickOne = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
   if (!pickOne) { toast('🦊 Nothing to surprise you with here yet. Try another tab.'); return; }
   try { window.goatcounter?.count?.({ path: `surprise/${state.type}`, event: true }); } catch {}
@@ -781,7 +789,7 @@ function renderToday(all) {
   // Everyday, ready-to-use listings only (an embedding model is no "pick of the day"), from the 60 most popular that qualify.
   const EVERYDAY = ['chat', 'writing', 'coding', 'images', 'speech', 'video', 'music', 'movies', 'translation', 'vision'];
   const good = (r) => r.type === 'model' ? r.local_ready && (r.answers?.good_for || []).some((c) => EVERYDAY.includes(c)) : r.type === 'dataset' ? r.answers?.license_kind === 'open' : r.verification_status === 'verified';
-  const pool = all.filter((r) => ok(r) && good(r) && (!(view.mem || view.country) || suits(r) === 0)).sort((a, b) => popularity(b) - popularity(a)).slice(0, 60).sort((a, b) => a.id.localeCompare(b.id));
+  const pool = all.filter((r) => ok(r) && good(r) && (!setupApplies(r, view) || suits(r) === 0)).sort((a, b) => popularity(b) - popularity(a)).slice(0, 60).sort((a, b) => a.id.localeCompare(b.id));
   const day = new Date().toISOString().slice(0, 10);
   const pick = pool.length ? pool[dayHash(`${day}|${state.type}|${view.mem}|${view.country}`) % pool.length] : null;
   const why = pick ? verdicts(pick).filter((v) => v.state === 'yes').slice(0, 2).map((v) => shortVerdict(v.text)) : [];
