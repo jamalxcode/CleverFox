@@ -760,6 +760,11 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 
 **Why:** one listing per product keeps facts in one place, but a shared site isn't proof of one product; the App Store id is, and where there's none a stated reason is. Windsurf and NotebookLM couldn't be read here (their sites are outside this session's network), so they're merged by what their records show, and can be split with a `distinct` entry if their own pages say otherwise.
 
+### 116. Accuracy guards from an outside code review
+**Situation:** An outside review of commit 3c336e3 reported 30 issues: a failed data restore could overwrite the catalog, automated imports were shown as "checked by hand", old prices beat new ones, MoE active parameters were read as a size, negated statements ("We do not accept PayPal") became facts, failed checks kept fresh-looking dates, payment advice disagreed between card, details and Compare, withdrawn models stayed in picks, failed downloads broke cards or looked like empty results, and more.
+**Decision:** Each was confirmed against the code (all 30 were real) and fixed with an offline test (`tools/test-review-*.mjs`). Rules in BUSINESS-RULES 9a: the data branch is never overwritten from a failed restore or a much smaller import; dates mean the last success; failed refreshes keep the last good record; negations are not facts; `verification_method` separates manual from automated; one card-free calculation everywhere; unknown stays unknown (unchecked App Store countries, unmatched memory needs).
+**Why:** CleverFox's value is accurate answers. Wrong "checked by hand" labels, prices, payment routes and memory needs undermine it more than missing data does.
+
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.

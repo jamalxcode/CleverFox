@@ -130,3 +130,6 @@ The friendlier page (decision 113) and the admin page (decision 114) were finish
 
 ## A green run can hide a stuck record
 Fourteen apps sat in quarantine for weeks while every run passed: the status page counted them ("14 records left out"), but a steady count looked like noise. Hand corrections couldn't help, because they ran after the check that quarantined them. Lesson: a quarantine count that never changes is a backlog, not a blip; read its reasons, and apply corrections before the checks they are meant to settle.
+
+## "Last checked" must mean "last succeeded"
+An outside review (decision 116) found several places where a failed attempt refreshed a date or replaced good data: re-checks dated facts by the latest try, rejected provider feeds got today's date, a 503 dropped a host, a failed restore could let a run overwrite the data branch, and a failed download was cached as an empty list. Keep the last success and the latest attempt as separate fields, and treat every failure as "keep what we had, flag it".

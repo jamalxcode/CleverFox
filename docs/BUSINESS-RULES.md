@@ -185,6 +185,42 @@ From each runtime's documented platform support (`RUNTIMES` in `tools/build.mjs`
 - **Published only:** the page, the listing pages, the catalog data and images. Seed research notes and `img/source/` are never deployed.
 - **Respect the sources:** rate limits with backoff on HTTP 429, honest User-Agent strings, attribution where required. Secrets live only in workflow secrets.
 
+## 9a. Accuracy guards (decision 116, from the 24 December code review)
+
+**Data branch.** A run starts with no previous imports only when the `data` branch does not exist (`git ls-remote` exit 2); any other failure to read it stops the run after 3 tries (`tools/restore-data.sh`). `tools/save-data.sh` refuses to overwrite the branch if it can't read it, if a file on it is missing locally, or if `models.json`, `datasets.json`, `apps-researched.json`, `hosts-researched.json`, `providers.json`, or the imports as a whole, are under 50% of their size on the branch. `SAVE_DATA_ALLOW_SHRINK=1` overrides this, by hand only.
+
+**Dates mean the last success.** A fact's "checked automatically" date is the last time its source page was actually read (400+ characters), never a later failed attempt; the latest attempt is `attempted_at` and `failing` marks a page that won't load. When a provider feed fails or shrinks below 80%, the previous data keeps its original `observed_at`. Refreshes of researched apps and hosts keep the listing's id, `first_seen_at` and first discovery date; `last_content_change_at` moves only when the content changes.
+
+**Failed checks keep the last good record.** An app or host refresh that can't read its sources keeps the last good record marked `check_failed` (reason, when, since when), retried after 1 day instead of 14; a good read clears it. When refreshed, an app's or host's own stored App Store id and website never count as a duplicate of itself. Host duplicates match by registrable domain (multi-part country suffixes such as co.za and shared hosting domains count as suffixes).
+
+**Negative statements are not facts.** A free plan, trial or way to pay counts only from a mention that isn't negated (no negation in the few words before it in its sentence, not followed by "not available/supported/accepted/offered", "unavailable", "unsupported" or "coming soon"). When unsure, it stays unknown.
+
+**Regional apps** are looked up in the storefront they were found in first (the CAC `country`, then up to 2 storefronts where found), the US store last.
+
+**Verification method.** Every listing carries `verification_method`: `manual` (a hand-researched seed record, or one that passed a verification review, `verified_by`), `automated` (an importer read it from the source's own API or page) or `null` (not verified). Only `manual` is described as "Checked by hand"; automated reads "Read automatically from its official source; not checked by hand", and its facts get the ~ mark, not ✔.
+
+**Parameters.** In a mixture-of-experts count ("30B total, 2.4B active") the active count is not a size option; memory estimates use the total. `T` means trillion.
+
+**Withdrawn.** A listing is withdrawn when removed at its source, its availability is withdrawn, or every download is withdrawn (then the build sets availability withdrawn and `answers.withdrawn`). Withdrawn downloads never count for memory estimates; withdrawn listings are left out of guides, download ranks and picks. Imported datasets are re-checked by the Hugging Face id in their page URL (100 a run, every 7 days).
+
+**Prices.** OpenRouter's full price list of the day wins over prices cached when a model was first seen; the free/paid claim follows it.
+
+**App Store.** A seller confirmation is history (`ever_confirmed`, `confirmed_at`); `official_store.lookup.ok` is the latest completed lookup, and a listing whose latest lookup failed shows when it was confirmed and when the check failed, not the ✅ Official app line. Network failures change nothing. "Not in <country>'s App Store" is said only when that country is in `app_store_countries.checked_countries`; otherwise "not checked".
+
+**Sign-up barrier.** "Sign-up needs phone or ID verification" applies only when a clause names phone verification (SMS, one-time or activation code, SIM) or an ID check (KYC, passport, government-issued ID, identity verification), says it is required (or is the first clause), isn't one of several log-in options and isn't tied to a payment method.
+
+**Platforms** are worked out after store links and ModelScope downloads are merged.
+
+**Paying without a card: one calculation** (`noCardRoutes` in `render.js`, used by verdicts, "In short", "Using it in", Compare, the "No card needed" filters and picks): direct card-free methods that apply in the chosen country (with no country, only those that apply everywhere), then Google Play's card-free ways there for apps sold through Google Play, labelled as such ("Direct: cards only · In the Android app: Google Play takes …"). The app filter also counts free or free-tier apps.
+
+**Hardware on listing pages.** Listing pages restore the same setup as the main page (mem, os, gpu, vram, country, ulang) and use the same usable-memory rule. An Ollama tag's estimate is the hardware option of the same size (within 10%) at 16-bit for fp16/bf16 tags, 8-bit for q8, else 4-bit; with no match the need is "not known", never "too big". The setup command uses any GGUF Hugging Face copy, not only the first.
+
+**Picks.** Never withdrawn or removed listings. With a language set, every lane holds only listings that state it (unknown doesn't count); an empty lane says what it required. "Free AI in Arabic" also requires free. Next and Compare follow the visible lane. Share links are built from the picks' own question: `#start=<task>,<device>,<mem>,<country>[,<lang>[,free]]`; a comparison link is `#compare=<ids>`.
+
+**Page robustness.** A list or listing detail that fails to download shows an error with Retry, is never cached as empty, and is retried on the next tab switch; every render function copes with slim records. Search recounts the choices with the same matching as the list. Loading "Your CleverFox" data replaces the browser's data only if every part is valid; otherwise nothing changes.
+
+**X praise scan** covers every seed file plus imported models and datasets, within the same per-run and per-day read shares.
+
 ## 10. Access and payment (apps, APIs, hosting)
 
 - **One access block per listing** (global, not per country):

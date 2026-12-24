@@ -12,6 +12,11 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-24: outside code review, 30 issues
+**Asked:** "below are issues on cleverfox, confirm that they are issues, and fix where needed" (30 findings from an outside review), owner away.
+**Outcome:** All 30 confirmed and fixed (decision 116, BUSINESS-RULES 9a), each with an offline test. 3,733 imported listings now say "read automatically", not "checked by hand"; Sarvam 30B needs 18.5 GB, not 2 GB; Solar Mini output $0.12, not $0.04; Gemini in Kuwait reads "Direct: cards only · In the Android app: Google Play takes Phone bill" everywhere; 17 false "needs ID" flags cleared.
+**Open:** listings already dropped or re-dated by the old research bugs are corrected at their next refresh; a failed `meta.json` load has no Retry button yet.
+
 ## 2026-12-24: is pulling working, and the quarantined apps
 **Asked:** "review cleverfox pulling, is it working?", then "Fix quarantined apps".
 **Outcome:** 39 of the last 41 runs succeeded (the 2 failures were GitHub's publish step, fixed by the next run); every source answered on 24 December except X, which has read nothing since 19 December (402: credits depleted; on the owner's Needs-you list). Decision 115: the 14 quarantined apps are listed, merged or hidden with reasons; a `distinct` correction and an App Store id rule for apps sharing a site.
