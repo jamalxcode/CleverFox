@@ -19,7 +19,7 @@ const TYPES = ['model', 'dataset', 'app', 'host'];
 const MEMORY_CHOICES = [4, 8, 16, 24, 32, 48, 64, 128];
 const TYPE_WORDS = { model: 'models', dataset: 'datasets', app: 'apps', host: 'hosting providers' };
 const PAGE = 50;
-const state = { type: 'model', q: '', caps: [], sort: '', layout: '', mem: +(store.get('mem') || 0), os: store.get('os') || '', gpu: store.get('gpu') || '', vram: +(store.get('vram') || 0), country: store.get('country') || '', ulang: store.get('ulang') || '', limit: PAGE, f: { model: {}, dataset: {}, app: {}, host: {} } };
+const state = { type: 'model', q: '', caps: [], sort: '', layout: store.get('cf_layout') === 'list' ? 'list' : '', mem: +(store.get('mem') || 0), os: store.get('os') || '', gpu: store.get('gpu') || '', vram: +(store.get('vram') || 0), country: store.get('country') || '', ulang: store.get('ulang') || '', limit: PAGE, f: { model: {}, dataset: {}, app: {}, host: {} } };
 const loaded = {}; // type -> records
 // The memory a model can use on this computer: a Mac's memory serves its chip; an NVIDIA or AMD card has its own.
 const effMem = () => (state.os === 'macos' || state.gpu === 'apple') ? state.mem : Math.max(state.mem, ['nvidia', 'amd'].includes(state.gpu) ? state.vram : 0);
@@ -494,7 +494,7 @@ function readSearchLink(hash) {
   const f = {}; for (const [k, v] of p) if (k.startsWith('f.') && PRED[k.slice(2)]) f[k.slice(2)] = v === '1' ? true : v.split('|').filter(Boolean);
   state.f[state.type] = f;
   state.sort = ['popular', 'new', 'free'].includes(p.get('s')) ? p.get('s') : ''; $('#sort').value = state.sort;
-  state.layout = p.get('v') === 'list' ? 'list' : '';
+  if (p.has('v')) state.layout = p.get('v') === 'list' ? 'list' : '';
   return true;
 }
 async function copyText(s) {
@@ -573,10 +573,14 @@ function render() {
   }
   $('#common').innerHTML = view.common.length ? `All ${page.length} shown: ${view.common.map((x) => `${{ yes: '✓', no: '✗', maybe: '!', info: '•' }[st.get(x)] || '•'} ${esc(x)}`).join(' · ')}` : '';
   $('#list').innerHTML = page.map(state.layout === 'list' ? listRow : card).join('');
+  // Each card's header keeps room for its own button row (placed over the header, outside the summary).
+  if (!state.layout) { const cs = [...$('#list').children]; const ws = cs.map((c) => c.querySelector('.card-acts')?.offsetWidth || 0); cs.forEach((c, i) => { if (ws[i]) c.style.setProperty('--acts-w', `${ws[i] + 8}px`); }); }
   $('#empty').hidden = recs.length > 0;
   if (!recs.length) foxReact('sad');
   renderToday(all);
   for (const b of $('#layout').querySelectorAll('[data-layout]')) b.setAttribute('aria-pressed', String(b.dataset.layout === state.layout));
+  store.set('cf_layout', state.layout); // the chosen view is remembered on its own, whatever link the page opens with
+  if (state.layout === 'list' && !store.get('cf_list_hint')) { store.set('cf_list_hint', '1'); $('#list-hint').hidden = true; } // using List counts as seen
   const ms = $('#memslide'); if (ms) ms.hidden = state.type !== 'model';
   // The tab and the filters in use, never the words typed.
   if (!recs.length && (state.q || Object.values(state.f[state.type]).some(Boolean))) trackEmpty(`search-empty/${state.type}/${Object.entries(state.f[state.type]).filter(([, v]) => v).map(([k]) => k).sort().join('+') || 'text'}${state.caps.length ? '/' + state.caps.join('+') : ''}`);
@@ -1089,6 +1093,19 @@ function renderToday(all) {
 }
 // ---- Cards / List ----
 $('#layout').addEventListener('click', (e) => { const b = e.target.closest('[data-layout]'); if (!b) return; state.layout = b.dataset.layout; render(); });
+// The List tip (decision 120): once, to people who scroll past about 30 cards; never again after it's dismissed or List is used.
+const HINT_KEY = 'cf_list_hint';
+function hintDone() { store.set(HINT_KEY, '1'); $('#list-hint').hidden = true; }
+let hintTick = false;
+addEventListener('scroll', () => {
+  if (hintTick || state.layout || store.get(HINT_KEY) || !$('#list-hint').hidden) return;
+  hintTick = true;
+  requestAnimationFrame(() => { hintTick = false; const c = $('#list').children[29]; if (c && !state.layout && c.getBoundingClientRect().bottom < 0) $('#list-hint').hidden = false; });
+}, { passive: true });
+$('#list-hint').addEventListener('click', (e) => {
+  if (e.target.closest('[data-hint-list]')) { state.layout = 'list'; render(); hintDone(); $('#browse').scrollIntoView(); }
+  else if (e.target.closest('[data-hint-x]')) hintDone();
+});
 // ---- the live memory slider: drag it and every card's memory bar and fit updates (same setting as "Your device") ----
 const memSteps = [0, ...MEMORY_CHOICES];
 function syncMemSlider() { const r = $('#mem-range'); if (!r) return; r.max = String(memSteps.length - 1); r.value = String(Math.max(0, memSteps.indexOf(state.mem))); $('#mem-out').textContent = state.mem ? (state.mem === 128 ? '128 GB+' : `${state.mem} GB`) : 'not set'; }
@@ -1101,14 +1118,14 @@ $('#mem-range')?.addEventListener('input', (e) => {
 // ---- keyboard shortcuts: / search, f all filters, j/k move, o open, s save, r surprise, v view, ? help ----
 let cur = -1;
 function items() { return [...$('#list').children]; }
-function focusItem(i) { const l = items(); if (!l.length) return; cur = Math.max(0, Math.min(l.length - 1, i)); l.forEach((x, k) => x.classList.toggle('kb-cur', k === cur)); const f = l[cur].querySelector('summary, a.lname'); f?.focus({ preventScroll: true }); l[cur].scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+function focusItem(i) { const l = items(); if (!l.length) return; cur = Math.max(0, Math.min(l.length - 1, i)); l.forEach((x, k) => x.classList.toggle('kb-cur', k === cur)); const f = l[cur].querySelector('summary'); f?.focus({ preventScroll: true }); l[cur].scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
 addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, select, textarea, [contenteditable], dialog[open], .type-menu') || $('#keys').open) return;
   const k = e.key;
   if (k === '/') { e.preventDefault(); $('#browse').scrollIntoView(); $('#q').focus({ preventScroll: true }); }
   else if (k === 'f') { e.preventDefault(); openAllf(); }
   else if (k === 'j' || k === 'k') { e.preventDefault(); focusItem(cur + (k === 'j' ? 1 : -1)); }
-  else if (k === 'o' && cur >= 0) { const d = items()[cur]?.querySelector('details'); if (d) d.open = !d.open; else items()[cur]?.querySelector('a.lname')?.click(); }
+  else if (k === 'o' && cur >= 0) { const d = items()[cur]?.querySelector('details'); if (d) d.open = !d.open; }
   else if (k === 's' && cur >= 0) { const it = items()[cur]; const d = it?.querySelector('details'); if (d && !d.open) d.open = true; setTimeout(() => it?.querySelector('[data-save]')?.click(), 400); }
   else if (k === 'r') $('#surprise').click();
   else if (k === 'v') { state.layout = state.layout === 'list' ? '' : 'list'; render(); }

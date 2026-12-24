@@ -58,8 +58,34 @@ assert.equal(R.methodFor({ method: 'bank_transfer', note: 'Bank debit via Link, 
   assert.match(R.verdictChips(big), /class="vh">Too big to run at home/, 'the full sentence stays for screen readers');
   assert.match(R.monogram({ publisher_name: 'Meta Platforms' }), />MP</); assert.match(R.monogram({ publisher: 'openai' }), />OP</);
   const s = R.signals({ type: 'model', signals: { new_at: '2026-11-17T00:00:00Z', trending: true, x: 12, yt: 3 } }, new Date('2026-11-19T12:00:00Z').getTime());
-  assert.match(s, /🆕 2d/); assert.match(s, /🔥 trending/); assert.match(s, /💬 12/); assert.match(s, /▶️ 3/);
+  // Decision 120: icons with their meaning as a label (role="img") and tooltip.
+  assert.match(s, /role="img" aria-label="New: added to CleverFox 2 days ago"[^>]*>🆕/); assert.match(s, /aria-label="Trending on Hugging Face[^"]*"[^>]*>🔥/); assert.match(s, /💬<span class="sig-n" aria-hidden="true">12/); assert.match(s, /▶️<span class="sig-n" aria-hidden="true">3/);
   assert.equal(R.signals({ type: 'model', signals: { new_at: '2026-11-01T00:00:00Z' } }, new Date('2026-11-19T12:00:00Z').getTime()), '', 'older than a week is not new');
-  assert.match(R.listRow({ ...big, popularity: [{ downloads_30d: 1500 }] }), /class="lrow[^"]*".*Huge.*⬇ 1.5K/s);
+  assert.match(R.listRow({ ...big, popularity: [{ downloads_30d: 1500 }] }), /class="lrow[^"]*".*Huge.*1.5K ⬇/s);
   console.log('Card and list tests passed.');
+}
+
+// Decision 120: compact cards.
+{
+  const m = { type: 'model', id: 'cf:model:meta/llama3.2', name: 'llama3.2', publisher: 'meta', publisher_name: 'Meta Platforms', local_ready: true,
+    hardware: { min_memory_gb: 2.5 }, parameters: { value: '1b, 3b' }, popularity: [{ downloads_30d: 90.3e6 }], power: { tier: 'light' },
+    stand_out: ['Most downloaded chat and writing model here', 'Reads up to 128K tokens at once (long documents)'], stand_short: ['#1 chat download', '128K context'],
+    answers: { free: 'free_download', online: true, online_free: true, good_for: ['chat'] } };
+  assert.ok(R.sameName('Llama 3.2', 'llama3.2') && R.sameName('Gemma 3 27B IT', 'gemma-3-27b-it') && !R.sameName('Gemma 3', 'gemma3-qat'));
+  assert.equal(R.cardIdLine(m), '', 'the source id that only differs in case, spaces, dots or dashes stays in Details');
+  R.view.mem = 32; R.view.common = [];
+  const c = R.card(m);
+  assert.match(c, /vc-fit bar-ok" style="--pct:8%"/); assert.match(c, /Fits <span class="fit-n">· 2.5 of 32 GB/);
+  assert.match(c, /class="vh">Fits your 32 GB. Needs about 2.5 GB of your 32 GB./, 'the fit chip says it in full for screen readers');
+  assert.equal((c.match(/<\/span> Free</g) || []).length, 1, 'free is said once'); assert.ok(!/Free online/.test(c));
+  assert.match(c, /#1 chat download · 128K context/); assert.match(c, /title="Most downloaded chat and writing model here · Reads up to 128K/);
+  assert.match(c, /⚡ Light<\/span><span class="vh">Light: quick, best for simple tasks/);
+  assert.match(c, /1B–3B<\/span><span class="vh">2 sizes: 1B, 3B parameters/); assert.match(c, /90.3M ⬇<\/span><span class="vh">Very popular: 90.3M downloads/);
+  assert.ok(!/very popular:/i.test(c.replace(/title="[^"]*"|class="vh">[^<]*/g, '')), 'no "very popular:" prefix on the card itself');
+  R.view.common = ['Fits your 32 GB']; assert.match(R.card(m), /vc-fit/, 'the fit chip stays when every card fits: its numbers are its own');
+  R.view.mem = 4; assert.match(R.card({ ...m, hardware: { min_memory_gb: 40 } }), /v-no vc-fit bar-no".*Too big <span class="fit-n">· 40 of 4 GB/s);
+  R.view.mem = 0; R.view.common = [];
+  const d = R.detail(m); assert.match(d, /Name at its source: <code class="src-id">llama3.2/); assert.match(d, /Most downloaded chat and writing model here/); assert.match(d, /Light: quick, best for simple tasks/);
+  assert.match(R.listRow(m), /<details><summary class="lsum">.*<div class="lcard">.*class="detail-slot"/s, 'a list line opens in place into the card');
+  console.log('Compact card tests passed.');
 }

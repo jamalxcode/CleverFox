@@ -713,8 +713,10 @@ if (!checkOnly) {
   { const R0 = await import('../render.js');
     const TASK_NOUN = { 'automatic-speech-recognition': 'speech-to-text', 'text-to-speech': 'text-to-speech', 'text-generation': 'chat and writing', 'image-text-to-text': 'image-and-text', 'text-to-image': 'image-making', 'image-to-image': 'image-editing',
       translation: 'translation', 'image-to-text': 'image-describing', 'image-to-image': 'image-editing', 'audio-text-to-text': 'audio-understanding', 'any-to-any': 'all-in-one', 'object-detection': 'object-finding', 'text-classification': 'text-sorting', 'sentence-similarity': 'embedding', 'feature-extraction': 'embedding', 'text-ranking': 'reranker', summarization: 'summarising', 'image-to-video': 'video-making', 'text-to-video': 'video-making', 'text-to-audio': 'audio-making' };
-    const NAME_HINTS = [[/coreml/i, 'Core ML version, for iPhone, iPad and Mac'], [/\bmlx\b|-mlx/i, 'MLX version, for Macs with Apple chips'],
-      [/faster-whisper|ctranslate|-ct2\b/i, 'A faster build of Whisper (CTranslate2)'], [/distil/i, 'Distilled: smaller and quicker than its original'], [/turbo|lightning|schnell|\blcm\b|hyper-?sd|-fast\b/i, 'Fast: few steps per result'], [/\bfp8\b|-fp8|nf4|awq|gptq|int4|int8|4bit|8bit/i, 'Compressed to use less memory (quantized)'], [/onnx/i, 'ONNX version, for many apps and browsers'], [/gguf/i, 'GGUF version, for llama.cpp, Ollama and LM Studio']];
+    // Each hint has its full wording (Details, tooltips) and a short form for the card's one line (decision 120).
+    const NAME_HINTS = [[/coreml/i, 'Core ML version, for iPhone, iPad and Mac', 'Core ML (Apple devices)'], [/\bmlx\b|-mlx/i, 'MLX version, for Macs with Apple chips', 'MLX (Apple chips)'],
+      [/faster-whisper|ctranslate|-ct2\b/i, 'A faster build of Whisper (CTranslate2)', 'Faster Whisper build'], [/distil/i, 'Distilled: smaller and quicker than its original', 'Distilled'], [/turbo|lightning|schnell|\blcm\b|hyper-?sd|-fast\b/i, 'Fast: few steps per result', 'Few-step fast'], [/\bfp8\b|-fp8|nf4|awq|gptq|int4|int8|4bit|8bit/i, 'Compressed to use less memory (quantized)', 'Quantized'], [/onnx/i, 'ONNX version, for many apps and browsers', 'ONNX'], [/gguf/i, 'GGUF version, for llama.cpp, Ollama and LM Studio', 'GGUF']];
+    const TASK_SHORT = { 'chat and writing': 'chat', 'image-and-text': 'image chat', 'image-making': 'image', 'image-editing': 'image-editing', 'image-describing': 'captioning', 'audio-understanding': 'audio', 'all-in-one': 'all-in-one', 'object-finding': 'detection', 'text-sorting': 'classifier', summarising: 'summary', 'video-making': 'video', 'audio-making': 'audio-making' };
     const models = published.filter((r) => r.type === 'model');
     const byTask = new Map();
     const EMB = new Set(['feature-extraction', 'sentence-similarity']);
@@ -740,23 +742,23 @@ if (!checkOnly) {
     }
     const ORD = ['', 'Most downloaded', '2nd most downloaded', '3rd most downloaded', '4th most downloaded', '5th most downloaded'];
     for (const r of models) {
-      const out = []; const t = taskOf(r);
+      const out = []; const short = []; const t = taskOf(r);
       const rank = t && byTask.has(t) ? byTask.get(t).indexOf(r) + 1 : 0;
-      if (rank >= 1 && rank <= 5 && byTask.get(t).length >= 8 && R0.popularity(r) > 0 && !/diariz/i.test(r.name)) out.push(`${ORD[rank]} ${TASK_NOUN[t] || t.replace(/-/g, ' ')} model here`);
-      const hint = NAME_HINTS.find(([re]) => re.test(r.name)); if (hint) out.push(hint[1]);
+      if (rank >= 1 && rank <= 5 && byTask.get(t).length >= 8 && R0.popularity(r) > 0 && !/diariz/i.test(r.name)) { const noun = TASK_NOUN[t] || t.replace(/-/g, ' '); out.push(`${ORD[rank]} ${noun} model here`); short.push(`#${rank} ${TASK_SHORT[noun] || noun} download`); }
+      const hint = NAME_HINTS.find(([re]) => re.test(r.name)); if (hint) { out.push(hint[1]); short.push(hint[2]); }
       // How much text it reads at once, when stated (useful for embeddings: long documents vs sentences).
       const ctx = r.ollama?.context || r.distributions?.find((d) => d.context)?.context;
-      if (ctx && out.length < 3 && t === 'sentence-similarity') out.push(`Reads up to ${ctx} tokens at once`);
-      else if (ctx && out.length < 3 && ['text-generation', 'image-text-to-text'].includes(t)) out.push(`Reads up to ${ctx} tokens at once${/^\d+K$/i.test(ctx) && parseInt(ctx, 10) >= 100 ? ' (long documents)' : ''}`);
-      const orig = r.origin?.originals?.[0]?.hf_id; if (orig && !hint) out.push(`Built on ${orig.split('/').pop()}`);
-      const p = r.power ? null : r.parameters?.value; if (p && p !== 'unknown' && out.length < 3 && paramSizes(p).length > 1) out.push(`Comes in ${paramSizes(p).slice(0, 4).join(', ')}`);
-      else if (p && p !== 'unknown' && out.length < 3) { const n = R0.paramsNum ? R0.paramsNum(p) : NaN; out.push(`${String(p).split(',')[0].trim()} parameters${Number.isFinite(n) ? (n < 5e8 ? ' (very small)' : n < 4e9 ? ' (small)' : n < 15e9 ? ' (medium)' : ' (large)') : ''}`); }
-      if (out.length) r.stand_out = out.slice(0, 3); else delete r.stand_out;
+      if (ctx && out.length < 3 && t === 'sentence-similarity') { out.push(`Reads up to ${ctx} tokens at once`); short.push(`${ctx} context`); }
+      else if (ctx && out.length < 3 && ['text-generation', 'image-text-to-text'].includes(t)) { out.push(`Reads up to ${ctx} tokens at once${/^\d+K$/i.test(ctx) && parseInt(ctx, 10) >= 100 ? ' (long documents)' : ''}`); short.push(`${ctx} context`); }
+      const orig = r.origin?.originals?.[0]?.hf_id; if (orig && !hint) { out.push(`Built on ${orig.split('/').pop()}`); short.push(`Built on ${orig.split('/').pop()}`); }
+      const p = r.power ? null : r.parameters?.value; if (p && p !== 'unknown' && out.length < 3 && paramSizes(p).length > 1) { out.push(`Comes in ${paramSizes(p).slice(0, 4).join(', ')}`); short.push(''); } // the sizes are on the card's chip row
+      else if (p && p !== 'unknown' && out.length < 3) { const n = R0.paramsNum ? R0.paramsNum(p) : NaN; const cls = Number.isFinite(n) ? (n < 5e8 ? 'very small' : n < 4e9 ? 'small' : n < 15e9 ? 'medium' : 'large') : ''; out.push(`${String(p).split(',')[0].trim()} parameters${cls ? ` (${cls})` : ''}`); short.push(cls ? `${cls[0].toUpperCase()}${cls.slice(1)} model` : ''); }
+      if (out.length) { r.stand_out = out.slice(0, 3); r.stand_short = short.slice(0, 3); } else { delete r.stand_out; delete r.stand_short; }
     } }
   // Datasets: the five most downloaded say so (decision 97).
   { const R1 = await import('../render.js'); const ds = published.filter((r) => r.type === 'dataset' && !r.copy_of).sort((a, b) => R1.popularity(b) - R1.popularity(a));
     const ORD = ['Most downloaded', '2nd most downloaded', '3rd most downloaded', '4th most downloaded', '5th most downloaded'];
-    ds.forEach((r, i) => { if (i < 5 && R1.popularity(r) > 0) r.stand_out = [`${ORD[i]} dataset here`]; }); }
+    ds.forEach((r, i) => { if (i < 5 && R1.popularity(r) > 0) { r.stand_out = [`${ORD[i]} dataset here`]; r.stand_short = [`#${i + 1} dataset download`]; } }); }
   // Card signals (decision 92): new this week (not the catalog's first day), trending when found, X posts, YouTube videos.
   { const start = published.map((r) => (r.first_seen_at || '').slice(0, 10)).filter(Boolean).sort()[0];
     for (const r of published) {
