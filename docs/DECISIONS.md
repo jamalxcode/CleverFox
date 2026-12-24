@@ -834,3 +834,19 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.
+
+### 124. The custom domain cleverfox.sala.company
+**Situation:** the site lived at jamalxcode.github.io/CleverFox while the cleverfox.sala.company DNS record waited on the owner. The owner added the CNAME record (cleverfox → jamalxcode.github.io) on 24 Dec 2026.
+**Decision:** the Repo admin workflow set the custom domain on the repo's Pages site; a `CNAME` file is committed and deployed; every absolute address (SITE in `tools/build.mjs`, `tools/xpost.mjs`, `tools/health.mjs`, the link-preview image, the glossary's canonical link, the tools' user-agent strings) now names https://cleverfox.sala.company/. As planned in decisions 86 and 90, the status page becomes owner-only like the admin page: its public links (footer, More menu, listing and guide page headers) are removed and it carries noindex; robots.txt already disallowed it.
+**Why:** the planned home of the site; GitHub redirects the old address, so existing links keep working.
+
+### 125. Search-engine friendly, the address in the header, GoatCounter everywhere
+**Situation:** with the site on cleverfox.sala.company (decision 124) the owner asked to make CleverFox SEO friendly, to show cleverfox.sala.company prominently in the header, and to confirm the shared GoatCounter snippet is on every page.
+**Decision:**
+- Every page header shows "cleverfox.sala.company" under the CleverFox name (on the main page at 360 px and narrower, beside the fox in place of the name; the pickers then take their own row).
+- Structured data (JSON-LD), from stated facts only: the main page has WebSite and Organization; each listing page has its type (Dataset with creator and licence when stated; SoftwareApplication for apps, with a zero-price offer only when the app is stated free or a free download; Service for hosting; CreativeWork for models) plus a BreadcrumbList.
+- Canonical link and og:url on the main page; og:url, og:type, og:site_name and a large Twitter card on guides, the glossary and New this week.
+- The sitemap lists the main page, New this week and the glossary, and gives each listing its last content change (or first-seen) date and the guides the build date as lastmod.
+- GoatCounter checked on all 5,109 generated pages; the redirect pages for hidden and merged listings (noindex) were the only ones without it and now carry it.
+**Why:** search engines and link previews read these; nothing is claimed that the record doesn't state (never invent metadata).
+

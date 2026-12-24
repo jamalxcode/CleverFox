@@ -27,7 +27,7 @@ export const PROVIDERS = {
 const getJson = async (url, fetchImpl, tries = 3) => {
   for (let i = 0; i < tries; i++) {
     try {
-      const res = await fetchImpl(url, { headers: { accept: 'application/json', 'user-agent': 'CleverFox/1.0 (+https://jamalxcode.github.io/CleverFox/)' } });
+      const res = await fetchImpl(url, { headers: { accept: 'application/json', 'user-agent': 'CleverFox/1.0 (+https://cleverfox.sala.company/)' } });
       if (res.status === 429) { await new Promise((r) => setTimeout(r, 5000 * (i + 1))); continue; }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return { data: await res.json(), next: (res.headers.get?.('link') || '').match(/<([^>]+)>;\s*rel="next"/)?.[1] || null };

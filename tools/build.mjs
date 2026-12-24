@@ -5,7 +5,34 @@ import { domainOf, siteKey } from './sitekey.mjs';
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 
 // The live site's address. Change it when the custom domain (cleverfox.sala.company) is set.
-const SITE = process.env.SITE_URL || 'https://jamalxcode.github.io/CleverFox/';
+// JSON-LD for search engines (decision 125): only facts the record states.
+const LD = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
+const SITE = process.env.SITE_URL || 'https://cleverfox.sala.company/';
+
+const TYPE_WORD = { model: 'Models', dataset: 'Datasets', app: 'Apps', host: 'Hosting' };
+function listingLd(r, url, desc, pub) {
+  const org = pub ? { '@type': 'Organization', name: pub } : undefined;
+  const same = [r.url, ...(r.official_urls || [])].filter((u) => typeof u === 'string' && /^https?:/.test(u));
+  const base = { '@context': 'https://schema.org', name: r.name, description: desc, url, ...(same.length ? { sameAs: [...new Set(same)].slice(0, 5) } : {}) };
+  let main;
+  if (r.type === 'dataset') {
+    const lic = r.license?.value && r.license.value !== 'unknown' ? r.license.value : null;
+    main = { ...base, '@type': 'Dataset', ...(org ? { creator: org } : {}), ...(lic ? { license: lic } : {}) };
+  } else if (r.type === 'app') {
+    const free = r.access?.free?.value;
+    main = { ...base, '@type': 'SoftwareApplication', applicationCategory: 'Artificial intelligence', ...(org ? { publisher: org } : {}),
+      ...(free === 'free' || r.answers?.free === 'free_download' ? { offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' } } : {}) };
+  } else if (r.type === 'host') {
+    main = { ...base, '@type': 'Service', serviceType: 'AI hosting', ...(org ? { provider: org } : {}) };
+  } else {
+    main = { ...base, '@type': 'CreativeWork', additionalType: 'https://schema.org/SoftwareSourceCode', ...(org ? { creator: org } : {}) };
+  }
+  const crumbs = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'CleverFox', item: SITE },
+    { '@type': 'ListItem', position: 2, name: TYPE_WORD[r.type] || 'Listings', item: `${SITE}#browse` },
+    { '@type': 'ListItem', position: 3, name: r.name, item: url }] };
+  return [main, crumbs];
+}
 import { join, dirname } from 'node:path';
 import { slim, isEstimate, isFreeRoute, routePrice } from './slim.mjs';
 import { businessOnly } from '../render.js';
@@ -822,14 +849,14 @@ async function writeListingPages(records, countryList) {
   const build = (process.env.GITHUB_SHA || 'dev').slice(0, 7);
   const outRoot = join(root, 'l');
   rmSync(outRoot, { recursive: true, force: true });
-  const urls = [SITE];
+  const urls = [[SITE, new Date().toISOString().slice(0, 10)], [SITE + 'new/', ''], [SITE + 'glossary/', '']];
   for (const r of records) {
     const path = R.listingPath(r);
     const depth = path.split('/').filter(Boolean).length;
     const base = '../'.repeat(depth);
     R.view.base = base;
     const url = SITE + path;
-    urls.push(url);
+    urls.push([url, (r.last_content_change_at || r.first_seen_at || '').slice(0, 10)]);
     const good = (r.answers?.good_for || []).map((c) => (R.CAPS[c] || c).replace(/^\S+\s/, ''));
     const facts = [good.length && `Good for ${good.slice(0, 4).join(', ').toLowerCase()}`, r.local_ready && 'runs locally', r.answers?.free === 'free_download' && 'free download', ['free', 'free_tier'].includes(r.answers?.free) && 'free tier', r.answers?.no_barriers && 'no barriers', r.hardware && `${r.hardware.recommended_gb} GB memory recommended`].filter(Boolean);
     const desc = `${r.description} ${facts.length ? facts.join(' · ') + '.' : ''}`.trim();
@@ -851,13 +878,15 @@ async function writeListingPages(records, countryList) {
 <meta property="og:url" content="${R.esc(url)}">
 <meta property="og:image" content="${SITE}img/og.jpg">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="CleverFox">
 <meta name="twitter:card" content="summary_large_image">
+${LD(listingLd(r, url, desc, pub))}
 <link rel="stylesheet" href="${base}style.css?v=${build}">
 <script>try { var l = localStorage.getItem('look'); if (l === 'light' || l === 'dim') document.documentElement.dataset.theme = l; } catch (e) {}</script>
 </head>
 <body>
 <header class="top">
-  <div class="wrap top-row"><a class="brand" href="${base}"><img src="${base}img/fox-logo.webp?v=${build}" alt="" width="40" height="40">CleverFox</a><nav class="page-nav" aria-label="Sections"><a href="${base}#start-h">Find</a><a href="${base}#browse">Browse</a><a href="${base}new/">New this week</a><a href="${base}guides/">Guides</a><a href="${base}glossary/">Glossary</a><a href="${base}status/">Status</a></nav></div>
+  <div class="wrap top-row"><a class="brand" href="${base}"><img src="${base}img/fox-logo.webp?v=${build}" alt="" width="40" height="40"><span class="brand-txt"><span class="brand-name">CleverFox</span><span class="brand-domain">cleverfox.sala.company</span></span></a><nav class="page-nav" aria-label="Sections"><a href="${base}#start-h">Find</a><a href="${base}#browse">Browse</a><a href="${base}new/">New this week</a><a href="${base}guides/">Guides</a><a href="${base}glossary/">Glossary</a></nav></div>
   <div class="wrap"><p class="tagline"><a href="${base}#${r.type}">← All ${R.esc({ model: 'models', dataset: 'datasets', app: 'apps', host: 'hosting providers' }[r.type])}</a></p></div>
 </header>
 <main class="wrap listing">
@@ -905,7 +934,7 @@ ${GOATCOUNTER}
     writeFileSync(join(outRoot, path.slice(2), 'index.html'), html);
     writeFileSync(join(outRoot, path.slice(2), 'record.json'), JSON.stringify(r));
   }
-  writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${R.esc(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
+  writeFileSync(join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(([u, d]) => `<url><loc>${R.esc(u)}</loc>${d ? `<lastmod>${d}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
   writeFileSync(join(root, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /status/\nSitemap: ${SITE}sitemap.xml\n`);
   console.log(`Wrote ${records.length} listing pages under l/, sitemap.xml and robots.txt`);
 }
@@ -914,7 +943,7 @@ ${GOATCOUNTER}
 // Pages for listings that were grouped or hidden: say where they went (old links keep working).
 function writeMovedPages() {
   const path = (id) => `l/${id.replace(/^cf:/, '').replace(':', '/')}/`;
-  const page = (title, body, target) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} · CleverFox</title><meta name="robots" content="noindex">${target ? `<link rel="canonical" href="${SITE}${target}"><meta http-equiv="refresh" content="0; url=${SITE}${target}">` : ''}<style>body{font:16px/1.5 system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 16px}</style></head><body>${body}</body></html>`;
+  const page = (title, body, target) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} · CleverFox</title><meta name="robots" content="noindex">${target ? `<link rel="canonical" href="${SITE}${target}"><meta http-equiv="refresh" content="0; url=${SITE}${target}">` : ''}<style>body{font:16px/1.5 system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 16px}</style></head><body>${body}${GOATCOUNTER}</body></html>`;
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   for (const f of CURATED.folded) {
     const dir = join(root, path(f.id)); mkdirSync(dir, { recursive: true });
@@ -949,11 +978,11 @@ async function writeNewPages(records) {
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>New this week · CleverFox</title><meta name="description" content="AI models, datasets, apps and hosting added to CleverFox in the last 7 days.">
-<link rel="canonical" href="${SITE}new/"><link rel="alternate" type="application/rss+xml" title="CleverFox: new listings" href="${SITE}feed.xml">
+<link rel="canonical" href="${SITE}new/"><meta property="og:title" content="New this week · CleverFox"><meta property="og:description" content="AI models, datasets, apps and hosting added to CleverFox in the last 7 days."><meta property="og:url" content="${SITE}new/"><meta property="og:image" content="${SITE}img/og.jpg"><meta property="og:type" content="website"><meta property="og:site_name" content="CleverFox"><meta name="twitter:card" content="summary_large_image"><link rel="alternate" type="application/rss+xml" title="CleverFox: new listings" href="${SITE}feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png?v=${build}"><link rel="stylesheet" href="../style.css?v=${build}">
 <script>try { var l = localStorage.getItem('look'); if (l === 'light' || l === 'dim') document.documentElement.dataset.theme = l; } catch (e) {}</script>
 </head><body>
-<header class="top"><div class="wrap top-row"><a class="brand" href="../"><img src="../img/fox-logo.webp?v=${build}" alt="" width="40" height="40">CleverFox</a><nav class="page-nav" aria-label="Sections"><a href="../#start-h">Find</a><a href="../#browse">Browse</a><a href="../new/">New this week</a><a href="../guides/">Guides</a><a href="../glossary/">Glossary</a><a href="../status/">Status</a></nav></div><div class="wrap"><p><a href="../">← All listings</a> · <a href="../feed.xml">RSS feed</a></p></div></header>
+<header class="top"><div class="wrap top-row"><a class="brand" href="../"><img src="../img/fox-logo.webp?v=${build}" alt="" width="40" height="40"><span class="brand-txt"><span class="brand-name">CleverFox</span><span class="brand-domain">cleverfox.sala.company</span></span></a><nav class="page-nav" aria-label="Sections"><a href="../#start-h">Find</a><a href="../#browse">Browse</a><a href="../new/">New this week</a><a href="../guides/">Guides</a><a href="../glossary/">Glossary</a></nav></div><div class="wrap"><p><a href="../">← All listings</a> · <a href="../feed.xml">RSS feed</a></p></div></header>
 <main class="wrap listing"><h1>🆕 New this week</h1>
 <p class="muted">${week.length} listings added in the last 7 days.</p>
 ${groups.map(([t, l]) => `<h2>${WORD[t]} (${l.length})</h2><ul class="new-list">${l.slice(0, 100).map(li).join('')}</ul>${l.length > 100 ? `<p class="muted">+${l.length - 100} more</p>` : ''}`).join('') || '<p>Nothing new in the last 7 days.</p>'}
@@ -1023,11 +1052,11 @@ async function writeGuides(records) {
   const page = (title, desc, canonical, body, depth) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} · CleverFox</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canonical}">
-<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE}img/og.jpg">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${SITE}img/og.jpg"><meta property="og:url" content="${canonical}"><meta property="og:type" content="article"><meta property="og:site_name" content="CleverFox"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="${'../'.repeat(depth)}img/favicon-32.png?v=${build}"><link rel="stylesheet" href="${'../'.repeat(depth)}style.css?v=${build}">
 <script>try { var l = localStorage.getItem('look'); if (l === 'light' || l === 'dim') document.documentElement.dataset.theme = l; } catch (e) {}</script>
 </head><body>
-<header class="top"><div class="wrap top-row"><a class="brand" href="${'../'.repeat(depth)}"><img src="${'../'.repeat(depth)}img/fox-logo.webp?v=${build}" alt="" width="40" height="40">CleverFox</a><nav class="page-nav" aria-label="Sections"><a href="${'../'.repeat(depth)}#start-h">Find</a><a href="${'../'.repeat(depth)}#browse">Browse</a><a href="${'../'.repeat(depth)}new/">New this week</a><a href="${'../'.repeat(depth)}guides/">Guides</a><a href="${'../'.repeat(depth)}glossary/">Glossary</a><a href="${'../'.repeat(depth)}status/">Status</a></nav></div><div class="wrap"><p><a href="${'../'.repeat(depth)}">← All listings</a> · <a href="${'../'.repeat(depth)}guides/">📚 All guides</a> · <a href="${'../'.repeat(depth)}glossary/">Glossary</a></p></div></header>
+<header class="top"><div class="wrap top-row"><a class="brand" href="${'../'.repeat(depth)}"><img src="${'../'.repeat(depth)}img/fox-logo.webp?v=${build}" alt="" width="40" height="40"><span class="brand-txt"><span class="brand-name">CleverFox</span><span class="brand-domain">cleverfox.sala.company</span></span></a><nav class="page-nav" aria-label="Sections"><a href="${'../'.repeat(depth)}#start-h">Find</a><a href="${'../'.repeat(depth)}#browse">Browse</a><a href="${'../'.repeat(depth)}new/">New this week</a><a href="${'../'.repeat(depth)}guides/">Guides</a><a href="${'../'.repeat(depth)}glossary/">Glossary</a></nav></div><div class="wrap"><p><a href="${'../'.repeat(depth)}">← All listings</a> · <a href="${'../'.repeat(depth)}guides/">📚 All guides</a> · <a href="${'../'.repeat(depth)}glossary/">Glossary</a></p></div></header>
 <main class="wrap listing">${body}</main>
 <footer class="wrap foot"><p>Built from the CleverFox catalog on ${esc(R.fmtDate(new Date().toISOString()))}. Every fact links to its source on the listing's page. Payment and country facts change often, so check the official page before paying.</p></footer>
 ${GOATCOUNTER}
@@ -1047,7 +1076,8 @@ ${GOATCOUNTER}
   urls.push(`${SITE}guides/`);
   // Add the guides to the sitemap.
   const sm = join(root, 'sitemap.xml');
-  if (existsSync(sm)) writeFileSync(sm, readFileSync(sm, 'utf8').replace('</urlset>', urls.map((u) => `<url><loc>${esc(u)}</loc></url>`).join('\n') + '\n</urlset>'));
+  const day = new Date().toISOString().slice(0, 10);
+  if (existsSync(sm)) writeFileSync(sm, readFileSync(sm, 'utf8').replace('</urlset>', urls.map((u) => `<url><loc>${esc(u)}</loc><lastmod>${day}</lastmod></url>`).join('\n') + '\n</urlset>'));
   console.log(`Guides: ${guides.map((g) => `${g.slug} (${g.items.length})`).join(', ')}`);
 }
 

@@ -40,7 +40,7 @@ let browser = null;
 async function render(url) {
   try {
     if (!browser) { const { chromium } = await import('playwright'); browser = await chromium.launch(); }
-    const page = await browser.newPage({ userAgent: 'CleverFox-verify/1.0 (+https://jamalxcode.github.io/CleverFox/)' });
+    const page = await browser.newPage({ userAgent: 'CleverFox-verify/1.0 (+https://cleverfox.sala.company/)' });
     try {
       const res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 20000 }).catch(() => null);
       if (!res || res.status() !== 200) return { status: res?.status() || 0, error: 'not rendered (no 200 answer)' };
@@ -67,7 +67,7 @@ export function readable(html) {
 async function fetchPage(url) {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), RULES.timeoutMs);
   try {
-    const res = await fetch(url, { redirect: 'follow', signal: ctl.signal, headers: { 'user-agent': 'Mozilla/5.0 (compatible; CleverFox-verify/1.0; +https://jamalxcode.github.io/CleverFox/)', accept: 'text/html,application/xhtml+xml,*/*', 'accept-language': 'en' } });
+    const res = await fetch(url, { redirect: 'follow', signal: ctl.signal, headers: { 'user-agent': 'Mozilla/5.0 (compatible; CleverFox-verify/1.0; +https://cleverfox.sala.company/)', accept: 'text/html,application/xhtml+xml,*/*', 'accept-language': 'en' } });
     const type = res.headers.get('content-type') || '';
     if (!res.ok) return { status: res.status, final_url: res.url };
     if (!/html|text|json|xml/.test(type)) return { status: res.status, final_url: res.url, note: `not a text page (${type})` };

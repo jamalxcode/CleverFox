@@ -27,7 +27,7 @@ import { modelLists, changelogs, hfMakers, bluesky, techmeme, googleNews, labGit
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'data', 'imported', 'discover.json');
 const HF = 'https://huggingface.co';
-const UA = 'CleverFox/1.0 (+https://jamalxcode.github.io/CleverFox/)';
+const UA = 'CleverFox/1.0 (+https://cleverfox.sala.company/)';
 export const RULES = { newDays: 14, hfMinLikes: 10, githubDays: 14, keepDays: 30, releaseDays: 30, videoDays: 14, replicatePages: 10, replicateMinRuns: 500, replicateCollections: 20, reviewsPerScan: 15, reviewDays: 7, reviewModels: 80, papersTop: 15, hnMinPoints: 30, hnDays: 3, bskyMinLikes: 25, appStoreHours: 20, appStoreMinRatings: 1000 };
 // App Store searches per country (popular AI apps that aren't listed yet).
 export const APP_COUNTRIES = ['KE', 'NG', 'GH', 'ET', 'ZA', 'EG', 'MA', 'IN', 'PK', 'BD', 'ID', 'PH', 'VN', 'TR', 'SA', 'AE', 'BR', 'MX', 'AR', 'CO'];

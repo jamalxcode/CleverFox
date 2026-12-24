@@ -519,7 +519,7 @@ export function adminPage({ rows, tl, now = new Date() }) {
 @media (max-width: 480px) { .ev { flex-direction: column; gap: 2px; } .ev-time { flex: none; } }
 </style>
 </head><body>
-<header class="top"><div class="wrap top-row"><a class="brand" href="../"><img src="../img/fox-logo.webp?v=__BUILD__" alt="" width="40" height="40">CleverFox</a><nav class="page-nav" aria-label="Sections"><a href="../#start-h">Find</a><a href="../#browse">Browse</a><a href="../new/">New this week</a><a href="../status/">Status</a></nav></div><div class="wrap"><p><a href="../status/">← Status</a></p></div></header>
+<header class="top"><div class="wrap top-row"><a class="brand" href="../"><img src="../img/fox-logo.webp?v=__BUILD__" alt="" width="40" height="40"><span class="brand-txt"><span class="brand-name">CleverFox</span><span class="brand-domain">cleverfox.sala.company</span></span></a><nav class="page-nav" aria-label="Sections"><a href="../#start-h">Find</a><a href="../#browse">Browse</a><a href="../new/">New this week</a><a href="../status/">Status</a></nav></div><div class="wrap"><p><a href="../status/">← Status</a></p></div></header>
 <main class="wrap listing">
 <h1>🛠️ Admin: sources and activity</h1>
 <p class="adm-sum"><strong>${head}</strong> <span class="muted">· ${rows.length} sources and feeds${skipped ? `, ${skipped} skipped` : ''} · made ${esc(utc(now))}</span></p>

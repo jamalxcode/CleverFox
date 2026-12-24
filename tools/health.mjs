@@ -155,12 +155,12 @@ export function statusPage(rep, history, now = new Date(), needs = []) {
     return `<tr><td>${state}</td><th scope="row">${esc(k)}</th><td>${esc(Number(r.count).toLocaleString('en'))}</td><td>${esc(ago(now, r.at))}</td><td class="muted">${esc([f.join('; '), r.note].filter(Boolean).join(' · '))}${trend ? `<br><span class="trend">recent: ${esc(trend)}</span>` : ''}</td></tr>`; }).join('');
   const build = (process.env.GITHUB_SHA || 'dev').slice(0, 7);
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <title>Status · CleverFox</title><meta name="description" content="Where CleverFox's data comes from and how each source is doing.">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png?v=${build}"><link rel="stylesheet" href="../style.css?v=${build}">
 <script>try { var l = localStorage.getItem('look'); if (l === 'light' || l === 'dim') document.documentElement.dataset.theme = l; } catch (e) {}</script>
 </head><body>
-<header class="top"><div class="wrap top-row"><a class="brand" href="../"><img src="../img/fox-logo.webp?v=${build}" alt="" width="40" height="40">CleverFox</a><nav class="page-nav" aria-label="Sections"><a href="../#start-h">Find</a><a href="../#browse">Browse</a><a href="../new/">New this week</a><a href="../guides/">Guides</a><a href="../glossary/">Glossary</a><a href="../status/">Status</a></nav></div><div class="wrap"><p><a href="../">← All listings</a></p></div></header>
+<header class="top"><div class="wrap top-row"><a class="brand" href="../"><img src="../img/fox-logo.webp?v=${build}" alt="" width="40" height="40"><span class="brand-txt"><span class="brand-name">CleverFox</span><span class="brand-domain">cleverfox.sala.company</span></span></a><nav class="page-nav" aria-label="Sections"><a href="../#start-h">Find</a><a href="../#browse">Browse</a><a href="../new/">New this week</a><a href="../guides/">Guides</a><a href="../glossary/">Glossary</a><a href="../status/">Status</a></nav></div><div class="wrap"><p><a href="../">← All listings</a></p></div></header>
 <main class="wrap listing">
 <h1>🩺 Data sources status</h1>
 <p class="status-sum"><strong>${rep.problems ? `⚠️ ${rep.problems} source(s) need attention` : '✅ All fine'}</strong> · last pull ${esc(ago(now, history.at(-1)?.run || rep.at))} · ${needs.filter((n) => !n.optional).length ? `<a href="#needs-h">${needs.filter((n) => !n.optional).length} thing(s) need you</a>` : 'nothing needs you'}</p>
@@ -203,7 +203,7 @@ async function main() {
   const hand = (() => { try { return JSON.parse(readFileSync(join(root, 'data', 'needs-you.json'), 'utf8')).items || []; } catch { return []; } })();
   let branches = null;
   try { branches = execFileSync('git', ['ls-remote', '--heads', 'origin'], { cwd: root, encoding: 'utf8', timeout: 15000, stdio: ['ignore', 'pipe', 'ignore'] }).split('\n').map((l) => l.split('refs/heads/')[1]).filter(Boolean); } catch {}
-  const site = process.env.SITE_URL || 'https://jamalxcode.github.io/CleverFox/';
+  const site = process.env.SITE_URL || 'https://cleverfox.sala.company/';
   const needs = needsYou({ xState: read('x-state.json') || {}, disc: read('discover.json') || {}, quarantine: read('quarantine.json') || {}, records, research: read('autoresearch-state.json') || {}, env: process.env, branches, site, hand, rep });
   if (existsSync(imp)) writeFileSync(join(imp, 'health.json'), JSON.stringify({ ...rep, needs, history }, null, 1) + '\n');
   mkdirSync(join(root, 'status'), { recursive: true });

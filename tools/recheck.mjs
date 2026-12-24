@@ -57,7 +57,7 @@ export function fingerprint(html) {
 export async function checkUrl(url, fetchImpl = fetch) {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), RULES.timeoutMs);
   try {
-    const res = await fetchImpl(url, { redirect: 'follow', signal: ctl.signal, headers: { 'user-agent': 'CleverFox-recheck/1.0 (+https://jamalxcode.github.io/CleverFox/)', accept: 'text/html,*/*' } });
+    const res = await fetchImpl(url, { redirect: 'follow', signal: ctl.signal, headers: { 'user-agent': 'CleverFox-recheck/1.0 (+https://cleverfox.sala.company/)', accept: 'text/html,*/*' } });
     if (!res.ok) return { status: res.status };
     const { hash, length, terms } = fingerprint(await res.text());
     return { status: res.status, hash, length, terms };

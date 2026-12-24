@@ -20,7 +20,7 @@ import { linksIn } from './x.mjs';
 import { fingerprint } from './recheck.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const UA = 'CleverFox/1.0 (+https://jamalxcode.github.io/CleverFox/)';
+const UA = 'CleverFox/1.0 (+https://cleverfox.sala.company/)';
 const HF = 'https://huggingface.co';
 export const RULES = {
   // Google News: turned on by the owner (24 Dec 2026); still read only if its robots.txt allows /rss/search.

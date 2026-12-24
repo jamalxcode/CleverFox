@@ -17,7 +17,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'data', 'imported');
 const OUT = join(outDir, 'apps-researched.json');
 const STATE = join(outDir, 'autoresearch-state.json');
-const UA = 'CleverFox/1.0 (+https://jamalxcode.github.io/CleverFox/)';
+const UA = 'CleverFox/1.0 (+https://cleverfox.sala.company/)';
 // version: bump when the rules change, so apps researched under older rules are researched again.
 // retryDays: a refresh that failed (site or App Store down) is tried again after this many days, the last good record kept.
 export const RULES = { version: 3, newPerRun: 25, refreshDays: 14, retryDays: 1, pagesPerApp: 3, timeoutMs: 20000, quoteChars: 200, storefronts: 2 };

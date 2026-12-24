@@ -24,7 +24,7 @@ import { APP_COUNTRIES } from './discover.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(root, 'data', 'imported', 'app-sources.json');
-const UA = 'CleverFox/1.0 (+https://jamalxcode.github.io/CleverFox/)';
+const UA = 'CleverFox/1.0 (+https://cleverfox.sala.company/)';
 export const RULES = {
   everyHours: { charts: 20, china: 20, makers: 70, developers: 70, spaces: 20, homebrew: 70, fdroid: 160, wikidata: 160, awesome: 160 },
   chartGenres: { 6007: 'Productivity', 6002: 'Utilities', 6017: 'Education', 6008: 'Photo & Video', 6011: 'Music', 6016: 'Entertainment' },

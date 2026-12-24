@@ -1310,3 +1310,16 @@ html.returning .hero-h { font-size: clamp(1.2rem, 1.8vw, 1.6rem); max-width: non
 /* Pick rows at 320 px: the chips may shrink (clipped, not pushed out) so "›" stays inside the row even with wider fonts. */
 .pick-row .vchips.vchips-tight { flex: 0 1 auto; min-width: 0; overflow: hidden; }
 @media (max-width: 360px) { .pick-row .pr-name { min-width: 0; } }
+/* The site's address beside the name on every page (decision 125). */
+.brand-txt { display: inline-flex; flex-direction: column; line-height: 1.05; min-width: 0; }
+.brand-domain { font-size: .62em; font-weight: 700; letter-spacing: .01em; color: var(--text); text-shadow: none; white-space: nowrap; }
+.brand::after { content: none; }
+.brand-name::after { content: "_"; margin-left: 2px; animation: cf-blink 1.1s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { .brand-name::after { animation: none; } }
+@media (max-width: 360px) { .brand-domain { font-size: .56em; } }
+/* Main page on small phones: the fox stands for the name, the address stays (decision 125). */
+@media (max-width: 360px) {
+  .topbar .brand { font-size: 1rem; gap: 5px; min-width: 0; }
+  .topbar .brand-name { display: none; }
+  .topbar .brand-domain { font-size: .66rem; }
+}

@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { createHmac, randomBytes } from 'node:crypto';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SITE = 'https://jamalxcode.github.io/CleverFox/';
+const SITE = 'https://cleverfox.sala.company/';
 const STATE = join(root, 'data', 'imported', 'xpost-state.json');
 const POST_URL = 'https://api.x.com/2/tweets';
 

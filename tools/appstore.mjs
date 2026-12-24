@@ -53,7 +53,7 @@ export async function run({ apps = candidates(), prev = {}, fetchImpl = fetch, n
     if (stopped()) return null;
     for (let i = 0; i < 2; i++) {
       try {
-        const res = await fetchImpl(url, { headers: { 'user-agent': 'CleverFox/1.0 (+https://jamalxcode.github.io/CleverFox/)' } });
+        const res = await fetchImpl(url, { headers: { 'user-agent': 'CleverFox/1.0 (+https://cleverfox.sala.company/)' } });
         if (res.status === 429 || res.status === 403) { if (++limited >= RULES.maxLimited) return null; await sleep(30000); continue; }
         limited = 0;
         if (!res.ok) return null;

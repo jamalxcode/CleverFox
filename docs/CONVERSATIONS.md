@@ -12,6 +12,9 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-24: the custom domain
+- The owner asked for the DNS record for the custom domain (CNAME `cleverfox` → `jamalxcode.github.io`), added it, and said so. The domain was set through the Repo admin workflow and the site moved to https://cleverfox.sala.company/ (decision 124); the status page became owner-only as planned. The owner then asked to confirm GoatCounter is on every page (it was, except the noindex redirect pages, now fixed), to make the site SEO friendly and to show cleverfox.sala.company prominently in the header (decision 125).
+
 ## 2026-12-24: a mockup to borrow from
 **Where:** Claude Code session
 **Asked:** The owner shared a mockup and asked "what can we use out of this template for our purpose ? give me 20 suggestions", then chose 1, 2, 4–9, 12–14 and 16, then 18 and 19.

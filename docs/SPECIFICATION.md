@@ -1,7 +1,7 @@
 # CleverFox: specification
 
 **Status:** prototype live, revised 15 November 2026. The rules and numbers the code applies are in [BUSINESS-RULES.md](BUSINESS-RULES.md); how the pipeline runs and how changes are made is in [WORKFLOW.md](WORKFLOW.md); dated data snapshots are in `data/snapshots/` and, weekly, in the repo's GitHub releases.
-**Site:** https://jamalxcode.github.io/CleverFox/ (custom domain https://cleverfox.sala.company planned, waiting on DNS) · **Repo:** `jamalxcode/cleverfox`
+**Site:** https://cleverfox.sala.company/ (since 24 Dec 2026; the old address https://jamalxcode.github.io/CleverFox/ redirects there; was planned, waiting on DNS) · **Repo:** `jamalxcode/cleverfox`
 **History:** the original proposal is kept unchanged in [archive/SPECIFICATION-2026-11-14.txt](archive/SPECIFICATION-2026-11-14.txt). Why each choice was made is in [DECISIONS.md](DECISIONS.md).
 
 ## 1. Product

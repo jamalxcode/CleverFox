@@ -213,3 +213,6 @@ The same search, choices and counts as decision 98 in about 40% of the height (5
 
 - **First load under 200 KB,** excluding the search index. Each tab loads only its own slim list, 50 listings at a time, and details are built when a card opens (`record.json`).
 - **No framework, no build step for the page.** Vanilla HTML, CSS and JavaScript modules. `?v=__BUILD__` stays on asset links (CI replaces it).
+
+### The address in the header (decision 125)
+Every page header shows cleverfox.sala.company under the CleverFox name; on the main page at 360 px and narrower it replaces the name beside the fox. It must stay readable (no clipping) and cause no sideways scrolling at 320 px.

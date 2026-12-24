@@ -414,7 +414,7 @@ From each runtime's documented platform support (`RUNTIMES` in `tools/build.mjs`
     - optional: queued App Store apps auto-research skipped (not "already listed"), no Artificial Analysis key, the weekly X post off;
     - plus hand-kept items in `data/needs-you.json` that aren't marked `done`.
 
-    Lists of names show at most 6, then "and N more". The status page will become admin-only once the custom domain is set.
+    Lists of names show at most 6, then "and N more". The status page is owner-only since the custom domain was set (decision 124): no public links, noindex, Disallow in robots.txt.
   - **Admin page (decision 114):** `admin/` (`tools/activity.mjs`): sources with last checked, counts and status; activity from today back 30 days, newest first, grouped by UTC day; each item at its own date, or at collection time marked "seen"; over 8 items of one kind in a day fold into one entry; at most 1,500 entries; X shows links and counts, never post text. `noindex`, out of the sitemap, disallowed in robots.txt (with `status/`), linked only from the status page.
   - **Page wording (decision 113):** downloads read "popular" at 1M+ and "very popular" at 10M+; filter choices with fewer than 5 listings fold behind "+N more"; a fact shared by every card in view is said once when 6+ cards show.
   - **Freshness line:** also shows Hugging Face new, GitHub, YouTube, OpenRouter, makers' news, papers and Product Hunt (12 hours each).
@@ -603,3 +603,9 @@ The interface rules behind these (one primary action, defaults, continuation, pr
 - **Phones:** no sideways scrolling on four phone sizes (`tools/phone-check.cjs`). Light and dark themes.
 - **Brand:** the fox mascot. 🕊️ for no barriers, 🚪 for no sign-in, 🔒 only for real gates.
 - **Licenses:** code is MIT, catalog data is CC BY 4.0. GoatCounter analytics through the shared sala.company snippet.
+
+## Search engines (decision 125)
+- JSON-LD only from stated facts: Dataset licence only when stated (not `unknown`); an app's zero-price Offer only when its free value is `free` or the answer is `free_download`; creator/publisher/provider is the listing's publisher name; `sameAs` is the listing's own URLs (at most 5).
+- Sitemap `lastmod`: a listing's `last_content_change_at`, else `first_seen_at`; the main page and guides use the build date; New this week and the glossary have none.
+- Not indexed: `admin/`, `status/` (robots.txt Disallow and noindex) and the redirect pages of hidden and merged listings (noindex, canonical to the target).
+- Every generated page carries the shared GoatCounter snippet.

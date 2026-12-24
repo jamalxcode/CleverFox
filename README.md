@@ -3,7 +3,7 @@
 ![CleverFox mascot: a smiling fox in sunglasses](img/fox.webp)
 
 > **AI you can actually use, wherever you live.**
-> **Live:** https://jamalxcode.github.io/CleverFox/
+> **Live:** https://cleverfox.sala.company/
 
 Most AI directories assume you live in San Francisco, own a Visa card and a big graphics card, and speak English. CleverFox doesn't.
 
@@ -98,7 +98,7 @@ Once a day it also refreshes the big imports (Hugging Face, Ollama), API provide
 The fox never quietly drops anything:
 - **Listings are kept.** Ones that fall out of the top lists stay, and get re-checked. If their page is gone at the source, they're marked "removed at its source".
 - **A bad record can't stop the site.** One odd record from an outside source is set aside (quarantined) instead of blocking the update.
-- **Every source is watched.** The 🩺 [status page](https://jamalxcode.github.io/CleverFox/status/) shows what each source brought, when it last answered, flags any that drop or stop, and lists anything that needs a human ("Needs you": a missing key, X's spend cap, listings to re-check).
+- **Every source is watched.** The 🩺 status page (unlisted, owner only) shows what each source brought, when it last answered, flags any that drop or stop, and lists anything that needs a human ("Needs you": a missing key, X's spend cap, listings to re-check).
 
 ## 🔍 Trust, but verify
 
@@ -136,7 +136,7 @@ npm run serve                  # then open http://localhost:8000
 | [Business rules](docs/BUSINESS-RULES.md) | every rule and number the code applies |
 | [Interface rules](docs/INTERFACE-RULES.md) | how the pages look and behave |
 | [Workflow](docs/WORKFLOW.md) | the daily pipeline and how changes are made |
-| [Decisions](docs/DECISIONS.md) | 123 numbered decisions, each with the why |
+| [Decisions](docs/DECISIONS.md) | 125 numbered decisions, each with the why |
 | [Design ideas](docs/DESIGN-IDEAS.md) | built, planned, still open, and turned down (with reasons) |
 | [Lessons learned](docs/LESSONS.md) | what broke or surprised us, so it doesn't happen twice |
 | [Conversation log](docs/CONVERSATIONS.md) | notes from every design session |
