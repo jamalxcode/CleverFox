@@ -5,8 +5,50 @@ const KEY = 'cf_you';
 const MAX_RECENT = 20;
 const blank = () => ({ v: 1, saved: [], recent: [], last_visit: null, prev_visit: null, picks: null, remind: 'off', view: null });
 
+// ---- checking the data: every entry, before anything is written ----
+const TYPES = ['model', 'dataset', 'app', 'host'];
+const isStr = (x, max = 500) => typeof x === 'string' && x.length <= max;
+const isTime = (x) => x === null || (isStr(x, 40) && !Number.isNaN(Date.parse(x)));
+// A listing link is a path on this site (or an http(s) address); never javascript: or other schemes.
+const isPath = (x) => isStr(x, 400) && (/^https?:\/\//i.test(x) || !/^[a-z][a-z0-9+.-]*:/i.test(x.trim())) && !/^\s*\/\//.test(x);
+// One saved or recently viewed entry: an object with the listing's id, name, type and link.
+export function entryProblem(e) {
+  if (!e || typeof e !== 'object' || Array.isArray(e)) return 'an entry is empty or not a listing';
+  if (!isStr(e.id) || !/^cf:(model|dataset|app|host):\S+$/.test(e.id)) return 'an entry has no valid listing id';
+  if (!isStr(e.name) || !e.name.trim()) return `${e.id} has no name`;
+  if (!TYPES.includes(e.type)) return `${e.id} has an unknown type`;
+  if (!isPath(e.path)) return `${e.id} has an invalid link`;
+  if (e.publisher != null && !isStr(e.publisher)) return `${e.id} has an invalid publisher`;
+  if (e.at != null && !isTime(e.at)) return `${e.id} has an invalid date`;
+  return null;
+}
+// Every problem in a whole data object (empty list = valid).
+export function problems(d) {
+  if (!d || typeof d !== 'object' || Array.isArray(d) || d.v !== 1) return ['This is not a CleverFox data file.'];
+  const out = [];
+  for (const k of ['saved', 'recent']) {
+    if (d[k] === undefined && k === 'recent') continue;
+    if (!Array.isArray(d[k])) { out.push(`"${k}" is not a list`); continue; }
+    d[k].forEach((e, i) => { const p = entryProblem(e); if (p) out.push(`${k} #${i + 1}: ${p}`); });
+  }
+  for (const k of ['last_visit', 'prev_visit']) if (d[k] !== undefined && !isTime(d[k])) out.push(`"${k}" is not a date`);
+  if (d.remind !== undefined && !['off', 'weekly', 'monthly'].includes(d.remind)) out.push('"remind" is not off, weekly or monthly');
+  if (d.picks != null && (typeof d.picks !== 'object' || Array.isArray(d.picks) || (d.picks.task != null && !isStr(d.picks.task, 40)) || (d.picks.device != null && !isStr(d.picks.device, 40)))) out.push('"picks" is not valid');
+  if (d.view != null && (typeof d.view !== 'object' || Array.isArray(d.view))) out.push('"view" is not valid');
+  return out;
+}
+// Only the known parts of a valid data object (anything else in a file is left out).
+const clean = (d) => ({ v: 1, saved: d.saved, recent: (d.recent || []).slice(0, MAX_RECENT), last_visit: d.last_visit ?? null, prev_visit: d.prev_visit ?? null, picks: d.picks ?? null, remind: d.remind ?? 'off', view: d.view ?? null });
+
 export function load() {
-  try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); return d && d.v === 1 ? { ...blank(), ...d } : blank(); } catch { return blank(); }
+  try {
+    const d = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (!d || d.v !== 1) return blank();
+    // Stored data written before entries were checked: keep the good entries, drop broken ones (such as null).
+    const out = { ...blank(), ...d };
+    for (const k of ['saved', 'recent']) out[k] = Array.isArray(out[k]) ? out[k].filter((e) => !entryProblem(e)) : [];
+    return out;
+  } catch { return blank(); }
 }
 function write(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { /* storage unavailable: features still work for this visit */ } return d; }
 export function update(fn) { const d = load(); fn(d); return write(d); }
@@ -34,10 +76,14 @@ export function exportFile() {
   const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'cleverfox-my-data.json' });
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+// Loading a file replaces this browser's data only if every part of it is valid; otherwise nothing changes and the
+// error says what is wrong.
 export function importText(text) {
-  const d = JSON.parse(text);
-  if (!d || d.v !== 1 || !Array.isArray(d.saved)) throw new Error('This is not a CleverFox data file.');
-  return write({ ...blank(), ...d });
+  let d;
+  try { d = JSON.parse(text); } catch { throw new Error('This is not a CleverFox data file (it could not be read). Your current data is unchanged.'); }
+  const bad = problems(d);
+  if (bad.length) throw new Error(`${bad[0] === 'This is not a CleverFox data file.' ? bad[0] : `This file has problems, so nothing was loaded: ${bad.slice(0, 3).join('; ')}${bad.length > 3 ? ` (and ${bad.length - 3} more)` : ''}.`} Your current data is unchanged.`);
+  return write(clean(d));
 }
 export function clearAll() { try { localStorage.removeItem(KEY); } catch {} }
 
