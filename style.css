@@ -1340,3 +1340,8 @@ html.returning .hero-points { flex-direction: row; }
 @media (max-width: 1099px) { .hero-points { display: none; } }
 .hero-points { gap: 5px; }
 .hero-points a { padding: 3px 11px; font-size: .82rem; }
+/* Card meta on phones: it may wrap rather than push the page sideways (scan of 24 Dec failed at 320 px). */
+@media (max-width: 480px) {
+  .cmeta { white-space: normal; min-width: 0; text-align: right; overflow-wrap: anywhere; }
+  .crow { flex-wrap: wrap; min-width: 0; }
+}

@@ -47,7 +47,16 @@ function serve() {
       await page.waitForTimeout(p.startsWith('#') || p === '' ? 1200 : 200);
       if (p === '') { await page.click('#s-go').catch(() => {}); await page.waitForTimeout(1200); await page.evaluate(() => { const d = document.getElementById('you-box'); if (d) d.open = true; }); }
       const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-      if (over > 0) problems.push(`${width}px ${p || '/'}: ${over}px sideways scrolling`);
+      if (over > 0) {
+        // Name the elements past the edge (outside any scroller), so a failure on the runner can be fixed without guessing.
+        const culprits = await page.evaluate(() => {
+          const clipped = (el) => { for (let a = el.parentElement; a; a = a.parentElement) if (/(auto|scroll|hidden|clip)/.test(getComputedStyle(a).overflowX)) return true; return false; };
+          const out = [];
+          for (const el of document.querySelectorAll('body *')) { const b = el.getBoundingClientRect(); if (b.width && b.right > window.innerWidth + 0.5 && !clipped(el)) out.push([Math.round(b.right), `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}${typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\s+/).join('.') : ''}`, (el.textContent || '').trim().slice(0, 40)]); }
+          return out.sort((a, b) => b[0] - a[0]).slice(0, 5).map(([r, sel, t]) => `${sel} (right edge ${r}px: "${t}")`);
+        });
+        problems.push(`${width}px ${p || '/'}: ${over}px sideways scrolling; past the edge: ${culprits.join('; ') || 'none found'}`);
+      }
     }
     await pctx.close();
   }

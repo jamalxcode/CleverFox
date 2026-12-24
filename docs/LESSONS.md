@@ -145,3 +145,6 @@ Seeding the maker watch list (decision 121) from the organisations with the most
 
 ## Wider fonts on the deploy machine (24 Dec 2026)
 The page check passed here but failed on GitHub's runner: 9 px of sideways scrolling at 320 px, from the one-line pick rows (decision 123). The runner's fonts are slightly wider, and a row whose name keeps a minimum width and whose chips can't shrink pushed its "›" past the edge. Rows of fixed parts need one part that can shrink (and clip); to test, add `letter-spacing: .05em` to everything and look for elements past the edge that no scroller clips.
+
+## The page check failed on the scan, not on the push (24 Dec 2026)
+The 10:28 PM Kuwait scan failed its page check (12 px of sideways scrolling at 320 px) although the push before it passed: the scan's newer data made a card's meta row ("61M parameters · 15.6M ⬇ · +3 community versions") longer, and `.cmeta` never wrapped. Because saving the data comes after the page check, the scan's imports were lost too. Fixes: card meta may wrap on phones, and `tools/ui-check.cjs` now names the elements past the edge, since the runner's data and fonts can't be reproduced here. Test with wide letter-spacing (0.14em) across `/`, `#app`, `#host` and `#dataset`.
