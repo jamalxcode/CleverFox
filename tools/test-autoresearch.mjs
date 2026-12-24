@@ -72,3 +72,15 @@ const withIap = await research({ queue: [{ key: 'apple:42', from: 'app_store', a
 assert.deepEqual(withIap.records[0].access.payment_methods.value.map((m) => m.method), ['app_store_billing']);
 assert.match(withIap.records[0].access.payment_methods.value[0].note, /Zap Pro Monthly \$9\.99/);
 console.log('All auto-research tests passed.');
+
+// Shared hosts: a GitHub-hosted app's prices are never read from github.com/pricing (review follow-up).
+{
+  const { ownPage, billingLinks } = await import('./autoresearch.mjs');
+  const ok = (c, m) => { if (!c) { console.error('FAIL: ' + m); process.exit(1); } };
+  ok(!ownPage('https://github.com/pricing', 'https://github.com/a/b'), 'github.com/pricing is not the app\'s page');
+  ok(ownPage('https://github.com/a/b/wiki/Pricing', 'https://github.com/a/b'), 'the app\'s own wiki counts');
+  ok(ownPage('https://terms.snow.me/x', 'https://b612.snow.me/'), 'a subdomain of the same company counts');
+  ok(!ownPage('https://other.com/pricing', 'https://x.com/'), 'another site does not count');
+  ok(billingLinks('<a href="/pricing">Pricing</a><a href="/a/b/blob/main/PRICING.md">Pricing</a>', 'https://github.com/a/b').join() === 'https://github.com/a/b/blob/main/PRICING.md', 'billing links on GitHub stay in the repository');
+  console.log('Shared-host pricing tests passed.');
+}

@@ -1,3 +1,4 @@
+import { domainOf, siteKey, SHARED_SITE } from './sitekey.mjs';
 // Auto-research, rules only (decision 85): turns queued AI apps (App Store searches, Product Hunt launches) into
 // "not yet verified" listings with facts read from official sources only, each with a quote, a link and a date:
 //  - the App Store listing (Apple's lookup API, written by the publisher): name, seller, website, price, languages;
@@ -94,12 +95,22 @@ export function inAppPurchases(text) {
   return { quote: items.length ? `In-App Purchases: ${items.join(', ')}` : 'Offers In-App Purchases', items };
 }
 
+// A page belongs to the app when it is on the app's own site; on a shared host (github.com, huggingface.co, …) it must
+// also be under the app's own project path, so github.com/pricing is never read as a GitHub-hosted app's prices.
+export function ownPage(u, base) {
+  if (!(domainOf(base) in SHARED_SITE)) return !!domainOf(u) && registrableDomain(domainOf(u)) === registrableDomain(domainOf(base));
+  if (domainOf(u) !== domainOf(base)) return false;
+  const k = siteKey(base);
+  return k !== domainOf(base) && siteKey(u) === k;
+}
+
 // Links on the home page to its pricing / plans / FAQ pages (same site only).
 export function billingLinks(html, base) {
   const out = [];
   for (const [, href, label] of String(html).matchAll(/<a\b[^>]*href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi)) {
     let u; try { u = new URL(href, base); } catch { continue; }
     if (u.hostname !== new URL(base).hostname) continue;
+    if (!ownPage(u.href, base)) continue; // on a shared host (GitHub, Hugging Face …) only the app's own project pages
     const key = `${u.pathname} ${visibleText(label)}`.toLowerCase();
     if (/pric|plans?\b|premium|subscri|upgrade|billing|payment|faq|help/.test(key) && !out.includes(u.href)) out.push(u.href);
   }

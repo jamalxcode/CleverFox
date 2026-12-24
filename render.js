@@ -162,7 +162,12 @@ export function modelCountryStatus(r, country) {
 export const anyNoCard = (r) => recordAccesses(r).some((a) => a.no_card_needed === true);
 export const CARDS = ['card_international', 'card_local'];
 // A way to pay that isn't a card and doesn't need one on file (decision 111: some say "a card is required even so").
-export const cardFree = (m) => !CARDS.includes(m.method) && !m.needs_card;
+// A way to pay offered only to invoiced, enterprise or sales-arranged business accounts isn't a way for an ordinary
+// person to pay without a card (Anthropic's ACH "only for API accounts on monthly invoicing", RunPod's invoicing
+// "arranged with sales"). `business_only: true` on a method says so explicitly; otherwise its note decides.
+export const BUSINESS_ONLY_RE = /\b(?:only|exclusively)\b[^.;]{0,60}\b(?:invoic\w*|enterprise|business(?:es)?|organi[sz]ations?|credit[- ]control)\b|\b(?:enterprise|business|invoic\w*)\b[^.;]{0,40}\b(?:only|customers? only)\b|\barranged with (?:our )?sales\b|\bcontact (?:our )?sales\b|\bby contract\b|\bbusiness accounts?\b/i;
+export const businessOnly = (m) => m?.business_only === true || (m?.business_only !== false && BUSINESS_ONLY_RE.test(m?.note || ''));
+export const cardFree = (m) => !CARDS.includes(m.method) && !m.needs_card && !businessOnly(m);
 // With a country, only ways to pay that apply there count (see methodFor).
 export const payNoCard = (a, c) => methodsOf(a).some((m) => cardFree(m) && methodFor(m, c));
 // Issue 8: the one answer to "can I pay without a card here?", used by the verdicts, "In short", "Using it in" and
@@ -679,7 +684,7 @@ export function usingBox(r, a = r.access, what = 'it') {
     const sorted = [...pm].sort((x, y) => (here(y) - here(x)) || (cardFree(y) - cardFree(x)));
     const nc = noCardRoutes(r, c, a); const noCardHere = nc.direct.length > 0;
     const where = (m) => Array.isArray(m.countries) && m.countries.length && !(m.note && m.countries.some((k) => m.note.includes(countryName(k)))) ? ` <span class="muted">(only in ${esc(m.countries.length > 4 ? `${m.countries.length} countries` : m.countries.map(countryName).join(', '))})</span>` : '';
-    const li = (m) => `<li${here(m) ? '' : ' class="elsewhere"'}>${!cardFree(m) ? '💳' : here(m) ? ok : '·'} <strong>${esc(shortPay(m))}</strong>${m.note && m.method !== 'other' ? ` <span class="muted">· ${esc(m.note)}</span>` : m.note && shortPay(m) !== m.note ? ` <span class="muted">· ${esc(m.note)}</span>` : ''}${where(m)}${here(m) || !c ? '' : unsureHere(m) ? ` <span class="unknown">(? not stated for ${esc(cn)})</span>` : ` <span class="muted">(not for ${esc(cn)})</span>`}</li>`;
+    const li = (m) => `<li${here(m) ? '' : ' class="elsewhere"'}>${businessOnly(m) && !CARDS.includes(m.method) ? '<span title="Business accounts only">🏢</span>' : !cardFree(m) ? '💳' : here(m) ? ok : '·'} <strong>${esc(shortPay(m))}</strong>${businessOnly(m) ? ' <span class="muted">(business accounts only)</span>' : ''}${m.note && m.method !== 'other' ? ` <span class="muted">· ${esc(m.note)}</span>` : m.note && shortPay(m) !== m.note ? ` <span class="muted">· ${esc(m.note)}</span>` : ''}${where(m)}${here(m) || !c ? '' : unsureHere(m) ? ` <span class="unknown">(? not stated for ${esc(cn)})</span>` : ` <span class="muted">(not for ${esc(cn)})</span>`}</li>`;
     const mine = sorted.filter(here); const other = sorted.filter((m) => !here(m));
     const playTxt = nc.play.length ? `<span class="yes">✓ Direct: cards only · In the Android app: Google Play takes ${esc(payNames(nc.play))} in ${esc(cn)}</span>` : '';
     rows.push(row('Ways to pay', `<ul class="pay">${mine.map(li).join('')}</ul>${other.length ? `<details class="pay-more"><summary>+${other.length} ${c ? (other.every(unsureHere) ? `not stated for ${esc(cn)}` : 'for other countries') : 'only in some countries'}</summary><ul class="pay">${other.map(li).join('')}</ul></details>` : ''}${noCardHere ? `<span class="yes">✓ You can pay without a ${term('card', 'no card')}${c ? ` in ${esc(cn)}` : ''}</span>` : playTxt || (nc.unsure.length ? `<span class="unknown">? Card-free ways (${esc(payNames(nc.unsure))}) are only in some places, not named: not stated for ${esc(cn)}</span>` : !c && nc.elsewhere.length ? '<span class="muted">Card-free ways work in some countries: choose yours to see</span>' : nc.elsewhere.length && c ? `<span class="muted">The card-free ways listed are for other countries</span>` : '<span class="muted">Paid plans take cards only</span>')}${src(a.payment_methods)}`, 'no-card'));

@@ -50,7 +50,20 @@ export const AI_DESC = /\b(LLMs?|large language models?|AI[- ](assistant|chat|ch
 
 export const COMPANY = /\b(co|ltd|inc|llc|limited|corp|corporation|company|gmbh|group|technolog(y|ies)|network|information|intelligen(t|ce)|software|holdings?|pte|plc|s\.?a|sas|bv|ag)\b|有限公司|科技|集团/i;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-async function get(url, { fetchImpl = fetch, json = true, headers = {}, timeout = 60000 } = {}) {
+// Network failures and 5xx/429 answers are retried twice with a growing pause (far sites like cac.gov.cn time out now
+// and then); other HTTP errors are final.
+async function get(url, opts = {}) {
+  const tries = opts.tries ?? 3; let last;
+  for (let i = 0; i < tries; i++) {
+    try { return await getOnce(url, opts); } catch (e) {
+      last = e; const status = +(String(e.message).match(/^HTTP (\d+)/)?.[1] || 0);
+      if (status && status !== 429 && status < 500) throw e;
+      if (i < tries - 1) await new Promise((r) => setTimeout(r, (opts.retryPause ?? 5000) * (i + 1)));
+    }
+  }
+  throw last;
+}
+async function getOnce(url, { fetchImpl = fetch, json = true, headers = {}, timeout = 60000 } = {}) {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), timeout);
   try {
     const res = await fetchImpl(url, { headers: { 'user-agent': UA, accept: json ? 'application/json' : '*/*', ...headers }, signal: ctl.signal });

@@ -21,6 +21,6 @@ const seed = JSON.parse(readFileSync(new URL('../data/seed/hosts-api.json', impo
 const ali = seed.find((r) => r.name === 'Alibaba Cloud Model Studio');
 view.country = 'KW'; const v = verdicts({ ...ali, type: 'host' }).map((x) => x.text).join(' | ');
 assert.match(v, /Pay without a card/); assert.doesNotMatch(v, /for other countries/);
-assert.equal(payNoCard(ali.access, 'KW'), true); assert.deepEqual(ali.access.payment_methods.value.filter((m) => cardFree(m) && methodFor(m, 'MY')).map((m) => m.method), ['bank_transfer'], 'Malaysia billing: only the enterprise bank transfer');
+assert.equal(payNoCard(ali.access, 'KW'), true); assert.deepEqual(ali.access.payment_methods.value.filter((m) => cardFree(m) && methodFor(m, 'MY')).map((m) => m.method), [], 'Malaysia: the enterprise-only bank transfer is not a way for a person to pay without a card');
 view.country = undefined;
 console.log('Payment tests passed.');

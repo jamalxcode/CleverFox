@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync
 const SITE = process.env.SITE_URL || 'https://jamalxcode.github.io/CleverFox/';
 import { join, dirname } from 'node:path';
 import { slim, isEstimate, isFreeRoute, routePrice } from './slim.mjs';
+import { businessOnly } from '../render.js';
 import { derivedElsewhere, rentsGpus, groupParent, normName, benchAppliesTo, ownContext, hardware, platformsOf, paramSizes, isWithdrawn, liveDist, RUNTIMES as RULE_RUNTIMES, signupNeedsVerification, verificationMethod, openrouterPrices, storeInfo, storeCountries } from './build-rules.mjs';
 import { fileURLToPath } from 'node:url';
 
@@ -71,6 +72,7 @@ function checkAccess(id, where, a) {
       if (m.countries !== undefined && m.except_countries !== undefined) return `${m.method}: give countries or except_countries, not both`;
       for (const k of ['countries', 'except_countries']) if (m[k] !== undefined) { const e = Array.isArray(m[k]) ? countryList(m[k]) : 'must be a list'; if (e) return `${m.method}.${k}: ${e}`; }
       if (m.needs_card !== undefined && typeof m.needs_card !== 'boolean') return `${m.method}.needs_card must be true or false`;
+      if (m.business_only !== undefined && typeof m.business_only !== 'boolean') return `${m.method}.business_only must be true or false`;
     }
     return null;
   });
@@ -87,7 +89,7 @@ function noCardNeeded(a) {
   if (!a) return 'unknown';
   if (['free', 'free_tier'].includes(a.free?.value)) return true;
   const pm = a.payment_methods?.value;
-  if (Array.isArray(pm) && pm.some((m) => !CARD_METHODS.has(m.method) && !m.needs_card)) return true;
+  if (Array.isArray(pm) && pm.some((m) => !CARD_METHODS.has(m.method) && !m.needs_card && !businessOnly(m))) return true;
   if (Array.isArray(pm) && pm.length) return false;
   return 'unknown';
 }
@@ -108,6 +110,22 @@ let records = sourceFiles.flatMap((f) => {
   return data;
 });
 // Verification reviews of imported listings (tools/apply-verification.mjs), kept while their facts are unchanged.
+// Researched apps and hosts: a free or payment fact read from a shared host's page outside the listing's own project
+// (e.g. github.com/pricing for a GitHub-hosted app) is that host's fact, not the app's: reset it to unknown.
+{
+  const { ownPage } = await import('./autoresearch.mjs');
+  let reset = 0;
+  for (const r of importedRecs) {
+    if (!['app', 'host'].includes(r.type) || !r.access) continue;
+    const base = (r.official_urls || [])[0];
+    for (const k of ['free', 'payment_methods']) {
+      const c = r.access[k]; const u = c?.source_url;
+      if (!base || !u || ownPage(u, base) || /apps\.apple\.com|play\.google\.com/.test(u)) continue;
+      r.access[k] = { value: 'unknown', source_url: null, source_type: null, observed_at: c.observed_at || null }; reset++;
+    }
+  }
+  if (reset) console.log(`Researched listings: ${reset} free/payment facts from another site's pages reset to unknown`);
+}
 {
   const { applyVerifications } = await import('./apply-verification.mjs');
   const vp = join(root, 'data', 'reviews', 'verifications.json');
@@ -345,7 +363,7 @@ function answers(r) {
     runs_locally: r.type === 'model' ? !!r.local_ready : null,
     free, gate, license_kind: lic, barriers, no_barriers: !!noBarriers,
     uncensored: !!r.uncensored,
-    pay_without_card: access ? (Array.isArray(access.payment_methods?.value) ? access.payment_methods.value.some((m) => !['card_international', 'card_local'].includes(m.method) && !m.needs_card) : null) : null,
+    pay_without_card: access ? (Array.isArray(access.payment_methods?.value) ? access.payment_methods.value.some((m) => !['card_international', 'card_local'].includes(m.method) && !m.needs_card && !businessOnly(m)) : null) : null,
     benchmarks: bench,
     independent: (r.independent_benchmarks || []).length,
     x_praised: !!r.x_buzz?.praised,
@@ -537,7 +555,7 @@ if (PROV) {
       const pm = host?.access?.payment_methods?.value;
       online.push({ provider: p.provider, name: p.name, url: p.url, host_id: host ? p.host_id : null,
         input: p.input == null ? null : +(+p.input).toFixed(3), output: p.output == null ? null : +(+p.output).toFixed(3), free: !!p.free,
-        no_card: Array.isArray(pm) ? pm.some((m) => !CARD_METHODS.has(m.method) && !m.needs_card) : null,
+        no_card: Array.isArray(pm) ? pm.some((m) => !CARD_METHODS.has(m.method) && !m.needs_card && !businessOnly(m)) : null,
         source_url: PROV.sources?.[p.via]?.url, observed_at: PROV.sources?.[p.via]?.observed_at });
     }
     // Free first, then cheapest output price, unknown prices last.
