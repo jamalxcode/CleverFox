@@ -160,6 +160,26 @@
   {
    "id": "cf:app:alicebot-org/artificial-linguistic-internet-computer-entity",
    "reason": "Domain repurposed: alicebot.org is now an unrelated AI blog, not the A.L.I.C.E. chatbot (verification review 2026-12-24)"
+  },
+  {
+   "id": "cf:app:netstory-pte--ltd/netshort",
+   "reason": "Not an AI app: a short-drama streaming app; none of its pages mention AI (verification review 2026-12-24)"
+  },
+  {
+   "id": "cf:app:new-leaf-publishing-inc/reelshort",
+   "reason": "Not an AI app: a short-drama streaming app; its listing states no AI feature (verification review 2026-12-24)"
+  },
+  {
+   "id": "cf:app:nio-co--ltd/app-1116095987",
+   "reason": "Not an AI app: carmaker NIO's companion app (verification review 2026-12-24)"
+  },
+  {
+   "id": "cf:app:kulkas2pintu/wan777",
+   "reason": "Paused Space that duplicates r3gm/wan2-2-fp8da-aoti-preview (verification review 2026-12-24)"
+  },
+  {
+   "id": "cf:app:microsoft/trellis",
+   "reason": "The listed Space is trellis-community/TRELLIS, a community duplicate of Microsoft's demo, not Microsoft's own (verification review 2026-12-24)"
   }
  ],
  "merge": [
