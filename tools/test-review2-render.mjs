@@ -149,4 +149,25 @@ test('30: kinds of app address', () => {
   assert.ok(R.startBlock(app({ url: 'https://github.com/a/b', app_store_urls: [] })).includes('Project page'));
 });
 
+// ---- coordinator additions: free routes, official APIs, scores measured on one size ----
+test('1: a route is free only when free or $0 both ways; official APIs have no guessed source or price', () => {
+  assert.equal(R.onlineFrom(model({ online: [{ name: 'OpenRouter', input: 0.04, output: 0 }] })), null);
+  assert.equal(R.onlineFrom(model({ online: [{ name: 'A', input: 0, output: 0 }, { name: 'B', input: 1, output: 2 }] })), 0);
+  assert.equal(R.onlineFrom(model({ online: [{ name: 'A', input: 0.04, output: 0 }, { name: 'B', input: 1, output: 2 }] })), 2);
+  assert.equal(R.onlineFrom(model({ online_from: 3, online: [{ input: 0, output: 0 }] })), 3, 'online_from wins');
+  const off = { official: true, provider: 'official:deepseek', name: 'DeepSeek (official API)', url: 'https://api-docs.deepseek.com/', input: null, output: null, source_url: 'https://api-docs.deepseek.com/' };
+  const h = R.onlineLine(model({ online: [off] }));
+  assert.ok(h.includes('DeepSeek (official API)')); assert.ok(!h.includes('Hugging Face')); assert.ok(!/\$/.test(h.replace(/\$ per million/, '')), 'no price');
+  assert.ok(h.includes('price on site'));
+  const h2 = R.onlineLine(model({ online: [off, { name: 'OpenRouter', url: 'https://openrouter.ai/x', input: 1, output: 2, source_url: 'https://openrouter.ai/api/v1/models', observed_at: '2026-12-01T00:00:00Z' }] }));
+  assert.match(h2, /Provider list from OpenRouter/);
+});
+test('score measured on one size is labelled when there are several sizes', () => {
+  const at = { parameters: '684b', memory_gb: 800 };
+  const r = model({ power: { eci: 150, pct: 90, applies_to: at }, hardware: { min_memory_gb: 6, options: [{ label: '7b', memory_gb: 6 }, { label: '684b', memory_gb: 800 }] }, independent_benchmarks: [{ id: 'epoch_eci', display: '150', applies_to: at }] });
+  assert.match(R.powerLine(r), /score for the 684B version/);
+  assert.match(R.factsTable(r), /score for the 684B version/);
+  assert.ok(!/score for the/.test(R.powerLine({ ...r, hardware: { options: [{ label: '684b', memory_gb: 800 }] } })), 'one size: nothing to say');
+});
+
 console.log(`review2-render: all tests passed (${n})`);

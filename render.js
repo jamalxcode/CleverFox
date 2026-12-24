@@ -57,9 +57,16 @@ const FOUND_APP = {"app-store-charts": "from the App Store's top charts", "cac":
 export function paramsNum(p) { const m = String(p || '').match(/(?:(\d+)x)?([\d.]+)\s*([kmbt])/i); if (!m) return NaN; return (+m[1] || 1) * +m[2] * { k: 1e3, m: 1e6, b: 1e9, t: 1e12 }[m[3].toLowerCase()]; }
 // The power line (decision 96): an independent score in plain words, or a size class said to be a rough guide.
 const TIER = { light: ['Light', 'quick, best for simple tasks'], mid: ['Mid-size', 'good for everyday tasks'], large: ['Large', 'handles harder tasks; needs a strong computer'], xl: ['Very large', 'for the hardest tasks; usually runs on servers'] };
+// An independent score measured on one size (applies_to: {parameters, memory_gb, options}): said when the listing has
+// several sizes, so it isn't read as the score of the size you'd run.
+export function scoreSize(r, at) {
+  if (!at || !((r.hardware?.options?.length || 0) > 1 || (r.distributions || []).filter((d) => d.source === 'ollama').length > 1)) return '';
+  const size = at.parameters ? String(at.parameters).replace(/^(\d+(?:\.\d+)?)\s*([kmbt])$/i, (m, n, u) => `${n}${u.toUpperCase()}`) : at.options?.[0] || (at.memory_gb ? `${at.memory_gb} GB` : '');
+  return size ? `score for the ${size} version` : '';
+}
 export function powerLine(r) {
   const p = r.power; if (!p) return '';
-  if (p.eci) return `<p class="power" data-tip="Epoch Capabilities Index: an independent score from Epoch AI, compared with the other models here that have one." aria-description="Epoch Capabilities Index: an independent score from Epoch AI."><span class="pw-ic" aria-hidden="true">🧠</span> Smarter than ${p.pct}% of the scored models ${p.local ? 'you can run yourself' : 'here'} <span class="muted">(ECI ${esc(p.eci)}, Epoch AI)</span></p>`;
+  if (p.eci) { const on = scoreSize(r, p.applies_to || (r.independent_benchmarks || []).find((x) => x.applies_to)?.applies_to); return `<p class="power" data-tip="Epoch Capabilities Index: an independent score from Epoch AI, compared with the other models here that have one." aria-description="Epoch Capabilities Index: an independent score from Epoch AI."><span class="pw-ic" aria-hidden="true">🧠</span> Smarter than ${p.pct}% of the scored models ${p.local ? 'you can run yourself' : 'here'} <span class="muted">(ECI ${esc(p.eci)}, Epoch AI${on ? `; ${esc(on)}` : ''})</span></p>`; }
   const tip = 'Judged by its size (number of parameters): a rough guide, not a test score.';
   if (p.tier) { const [n, w] = TIER[p.tier]; return `<p class="power" data-tip="${tip}" aria-description="${tip}"><span class="pw-ic" aria-hidden="true">⚡</span> ${n}: ${w} <span class="muted">(by size)</span></p>`; }
   const tip2 = `Sizes from ${TIER[p.from][0].toLowerCase()} to ${TIER[p.to][0].toLowerCase()}: small ones are quick, big ones handle harder tasks. ${tip}`;
@@ -243,7 +250,10 @@ export function methodWhere(m, c) {
 // True only when the method is known to apply there (unknown counts as no).
 export const methodFor = (m, c) => methodWhere(m, c) === 'yes';
 const isEstimate = (h) => h?.estimate ?? (h?.options?.length && h.options.every((o) => /^parameter/i.test(o.basis || '')));
-const onlineFrom = (r) => r.online_from ?? (r.online?.length ? (r.online.some((p) => p.free) ? 0 : Math.min(...r.online.map((p) => p.output ?? Infinity))) : null);
+// A route is free only when it says so, or when both its input and output prices are 0 (review 2, issue 1). Otherwise
+// the lowest output price among priced routes; official APIs without stated prices (null) don't count.
+export const routeFree = (p) => p?.free === true || (p?.input === 0 && p?.output === 0);
+export const onlineFrom = (r) => r.online_from ?? (r.online?.length ? (r.online.some(routeFree) ? 0 : (() => { const xs = r.online.filter((p) => !routeFree(p) && Number.isFinite(p.output) && p.output > 0).map((p) => p.output); return xs.length ? Math.min(...xs) : null; })()) : null);
 export function verdicts(r) {
   const out = []; const a = r.answers || {}; const c = view.country; const cn = c ? countryName(c) : '';
   const lang = view.ulang ? langName(view.ulang) : '';
@@ -259,7 +269,7 @@ export function verdicts(r) {
     else if ((r.distributions || []).some((d) => d.availability === 'downloadable')) out.push(V('info', r.platforms ? 'Runs on a computer with Python tools (no one-click app)' : 'Downloadable, but needs some setup to run'));
     else out.push(V('unk', 'No version to run yourself found'));
     // "Free online" only for a route that is free both ways (online_free; review 2 issue 1): $0 output with a paid input isn't free.
-    const freeOn = r.online_free === true || a.online_free === true || (r.online || []).some((p) => p.free === true);
+    const freeOn = r.online_free === true || a.online_free === true || (r.online || []).some(routeFree);
     if (a.online) out.push(freeOn ? V('yes', r.local_ready ? 'Also free online' : 'Free online') : V('info', `${r.local_ready ? 'Also online' : 'Online'}${Number.isFinite(f) && f > 0 ? ` from $${f} per million tokens (${priceScale(f)})` : ''}`));
     if (a.free === 'free_download') out.push(V('yes', 'Free to download'));
     else if (a.free === 'paid') out.push(V('no', 'Paid'));
@@ -601,7 +611,7 @@ export function factsTable(r) {
   if (r.type === 'model') {
     const bm = r.benchmarks || []; const ind = r.independent_benchmarks || [];
     const IND_NAMES = { epoch_eci: 'Epoch index', aa_intelligence: 'AA index' }; // list records keep only id and display
-    const indChip = (x) => { const lbl = esc(String(x.label || IND_NAMES[x.id] || x.id || 'score').replace('Epoch Capabilities Index', 'Epoch index').replace('AA Intelligence Index', 'AA index')); return x.url ? `<a class="chip" href="${esc(x.url)}" rel="noopener" target="_blank" title="${esc(`${x.source || ''}${x.detail ? ' · ' + x.detail : ''}${x.observed_at ? ` · checked ${fmtDate(x.observed_at)}` : ''}`)}">${lbl} <strong>${esc(x.display)}</strong></a>` : `<span class="chip">${lbl} <strong>${esc(x.display)}</strong></span>`; };
+    const indChip = (x) => { const lbl = esc(String(x.label || IND_NAMES[x.id] || x.id || 'score').replace('Epoch Capabilities Index', 'Epoch index').replace('AA Intelligence Index', 'AA index')); const on = scoreSize(r, x.applies_to); const onTxt = on ? ` <span class="muted">(${esc(on)})</span>` : ''; return x.url ? `<a class="chip" href="${esc(x.url)}" rel="noopener" target="_blank" title="${esc(`${x.source || ''}${x.detail ? ' · ' + x.detail : ''}${x.observed_at ? ` · checked ${fmtDate(x.observed_at)}` : ''}`)}">${lbl} <strong>${esc(x.display)}</strong>${onTxt}</a>` : `<span class="chip">${lbl} <strong>${esc(x.display)}</strong>${onTxt}</span>`; };
     const more = [a.good_for?.includes('chat') && '<a href="https://lmarena.ai/leaderboard" rel="noopener" target="_blank">LMArena ↗</a>', a.good_for?.includes('search') && '<a href="https://huggingface.co/spaces/mteb/leaderboard" rel="noopener" target="_blank">MTEB ↗</a>'].filter(Boolean).join(' · ');
     rows.push(row('How smart', [ind.length && `${ind.map(indChip).join(' ')} <span class="muted">independent</span>`, bm.length && `${bm.slice(0, 4).map((x) => `<span class="chip">${esc(x.benchmark)} <strong>${esc(typeof x.value === 'number' ? +x.value.toFixed(1) : x.value)}</strong></span>`).join(' ')} <span class="muted">self-reported</span>`, !ind.length && !bm.length && '<span class="unknown">no benchmark results yet</span>', more && `<span class="muted">leaderboards:</span> ${more}`].filter(Boolean).join(' · '), 'benchmark'));
     const cw = r.context_tokens || r.ollama?.context || r.distributions?.find((d) => d.context)?.context;
@@ -950,12 +960,15 @@ export function onlineLine(r) {
   if (!list.length) return '';
   const money = (v) => v == null ? '' : v === 0 ? '$0' : `$${v < 0.1 ? v : v.toFixed(2)}`;
   const one = (p) => {
-    const price = p.free ? '<strong class="yes">free</strong>' : (p.input != null || p.output != null) ? `${money(p.input)} / ${money(p.output)}` : '<span class="muted">price on site</span>';
+    const price = routeFree(p) ? '<strong class="yes">free</strong>' : (p.input != null && p.output != null) ? `${money(p.input)} / ${money(p.output)}` : p.input != null || p.output != null ? `${p.input != null ? money(p.input) : '?'} / ${p.output != null ? money(p.output) : '?'}` : '<span class="muted">price on site</span>';
     const pay = p.host_id ? ` <a class="src-i" href="${esc(view.base + 'l/host/' + p.host_id.replace('cf:host:', '') + '/')}" title="How to pay ${esc(p.name)}${p.no_card ? ': accepts a way to pay without a card' : ''}">${p.no_card ? '🪙' : 'ⓘ'}</a>` : '';
     return `<a href="${esc(p.url)}" rel="noopener" target="_blank">${esc(p.name)}</a> ${price}${pay}`;
   };
   const shown = list.slice(0, 5).map(one).join('<span class="sep"> · </span>');
-  const src = list[0].source_url ? ` <a class="src-i" href="${esc(list[0].source_url)}" rel="noopener" target="_blank" title="Provider list from ${esc(list[0].source_url.includes('openrouter') ? 'OpenRouter' : list[0].source_url.includes('replicate') ? 'Replicate' : 'Hugging Face')}, ${esc(fmtDate(list[0].observed_at))}">ⓘ</a>` : '';
+  // The provider list's source: from the first listed route that came from a directory (official maker APIs are their own source).
+  const dir = list.find((p) => !p.official && p.source_url) || null;
+  const dirName = (u) => /openrouter/.test(u) ? 'OpenRouter' : /replicate/.test(u) ? 'Replicate' : /huggingface/.test(u) ? 'Hugging Face' : (() => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'its source'; } })();
+  const src = dir ? ` <a class="src-i" href="${esc(dir.source_url)}" rel="noopener" target="_blank" title="Provider list from ${esc(dirName(dir.source_url))}, ${esc(fmtDate(dir.observed_at))}">ⓘ</a>` : '';
   return `<p class="ln">☁️ <strong>Use it online</strong> <span class="muted">(no GPU needed; $ per million tokens in / out, <a href="${esc(view.base)}glossary/#tokens">what's a token?</a>)</span>: ${shown}${list.length > 5 ? ` <span class="muted">+${list.length - 5} more</span>` : ''}${src}</p>`;
 }
 
