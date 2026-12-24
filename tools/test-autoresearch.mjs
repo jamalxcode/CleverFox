@@ -84,3 +84,17 @@ console.log('All auto-research tests passed.');
   ok(billingLinks('<a href="/pricing">Pricing</a><a href="/a/b/blob/main/PRICING.md">Pricing</a>', 'https://github.com/a/b').join() === 'https://github.com/a/b/blob/main/PRICING.md', 'billing links on GitHub stay in the repository');
   console.log('Shared-host pricing tests passed.');
 }
+{
+  const { resetForeignFacts } = await import('./autoresearch.mjs');
+  const ok = (c, m) => { if (!c) { console.error('FAIL: ' + m); process.exit(1); } };
+  const recs = [
+    { official_urls: ['https://github.com/a/b'], access: { free_limits: { value: 'Copilot Free', source_url: 'https://github.com/pricing' } } },
+    { official_urls: ['https://studley.ai'], access: { payment_methods: { value: [{ method: 'card_international', note: 'Free AI Study App, No Ads or Credit Card' }, { method: 'app_store_billing', note: 'In-App Purchases' }], source_url: 'https://studley.ai/pricing' } } },
+    { official_urls: ['https://x.ai'], access: { payment_methods: { value: [{ method: 'card_international', note: 'Try it free, no credit card required' }], source_url: 'https://x.ai/p' } } },
+  ];
+  resetForeignFacts(recs);
+  ok(recs[0].access.free_limits.value === 'unknown', 'any access fact from github.com/pricing is reset');
+  ok(recs[1].access.payment_methods.value.map((m) => m.method).join() === 'app_store_billing', '"No ... Credit Card" is not card support');
+  ok(recs[2].access.payment_methods.value === 'unknown', 'nothing left: unknown');
+  console.log('Foreign and negated fact tests passed.');
+}

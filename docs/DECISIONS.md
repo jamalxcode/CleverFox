@@ -774,6 +774,7 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 **Situation:** Anthropic's Claude API showed "no card needed" because its bank transfer counted, though that is "only for API accounts on monthly invoicing and self-serve Enterprise". Looking for similar notes found a worse case: 57 GitHub-hosted apps took their "free" and "ways to pay" facts from github.com/pricing, GitHub's own plans.
 **Decision:** Ways to pay for business accounts only are shown, marked, and never count as card-free. Auto-research reads only the app's own project pages on shared hosts, and the build resets the 111 stored facts that came from another site's pages to unknown.
 **Why:** "Pay without a card" is for a person signing up today; an enterprise invoicing route doesn't help them. A fact from another company's page is a wrong fact, and unknown beats wrong.
+**Follow-up (same day):** the first review of 214 automatically researched listings (pages fetched by the workflow, reviewed in four groups, every quote checked) verified 106 and left 108 as candidates; verified apps and hosts went from 82 to 188. Reviewers also found GitHub Copilot's free-tier text and "no credit card required" read as card support in older records; both are now reset automatically.
 
 ## Open decisions
 

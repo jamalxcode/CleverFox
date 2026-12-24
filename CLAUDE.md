@@ -14,7 +14,7 @@ Read `docs/TODO.md` (outstanding tasks), `docs/SPECIFICATION.md` (the spec, incl
 
 ## Current state
 
-The site is live with about 3,130 listings: about 2,280 models, 591 datasets, 185 apps and 75 hosts (including 14 API providers). **82 of the 260 apps and hosts are verified**: their facts were compared with their official pages, with quotes (decision 67); the rest are flagged "not yet verified" and kept out of picks and guides. It combines:
+The site is live with about 3,130 listings: about 2,280 models, 591 datasets, 185 apps and 75 hosts (including 14 API providers). **188 of the 855 apps and hosts are verified**: their facts were compared with their official pages, with quotes (decisions 67, 117, 118); the rest are flagged "not yet verified" and kept out of picks and guides. It combines:
 - researched seed records;
 - daily imports from Hugging Face and the Ollama library;
 - independent benchmarks (Epoch AI);

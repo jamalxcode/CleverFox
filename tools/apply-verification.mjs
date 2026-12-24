@@ -44,6 +44,14 @@ function setPath(obj, path, value) {
   for (const k of keys.slice(0, -1)) o = (o[k] ??= {});
   o[keys.at(-1)] = value;
 }
+// A correction to a fact's value takes its source from the review's quote (official page, review date), so the
+// corrected fact keeps the catalog's provenance rule (a value always has a source).
+function applySet(obj, path, value, sq, date) {
+  setPath(obj, path, value);
+  if (!/\.value$/.test(path) || !sq?.url) return;
+  const claim = getPath(obj, path.replace(/\.value$/, ''));
+  if (claim && typeof claim === 'object') Object.assign(claim, { source_url: sq.url, source_type: 'official', observed_at: date ? `${date}T00:00:00Z` : claim.observed_at, quote: sq.quote });
+}
 const stated = (c) => c != null && !(typeof c === 'object' && !Array.isArray(c) && (c.value === 'unknown' || c.value == null)) && c !== 'unknown';
 // Field names in reviews may be "access.free", "access.free.value" or just "free".
 const covers = (field, path) => { const f = String(field || '').replace(/\.value$/, ''); return f === path || f === path.split('.').at(-1); };
@@ -54,6 +62,8 @@ export function evidenceProblems(rv, rec, texts, quotes) {
   if (!texts.size) out.push('no official page was fetched for it');
   if (!quotes.length) out.push('no quoted confirmation');
   if (rv.unconfirmed?.length) out.push(`not confirmed on the pages: ${rv.unconfirmed.join(', ')}`);
+  // Verified means the access facts were checked: at least one price or payment fact must be stated and quoted.
+  if (!MATERIAL.some((p) => stated(rv.set && p in rv.set ? rv.set[p] : getPath(rec, p)))) out.push('no price or payment fact is stated to confirm');
   for (const p of MATERIAL) {
     const now = rv.set && p in rv.set ? rv.set[p] : getPath(rec, p);
     if (!stated(now)) continue;
@@ -83,9 +93,9 @@ export function applyVerifications(records, verifs, isImported = () => true) {
   for (const r of records) {
     const v = verifs?.[r.id]; if (!v || !isImported(r)) continue;
     const copy = structuredClone(r);
-    for (const [p, val] of Object.entries(v.set || {})) setPath(copy, p, val);
+    for (const [p, val] of Object.entries(v.set || {})) applySet(copy, p, val, v.set_quotes?.[p], v.reviewed_at);
     if (v.facts_hash && factsHash(copy) !== v.facts_hash) { n.stale++; r.verification_status = r.verification_status === 'verified' ? 'candidate' : r.verification_status; delete r.verified_by; continue; }
-    for (const [p, val] of Object.entries(v.set || {})) setPath(r, p, val);
+    for (const [p, val] of Object.entries(v.set || {})) applySet(r, p, val, v.set_quotes?.[p], v.reviewed_at);
     if (v.verification_status === 'verified') { r.verification_status = 'verified'; r.verified_by = v.verified_by; }
     else { if (r.verification_status === 'verified') r.verification_status = 'candidate'; delete r.verified_by; }
     if (v.note) r.research_notes = `${r.research_notes ? r.research_notes + ' ' : ''}${v.note}`;
@@ -112,12 +122,12 @@ export function applyReviews(reviews, { pagesDir, date, findRecord, texts: texts
     const used = [...new Set(quotes.map(([, u]) => u))];
     const summary = `Verification review ${date}: compared with the official pages fetched that day (${texts.size} fetched, ${used.length} quoted); ${quotes.length} quoted confirmations${Object.keys(rv.set || {}).length ? `, corrected or added: ${Object.keys(rv.set).join(', ')}` : ''}${rv.unconfirmed?.length ? `; not found on the pages: ${rv.unconfirmed.join(', ')}` : ''}${problems.length ? `; not verified: ${problems.join('; ')}` : ''}. ${rv.notes || ''}`.trim();
     if (kind === 'seed') {
-      for (const [p, v] of Object.entries(rv.set || {})) { setPath(rec, p, v); report.corrections++; }
+      for (const [p, v] of Object.entries(rv.set || {})) { applySet(rec, p, v, rv.set_quotes?.[p], date); report.corrections++; }
       rec.research_notes = `${rec.research_notes ? rec.research_notes + ' ' : ''}${summary}`;
       setStatus(rec, verified, date);
     } else {
       const after = structuredClone(rec);
-      for (const [p, v] of Object.entries(rv.set || {})) { setPath(after, p, v); report.corrections++; }
+      for (const [p, v] of Object.entries(rv.set || {})) { applySet(after, p, v, rv.set_quotes?.[p], date); report.corrections++; }
       verifs[rv.id] = { verification_status: verified ? 'verified' : 'candidate', ...(verified ? { verified_by: `official pages read, ${date}` } : {}), reviewed_at: date, set: rv.set || {}, set_quotes: rv.set_quotes || {}, facts_hash: factsHash(after), note: summary };
       report.imported++;
     }
@@ -134,6 +144,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const pagesDir = arg('--pages'); const date = arg('--date', new Date().toISOString().slice(0, 10));
   const files = process.argv.slice(2).filter((a, i, all) => !a.startsWith('--') && !['--pages', '--date', '--report'].includes(all[i - 1]));
   const reviews = files.flatMap((f) => JSON.parse(readFileSync(f, 'utf8')));
+  // Reviewers' everyday words for the free vocabulary (build.mjs VOCAB.free) are mapped, never stored as written.
+  const FREE_WORDS = { paid: 'paid_only', free_trial: 'trial' };
+  for (const rv of reviews) if (FREE_WORDS[rv.set?.['access.free.value']]) rv.set['access.free.value'] = FREE_WORDS[rv.set['access.free.value']];
   const seeds = new Map();
   const load = (f) => { if (!seeds.has(f)) seeds.set(f, JSON.parse(readFileSync(join(root, 'data', 'seed', f), 'utf8'))); return seeds.get(f); };
   const imported = new Map(IMPORTED_FILES.map((f) => [f, existsSync(join(root, 'data', 'imported', f)) ? JSON.parse(readFileSync(join(root, 'data', 'imported', f), 'utf8')) : []]));

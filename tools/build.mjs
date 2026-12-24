@@ -115,7 +115,7 @@ let records = sourceFiles.flatMap((f) => {
 {
   const { resetForeignFacts } = await import('./autoresearch.mjs');
   const reset = resetForeignFacts([...importedRecs].filter((r) => ['app', 'host'].includes(r.type)));
-  if (reset) console.log(`Researched listings: ${reset} free/payment facts from another site's pages reset to unknown`);
+  if (reset) console.log(`Researched listings: ${reset} access facts reset to unknown (another site's pages, or "no credit card" read as cards)`);
 }
 {
   const { applyVerifications } = await import('./apply-verification.mjs');

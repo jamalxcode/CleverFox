@@ -14,8 +14,8 @@ Entry format:
 
 ## 2026-12-24: follow-ups from the second review
 **Asked:** "do these": fill verification reviews for researched apps and hosts, look at Anthropic's "no card", the China register failure, X credits.
-**Outcome:** Business-only invoicing no longer counts as card-free (decision 118; Claude API now "needs a card"); found and fixed 57 GitHub-hosted apps quoting github.com/pricing (111 facts reset to unknown); app sources retry network failures; "Fetch pages for verification" started for 250 listings, then reviewed.
-**Open:** X API credits (owner).
+**Outcome:** Business-only invoicing no longer counts as card-free (decision 118; Claude API now "needs a card"); found and fixed 57 GitHub-hosted apps quoting github.com/pricing (111 facts reset to unknown); app sources retry network failures; "Fetch pages for verification" run for 250 listings; 214 had readable pages and were reviewed: 106 verified, 108 candidate, 0 rejected (verified apps and hosts 82 → 188). Possible impostor noted: 通义万相 by ZLAB ART & CULTURE LIMITED (not Alibaba), left as candidate.
+**Open:** X API credits (owner); run the fetch workflow again (it moves to the next 250 each day) and review.
 
 ## 2026-12-24: second outside code review, 30 more issues
 **Asked:** the same request for a second review's 30 findings, owner away.

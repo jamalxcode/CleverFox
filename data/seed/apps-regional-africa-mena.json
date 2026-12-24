@@ -606,12 +606,12 @@
    "https://mbzuai.ac.ae/news/k2-think-v2-a-fully-sovereign-reasoning-model/",
    "https://mbzuai.ac.ae/news-events/news/mbzuai-g42-launch-k2-think-leading-open-source-system-advanced-ai-reasoning"
   ],
-  "verification_status": "candidate",
+  "verification_status": "verified",
   "warning": "none",
   "first_seen_at": "2026-11-15T00:00:00Z",
   "last_content_change_at": "2026-11-15T00:00:00Z",
   "relations": [],
-  "research_notes": "Network in this session blocked every host except a few, so no publisher page could be fetched (curl and WebFetch both refused); all facts come from WebSearch results, mostly restricted to the publisher's own domains and app-store listings, cited to the result URL. Marked candidate for that reason; re-verify by fetching. App-store listings are treated as official (text supplied by the publisher). App details from the App Store listing snippet (developer MBZUAI). The same App Store ID now appears as \"K2 Horizon\"; an unrelated older \"K2 Think\" app (id6695742843, 18+, by another developer) exists, so check the developer. Web chat at k2think.ai per MBZUAI news snippet. Publisher region AE: MBZUAI is the Abu Dhabi AI university (launch release with G42). Not a local-language app as such; included as a MENA-built free assistant. Arabic support of the app not confirmed. Verification review 2026-11-16: compared with the official pages fetched that day (1 page); 6 quoted confirmations, corrected or added: access.signup_requirements, interface_languages; not found on the pages: publisher_region (AE), description (web version, open K2 Think models), categories (research). k2think.ai and both MBZUAI pages returned 403. The App Store listing mentions sign-in with your own account or Google only (not Apple), so sign-up requirements are corrected. Verification review 2026-11-16: compared with the official pages fetched that day (3 pages); 12 quoted confirmations, corrected or added: description, categories; not found on the pages: publisher_region (AE): the MBZUAI pages and k2think.ai home returned 403; the App Store listing and k2think.ai terms name MBZUAI but not its location. Description trimmed to what the pages state (dropped \"Abu Dhabi\" and \"open K2 Think models\"); categories reduced to chat (no research claim on the pages). The web app also offers \"Continue as Guest\", so the sign-in requirement applies to the iPhone app.",
+  "research_notes": "Network in this session blocked every host except a few, so no publisher page could be fetched (curl and WebFetch both refused); all facts come from WebSearch results, mostly restricted to the publisher's own domains and app-store listings, cited to the result URL. Marked candidate for that reason; re-verify by fetching. App-store listings are treated as official (text supplied by the publisher). App details from the App Store listing snippet (developer MBZUAI). The same App Store ID now appears as \"K2 Horizon\"; an unrelated older \"K2 Think\" app (id6695742843, 18+, by another developer) exists, so check the developer. Web chat at k2think.ai per MBZUAI news snippet. Publisher region AE: MBZUAI is the Abu Dhabi AI university (launch release with G42). Not a local-language app as such; included as a MENA-built free assistant. Arabic support of the app not confirmed. Verification review 2026-11-16: compared with the official pages fetched that day (1 page); 6 quoted confirmations, corrected or added: access.signup_requirements, interface_languages; not found on the pages: publisher_region (AE), description (web version, open K2 Think models), categories (research). k2think.ai and both MBZUAI pages returned 403. The App Store listing mentions sign-in with your own account or Google only (not Apple), so sign-up requirements are corrected. Verification review 2026-11-16: compared with the official pages fetched that day (3 pages); 12 quoted confirmations, corrected or added: description, categories; not found on the pages: publisher_region (AE): the MBZUAI pages and k2think.ai home returned 403; the App Store listing and k2think.ai terms name MBZUAI but not its location. Description trimmed to what the pages state (dropped \"Abu Dhabi\" and \"open K2 Think models\"); categories reduced to chat (no research claim on the pages). The web app also offers \"Continue as Guest\", so the sign-in requirement applies to the iPhone app. Verification review 2026-12-24: compared with the official pages fetched that day (7 fetched, 1 quoted); 1 quoted confirmations. App Store page says no in-app purchases or subscriptions.",
   "url": "https://www.k2think.ai/",
   "app_store_urls": [
    "https://apps.apple.com/us/app/k2-think/id6744862356"
@@ -666,7 +666,8 @@
     "source_type": null,
     "observed_at": "2026-11-15T00:00:00Z"
    }
-  }
+  },
+  "verified_by": "official pages read, 2026-12-24"
  },
  {
   "schema_version": 1,

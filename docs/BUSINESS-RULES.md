@@ -257,6 +257,10 @@ From each runtime's documented platform support (`RUNTIMES` in `tools/build.mjs`
 
 **Shared hosts aren't the app's site** (decision 118). Auto-research reads pricing, plans and FAQ pages only on the app's own site; on a shared host (GitHub, Hugging Face, GitLab, Codeberg, F-Droid) only under the app's own project path, so `github.com/pricing` is never read as a GitHub-hosted app's prices. The build resets any stored free or payment fact of a researched app or host whose source is another site's page (a subdomain of the same company counts as its own site).
 
+**Older research records** (decision 118): any access fact a researched app or host took from another site's page is reset to unknown, and a card method whose only quote says "no credit card" is dropped (with nothing left, ways to pay are unknown). This runs when research saves, in the build and before verification hashes, so reviewed and published facts match.
+
+**Verification reviews** also need at least one stated price or payment fact (a listing with nothing to check stays candidate). A review's correction takes its quote's page as the fact's source (official, review date). Reviewers' "paid" and "free_trial" are stored as `paid_only` and `trial`.
+
 **App sources retry** network failures and 5xx/429 answers twice (5 then 10 seconds apart); other HTTP errors are final. A source that still fails keeps its last results and is named on the status page ("failing: china (fetch failed) (last results kept)").
 
 ## 10. Access and payment (apps, APIs, hosting)
