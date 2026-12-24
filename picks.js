@@ -126,7 +126,7 @@ export function pickModelsLocal(models, { task, mem, vram, ulang, free }) {
     const { e, other } = benchForFit(r, m * (isEst(r) ? 0.5 : 0.8)); const need = r.hardware.min_memory_gb;
     // With a graphics card (NVIDIA or AMD), a model that fits its memory runs fast; one that doesn't runs slower from memory.
     const onGpu = vram ? need <= vram * 0.9 : null;
-    const reasons = [isEst(r) ? `≈ needs about ${need} GB (rough estimate from its size)` : `✓ fits ${mem ? `your ${m} GB` : `${m} GB`} (needs ~${need} GB)`, onGpu === true && `⚡ fits your ${vram} GB graphics card (fast)`, onGpu === false && `slower: too big for your ${vram} GB graphics card`, other ? '📊 its independent score is for a larger version, not the one that fits' : benchReason(e), popularity(r) ? `↓ ${fmtNum(Math.round(popularity(r)))} downloads / pulls` : null, r.answers?.free === 'free_download' && '🆓 free download', langReason(r, ulang)].filter(Boolean);
+    const reasons = [isEst(r) ? `≈ needs about ${need} GB (rough estimate from its size)` : `✓ fits ${mem ? `your ${m} GB` : `${m} GB`} (needs ~${need} GB)`, onGpu === true && `⚡ fits your ${vram} GB graphics card (fast)`, onGpu === false && `slower: too big for your ${vram} GB graphics card`, other ? '📊 its independent score is for a larger version, not the one that fits' : benchReason(e), R.downloadCount(r) ? `↓ ${fmtNum(R.downloadCount(r))} downloads / pulls` : null, r.answers?.free === 'free_download' && '🆓 free download', langReason(r, ulang)].filter(Boolean);
     // Using more of the available memory usually means a stronger model (not counted for rough estimates).
     const score = benchScore(e) * 1.5 + pop(r) + (isEst(r) ? 0 : (need / m) * 2) + (onGpu ? 2 : 0);
     return { r, score, reasons, key: famKey(r) };

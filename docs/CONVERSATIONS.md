@@ -12,6 +12,11 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-24: second outside code review, 30 more issues
+**Asked:** the same request for a second review's 30 findings, owner away.
+**Outcome:** All 30 confirmed and fixed (decision 117, BUSINESS-RULES 9b). Verification needs evidence and reaches imported apps and hosts; re-check covers 1,203 source pages instead of 224; Toolcall Fast is no longer "free"; DeepSeek and Kimi duplicates grouped; Qwen3.8-27B needs ~17 GB at 4-bit, not 67.5 GB; 84 store links no longer shown as web apps; "paypal" finds 12 apps.
+**Open:** 2 relations point at LiquidAI LFM3-1.7B, not in the catalog; Anthropic's "no card" rests on invoicing-only bank transfer (pre-existing rule, worth a look); verification reviews of imported listings start empty until the "Fetch pages for verification" workflow and a review run.
+
 ## 2026-12-24: outside code review, 30 issues
 **Asked:** "below are issues on cleverfox, confirm that they are issues, and fix where needed" (30 findings from an outside review), owner away.
 **Outcome:** All 30 confirmed and fixed (decision 116, BUSINESS-RULES 9a), each with an offline test. 3,733 imported listings now say "read automatically", not "checked by hand"; Sarvam 30B needs 18.5 GB, not 2 GB; Solar Mini output $0.12, not $0.04; Gemini in Kuwait reads "Direct: cards only · In the Android app: Google Play takes Phone bill" everywhere; 17 false "needs ID" flags cleared.

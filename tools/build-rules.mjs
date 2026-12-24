@@ -32,6 +32,12 @@ export function hardware(r) {
       { label: `${b >= 1 ? +b.toFixed(1) + 'B' : Math.round(b * 1000) + 'M'} at 16-bit`, download_gb: null, memory_gb: roundUp(b * HW.f16PerB + 1), basis: 'parameter count (full precision)', source_url: r.parameters?.source_url || null },
     ]);
   }
+  // A quantized runtime copy (Ollama, GGUF) with no recorded size: add the 4-bit estimate too, so a full-precision file
+  // from another source (e.g. ModelScope safetensors) is never the smallest need shown (second review, issue 20).
+  const quantNoSize = (r.distributions || []).some((d) => liveDist(d) && !d.file_size_bytes && (d.source === 'ollama' || (d.formats || []).includes('gguf')));
+  if (options.length && quantNoSize && options.every((o) => o.basis === 'download size' && !/ollama\.com/.test(o.source_url || ''))) {
+    for (const b of paramsInB(r.parameters?.value)) options.push({ label: `${b >= 1 ? +b.toFixed(1) + 'B' : Math.round(b * 1000) + 'M'} at 4-bit`, download_gb: null, memory_gb: roundUp(b * HW.q4PerB + HW.extraGb), basis: 'parameter count (4-bit quantized copy)', source_url: r.parameters?.source_url || null });
+  }
   if (!options.length) return null;
   for (const o of options) o.recommended_gb = recommend(o.memory_gb);
   options.sort((a, b) => a.memory_gb - b.memory_gb);

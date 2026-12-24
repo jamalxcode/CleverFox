@@ -133,3 +133,6 @@ Fourteen apps sat in quarantine for weeks while every run passed: the status pag
 
 ## "Last checked" must mean "last succeeded"
 An outside review (decision 116) found several places where a failed attempt refreshed a date or replaced good data: re-checks dated facts by the latest try, rejected provider feeds got today's date, a 503 dropped a host, a failed restore could let a run overwrite the data branch, and a failed download was cached as an empty list. Keep the last success and the latest attempt as separate fields, and treat every failure as "keep what we had, flag it".
+
+## A label is only as good as the gate in front of it
+The second review (decision 117) found "verified" could be granted with no pages and no quotes, and never removed on a downgrade. Labels that carry trust need a gate that checks evidence at the moment they're set, and a path that takes them away.

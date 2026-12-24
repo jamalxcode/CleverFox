@@ -765,6 +765,11 @@ Not done (by choice): task chips in one row (5) and a strict type scale (10).
 **Decision:** Each was confirmed against the code (all 30 were real) and fixed with an offline test (`tools/test-review-*.mjs`). Rules in BUSINESS-RULES 9a: the data branch is never overwritten from a failed restore or a much smaller import; dates mean the last success; failed refreshes keep the last good record; negations are not facts; `verification_method` separates manual from automated; one card-free calculation everywhere; unknown stays unknown (unchecked App Store countries, unmatched memory needs).
 **Why:** CleverFox's value is accurate answers. Wrong "checked by hand" labels, prices, payment routes and memory needs undermine it more than missing data does.
 
+### 117. Accuracy guards from a second code review
+**Situation:** A second outside review (commit 407cacd) reported 30 new issues, mainly verification integrity (verified with no evidence, downgrades not applied, 754 imported candidates and 415 pricing pages never reviewed or re-checked), plus paid routes shown free, a listing redirecting to itself, failed saves shown as saved, borrowed benchmark scores and sizes, likes counted as downloads, store links shown as web apps and search missing payment methods.
+**Decision:** All 30 confirmed and fixed with offline tests (`tools/test-review2-*.mjs`); rules in BUSINESS-RULES 9b. Verification now needs fetched pages and quotes, and reviews of imported listings persist in `data/reviews/verifications.json` and lapse when the facts change.
+**Why:** "Verified" must mean evidence was read. Every other answer CleverFox gives leans on that label.
+
 ## Open decisions
 
 See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questions, and [TODO.md](TODO.md) for outstanding work.

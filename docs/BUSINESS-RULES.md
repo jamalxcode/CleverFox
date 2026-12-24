@@ -221,6 +221,38 @@ From each runtime's documented platform support (`RUNTIMES` in `tools/build.mjs`
 
 **X praise scan** covers every seed file plus imported models and datasets, within the same per-run and per-day read shares.
 
+## 9b. Accuracy guards, second review (decision 117)
+
+**Verification needs evidence.** A `verified` verdict is applied only with at least one fetched official page for the listing, at least one quote found on it, nothing left unconfirmed, and a quote for each stated material fact (free, ways to pay); otherwise it is applied as candidate, with reasons in the report. A candidate verdict on a verified listing removes `verified` and `verified_by`. Pages are fetched for hand-researched listings first, then for automatically researched apps and hosts in a window that moves each day (250 listings a run). Reviews of researched listings are kept in `data/reviews/verifications.json`; the build applies them while the listing's address and access facts are the ones reviewed, otherwise it goes back to candidate.
+
+**Re-check** watches the access-fact sources of hand-researched and automatically researched apps and hosts: at most 800 pages a run, never-checked and oldest first, 6 at a time, at least 1 second apart per site, no new page after 12 minutes. A page is broken (and a homepage means "possibly discontinued") only after 2 consecutive 404 or 410 answers; any other answer restarts the count.
+
+**X** reads count against the budget even when a later request fails. An announcement found again keeps its first-found time and re-check, so it is looked up at most once.
+
+**Duplicates by App Store id.** An App Store id belonging to a hand-researched app (`app_store_urls` or `data/app-stores.json`) counts as already listed; earlier researched copies are marked `duplicate_of` and grouped under it.
+
+**GPU names** match whole product names (A10 and A10G, L4, L40 and L40S all kept); a bare family name isn't added once one of its models is found. The GPU hosting guide lists only providers of kind `gpu_cloud`, or `vm`/`bare_metal` with recorded GPU types; an inference API alone doesn't qualify.
+
+**Free online.** A route is free only when marked free or $0 for both input and output. `online_from` is 0 only when a free route exists, otherwise the lowest paid price (each route's dearer side). A route with no stated price shows "price on site". An official maker API (`api` distribution) counts as a way to use the model online ("<Publisher> (official API)"), free only on an official free or free-tier claim.
+
+**Grouping and relations.** A listing is never its own parent; chains fold into their end and loops aren't grouped; by name, a same-publisher original comes first, never another publisher's listing derived from this publisher's model. Relations resolve to the published id (through the seed record covering the Hugging Face model, or the listing a grouped target went into); targets that reach nothing are `unresolved`, shown unlinked and counted in the build log.
+
+**Independent scores** aren't attached to a finetune, quantization, merge, adapter or uncensored variant of another publisher's model. Each score carries `applies_to` (the size it measured); when a listing has several sizes the page says which ("score for the 684B version"), and picks rank by a score only when it measured the version that fits the visitor's memory.
+
+**Context length** comes from the listing's own Ollama tags, never another family member; each hardware option and command shows its own when known.
+
+**Memory and commands.** An Ollama tag's memory comes from that tag's own size or ollama.com option, else a parameter estimate, never another source's file. When the only recorded size is a full-precision file and an Ollama/GGUF copy has no size, the 4-bit parameter estimate is added, so the smallest need isn't the full-precision file. The best-fitting command is chosen from all tags, then at most 4 are shown around it.
+
+**Downloads** in text are real numbers (30-day downloads plus Ollama pulls); the popularity score (likes weighted) is for sorting only.
+
+**Sign-in.** Download sign-in comes from the download gate; online use through an API always needs an account with the provider, which is named.
+
+**Ways to pay.** A method applies to a country "yes", "no" or "unknown": stated countries win, then countries named in the note; a note limiting it to unnamed regions makes every country unknown ("not stated for <country>"), and unknown never counts as card-free. Google Play's ways to pay are offered only for an app with a Play link and a stated Play billing route.
+
+**App buttons.** "Open on the web" only for an address that runs in a browser; store and download pages get their store button once; code repositories get "Project page".
+
+**Main page.** Search also matches stated payment methods and publisher names; suggestion counts ignore the typed words they would replace. A language is listed when the browser can name it (Lao, Ewe, Ga, Luo count). Memory applies only to models and the country only to apps, hosts and models with access facts, so datasets are never held back by the setup. A save, unsave or data load counts only when the browser keeps it (read back), otherwise an error shows and nothing changes. An open comparison is rebuilt when any setup field changes.
+
 ## 10. Access and payment (apps, APIs, hosting)
 
 - **One access block per listing** (global, not per country):
