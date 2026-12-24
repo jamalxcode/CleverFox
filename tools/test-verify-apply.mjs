@@ -8,4 +8,8 @@ const r = rec(); const n = applyVerifications([r], verifs);
 ok(n.applied === 1 && n.stale === 0, 'review applies');
 ok(r.access.free.value === 'free_tier' && r.access.free.source_url === 'https://y.app/pricing' && r.access.free.source_type === 'official', 'corrected value has the quote as its source');
 ok(r.verification_status === 'verified', 'verified');
+{ const r2 = rec(); Object.assign(r2.access.free, { value: 'trial', source_url: 'https://y.app/sandbox', source_type: 'official' }); r2.access.free_limits = 'Sandboxes only';
+  const v2 = { 'cf:app:x/y': { verification_status: 'candidate', reviewed_at: '2026-12-24', set: { 'access.free.value': 'unknown' }, set_quotes: { 'access.free.value': { url: 'https://y.app/pricing', quote: 'Forge $0' } } } };
+  applyVerifications([r2], v2);
+  ok(r2.access.free.value === 'unknown' && r2.access.free.source_url === null && r2.access.free_limits === null, 'set to unknown clears the source and the free-limits note'); }
 console.log('verify-apply tests passed');

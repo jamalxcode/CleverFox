@@ -48,8 +48,15 @@ function setPath(obj, path, value) {
 // corrected fact keeps the catalog's provenance rule (a value always has a source).
 function applySet(obj, path, value, sq, date) {
   setPath(obj, path, value);
-  if (!/\.value$/.test(path) || !sq?.url) return;
+  if (!/\.value$/.test(path)) return;
   const claim = getPath(obj, path.replace(/\.value$/, ''));
+  // Set to unknown: no source, and the free-limits note goes with the free fact.
+  if (value === 'unknown') {
+    if (claim && typeof claim === 'object') Object.assign(claim, { source_url: null, source_type: null, quote: undefined });
+    if (path === 'access.free.value' && typeof obj.access?.free_limits === 'string') obj.access.free_limits = null;
+    return;
+  }
+  if (!sq?.url) return;
   if (claim && typeof claim === 'object') Object.assign(claim, { source_url: sq.url, source_type: 'official', observed_at: date ? `${date}T00:00:00Z` : claim.observed_at, quote: sq.quote });
 }
 const stated = (c) => c != null && !(typeof c === 'object' && !Array.isArray(c) && (c.value === 'unknown' || c.value == null)) && c !== 'unknown';

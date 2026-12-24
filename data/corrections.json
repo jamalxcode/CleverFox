@@ -140,6 +140,26 @@
   {
    "id": "cf:app:zlab-art-culture-limited/app-6829651652",
    "reason": "Look-alike: uses Alibaba's 通义万相 name but is published by ZLAB ART & CULTURE LIMITED; a user review calls it a scam (verification review 2026-12-24)"
+  },
+  {
+   "id": "cf:app:ant-group/radio-viva",
+   "reason": "Not an AI app: an Italian radio station app by ANTGroup S.r.l. (not Alibaba's Ant Group) (verification review 2026-12-24)"
+  },
+  {
+   "id": "cf:app:allen-institute-for-artificial-intelligence/er-buoy",
+   "reason": "Not an AI app: fishing-gear location sharing (verification review 2026-12-24)"
+  },
+  {
+   "id": "cf:app:kuku-technologies-limited/freedrama",
+   "reason": "Not an AI app: a short-drama streaming app; its store listing states no AI feature (verification review 2026-12-24)"
+  },
+  {
+   "id": "cf:app:kamp-heeren/polybuzz-ai-character-chat-app",
+   "reason": "Look-alike: uses the PolyBuzz name, but its developer site is PlotZap AI Character Chat (verification review 2026-12-24)"
+  },
+  {
+   "id": "cf:app:alicebot-org/artificial-linguistic-internet-computer-entity",
+   "reason": "Domain repurposed: alicebot.org is now an unrelated AI blog, not the A.L.I.C.E. chatbot (verification review 2026-12-24)"
   }
  ],
  "merge": [

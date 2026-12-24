@@ -1,4 +1,804 @@
 {
+ "cf:app:42-dijital-yazilim-limited-sirketi/banger": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "cc42c5e68c2bb630",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 1 quoted); 1 quoted confirmations. In-app purchases confirmed; 42dijital.com/pricing is an unfilled lorem ipsum template and was ignored."
+ },
+ "cf:app:5ire-app/5ire": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://5ire.app/",
+    "quote": "5ire is an open source project, we offer it completely free"
+   }
+  },
+  "facts_hash": "2dd4baa5bc50502d",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (1 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not verified: no price or payment fact is stated to confirm. Free open-source app."
+ },
+ "cf:app:88-bilisim-yazilim-anonim-sirketi/ai-video-generator": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "cc1c3e2aa4278237",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (8 fetched, 1 quoted); 1 quoted confirmations. App Store listing by the same seller confirms in-app purchases."
+ },
+ "cf:app:abdelrahman-tawfik/editfast": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free_tier"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://apps.apple.com/us/app/editfast-ai-video-editor/id6833683040",
+    "quote": "Editing by hand and your daily captions are free."
+   }
+  },
+  "facts_hash": "9f36f6120eaee2e5",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 1 quoted); 2 quoted confirmations, corrected or added: access.free.value. The iPhone app is free with in-app purchases and free manual editing; the stored 3-day trial is for the website's desktop plugins."
+ },
+ "cf:app:abhaykumar-dineshbhai-dhodi/photo-edit": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://apps.apple.com/us/app/photo-edit-ai-photo-studio/id6809425918",
+    "quote": "Free · Designed for iPhone."
+   }
+  },
+  "facts_hash": "06d067e0aa15724a",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not verified: no price or payment fact is stated to confirm. App Store shows Free with no in-app purchases."
+ },
+ "cf:app:acidefluorhydrique/geminiassist": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "1f560b640cd7f589",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (6 fetched, 0 quoted); 0 quoted confirmations. GPL-3.0 repo, no price stated; README says it will stop working on certified Android devices once Google developer ID checks apply (2026/2027)."
+ },
+ "cf:app:agentmail-to/agentmail": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "b7fe82eea676441b",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations. Pricing page shows a Free $0 plan."
+ },
+ "cf:app:agentset-ai/agentset": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "67971245488bcd66",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 1 quoted); 1 quoted confirmations. Free plan confirmed on the pricing page."
+ },
+ "cf:app:agentskills-io/agent-skills": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "3fb9bfb8f49d0a57",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (1 fetched, 0 quoted); 0 quoted confirmations. An open format and SDK rather than an app; no price or payment stated."
+ },
+ "cf:app:agile-quadrant-media-limited/vibeshort": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c7a8989c224bf8c5",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 1 quoted); 1 quoted confirmations. App Store billing confirmed."
+ },
+ "cf:app:ai-aflat-ro/ai": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "3af6027c8c44f7ce",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (1 fetched, 0 quoted); 0 quoted confirmations. No price or payment facts stated on the fetched pages."
+ },
+ "cf:app:ai-hay-pte--ltd/imely": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free_tier"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://apps.apple.com/us/app/imely-ai-character-chat/id6761164457",
+    "quote": "FREE TO START The first messages are on us!"
+   }
+  },
+  "facts_hash": "9e6cef79d0c2c4d4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (7 fetched, 1 quoted); 2 quoted confirmations, corrected or added: access.free.value. Free to start with daily gems; paid gems and club in the app."
+ },
+ "cf:app:ai2sql-io/ai2sql": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "ba2f357251c70341",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 2 quoted); 2 quoted confirmations. Free plan (3 queries a day, demo database) and card for trials confirmed."
+ },
+ "cf:app:ai4editing/magicquill": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "ee95f2630cc1b1a9",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space page states no price or payment facts; Hugging Face's own pricing page does not count."
+ },
+ "cf:app:aiby-incorporated/ai-home-design": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "967c1268e42c9d0c",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations. App Store listing by AIBY confirms in-app purchases."
+ },
+ "cf:app:aiby-incorporated/ai-note-taker": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "trial"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://apps.apple.com/us/app/ai-note-taker-benote/id6742652893",
+    "quote": "Weekly access (3 days trial) $4.99"
+   }
+  },
+  "facts_hash": "88b6bde860aa550e",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (7 fetched, 1 quoted); 2 quoted confirmations, corrected or added: access.free.value. App Store listing offers 3-day trials on subscriptions; aiby.com pages say nothing about the app."
+ },
+ "cf:app:aiby-incorporated/learning-english-with-ai-tutor": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "daa99ce4496e08cf",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations. In-app purchases confirmed."
+ },
+ "cf:app:aiby-incorporated/solvo": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "a205aa2d5da3b712",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 2 quoted); 2 quoted confirmations. Free app with paid in-app subscriptions."
+ },
+ "cf:app:aicamp-so/aicamp": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "5b2ecc2cb13a0ce8",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations. 14-day trial without a card."
+ },
+ "cf:app:aider-chat/aider": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "359687e6246d7545",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Open-source tool; fetched pages state no price."
+ },
+ "cf:app:aignite-inc/solvely": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "5e677789979b7eae",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 2 quoted); 2 quoted confirmations. Free version and in-app purchases confirmed."
+ },
+ "cf:app:air-build/airbuild": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.payment_methods.value": [
+    {
+     "method": "app_store_billing",
+     "note": "AirBuild subscriptions can be bought in-app through the App Store."
+    },
+    {
+     "method": "other",
+     "note": "Web payment through the payment provider; method not named."
+    }
+   ]
+  },
+  "set_quotes": {
+   "access.payment_methods.value": {
+    "url": "https://air.build/pricing/",
+    "quote": "In the US App Store, the in-app subscriptions cost the same as on this page"
+   }
+  },
+  "facts_hash": "9fe16157ec59e3d1",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 1 quoted); 3 quoted confirmations, corrected or added: access.payment_methods.value. Old payment note was about AirPayment (sales tracking for users' own apps), not paying AirBuild."
+ },
+ "cf:app:aiva-ai/aiva": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c9b6edce771d2c33",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 1 quoted); 1 quoted confirmations. Free forever plan confirmed."
+ },
+ "cf:app:akash-jain/ai-chat-chatbot-assistant": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "5c065693e3761b79",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (7 fetched, 1 quoted); 1 quoted confirmations. In-app subscriptions confirmed."
+ },
+ "cf:app:akhaliq/animeganv2": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c486aed5f5db1038",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space; neither the Space page nor the site-wide pages state this app's price or payment."
+ },
+ "cf:app:aleksei-volodin/knotwork": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "17ada13e91f8997a",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (6 fetched, 0 quoted); 0 quoted confirmations. Apache-2.0 repo; no price stated."
+ },
+ "cf:app:alevui/sherpr": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "0f6de8f6ce037c3f",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. GPLv3 code on Codeberg; no price stated."
+ },
+ "cf:app:algoriddim-gmbh/djay": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free_tier"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://apps.apple.com/us/app/djay-dj-app-ai-mixer/id450527929",
+    "quote": "The optional PRO subscription allows you to subscribe once and use djay Pro across all your Mac and iOS devices"
+   }
+  },
+  "facts_hash": "5112666c364bc3b3",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 1 quoted); 2 quoted confirmations, corrected or added: access.free.value. Free app with optional PRO subscription."
+ },
+ "cf:app:ali-vilab/modelscope-text-to-video-synthesis": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "6c052ad149673968",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space; neither the Space page nor the site-wide pages state this app's price or payment."
+ },
+ "cf:app:alibaba-cloud-computing-ltd/app-1574299335": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.payment_methods.value": [
+    {
+     "method": "app_store_billing",
+     "note": "App Store lists in-app purchases."
+    }
+   ]
+  },
+  "set_quotes": {
+   "access.payment_methods.value": {
+    "url": "https://apps.apple.com/us/app/%E6%97%A0%E5%BD%B1-%E9%98%BF%E9%87%8C%E4%BA%91%E6%97%97%E4%B8%8Bai%E4%BA%91%E7%94%B5%E8%84%91/id1574299335",
+    "quote": "Free · In‑App Purchases"
+   }
+  },
+  "facts_hash": "5f7bbac3f9a5c1ab",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.payment_methods.value; not verified: no price or payment fact is stated to confirm. App Store shows in-app purchases."
+ },
+ "cf:app:alibaba-com-global-e-commerce-pte--ltd/accio": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free_tier"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://www.accio.com/about-us",
+    "quote": "Yes. Accio offers a free plan to get started, with optional plan upgrades for advanced AI sourcing features."
+   }
+  },
+  "facts_hash": "73e367fe0e5d244f",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (7 fetched, 2 quoted); 2 quoted confirmations, corrected or added: access.free.value. Accio states a free plan."
+ },
+ "cf:app:alicebot-org/artificial-linguistic-internet-computer-entity": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "6ca54ef830e5d1f8",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. alicebot.org is now an unrelated AI blog ('Ask Alice'), not the A.L.I.C.E. chatbot."
+ },
+ "cf:app:allen-institute-for-artificial-intelligence/earthranger": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://apps.apple.com/us/app/earthranger/id1636950688",
+    "quote": "Only for iPhone Free"
+   }
+  },
+  "facts_hash": "2e4dde5e0abd0c39",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not verified: no price or payment fact is stated to confirm. Free with no in-app purchases; companion app to the EarthRanger platform."
+ },
+ "cf:app:allen-institute-for-artificial-intelligence/er-buoy": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "d84f9f51a15bc97c",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 0 quoted); 0 quoted confirmations. Not an AI app (fishing-gear location sharing); App Store shows it as free."
+ },
+ "cf:app:allen-institute-for-artificial-intelligence/fuels-data": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "2ec10bcce0a84d3b",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 0 quoted); 0 quoted confirmations. No price or payment facts stated on the fetched pages."
+ },
+ "cf:app:alma-now/alma": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://alma.now/",
+    "quote": "Free on every platform"
+   }
+  },
+  "facts_hash": "061dae074761558f",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (1 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not verified: no price or payment fact is stated to confirm. Download is free on every platform; the site now presents Alma as a GUI client for herdr."
+ },
+ "cf:app:alphabot-biz/alpha-bot": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://alphabot.biz/",
+    "quote": "Every plan is free while Alpha Bot is new."
+   }
+  },
+  "facts_hash": "b3b2dd9aa4d645b7",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (1 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value. Says every plan is free for now, but the site still has unfilled placeholders such as '[Number] bots'."
+ },
+ "cf:app:amadou-kane/hifzly": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "7da346e4bbf1a90e",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (8 fetched, 1 quoted); 2 quoted confirmations. Free tier confirmed; site says 5 minutes a day of coaching, App Store says 10."
+ },
+ "cf:app:amobear-viet-nam-company-limited/smartclean-ai": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "9e25623973c0363c",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 1 quoted); 1 quoted confirmations. App Store listing confirms in-app purchases."
+ },
+ "cf:app:andersrex/notesollama": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "9c0fdd2a7b08a324",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (6 fetched, 0 quoted); 0 quoted confirmations. GitHub repo page states no price; github.com pricing pages do not apply."
+ },
+ "cf:app:ant-group/inetpod": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "description": "Network monitoring app by ANTGroup S.r.l. (Italy) for NetPOD servers.",
+   "access.free.value": "free"
+  },
+  "set_quotes": {
+   "description": {
+    "url": "https://itunes.apple.com/lookup?id=1085223724",
+    "quote": "\"sellerUrl\":\"http://www.antgroup.it\""
+   },
+   "access.free.value": {
+    "url": "https://apps.apple.com/us/app/inetpod/id1085223724",
+    "quote": "Free · Designed for iPad."
+   }
+  },
+  "facts_hash": "9872bff67280b588",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 2 quoted); 2 quoted confirmations, corrected or added: description, access.free.value. Wrong maker: ANTGroup S.r.l. (antgroup.it, Italy), not Ant Group; a network monitoring tool, not evidently AI."
+ },
+ "cf:app:ant-group/radio-viva": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "5b067adee974e8fb",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Not an AI app: an Italian radio station's app by ANTGroup S.r.l., which is not Alibaba's Ant Group."
+ },
+ "cf:app:anythingllm-com/anythingllm": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://anythingllm.com/",
+    "quote": "Download AnythingLLM — Free"
+   }
+  },
+  "facts_hash": "4b4f43f4f0ea35fa",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not verified: no price or payment fact is stated to confirm. Desktop app is free; hosted cloud is paid."
+ },
+ "cf:app:anyword-com/anyword": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "trial"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://www.anyword.com/pricing",
+    "quote": "Yes, we offer a 7-day free trial"
+   }
+  },
+  "facts_hash": "035b7478b95f241d",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value. Only a 7-day free trial is offered; no free plan on the pricing page."
+ },
+ "cf:app:ap123/illusiondiffusion": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "b33b98e0d8de45df",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space; neither the Space page nor the site-wide pages state this app's price or payment."
+ },
+ "cf:app:app-heygen-com/heygen": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "b863d742434e343c",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 0 quoted); 0 quoted confirmations. Fetched pages are an unrendered script shell; nothing confirmable."
+ },
+ "cf:app:appchief-ltd/andalusi-ai-design-photo-video": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "453451c712299310",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 1 quoted); 1 quoted confirmations. App Store listing confirms in-app purchases."
+ },
+ "cf:app:apple-inc/imovie": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://apps.apple.com/us/app/imovie/id377298193",
+    "quote": "Turn videos into movie magic Free"
+   }
+  },
+  "facts_hash": "65538646919d28a5",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not verified: no price or payment fact is stated to confirm. Free Apple app with no in-app purchases shown."
+ },
+ "cf:app:appsolut-limited/chatbot-ai": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "1b0a1f2f1bbc083e",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations. In-app purchases confirmed."
+ },
+ "cf:app:apptico/chatbot": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "a0b112ddd788c6e7",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 1 quoted); 1 quoted confirmations. App Store billing confirmed."
+ },
+ "cf:app:apptribe-dijital-hizmetler-limited-sirketi/vincen": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free_tier"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://vincen.ai/faq",
+    "quote": "The free tier gives you a starter credit allowance so you can try real tasks, not a limited demo."
+   }
+  },
+  "facts_hash": "74a7217687961d03",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (7 fetched, 2 quoted); 2 quoted confirmations, corrected or added: access.free.value. Vincen FAQ states a free tier."
+ },
+ "cf:app:aquavoice-com/aqua-voice": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "17b907e5d4fe69dd",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (6 fetched, 1 quoted); 1 quoted confirmations. Free plan with 2,000 words confirmed."
+ },
+ "cf:app:arize-com/phoenix": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "a4fdfc1266bf0599",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 1 quoted); 1 quoted confirmations. Free start with no card confirmed (AX Cloud; Phoenix itself is open source)."
+ },
+ "cf:app:art-master-academy-s-r-o/artie": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "2e44a3b5a0213b59",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (7 fetched, 2 quoted); 2 quoted confirmations. 7-day trial and in-app subscriptions confirmed."
+ },
+ "cf:app:artemis-novocore-limited/kiva": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "e7cbb6e032f8f363",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations. App Store listing confirms in-app purchases."
+ },
+ "cf:app:asad-ahsan/ai-chat": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "a2eb7502fde1f7aa",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (9 fetched, 1 quoted); 2 quoted confirmations. Free daily queries confirmed by the App Store listing; calculator-online.net pricing is for the website, not this app."
+ },
+ "cf:app:asahina2k/animagine-xl-3.1": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "fe6a520a9327395e",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space; neither the Space page nor the site-wide pages state this app's price or payment."
+ },
+ "cf:app:aside-com/aside": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "b8f74d9bf3eb5592",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations. Free forever plan with weekly credits."
+ },
+ "cf:app:askludia-com/ludia": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://askludia.com/en",
+    "quote": "LUDIA is offered at no cost."
+   }
+  },
+  "facts_hash": "3b1dee542a472249",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not verified: no price or payment fact is stated to confirm. LUDIA states it is offered at no cost."
+ },
+ "cf:app:ast-1320/qwen-2511-plus-flux.2-klein": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "24e02d57876f7546",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space page states no price or payment facts for this app."
+ },
+ "cf:app:astra-ai-d-o-o/astra-ai": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "e1c1f082401bcec2",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 1 quoted); 1 quoted confirmations. In-app purchases confirmed."
+ },
+ "cf:app:atomic-chat/atomic-chat": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://atomic.chat/terms",
+    "quote": "It is free, open source, and requires no account or subscription."
+   }
+  },
+  "facts_hash": "cd05e4c48ee3e1a8",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not verified: no price or payment fact is stated to confirm. Free open-source local app per its terms."
+ },
+ "cf:app:audiocraft-metademolab-com/audiocraft": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "d008c3edec6a860f",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 0 quoted); 0 quoted confirmations. Meta research code base page; no price stated."
+ },
+ "cf:app:auramog-app/rizzer": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.payment_methods.value": [
+    {
+     "method": "card_international",
+     "note": "Pro subscription in US dollars; a card is required to start the trial."
+    }
+   ]
+  },
+  "set_quotes": {
+   "access.payment_methods.value": {
+    "url": "https://auramog.app/terms",
+    "quote": "A card is required to start it"
+   }
+  },
+  "facts_hash": "43a418b68bf4224a",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 2 quoted); 2 quoted confirmations, corrected or added: access.payment_methods.value. Site calls the product AuraMog, not 'Rizzer'; 3-day Pro trial needs a card."
+ },
+ "cf:app:auriel/nekochat": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "afe525e191cf2303",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (1 fetched, 0 quoted); 0 quoted confirmations. GPL-3.0 on-device app, but the page states no price."
+ },
+ "cf:app:aws-amazon-com/amazon-q": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "4c8ae73e18a2e78b",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 1 quoted); 1 quoted confirmations. FAQ on the same page says most functionality has a monthly fee."
+ },
+ "cf:app:b-e-machine-co--inc/talk.ai": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free_tier"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://apps.apple.com/us/app/talk-ai-chat-with-characters/id6739770913",
+    "quote": "Free AI Chat - Interact with over a million community-created AI characters"
+   }
+  },
+  "facts_hash": "ce5c69433dfbb65c",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 2 quoted confirmations, corrected or added: access.free.value. Listing advertises free AI chat plus subscriptions."
+ },
+ "cf:app:baidu/unlimited-svg": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "0e8db0e085c8b103",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space page states no price or payment facts for this app."
+ },
+ "cf:app:bandlab-singapore-pte-ltd/bandlab": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free_tier"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://apps.apple.com/us/app/bandlab-music-maker-beats/id968585775",
+    "quote": "License 1 free beat/week with a basic plan or claim 10 free as a Member"
+   }
+  },
+  "facts_hash": "7c9a023f97d202a6",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (6 fetched, 1 quoted); 2 quoted confirmations, corrected or added: access.free.value. Free app with a paid Membership; in-app purchases confirmed."
+ },
+ "cf:app:bastiongpt-com/bastiongpt": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "bf979bbe5ae35e5b",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 1 quoted); 1 quoted confirmations. 7-day trial confirmed."
+ },
+ "cf:app:bazaart-ltd/bazaart-ai-photo-editor-design": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "1f4be509dc5fb6b9",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 1 quoted); 1 quoted confirmations. App Store listing confirms in-app purchases."
+ },
+ "cf:app:bearly-ai/bearly": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free_tier"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://bearly.ai/pricing",
+    "quote": "Bearly is free to start with a personal email: a small daily allowance and no credit card."
+   }
+  },
+  "facts_hash": "9ecb7d85273af245",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not verified: no price or payment fact is stated to confirm. Free daily allowance without a card."
+ },
  "cf:app:beijing-baidu-netcom-science-technology-co--ltd/ai": {
   "verification_status": "verified",
   "verified_by": "official pages read, 2026-12-24",
@@ -1340,7 +2140,7 @@
     "quote": "Sed ut perspiciatis unde omnis Proin iaculis purus consequat"
    }
   },
-  "facts_hash": "96e40225a74d84b6",
+  "facts_hash": "47e0682aa226f2f2",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (7 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not found on the pages: access.free. Trial claim comes from a lorem-ipsum template website, not about this app."
  },
  "cf:app:direct-cursus-computer-systems-trading-llc/yandex-ai": {
@@ -2075,6 +2875,14 @@
   "facts_hash": "b70a389444577da1",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations. App Store billing confirmed."
  },
+ "cf:app:frameai4687/omni-video-factory": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "b25ea78daf073dd3",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space; neither the Space page nor the site-wide pages state this app's price or payment."
+ },
  "cf:app:freellmapi-co/freellmapi": {
   "verification_status": "verified",
   "verified_by": "official pages read, 2026-12-24",
@@ -2240,6 +3048,14 @@
   "facts_hash": "9d91901bde75d847",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 0 quoted); 0 quoted confirmations. Pages state no plan, price or way to pay."
  },
+ "cf:app:gokaygokay/flux-prompt-generator": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "913b84d696f3797f",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space page states no price or payment facts; Hugging Face's own pricing page does not count."
+ },
  "cf:app:gomoonbeam-com/moonbeam": {
   "verification_status": "verified",
   "verified_by": "official pages read, 2026-12-24",
@@ -2335,6 +3151,14 @@
   "set_quotes": {},
   "facts_hash": "1add851244035e55",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations. In-app purchases listed on its App Store page."
+ },
+ "cf:app:gustavosta/magicprompt-stable-diffusion": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "ae25b696be232876",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. No price or payment facts stated on the fetched pages."
  },
  "cf:app:hainan-xiaohe-health-network-technology-co--ltd/ai": {
   "verification_status": "candidate",
@@ -2458,6 +3282,14 @@
   "facts_hash": "9bd2149df18f40d4",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 1 quoted); 1 quoted confirmations. In-app purchases listed on its App Store page."
  },
+ "cf:app:hexgrad/kokoro-tts": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "9310fd486f472f0d",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space page states no price or payment facts for this app."
+ },
  "cf:app:heygen-technology-inc/ai-avatar-generator": {
   "verification_status": "verified",
   "verified_by": "official pages read, 2026-12-24",
@@ -2562,6 +3394,14 @@
   },
   "facts_hash": "2e9d265446a5c674",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.payment_methods.value; not verified: no price or payment fact is stated to confirm. App Store states in-app purchases."
+ },
+ "cf:app:hugging-apps/bfs-best-face-swap": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "a049fc458d9c73c0",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (1 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space; neither the Space page nor the site-wide pages state this app's price or payment."
  },
  "cf:app:humam-malhas/maskan-private-ai-chat": {
   "verification_status": "candidate",
@@ -2730,6 +3570,791 @@
   },
   "facts_hash": "9bb88c055f256395",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 1 quoted); 2 quoted confirmations, corrected or added: access.free.value, access.payment_methods.value; not verified: no price or payment fact is stated to confirm. Free editor with in-app purchases."
+ },
+ "cf:app:invideo-inc/invideo": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free_tier",
+   "access.payment_methods.value": [
+    {
+     "method": "card_international",
+     "note": "Credit card on the web."
+    },
+    {
+     "method": "other",
+     "note": "Apple Pay and Google Pay."
+    },
+    {
+     "method": "app_store_billing",
+     "note": "In-app purchases on the App Store."
+    }
+   ]
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://invideo.io/pricing/",
+    "quote": "your account will be downgraded to the Free plan"
+   },
+   "access.payment_methods.value": {
+    "url": "https://invideo.io/pricing/",
+    "quote": "We accept Credit Card, Apple Pay, and Google Pay."
+   }
+  },
+  "facts_hash": "46f8f3a13eb9ff70",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (7 fetched, 1 quoted); 2 quoted confirmations, corrected or added: access.free.value, access.payment_methods.value; not verified: no price or payment fact is stated to confirm. Free plan and web payment methods stated on pricing page."
+ },
+ "cf:app:istiak-ahmmed-soyeb/typeassist": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "ec9b9109ace67949",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (6 fetched, 0 quoted); 0 quoted confirmations. Binance/crypto there are donations, not payment for the app."
+ },
+ "cf:app:iterm2-com/iterm2-ai-plugin": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "3aabfed460ee741f",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. The plugin page states no price; the 'free software' wording is about iTerm2 itself."
+ },
+ "cf:app:ivan-marzan/quobble": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "b85c3729f84d4d6c",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 1 quoted); 1 quoted confirmations; not found on the pages: official_urls. Official URL scannerapp.xyz is the Docly PDF scanner's site, not Quobble's; only the App Store page is about this app."
+ },
+ "cf:app:jackrushante/argus": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://github.com/JackRushante/argus",
+    "quote": "You are free to use, study, modify and redistribute it"
+   }
+  },
+  "facts_hash": "ef8a2f074e990396",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (6 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value. Open-source app is free; the LLM it calls is paid or self-hosted separately."
+ },
+ "cf:app:jamesliu1217/easycontrol-ghibli": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "52c8d42f84419e43",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (1 fetched, 0 quoted); 0 quoted confirmations. The Space page itself was not fetched, only Hugging Face pricing."
+ },
+ "cf:app:jan-ai/jan": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://www.jan.ai/",
+    "quote": "Free & Open source"
+   }
+  },
+  "facts_hash": "92893c75a10bc2b0",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not verified: no price or payment fact is stated to confirm. Free and open source."
+ },
+ "cf:app:jasper-ai/jasper": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.payment_methods.value": [
+    {
+     "method": "card_international",
+     "note": "\"Jasper supports all major credit cards and debit cards.\""
+    }
+   ]
+  },
+  "set_quotes": {
+   "access.payment_methods.value": {
+    "url": "https://www.jasper.ai/pricing",
+    "quote": "Jasper supports all major credit cards and debit cards."
+   }
+  },
+  "facts_hash": "19c9be1b127a8799",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 1 quoted); 2 quoted confirmations, corrected or added: access.payment_methods.value. Record listed PayPal and prepaid cards from a sentence saying Jasper does NOT accept them; removed."
+ },
+ "cf:app:jenni-ai/jenni-ai": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "5ba8bb0b4d411e17",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 1 quoted); 1 quoted confirmations. Free plan confirmed."
+ },
+ "cf:app:jetwriter-ai/jetwriter": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "8732b5b589a629ed",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (6 fetched, 1 quoted); 1 quoted confirmations. Free plan confirmed."
+ },
+ "cf:app:jiangsu-changguan-digital-technology-co--ltd/app-434406510": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://apps.apple.com/cn/app/%E5%B8%B8%E8%A7%82/id434406510",
+    "quote": "常观 生活 免费"
+   }
+  },
+  "facts_hash": "aefc49705ce7ba7d",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not verified: no price or payment fact is stated to confirm. Listed as free on the China App Store."
+ },
+ "cf:app:jiangsu-zhitu-education-technology-co--ltd/app-6738633385": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "e744bbc69631a9d7",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (7 fetched, 0 quoted); 0 quoted confirmations. University teaching platform; App Store says free, but the site states no price or payment."
+ },
+ "cf:app:john-mckenzie/doll-ai": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c4748ec60d0806df",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 1 quoted); 1 quoted confirmations. App Store billing confirmed; the listing's official URL is only a Google Form for appeals, worth replacing with the App Store page."
+ },
+ "cf:app:jordan-meert/muse-ai-prompt-helper": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "b9f35408fb967a2d",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (1 fetched, 0 quoted); 0 quoted confirmations; not found on the pages: access.payment_methods. App Store lookup returns 0 results: the app may have been removed."
+ },
+ "cf:app:kamp-heeren/polybuzz-ai-character-chat-app": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "2c97bab775b589ac",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 1 quoted); 1 quoted confirmations. Look-alike: uses the PolyBuzz name, but the developer's site is for 'PlotZap AI Character Chat'."
+ },
+ "cf:app:kandrelczyk/twili-recipes": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "d0552ceaa795a06e",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (6 fetched, 0 quoted); 0 quoted confirmations. GitHub project; GitHub's own pricing pages confirm nothing and the repository states no price for the app."
+ },
+ "cf:app:kaushik-mayani/resnap": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "6523f3a8cb1bebb0",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations. App Store billing confirmed; official URL is a blogspot app-ads.txt file, not a product page."
+ },
+ "cf:app:kevinhermawan/ollamac": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://github.com/kevinhermawan/Ollamac",
+    "quote": "Ollamac is always free and open-source."
+   }
+  },
+  "facts_hash": "e39ad960527765c7",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (6 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not verified: no price or payment fact is stated to confirm. README says always free; warns of commercial apps using the Ollamac name."
+ },
+ "cf:app:kien-quyet-vu/lingivo": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "1ce7dd3b6aace121",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 1 quoted); 1 quoted confirmations. In-app subscriptions confirmed; reviewers say nothing is usable without one."
+ },
+ "cf:app:kilo-ai/kilo": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free_tier",
+   "access.payment_methods.value": "unknown"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://kilo.ai/pricing",
+    "quote": "Platform plan Free for individuals."
+   },
+   "access.payment_methods.value": {
+    "url": "https://kilo.ai/terms",
+    "quote": "we use Stripe, Inc. and its affiliates"
+   }
+  },
+  "facts_hash": "95ffc40e9eff51dc",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 2 quoted); 2 quoted confirmations, corrected or added: access.free.value, access.payment_methods.value. PayPal came from a customer logo, not a payment method; 'trial' was the Enterprise trial, while the individual platform plan is free."
+ },
+ "cf:app:kiro-dev/kiro-cli": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "00b3ec320ba5125d",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 1 quoted); 2 quoted confirmations. Free tier and card payment confirmed."
+ },
+ "cf:app:knows-inc/knows": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "bd8bcd5a951e3b2c",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations; not verified: no price or payment fact is stated to confirm. China App Store listing confirms in-app purchases."
+ },
+ "cf:app:knowunity-inc/knowunity": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0a64df92447ffff",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 2 quoted); 2 quoted confirmations. Free accounts with daily limits, paid Pro."
+ },
+ "cf:app:kochava-studios/witsy": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "b432876b5a2fae1a",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (6 fetched, 0 quoted); 0 quoted confirmations. GitHub project; GitHub's own pricing pages confirm nothing and the repository states no price for the app."
+ },
+ "cf:app:komo-ai/komo": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free_tier"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://komo.ai/pricing",
+    "quote": "free accounts get 25 credits every day."
+   }
+  },
+  "facts_hash": "d13ea6f4623f6c78",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not verified: no price or payment fact is stated to confirm. Free plan with 25 daily credits."
+ },
+ "cf:app:kuku-technologies-limited/freedrama": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "description": "Short-episode drama streaming app by Kuku Technologies Limited; its store listing states no AI feature.",
+   "access.payment_methods.value": [
+    {
+     "method": "app_store_billing",
+     "note": "In-app purchases through the App Store"
+    }
+   ]
+  },
+  "set_quotes": {
+   "description": {
+    "url": "https://apps.apple.com/us/app/freedrama-watch-short-stories/id6768240254",
+    "quote": "your go-to app for drama in short episodes"
+   },
+   "access.payment_methods.value": {
+    "url": "https://apps.apple.com/us/app/freedrama-watch-short-stories/id6768240254",
+    "quote": "Free · In‑App Purchases · Designed for iPad. Not verified for macOS."
+   }
+  },
+  "facts_hash": "08c9f7867a517990",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 1 quoted); 3 quoted confirmations, corrected or added: description, access.payment_methods.value; not verified: no price or payment fact is stated to confirm. App is a short-drama streaming app; listing text shows no AI feature."
+ },
+ "cf:app:labhouse-mobile-sl/summary": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "trial"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://summary.ai/",
+    "quote": "1 summary to try the app"
+   }
+  },
+  "facts_hash": "a1641d44e9da6976",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (6 fetched, 2 quoted); 2 quoted confirmations, corrected or added: access.free.value. Only one free summary, then paid plans with a 3-day trial."
+ },
+ "cf:app:langchain-com/langchain": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "931a396b73ceafab",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations. Free Developer seat confirmed."
+ },
+ "cf:app:langfuse-com/langfuse": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.payment_methods.value": [
+    {
+     "method": "card_international",
+     "note": "Credit card for Langfuse Cloud; invoice with a yearly commitment."
+    }
+   ]
+  },
+  "set_quotes": {
+   "access.payment_methods.value": {
+    "url": "https://langfuse.com/pricing",
+    "quote": "Credit card, Invoice (Yearly Commitment)"
+   }
+  },
+  "facts_hash": "61ef8491df4b0489",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 2 quoted); 2 quoted confirmations, corrected or added: access.payment_methods.value. Free Hobby plan; card payment stated."
+ },
+ "cf:app:lavender-ai/lavender": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "e7ff79c7cbd5dc98",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 0 quoted); 0 quoted confirmations. \"Try Lavender for free\" does not say whether it is a plan or a trial."
+ },
+ "cf:app:lemonade-server-ai/lemonade-server": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://lemonade-server.ai/",
+    "quote": "Free to use, shaped in public"
+   }
+  },
+  "facts_hash": "187c2c2306c94240",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (1 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value. Free open-source local server."
+ },
+ "cf:app:lex-page/lex": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "description": "AI word processor from lex.page. No longer accepting new customers; existing accounts keep working."
+  },
+  "set_quotes": {
+   "description": {
+    "url": "https://lex.page/pricing",
+    "quote": "Lex is no longer accepting new customers. Existing accounts will keep working as usual."
+   }
+  },
+  "facts_hash": "d8985106ab5abd84",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 1 quoted); 1 quoted confirmations, corrected or added: description; not found on the pages: access.free. Closed to new customers, so the recorded trial is not available to them."
+ },
+ "cf:app:librechat-ai/librechat": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "ca2eb397fc2e8cc5",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Open-source platform, but the pages state no price."
+ },
+ "cf:app:lightricks-ltd/facetune": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free_tier"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://apps.apple.com/us/app/facetune-photo-video-editor/id1149994032",
+    "quote": "our app is free to download and can be used without a subscription."
+   }
+  },
+  "facts_hash": "2b093431522f7b6d",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 2 quoted confirmations, corrected or added: access.free.value. Developer says the app can be used without a subscription."
+ },
+ "cf:app:lightricks-ltd/videoleap": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "42a88df104281381",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations. In-app subscriptions confirmed."
+ },
+ "cf:app:liner-corp/olio": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://apps.apple.com/us/app/olio-ai-stock-investing/id6842846378",
+    "quote": "Free · Designed for iPhone."
+   }
+  },
+  "facts_hash": "5ca1b5828639e047",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not verified: no price or payment fact is stated to confirm. App Store shows Free with no in-app purchases."
+ },
+ "cf:app:liquid-ai-inc/liquid-apollo": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://itunes.apple.com/lookup?id=6448019325",
+    "quote": "\"formattedPrice\":\"Free\""
+   }
+  },
+  "facts_hash": "fe0e3330dbc3c92d",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (6 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value. App is free on the App Store; the recorded free tier described Liquid's model licence, not the app."
+ },
+ "cf:app:liquid-apps-kft/ai-chat-4.0": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free_tier"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://itunes.apple.com/lookup?id=6449082545",
+    "quote": "Users receive up to 10 free messages per day."
+   }
+  },
+  "facts_hash": "9e6265cc0d63990f",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 2 quoted); 2 quoted confirmations, corrected or added: access.free.value. Listing states 10 free messages a day."
+ },
+ "cf:app:liquid-beverage-company-llc/ask-geoffrey": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "037041d5c89de3ac",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations. In-app subscriptions confirmed."
+ },
+ "cf:app:lite-ego-app/ego-lite": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://lite.ego.app/terms",
+    "quote": "The Services are currently provided free of charge."
+   }
+  },
+  "facts_hash": "53778d1cbb4c3ae6",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not verified: no price or payment fact is stated to confirm. Terms say the service is currently free; paid plans may come later."
+ },
+ "cf:app:littlebird-ai/littlebird": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.payment_methods.value": [
+    {
+     "method": "card_international",
+     "note": "Card needed to start the Plus trial."
+    }
+   ]
+  },
+  "set_quotes": {
+   "access.payment_methods.value": {
+    "url": "https://littlebird.ai/pricing",
+    "quote": "You add a card to start the Plus trial."
+   }
+  },
+  "facts_hash": "79984df17251fd8c",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 2 quoted); 2 quoted confirmations, corrected or added: access.payment_methods.value. Free Basic plan; card needed for the Plus trial."
+ },
+ "cf:app:llamaindex-ai/llamaindex": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "e38b73e657ae7f2b",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations. 10,000 free credits a month confirmed."
+ },
+ "cf:app:llm-datasette-io/llm": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c73d66a612f68415",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 0 quoted); 0 quoted confirmations. Documentation pages state no price or payment facts."
+ },
+ "cf:app:lmql-ai/lmql": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "670b1fe340be0365",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (1 fetched, 0 quoted); 0 quoted confirmations. A query language; no price stated."
+ },
+ "cf:app:lmstudio-ai/lm-studio": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "0d3fd8abd7acc7ec",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 1 quoted); 1 quoted confirmations. Free plan confirmed."
+ },
+ "cf:app:lobehub/lobehub": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "2b5f61b66f416643",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (6 fetched, 0 quoted); 0 quoted confirmations. Only the GitHub repository was fetched; no price stated."
+ },
+ "cf:app:loes-ai/loes.ai": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free_tier",
+   "access.payment_methods.value": [
+    {
+     "method": "card_international",
+     "note": "Credit card."
+    },
+    {
+     "method": "bank_transfer",
+     "note": "Bank transfer; iDEAL is also accepted."
+    }
+   ]
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://loes.ai/upgrade",
+    "quote": "Gratis krijg je 25 berichten per 5 uur."
+   },
+   "access.payment_methods.value": {
+    "url": "https://loes.ai/terms",
+    "quote": "Betaling geschiedt via iDEAL, creditcard, of bankoverschrijving."
+   }
+  },
+  "facts_hash": "44dbe5de37c2da53",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 2 quoted); 2 quoted confirmations, corrected or added: access.free.value, access.payment_methods.value; not verified: no price or payment fact is stated to confirm. Free 25 messages per 5 hours; Pro is EUR 18 a month, payable by iDEAL, card or bank transfer."
+ },
+ "cf:app:loora-a-i-ltd/speak-english-with-loora-ai": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "1311eb18f4d61a71",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations. In-app purchases confirmed."
+ },
+ "cf:app:lord1egypt/pocketclaw": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "50b23833847d5f9e",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (6 fetched, 0 quoted); 0 quoted confirmations. MIT-licensed repo; no price stated."
+ },
+ "cf:app:lovable-labs-incorporated/lovable": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free_tier"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://lovable.dev/faq",
+    "quote": "Yes. On the Free plan you can build and publish without paying."
+   }
+  },
+  "facts_hash": "b8231ef1118093ce",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 2 quoted); 2 quoted confirmations, corrected or added: access.free.value. Free plan and App Store purchases confirmed."
+ },
+ "cf:app:luckon-technologies-limited/vocalme": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "91c1dfe0d07e5b09",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 1 quoted); 1 quoted confirmations. In-app subscriptions and credits confirmed."
+ },
+ "cf:app:luka-inc/replika": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free_tier"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://replika.com/pricing",
+    "quote": "Replika is free to start, with around 100 messages"
+   }
+  },
+  "facts_hash": "d0a5c5df90476223",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 2 quoted); 2 quoted confirmations, corrected or added: access.free.value. Free to start with limits; in-app purchases confirmed."
+ },
+ "cf:app:lumalabs-ai/luma-dream-machine": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "b0b15c31c422c942",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 0 quoted); 0 quoted confirmations. Paid plans and a \"Try Luma free\" button, but no clear free plan or payment method."
+ },
+ "cf:app:lykosai/stability-matrix": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "3697e119bd354ff1",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (6 fetched, 0 quoted); 0 quoted confirmations. No price stated; README warns that cryptocurrency accounts using its name are scams."
+ },
+ "cf:app:lykov-studio-ltd/ai-chatbot-assistant": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "7f1f919ddad4910d",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations. In-app subscriptions confirmed."
+ },
+ "cf:app:m365-cloud-microsoft/microsoft-copilot-for-microsoft-365": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "paid_only"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://m365.cloud.microsoft/",
+    "quote": "Copilot features require eligible Microsoft 365 subscriptions."
+   }
+  },
+  "facts_hash": "26c363d5721032cc",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not verified: no price or payment fact is stated to confirm. Copilot features need an eligible Microsoft 365 subscription."
+ },
+ "cf:app:m57/hermes-mobile": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "1a39780272d39651",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (6 fetched, 0 quoted); 0 quoted confirmations. Apache-2.0 repo; no price stated."
+ },
+ "cf:app:macparakeet-com/macparakeet": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://macparakeet.com/",
+    "quote": "MacParakeet is free and open-source."
+   }
+  },
+  "facts_hash": "4a139457da68126c",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (1 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value. Site says free and open-source with no subscription, not a free tier."
+ },
+ "cf:app:manifest-build/manifest": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free_tier",
+   "access.payment_methods.value": [
+    {
+     "method": "card_international",
+     "note": "Paid cloud subscriptions, processed through Stripe."
+    }
+   ],
+   "description": "AI app from manifest.build: An open-source, self-hosted LLM gateway with fallbacks, cost budgets and request logging. #opensource."
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://manifest.build/",
+    "quote": "Free and open source to self-host."
+   },
+   "access.payment_methods.value": {
+    "url": "https://manifest.build/terms",
+    "quote": "Payment is processed through Stripe."
+   },
+   "description": {
+    "url": "https://manifest.build/cost-control/",
+    "quote": "We deprecated our complexity router because the results were mixed"
+   }
+  },
+  "facts_hash": "b0a115b63bd251d2",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 3 quoted); 3 quoted confirmations, corrected or added: access.free.value, access.payment_methods.value, description; not verified: no price or payment fact is stated to confirm. Self-hosted gateway is free; the cloud free plan ended 2 November 2026 and the router was deprecated."
+ },
+ "cf:app:manus-im/manus": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free_tier"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://manus.im/pricing",
+    "quote": "300 credits / day"
+   }
+  },
+  "facts_hash": "77a8d3c8261d2cc4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not verified: no price or payment fact is stated to confirm. Free plan with 300 credits a day."
+ },
+ "cf:app:marsby-teknoloji-anonim-sirketi/chatnow": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "be9bde89bab0ce81",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations. App Store billing confirmed."
+ },
+ "cf:app:mastra-ai/mastra": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "127f767b5b03e678",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 1 quoted); 1 quoted confirmations. Free $0 plan confirmed."
  },
  "cf:app:picsart-inc/picsart-ai-photo-editor-video": {
   "verification_status": "verified",
@@ -4106,6 +5731,22 @@
   "facts_hash": "0d00484247ce66e7",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 1 quoted); 1 quoted confirmations; not verified: no price or payment fact is stated to confirm. Official site; no access facts stated."
  },
+ "cf:app:tongyi-mai/z-image-turbo": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "aee9fa5f81f98810",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space page states no price or payment facts for this app."
+ },
+ "cf:app:tonyassi/voice-clone": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "83c0bbbb83cf69a9",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space; neither the Space page nor the site-wide pages state this app's price or payment."
+ },
  "cf:app:topmuse-pte--ltd/muse": {
   "verification_status": "verified",
   "verified_by": "official pages read, 2026-12-24",
@@ -4252,6 +5893,14 @@
   "facts_hash": "a177818c92503deb",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (1 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not found on the pages: access.payment_methods. Free plan confirmed; the fetched page does not confirm PayPal."
  },
+ "cf:app:vamo455/omni-videos-custom-auto-prompt-high-quality": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "961c9bc0d9d09f63",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space page states no price or payment facts; Hugging Face's own pricing page does not count."
+ },
  "cf:app:vanna-ai/vanna.ai": {
   "verification_status": "candidate",
   "reviewed_at": "2026-12-24",
@@ -4309,6 +5958,14 @@
   "facts_hash": "90126fe861b32e39",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 1 quoted); 1 quoted confirmations. In-app purchases confirmed."
  },
+ "cf:app:viggle/qwen-image-2.1-viggle-turbo": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "537a6c853a81f625",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. No price or payment facts stated on the fetched pages."
+ },
  "cf:app:vimosoft/vllo": {
   "verification_status": "verified",
   "verified_by": "official pages read, 2026-12-24",
@@ -4324,6 +5981,14 @@
   },
   "facts_hash": "38cba154ce81b54e",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 2 quoted); 2 quoted confirmations, corrected or added: access.free.value. Free editing without watermarks plus store-billed Premium."
+ },
+ "cf:app:vinthony/sadtalker": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "403a7ed785b6156a",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space page states no price or payment facts for this app."
  },
  "cf:app:viral-patterns-llc/tooter": {
   "verification_status": "verified",
@@ -4402,6 +6067,14 @@
   "set_quotes": {},
   "facts_hash": "0164395fb82d4314",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 1 quoted); 1 quoted confirmations. App Store billing confirmed."
+ },
+ "cf:app:wan-ai/wan2.1": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "b26e72166610f8f1",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space; neither the Space page nor the site-wide pages state this app's price or payment."
  },
  "cf:app:wanbang-star-charge-technology-co--ltd/app-998809811": {
   "verification_status": "candidate",
@@ -4683,6 +6356,14 @@
   "facts_hash": "a19931751d55a17a",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations. In-app purchases listed on the App Store."
  },
+ "cf:app:yanze/pulid-flux": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "9dad012e306a9625",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space page states no price or payment facts; Hugging Face's own pricing page does not count."
+ },
  "cf:app:yasir-ali/summary": {
   "verification_status": "verified",
   "verified_by": "official pages read, 2026-12-24",
@@ -4691,6 +6372,14 @@
   "set_quotes": {},
   "facts_hash": "da2a6e9f32ebb677",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations. App Store listing shows in-app purchases."
+ },
+ "cf:app:yisol/idm-vton": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "aadf5846a0cc8946",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. No price or payment facts stated on the fetched pages."
  },
  "cf:app:ylee-studio-ltd/instories": {
   "verification_status": "verified",
@@ -4709,6 +6398,14 @@
   "facts_hash": "4112192f79b2077c",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (6 fetched, 1 quoted); 1 quoted confirmations; not found on the pages: access.payment_methods. API free tier confirmed; no page says cards are accepted."
  },
+ "cf:app:ysharma/chatgpt4": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "32696ec48d808a73",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space page states no price or payment facts for this app."
+ },
  "cf:app:yunnan-liandi-technology-co--ltd/siyuan": {
   "verification_status": "candidate",
   "reviewed_at": "2026-12-24",
@@ -4723,6 +6420,22 @@
   },
   "facts_hash": "d718b397ff506c3d",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not verified: no price or payment fact is stated to confirm. Local use is free; cloud sync is paid."
+ },
+ "cf:app:zcxu-eric/magicanimate": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c20c4b4b98e5120d",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space; neither the Space page nor the site-wide pages state this app's price or payment."
+ },
+ "cf:app:zerogpu-aoti/wan2-2-fp8da-aoti-faster": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "9ef41bd561ed09e3",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space page states no price or payment facts; Hugging Face's own pricing page does not count."
  },
  "cf:app:zhiyan-zhuoyun-harbin-technology-co--ltd/app-6738081283": {
   "verification_status": "candidate",
@@ -4976,5 +6689,572 @@
   },
   "facts_hash": "172499298ca5b80d",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not verified: no price or payment fact is stated to confirm. Rate-limited free trial keys for non-production use."
+ },
+ "cf:host:confidential-ai": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.payment_methods.value": [
+    {
+     "method": "card_international",
+     "note": "CPU VMs billed by the hour to a card; GPU reservations and inference are invoiced"
+    }
+   ]
+  },
+  "set_quotes": {
+   "access.payment_methods.value": {
+    "url": "https://confidential.ai/pricing",
+    "quote": "CPU VMs are billed by the hour to a card."
+   }
+  },
+  "facts_hash": "fa55811a93200f62",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.payment_methods.value; not verified: no price or payment fact is stated to confirm. CPU VMs are billed to a card; GPU reservations and inference are invoiced."
+ },
+ "cf:host:console-sakana-ai": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 0 quoted); 0 quoted confirmations. Sakana pricing pages give token rates but state no free plan or payment method."
+ },
+ "cf:host:darkbloom-ai": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Per-token API prices; terms mention a payment method, wallet or blockchain account but no specific consumer route."
+ },
+ "cf:host:deepinfra-com": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "paid_only",
+   "access.payment_methods.value": [
+    {
+     "method": "card_international",
+     "note": "Add a card or pre-pay; invoiced accounts billed monthly."
+    }
+   ]
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://deepinfra.com/pricing",
+    "quote": "To get started, add a card or pre-pay."
+   },
+   "access.payment_methods.value": {
+    "url": "https://deepinfra.com/pricing",
+    "quote": "To get started, add a card or pre-pay."
+   }
+  },
+  "facts_hash": "8b4e1bcb93a9b200",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 1 quoted); 2 quoted confirmations, corrected or added: access.free.value, access.payment_methods.value; not verified: no price or payment fact is stated to confirm. Pay-per-use; card or pre-payment needed to start."
+ },
+ "cf:host:digitalocean-com": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.payment_methods.value": [
+    {
+     "method": "card_international",
+     "note": "Card charged monthly for the previous month's usage"
+    }
+   ]
+  },
+  "set_quotes": {
+   "access.payment_methods.value": {
+    "url": "https://www.digitalocean.com/pricing",
+    "quote": "Am I charged when I enter my credit card? No. Your card is only charged at the end of the billing cycle"
+   }
+  },
+  "facts_hash": "09d4af22d08efc9e",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.payment_methods.value; not verified: no price or payment fact is stated to confirm. Pricing FAQ states monthly card billing; no AI free tier stated."
+ },
+ "cf:host:docs-byteplus-com": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "9c108501a7dd8b39",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (8 fetched, 1 quoted); 1 quoted confirmations; not found on the pages: access.free. Only a site-wide 'BytePlus Free Tier' menu link, not a free plan for this GPU listing; the name 'Seed' looks wrong (the pages are BytePlus Cloud)."
+ },
+ "cf:host:docs-coreweave-com": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "unknown"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://docs.coreweave.com/pricing",
+    "quote": "Free Designed for personal development of AI applications and models $0/mo"
+   }
+  },
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not found on the pages: access.free, access.free_limits. The $0 Free plan on the pricing page is CoreWeave Forge (personal development), not the GPU cloud; the old trial quote was a Sandboxes limit. Free status of the GPU cloud is unknown."
+ },
+ "cf:host:docs-gmicloud-ai": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 0 quoted); 0 quoted confirmations. Docs pages only; no free plan or payment method stated."
+ },
+ "cf:host:doubleword-ai": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (6 fetched, 0 quoted); 0 quoted confirmations. Says no credit card required, but states no free plan or payment method."
+ },
+ "cf:host:en-ksyun-com": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (8 fetched, 0 quoted); 0 quoted confirmations. Pages state no free plan or payment method."
+ },
+ "cf:host:featherless-ai": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.payment_methods.value": [
+    {
+     "method": "card_international",
+     "note": "\"Add credit by card and pay per second while the container runs.\" (GPU Cloud)"
+    }
+   ]
+  },
+  "set_quotes": {
+   "access.payment_methods.value": {
+    "url": "https://featherless.ai/platform/gpucloud/ondemand",
+    "quote": "Add credit by card and pay per second while the container runs."
+   }
+  },
+  "facts_hash": "6e0c2b0a12242f3f",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.payment_methods.value; not verified: no price or payment fact is stated to confirm. GPU Cloud is prepaid by card; no free plan stated."
+ },
+ "cf:host:fireworks-ai": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Prepaid credits and a time-limited free training promo; no payment method or lasting free plan stated."
+ },
+ "cf:host:friendli-ai": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 0 quoted); 0 quoted confirmations. Terms allow cryptocurrency only at FriendliAI's discretion; no general payment method or free plan stated."
+ },
+ "cf:host:huaweicloud-com": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 0 quoted); 0 quoted confirmations. Only generic 'Try Free' buttons and account menu items; no clear plan or method."
+ },
+ "cf:host:inceptionlabs-ai": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (1 fetched, 0 quoted); 0 quoted confirmations. Token prices only; no free plan or ways to pay stated."
+ },
+ "cf:host:inceptron-io": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 0 quoted); 0 quoted confirmations. GPU and token prices only; no free plan or payment method stated."
+ },
+ "cf:host:inference-net": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.payment_methods.value": [
+    {
+     "method": "card_international",
+     "note": "A valid payment card is required for paid use"
+    }
+   ]
+  },
+  "set_quotes": {
+   "access.payment_methods.value": {
+    "url": "https://inference.net/terms",
+    "quote": "you must provide us with at least one (1) current, valid payment card"
+   }
+  },
+  "facts_hash": "c5f8fc49cc0d5de5",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.payment_methods.value; not verified: no price or payment fact is stated to confirm. Terms require a payment card; $5 welcome credit needs a first payment."
+ },
+ "cf:host:intl-cloud-baidu-com": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Pages describe prepaid and postpaid billing but no payment method or free plan."
+ },
+ "cf:host:inworld-ai": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "free_tier"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://inworld.ai/pricing",
+    "quote": "Free accounts are limited to 5 custom voices and may be subject to stricter limits."
+   }
+  },
+  "facts_hash": "b784774aaef98552",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 1 quoted); 2 quoted confirmations, corrected or added: access.free.value. Credit card per the plan table; free accounts exist on the On-Demand plan."
+ },
+ "cf:host:ionstream-ai": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 0 quoted); 0 quoted confirmations. GPU prices only; no free plan or payment method stated."
+ },
+ "cf:host:liquid-ai": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "651caf733a225d74",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 1 quoted); 1 quoted confirmations. Free Playground and $2 starting credit confirm the free tier."
+ },
+ "cf:host:makora-com": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 0 quoted); 0 quoted confirmations. 'Try for free' button only, with paid plans shown as sold out; free plan unclear."
+ },
+ "cf:host:modal-com": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "77a3ae4700252f04",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 1 quoted); 1 quoted confirmations. $30 a month of free compute confirmed."
+ },
+ "cf:host:modular-com": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "trial"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://www.modular.com/",
+    "quote": "Get $20 in credits to start now"
+   }
+  },
+  "facts_hash": "f2f9a01651d8c417",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not verified: no price or payment fact is stated to confirm. $20 starting credits; self-hosted Community Edition is also free; payments via Stripe, method not named."
+ },
+ "cf:host:morphllm-com": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (1 fetched, 0 quoted); 0 quoted confirmations. Only a \"Start free\" call to action; no plan details."
+ },
+ "cf:host:ncloud-com": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 0 quoted); 0 quoted confirmations. Pages state no free plan or payment method."
+ },
+ "cf:host:near-ai": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Pay per token; no free plan or payment method stated."
+ },
+ "cf:host:novita-ai": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "66d5ee6dc4861ce8",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations. Trial credits are conditional on eligibility; otherwise usage-based."
+ },
+ "cf:host:nvidia-com": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 0 quoted); 0 quoted confirmations. No price or payment facts stated on the fetched pages."
+ },
+ "cf:host:ooredoo-qa": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.payment_methods.value": "unknown"
+  },
+  "set_quotes": {
+   "access.payment_methods.value": {
+    "url": "https://www.ooredoo.qa/web/en/applecarrierbilling/",
+    "quote": "Your account will now charge all future purchases to your mobile phone bill."
+   }
+  },
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.payment_methods.value. Carrier billing on these pages is for Apple and Google app store purchases, not Ooredoo's cloud, so the stored method is wrong."
+ },
+ "cf:host:orange-business-com": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (6 fetched, 0 quoted); 0 quoted confirmations. Price and FAQ addresses redirect to the home page; GPU servers are billed monthly, no payment method stated."
+ },
+ "cf:host:ornn-com": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 0 quoted); 0 quoted confirmations. Marketplace prices only; no free plan or payment method stated."
+ },
+ "cf:host:parasail-io": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.payment_methods.value": [
+    {
+     "method": "card_international",
+     "note": "Credit card required; charged monthly in arrears"
+    }
+   ]
+  },
+  "set_quotes": {
+   "access.payment_methods.value": {
+    "url": "https://www.parasail.io/terms",
+    "quote": "You will need to provide us with your credit card details in order to access and use the Platform."
+   }
+  },
+  "facts_hash": "224606f05094fdaa",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.payment_methods.value; not verified: no price or payment fact is stated to confirm. Terms require credit card details."
+ },
+ "cf:host:paretoinference-com": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.payment_methods.value": [
+    {
+     "method": "card_international",
+     "note": "Prepaid inference credits in US dollars through Stripe (US$1 to US$200 per purchase)."
+    }
+   ]
+  },
+  "set_quotes": {
+   "access.payment_methods.value": {
+    "url": "https://paretoinference.com/terms",
+    "quote": "You may buy prepaid inference credits in US dollars through Stripe"
+   }
+  },
+  "facts_hash": "44af61c748bc2e0f",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.payment_methods.value; not verified: no price or payment fact is stated to confirm. Prepaid credits bought by card through Stripe (terms)."
+ },
+ "cf:host:primalabs-ai": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. No free plan or specific payment method stated."
+ },
+ "cf:host:primeintellect-ai": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. GPU prices only; no free plan or payment method stated."
+ },
+ "cf:host:redpill-ai": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "paid_only",
+   "access.payment_methods.value": [
+    {
+     "method": "card_international",
+     "note": "Subscriptions are paid by card (personal organizations)"
+    }
+   ]
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://redpill.ai/pricing",
+    "quote": "Is there a free plan? No. Without a plan, API keys and Private Chat use your credits balance at pay-as-you-go prices."
+   },
+   "access.payment_methods.value": {
+    "url": "https://redpill.ai/pricing",
+    "quote": "Subscriptions are for personal organizations, paid by card."
+   }
+  },
+  "facts_hash": "ab3f38e86c5a91ef",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 1 quoted); 2 quoted confirmations, corrected or added: access.free.value, access.payment_methods.value. Free tier was wrong: pricing page says there is no free plan; this is the RedPill gateway (redpill.ai)."
+ },
+ "cf:host:relace-ai": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 0 quoted); 0 quoted confirmations. Pay-as-you-go token prices; no free plan or payment method stated."
+ },
+ "cf:host:river-ai": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 0 quoted); 0 quoted confirmations. Only a 'Free DeepSeek V4.1 Flash' launch offer; no standing free plan or payment method."
+ },
+ "cf:host:sakura-ad-jp": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "b9bdcbb73363c0b2",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 1 quoted); 1 quoted confirmations. Credit card registration required; the order is then billed by invoice."
+ },
+ "cf:host:scaledown-ai": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Free usage is a December promotion only, so no lasting free plan is confirmed."
+ },
+ "cf:host:singtel-com": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 0 quoted); 0 quoted confirmations. Pages state no price or payment facts."
+ },
+ "cf:host:subq-ai": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "unknown",
+   "access.payment_methods.value": [
+    {
+     "method": "card_international",
+     "note": "\"you must purchase prepaid credits with a credit or debit card before using the Services\""
+    }
+   ]
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://subq.ai/terms",
+    "quote": "you must purchase prepaid credits with a credit or debit card before using the Services"
+   },
+   "access.payment_methods.value": {
+    "url": "https://subq.ai/terms",
+    "quote": "you must purchase prepaid credits with a credit or debit card before using the Services"
+   }
+  },
+  "facts_hash": "fd1918671a7078d0",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 1 quoted); 2 quoted confirmations, corrected or added: access.free.value, access.payment_methods.value. 'Free trial' came from a user's quoted post (a launch period that has passed), not an official offer; terms require prepaid card credits unless invoiced or given promotional credits."
+ },
+ "cf:host:tinfoil-sh": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Self-serve payments go through Stripe but no method or free plan is stated."
+ },
+ "cf:host:together-ai": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 0 quoted); 0 quoted confirmations. No price or payment facts stated on the fetched pages."
+ },
+ "cf:host:typesafe-ai": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Token pricing with free output tokens, but no free plan or payment method stated."
+ },
+ "cf:host:ucloud-global-com": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "0ba7e559f63ab1e8",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 2 quoted); 2 quoted confirmations. Free trial and card-linked Alipay/WeChat Pay confirmed."
+ },
+ "cf:host:upstage-ai": {
+  "verification_status": "verified",
+  "verified_by": "official pages read, 2026-12-24",
+  "reviewed_at": "2026-12-24",
+  "set": {
+   "access.free.value": "trial"
+  },
+  "set_quotes": {
+   "access.free.value": {
+    "url": "https://www.upstage.ai/pricing/api",
+    "quote": "Every agent includes 10 free runs — test with real documents, no credit card required."
+   }
+  },
+  "facts_hash": "dcf7a87fe3969e91",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 1 quoted); 2 quoted confirmations, corrected or added: access.free.value. 10 free runs per agent, then pay-as-you-go by card."
+ },
+ "cf:host:volcengine-com": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (5 fetched, 0 quoted); 0 quoted confirmations. No price or payment facts stated on the fetched pages."
+ },
+ "cf:host:wafer-ai": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-24",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "c0335a02316980a4",
+  "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Terms mention an unnamed payment processor; no method or free plan stated."
  }
 }
