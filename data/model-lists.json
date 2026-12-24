@@ -12,7 +12,6 @@
   { "name": "MiniMax", "maker": "MiniMax", "url": "https://platform.minimax.io/docs/guides/models-intro", "pattern": "(?:minimax-[a-z0-9.-]*\\d[a-z0-9.-]*|speech-\\d[a-z0-9.-]*|hailuo-[a-z0-9.-]*\\d[a-z0-9.-]*)" },
   { "name": "Alibaba Model Studio (DashScope)", "maker": "Qwen", "url": "https://www.alibabacloud.com/help/en/model-studio/models", "pattern": "(?:qwen\\d?[a-z0-9.]*-[a-z0-9.-]+|qwq-[a-z0-9.-]+|qvq-[a-z0-9.-]+|wan\\d[a-z0-9.]*-[a-z0-9.-]+)" },
   { "name": "Groq", "host": true, "url": "https://console.groq.com/docs/models", "pattern": "(?:llama|qwen|gpt-oss|kimi|deepseek|whisper|mistral|gemma|compound|allam|playai)[a-z0-9./-]*\\d[a-z0-9.-]*" },
-  { "name": "Together AI", "host": true, "url": "https://docs.together.ai/docs/serverless-models", "pattern": "@makers" },
-  { "name": "Fireworks AI", "host": true, "url": "https://fireworks.ai/models", "pattern": "accounts/fireworks/models/([a-z0-9][a-z0-9.-]*\\d[a-z0-9.-]*)" }
+  { "name": "Together AI", "host": true, "url": "https://docs.together.ai/docs/serverless-models", "pattern": "@makers" }
  ]
 }

@@ -12,6 +12,12 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-24: the admin page after the first scans with the free launch sources
+**Where:** Claude Code session
+**Asked:** "check the admin page after the scan".
+**Outcome:** the 10:28 PM and 10:41 PM Kuwait scans failed their page check (12 px sideways at 320 px from a card's meta row that never wrapped; their imports weren't saved). Fixed (card meta wraps on phones; the page check now names what is past the edge) and a full scan ran clean at 12:10 AM. Launch sources: makers' Hugging Face 71 models, Bluesky 32 posts, Techmeme 8 stories, labs' GitHub 10 repos and 8 releases; 108 launch signals in 14 days. Google News is skipped by design: its robots.txt disallows /rss/search. App icons now show on 304 of 731 apps. Removed list entries that can't work: 5 Bluesky handles Bluesky doesn't know (ollama.com, mistral.ai, together.ai, lmstudio.ai, sebastianraschka.com), Fireworks AI's models page (drawn by scripts) and the Gemini API changelog (a bot wall).
+**Open:** NostrFace's catalog answered 503 / cut-off JSON (its last results are kept); one official torrent page answered 503; X stays paused until credits are added.
+
 ## 2026-12-24: a tighter banner, and the docs brought up to date
 **Where:** Claude Code session
 **Asked:** "make the banner still eye catchnig but tighter, taking less vertical space", then "update readme repo deisgn ideas convo".
