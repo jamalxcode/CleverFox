@@ -42,7 +42,7 @@ await test('a chosen language is required in every lane (unknown does not count)
   assert.deepEqual(pickModelsOnline([en], { task: 'chat', ulang: 'ar' }), []);
 });
 await test('free is required when asked (Free AI in Arabic)', () => {
-  const paid = model('paid', { languages: claim(['ar']), online_from: 0.5 }); const free = model('free', { languages: claim(['ar']), online_from: 0 });
+  const paid = model('paid', { languages: claim(['ar']), online_from: 0.5 }); const free = model('free', { languages: claim(['ar']), online_from: 0, answers: { good_for: ['chat'], online: 2, free: 'free_download', online_free: true } });
   assert.deepEqual(pickModelsOnline([paid, free], { task: 'chat', ulang: 'ar', free: true }).map((p) => p.r.id), [free.id]);
   const paidApp = app('paidapp', { interface_languages: claim(['ar']), answers: { good_for: ['chat'], free: 'paid_only' } });
   const tierApp = app('tierapp', { interface_languages: claim(['ar']), answers: { good_for: ['chat'], free: 'free_tier' } });
