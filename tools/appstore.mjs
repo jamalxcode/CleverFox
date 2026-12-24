@@ -75,24 +75,28 @@ export async function run({ apps = candidates(), prev = {}, fetchImpl = fetch, n
       for (const a of batch) {
         const hit = (data.results || []).find((x) => +x.trackId === a.apple_id);
         const e = out.apps[a.id] ||= {};
-        if (!hit) { e.apple = { ...(e.apple || {}), id: a.apple_id, found: false, missing: (e.apple?.missing || 0) + 1, checked_at: now }; continue; }
+        // Not found: the latest lookup failed, so it is no longer "confirmed"; ever_confirmed and confirmed_at keep the history.
+        if (!hit) { const was = e.apple || {}; e.apple = { ...was, id: a.apple_id, found: false, confirmed: false, ever_confirmed: !!(was.ever_confirmed || was.confirmed), confirmed_at: was.confirmed_at || (was.confirmed && was.found !== false ? was.checked_at : null) || null, missing: (was.missing || 0) + 1, checked_at: now }; continue; }
         const ok = sellerMatches(hit.sellerName, a.expected) || sellerMatches(hit.artistName, a.expected);
-        e.apple = { id: a.apple_id, found: true, confirmed: ok, ever_confirmed: ok || !!e.apple?.ever_confirmed, missing: 0, seller: hit.sellerName || hit.artistName, name: hit.trackName, url: (hit.trackViewUrl || '').split('?')[0],
+        e.apple = { id: a.apple_id, found: true, confirmed: ok, ever_confirmed: ok || !!e.apple?.ever_confirmed, confirmed_at: ok ? now : e.apple?.confirmed_at || null, missing: 0, seller: hit.sellerName || hit.artistName, name: hit.trackName, url: (hit.trackViewUrl || '').split('?')[0],
           rating: hit.averageUserRating ? +hit.averageUserRating.toFixed(1) : null, ratings: hit.userRatingCount || 0, price: hit.formattedPrice || null, languages: (hit.languageCodesISO2A || []).map((l) => String(l).toLowerCase()), store, checked_at: now };
         ok ? confirmed++ : rejected++;
       }
     }
   }
   const ok = apps.filter((a) => out.apps[a.id]?.apple?.confirmed);
+  // Countries keep being checked for apps confirmed before but missing from their home store now: another storefront
+  // still carrying the app is evidence too.
+  const countryApps = apps.filter((a) => out.apps[a.id]?.apple?.confirmed || out.apps[a.id]?.apple?.ever_confirmed);
   log(`App Store: ${confirmed} ids confirmed by seller, ${rejected} rejected (seller doesn't match)`);
   // 2. Countries, a rotating batch of storefronts.
-  if (ok.length) {
+  if (countryApps.length) {
     for (let n = 0; n < RULES.countriesPerRun; n++) {
       const cc = STOREFRONTS[(out.cursor.country + n) % STOREFRONTS.length];
-      const data = await get(`https://itunes.apple.com/lookup?id=${ok.map((a) => a.apple_id).join(',')}&country=${cc.toLowerCase()}&entity=software`); await sleep(RULES.delayMs);
+      const data = await get(`https://itunes.apple.com/lookup?id=${countryApps.map((a) => a.apple_id).join(',')}&country=${cc.toLowerCase()}&entity=software`); await sleep(RULES.delayMs);
       if (!data) continue;
       const have = new Set((data.results || []).map((x) => +x.trackId));
-      for (const a of ok) { const e = out.apps[a.id]; (e.countries ||= {})[cc] = have.has(a.apple_id); e.countries_checked_at = now; }
+      for (const a of countryApps) { const e = out.apps[a.id]; (e.countries ||= {})[cc] = have.has(a.apple_id); e.countries_checked_at = now; }
     }
     if (!stopped()) out.cursor.country = (out.cursor.country + RULES.countriesPerRun) % STOREFRONTS.length;
   }

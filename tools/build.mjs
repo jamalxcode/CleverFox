@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync
 const SITE = process.env.SITE_URL || 'https://jamalxcode.github.io/CleverFox/';
 import { join, dirname } from 'node:path';
 import { slim, isEstimate } from './slim.mjs';
+import { hardware, platformsOf, paramSizes, isWithdrawn, liveDist, RUNTIMES as RULE_RUNTIMES, signupNeedsVerification, verificationMethod, openrouterPrices, storeInfo, storeCountries } from './build-rules.mjs';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -228,6 +229,7 @@ const prepared = records.map((r) => {
   const sources = new Set(rec.evidence_urls);
   collectSources(rec, sources);
   rec.evidence_urls = [...sources];
+  rec.verification_method = verificationMethod(r, importedRecs.has(r));
   if (rec.access) rec.access.no_card_needed = noCardNeeded(rec.access);
   for (const d of rec.distributions || []) if (d.access) d.access.no_card_needed = noCardNeeded(d.access);
   return rec;
@@ -330,7 +332,7 @@ function answers(r) {
   if (access?.free?.value === 'paid_only') barriers.push('Paid only');
   if (access && access.no_card_needed === false) barriers.push('Paying needs a card');
   const signup = access?.signup_requirements?.value;
-  if (signup && signup !== 'unknown' && /phone|id |identity|kyc|verification/i.test(signup)) barriers.push('Sign-up needs phone or ID verification');
+  if (signupNeedsVerification(signup)) barriers.push('Sign-up needs phone or ID verification');
   const unav = access?.countries_unavailable?.value;
   if (Array.isArray(unav) && unav.length) barriers.push(`Not available in ${unav.length} countries`);
   const noBarriers = r.type === 'model' || r.type === 'dataset' ? downloadable && gate === 'none' && lic === 'open' : r.type === 'app' ? ['free', 'free_tier'].includes(access?.free?.value) && !barriers.length : false;
@@ -346,68 +348,12 @@ function answers(r) {
     x_praised: !!r.x_buzz?.praised,
     on_device: r.on_device === true,
     online: r.online?.length || 0, online_free: !!r.online?.some((p) => p.free), online_no_card: !!r.online?.some((p) => p.no_card),
+    withdrawn: isWithdrawn(r) || undefined,
   };
 }
-// ---- hardware estimates (spec section 12; rough, labeled as estimates) ----
-// Memory to run a model locally ~ download size x 1.2 + 0.5 GB (weights plus working memory for an
-// ordinary conversation length). Without a download size, from the parameter count: about 0.6 GB per
-// billion parameters at 4-bit, 2 GB per billion at 16-bit. Never shown as a publisher's requirement.
-const HW = { overhead: 1.2, extraGb: 0.5, q4PerB: 0.6, f16PerB: 2.0 };
-const roundUp = (gb) => Math.max(1, Math.ceil(gb * 2) / 2);
-// Recommended: the smallest standard memory size with ~25% headroom over the need (room for the
-// operating system and longer conversations).
-const MEMORY_SIZES = [4, 8, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512, 768, 1024];
-const recommend = (need) => MEMORY_SIZES.find((m) => m >= need * 1.25) || Math.ceil(need * 1.25 / 256) * 256;
-function paramsInB(v) {
-  if (!v || v === 'unknown') return [];
-  return String(v).split(/,\s*/).map((x) => { const m = x.trim().match(/^([\d.]+)\s*([bm])\b/i); return m ? +m[1] * (m[2].toLowerCase() === 'm' ? 0.001 : 1) : null; }).filter((x) => x && x > 0);
-}
-function hardware(r) {
-  if (r.type !== 'model') return null;
-  const local = (r.distributions || []).filter((d) => d.file_size_bytes);
-  let options = local.map((d) => ({ label: d.native_id?.split(':')[1] || d.native_id, download_gb: +(d.file_size_bytes / 1e9).toFixed(1), memory_gb: roundUp(d.file_size_bytes / 1e9 * HW.overhead + HW.extraGb), basis: 'download size', source_url: d.url }));
-  if (!options.length && (r.distributions || []).some((d) => ['downloadable', 'gated'].includes(d.availability))) {
-    options = paramsInB(r.parameters?.value).flatMap((b) => [
-      { label: `${b >= 1 ? +b.toFixed(1) + 'B' : Math.round(b * 1000) + 'M'} at 4-bit`, download_gb: null, memory_gb: roundUp(b * HW.q4PerB + HW.extraGb), basis: 'parameter count (4-bit quantized copy)', source_url: r.parameters?.source_url || null },
-      { label: `${b >= 1 ? +b.toFixed(1) + 'B' : Math.round(b * 1000) + 'M'} at 16-bit`, download_gb: null, memory_gb: roundUp(b * HW.f16PerB + 1), basis: 'parameter count (full precision)', source_url: r.parameters?.source_url || null },
-    ]);
-  }
-  if (!options.length) return null;
-  for (const o of options) o.recommended_gb = recommend(o.memory_gb);
-  options.sort((a, b) => a.memory_gb - b.memory_gb);
-  return { min_memory_gb: options[0].memory_gb, recommended_gb: options[0].recommended_gb, options: options.slice(0, 8), moe: /\bA\d+(\.\d+)?B\b/.test(r.name) || (r.tags_seen || []).includes('moe') };
-}
-// ---- where it runs: from each runtime's documented platform support ----
-// Platforms: windows, macos, linux, phone, cloud (a rented server, or the provider's own cloud for APIs and web apps).
-const RUNTIMES = {
-  ollama: { name: 'Ollama', platforms: ['windows', 'macos', 'linux'], docs: 'https://ollama.com/download' },
-  'llama.cpp': { name: 'llama.cpp', platforms: ['windows', 'macos', 'linux'], docs: 'https://github.com/ggml-org/llama.cpp' },
-  'onnx-runtime': { name: 'ONNX Runtime', platforms: ['windows', 'macos', 'linux', 'phone'], docs: 'https://onnxruntime.ai/' },
-  mlx: { name: 'MLX', platforms: ['macos'], docs: 'https://github.com/ml-explore/mlx' },
-  coreml: { name: 'Core ML', platforms: ['macos', 'phone'], docs: 'https://developer.apple.com/machine-learning/core-ml/' },
-  tflite: { name: 'TensorFlow Lite', platforms: ['phone'], docs: 'https://ai.google.dev/edge/litert' },
-  transformers: { name: 'Transformers (Python)', platforms: ['windows', 'macos', 'linux'], docs: 'https://huggingface.co/docs/transformers/installation' },
-};
-function platformsOf(r) {
-  const via = new Set(r.local_runtimes || []);
-  const formats = new Set([...(r.formats || []), ...(r.distributions || []).flatMap((d) => d.formats || [])]);
-  if (formats.has('gguf')) via.add('llama.cpp');
-  if (formats.has('mlx')) via.add('mlx');
-  if (formats.has('onnx')) via.add('onnx-runtime');
-  if (formats.has('tflite')) via.add('tflite');
-  if (/coreml/i.test(r.name)) via.add('coreml');
-  if (formats.has('safetensors') || formats.has('pytorch')) via.add('transformers');
-  const downloadable = (r.distributions || []).some((d) => ['downloadable', 'gated'].includes(d.availability));
-  const out = { windows: [], macos: [], linux: [], phone: [], cloud: [] };
-  for (const v of via) for (const p of RUNTIMES[v]?.platforms || []) out[p].push(v);
-  if (r.type === 'model' && downloadable) out.cloud.push('rented server');
-  if ((r.distributions || []).some((d) => ['api', 'aggregator'].includes(d.source))) out.cloud.push('API');
-  if (r.type === 'app') { out.cloud.push('web'); if (r.app_store_urls?.length) out.phone.push('app store'); }
-  const list = Object.fromEntries(Object.entries(out).filter(([, v]) => v.length));
-  return Object.keys(list).length ? list : null;
-}
+// Hardware estimates, where a model runs, and other pure rules live in tools/build-rules.mjs (tested offline).
+const RUNTIMES = RULE_RUNTIMES;
 const runtimeDocs = Object.fromEntries(Object.entries(RUNTIMES).map(([k, v]) => [k, { name: v.name, docs: v.docs }]));
-for (const r of published) { const pl = platformsOf(r); if (pl) r.platforms = pl; }
 
 // ---- independent benchmarks (tools/benchmarks.mjs: Epoch AI, Artificial Analysis) ----
 // Matched by name with punctuation removed, also trying the name without an instruct/it/chat suffix
@@ -592,7 +538,7 @@ if (PROV) {
   const models = published.filter((r) => r.type === 'model');
   for (const m of rep) { const r = replicateMatch(m, models); if (r) add(r, m.id, m.url); }
   // OpenRouter's own API-only listings (decision 83): OpenRouter with its prices under "Use it online".
-  const orById = new Map([...(D.openrouter?.all || []), ...(D.openrouter?.models || [])].map((m) => [m.id, m])); // today's prices
+  const orById = openrouterPrices(D.openrouter); // today's full price list wins over prices cached when a model was new
   for (const r of models) {
     const dist = (r.distributions || []).find((x) => x.source === 'aggregator' && /openrouter\.ai/.test(x.url || ''));
     if (!dist || dist.availability === 'withdrawn' || (r.online ||= []).some((p) => p.provider === 'openrouter')) continue;
@@ -611,15 +557,18 @@ for (const r of published) {
   if (r.type !== 'app') continue;
   const urls = new Set(r.app_store_urls || []);
   const e = APPSTORE?.apps?.[r.id];
-  if (e?.apple?.confirmed) {
-    storeConfirmed++;
+  const store = storeInfo(e);
+  if (store) {
+    if (store.lookup.ok) storeConfirmed++;
     // A confirmed id replaces any unconfirmed Apple link.
     for (const u of [...urls]) if (/apps\.apple\.com/.test(u)) urls.delete(u);
     urls.add(e.apple.url);
-    r.official_store = { seller: e.apple.seller, url: e.apple.url, rating: e.apple.rating, ratings: e.apple.ratings, checked_at: e.apple.checked_at };
-    const cs = Object.entries(e.countries || {});
-    if (cs.length && r.access) r.access.app_store_countries = { value: cs.filter(([, v]) => v).map(([c]) => c).sort(), checked: cs.length,
-      source_url: `https://itunes.apple.com/lookup?id=${e.apple.id}`, source_type: 'official', observed_at: e.countries_checked_at };
+    // The seller confirmation is historical; lookup says whether the latest App Store lookup still found it.
+    r.official_store = store;
+    // Countries: value = storefronts that carry it; checked_countries = every storefront looked up (found or not).
+    // A country not looked up is unknown, never "not in its App Store".
+    const cs = storeCountries(e);
+    if (cs && r.access) r.access.app_store_countries = { ...cs, source_url: `https://itunes.apple.com/lookup?id=${e.apple.id}`, source_type: 'official', observed_at: e.countries_checked_at };
     if (e.lookalikes?.v === 2) r.lookalikes = e.lookalikes;
     if (e.apple.languages?.length && (!Array.isArray(r.interface_languages?.value))) r.interface_languages = { value: e.apple.languages, source_url: `https://itunes.apple.com/lookup?id=${e.apple.id}`, source_type: 'official', observed_at: e.apple.checked_at, note: 'App Store listing languages' }; // older counts didn't require an AI-sounding name
   }
@@ -664,7 +613,16 @@ for (const r of published) {
 }
 if (RECHECK) console.log(`Access re-check: ${recheckChanged} listings have source pages that changed after their facts were checked; ${autoVerified} with every checked fact found on its page`);
 
-for (const r of published) { r.answers = answers(r); const hw = hardware(r); if (hw) r.hardware = hw; }
+// Withdrawn (decision 86): a listing whose every download is withdrawn says so in its availability too, so the list,
+// picks and guides (which read availability and listing_status) never offer it.
+for (const r of published) {
+  if (!isWithdrawn(r) || r.availability?.value === 'withdrawn' || r.listing_status?.value === 'removed_at_source') continue;
+  const d = r.distributions[0];
+  r.availability = { value: 'withdrawn', source_url: d.url, source_type: ['huggingface', 'ollama', 'modelscope', 'github', 'kaggle'].includes(d.source) ? 'official' : 'third_party', observed_at: ISO_TS.test(d.observed_at || '') ? d.observed_at : (r.last_content_change_at || r.first_seen_at) };
+}
+// Where it runs: computed once store links (App Store check, Google Play) and ModelScope downloads are merged.
+for (const r of published) { const pl = platformsOf(r); if (pl) r.platforms = pl; else delete r.platforms; }
+for (const r of published) { r.answers = answers(r); const hw = hardware(r); if (hw) r.hardware = hw; else delete r.hardware; }
 
 const counts = Object.fromEntries(VOCAB.type.map((t) => [t, published.filter((r) => r.type === t).length]));
 console.log(`OK: ${published.length} records (${counts.model} models, ${counts.dataset} datasets, ${counts.app} apps, ${counts.host} hosts)`);
@@ -700,7 +658,7 @@ if (!checkOnly) {
     const byTask = new Map();
     const EMB = new Set(['feature-extraction', 'sentence-similarity']);
     const taskOf = (r) => { const t = (r.tasks || [])[0]; return /rerank/i.test(r.name) || t === 'text-ranking' ? 'text-ranking' : EMB.has(t) ? 'sentence-similarity' : t; };
-    for (const r of models) { const t = taskOf(r); if (!t || r.copy_of) continue; if (!byTask.has(t)) byTask.set(t, []); byTask.get(t).push(r); }
+    for (const r of models) { const t = taskOf(r); if (!t || r.copy_of || isWithdrawn(r)) continue; if (!byTask.has(t)) byTask.set(t, []); byTask.get(t).push(r); }
     for (const list of byTask.values()) list.sort((a, b) => R0.popularity(b) - R0.popularity(a));
     // How capable (decision 96): an independent score where one exists (Epoch AI's ECI, as a share of the scored models
     // here), else a size class for text models, said to be a rough guide. Never a publisher's own claim.
@@ -714,7 +672,7 @@ if (!checkOnly) {
       if (Number.isFinite(ev) && ecis.length >= 10) { const pool = r.local_ready && localEcis.length >= 10 ? localEcis : ecis; r.power = { eci: e.display, pct: Math.round((100 * pool.filter((x) => x < ev).length) / pool.length), local: pool === localEcis || undefined }; continue; }
       const t0 = (r.tasks || [])[0]; const p = r.parameters?.value;
       if (!p || p === 'unknown' || !(TEXT.has(t0) || (r.answers?.good_for || []).includes('coding'))) { delete r.power; continue; }
-      const sizes = String(p).split(',').map((x) => R0.paramsNum(x)).filter(Number.isFinite);
+      const sizes = paramSizes(p).map((x) => R0.paramsNum(x)).filter(Number.isFinite);
       if (!sizes.length) { delete r.power; continue; }
       const lo = tierOf(Math.min(...sizes)); const hi = tierOf(Math.max(...sizes));
       r.power = lo === hi ? { tier: lo } : { from: lo, to: hi };
@@ -722,7 +680,7 @@ if (!checkOnly) {
     const ORD = ['', 'Most downloaded', '2nd most downloaded', '3rd most downloaded', '4th most downloaded', '5th most downloaded'];
     for (const r of models) {
       const out = []; const t = taskOf(r);
-      const rank = t && !r.copy_of ? byTask.get(t).indexOf(r) + 1 : 0;
+      const rank = t && byTask.has(t) ? byTask.get(t).indexOf(r) + 1 : 0;
       if (rank >= 1 && rank <= 5 && byTask.get(t).length >= 8 && R0.popularity(r) > 0 && !/diariz/i.test(r.name)) out.push(`${ORD[rank]} ${TASK_NOUN[t] || t.replace(/-/g, ' ')} model here`);
       const hint = NAME_HINTS.find(([re]) => re.test(r.name)); if (hint) out.push(hint[1]);
       // How much text it reads at once, when stated (useful for embeddings: long documents vs sentences).
@@ -730,7 +688,7 @@ if (!checkOnly) {
       if (ctx && out.length < 3 && t === 'sentence-similarity') out.push(`Reads up to ${ctx} tokens at once`);
       else if (ctx && out.length < 3 && ['text-generation', 'image-text-to-text'].includes(t)) out.push(`Reads up to ${ctx} tokens at once${/^\d+K$/i.test(ctx) && parseInt(ctx, 10) >= 100 ? ' (long documents)' : ''}`);
       const orig = r.origin?.originals?.[0]?.hf_id; if (orig && !hint) out.push(`Built on ${orig.split('/').pop()}`);
-      const p = r.power ? null : r.parameters?.value; if (p && p !== 'unknown' && out.length < 3 && /,/.test(String(p))) out.push(`Comes in ${String(p).split(',').map((x) => x.trim()).slice(0, 4).join(', ')}`);
+      const p = r.power ? null : r.parameters?.value; if (p && p !== 'unknown' && out.length < 3 && paramSizes(p).length > 1) out.push(`Comes in ${paramSizes(p).slice(0, 4).join(', ')}`);
       else if (p && p !== 'unknown' && out.length < 3) { const n = R0.paramsNum ? R0.paramsNum(p) : NaN; out.push(`${String(p).split(',')[0].trim()} parameters${Number.isFinite(n) ? (n < 5e8 ? ' (very small)' : n < 4e9 ? ' (small)' : n < 15e9 ? ' (medium)' : ' (large)') : ''}`); }
       if (out.length) r.stand_out = out.slice(0, 3); else delete r.stand_out;
     } }
@@ -963,7 +921,7 @@ async function writeGuides(records) {
   R.view.country = ''; R.view.mem = 0; R.view.ulang = ''; R.view.base = '../../';
   const esc = R.esc;
   // Apps and hosts in guides only once their official page was read (verified); candidates stay on their own pages.
-  const by = (t) => records.filter((r) => r.type === t && r.warning === 'none' && !r.possibly_discontinued && (t === 'model' || t === 'dataset' || r.verification_status === 'verified'));
+  const by = (t) => records.filter((r) => r.type === t && r.warning === 'none' && !r.possibly_discontinued && !isWithdrawn(r) && (t === 'model' || t === 'dataset' || r.verification_status === 'verified'));
   const models = by('model'); const apps = by('app'); const hosts = by('host');
   const eci = (r) => { const b = (r.independent_benchmarks || []).find((x) => x.id === 'epoch_eci' || x.id === 'aa_intelligence'); return b ? parseFloat(b.display) || 0 : 0; };
   const rating = (r) => (r.official_store?.rating || 0) * Math.log10(10 + (r.official_store?.ratings || 0));
