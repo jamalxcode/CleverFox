@@ -125,6 +125,7 @@ const pubOf = (r) => String(r.id || '').split(':')[2]?.split('/')[0] || String(r
 // The listing a model is grouped under (curation), or null. Tested by tools/test-review2-build.mjs.
 export function groupParent(r, { byId, byName, merge = new Map() }) {
   if (merge.has(r.id)) { const p = byId.get(merge.get(r.id).into); return p && p !== r ? p : null; }
+  if (r.duplicate_of && r.duplicate_of !== r.id && byId.has(r.duplicate_of)) return byId.get(r.duplicate_of);
   if (r.type !== 'model' || !r.import_source) return null;
   const q = (r.relations || []).find((x) => x.type === 'quantization_of' && x.target !== r.id && byId.has(x.target));
   if (q) return byId.get(q.target);

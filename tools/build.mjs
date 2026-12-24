@@ -107,6 +107,12 @@ let records = sourceFiles.flatMap((f) => {
   if (f.startsWith(importDir)) for (const r of data) importedRecs.add(r);
   return data;
 });
+// Verification reviews of imported listings (tools/apply-verification.mjs), kept while their facts are unchanged.
+{
+  const { applyVerifications } = await import('./apply-verification.mjs');
+  const vp = join(root, 'data', 'reviews', 'verifications.json');
+  if (existsSync(vp)) { const n = applyVerifications(records, JSON.parse(readFileSync(vp, 'utf8')), (r) => importedRecs.has(r)); console.log(`Verification reviews: ${n.applied} imported listings applied, ${n.stale} no longer match their reviewed facts`); }
+}
 
 const seenIds = new Set();
 const seenDist = new Map();
@@ -274,7 +280,7 @@ function curate(all) {
   for (const [r, p] of moves) {
     gone.add(r.id);
     const hf = (r.distributions || []).find((d) => d.source === 'huggingface');
-    (p.variants ||= []).push({ id: r.id, name: r.name, publisher: r.publisher, url: hf?.url || r.official_urls?.[0], kind: merge.get(r.id)?.reason || 'format re-upload',
+    (p.variants ||= []).push({ id: r.id, name: r.name, publisher: r.publisher, url: hf?.url || r.official_urls?.[0], kind: merge.get(r.id)?.reason || (r.duplicate_of ? 'same App Store app' : 'format re-upload'),
       downloads_30d: (r.popularity || []).reduce((n, x) => n + (x.downloads_30d || 0), 0), uncensored: !!r.uncensored });
     folded.push({ id: r.id, name: r.name, into: p.id });
   }
@@ -622,6 +628,7 @@ if (APPSTORE) console.log(`App Store: ${storeConfirmed} apps with a confirmed of
 
 // ---- possibly discontinued: a confirmed App Store app missing twice, or a homepage that's gone ----
 {
+  const { goneCount } = await import('./recheck.mjs');
   const RC = existsSync(join(importDir, 'recheck.json')) ? JSON.parse(readFileSync(join(importDir, 'recheck.json'), 'utf8')) : null;
   let n = 0;
   for (const r of published) {
@@ -630,7 +637,7 @@ if (APPSTORE) console.log(`App Store: ${storeConfirmed} apps with a confirmed of
     const home = r.url && RC?.urls?.[r.url];
     let reason = null;
     if (e?.ever_confirmed && e.missing >= 2) reason = `no longer found in the App Store (checked ${e.checked_at.slice(0, 10)})`;
-    else if (home && home.fails >= 2 && [404, 410].includes(home.status)) reason = `its homepage answers "page not found" (since ${String(home.ok_at || home.checked_at).slice(0, 10)})`;
+    else if (home && goneCount(home) >= 2) reason = `its homepage answers "page not found" (since ${String(home.ok_at || home.checked_at).slice(0, 10)})`;
     if (reason) { r.possibly_discontinued = { reason }; n++; }
   }
   if (n) console.log(`Possibly discontinued: ${n} listings`);
