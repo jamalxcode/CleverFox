@@ -25,7 +25,7 @@ export const isWithdrawn = (r) => r.listing_status?.value === 'removed_at_source
 export function hardware(r) {
   if (r.type !== 'model' || isWithdrawn(r)) return null;
   const local = (r.distributions || []).filter((d) => d.file_size_bytes && liveDist(d));
-  let options = local.map((d) => ({ label: d.native_id?.split(':')[1] || d.native_id, download_gb: +(d.file_size_bytes / 1e9).toFixed(1), memory_gb: roundUp(d.file_size_bytes / 1e9 * HW.overhead + HW.extraGb), basis: 'download size', source_url: d.url }));
+  let options = local.map((d) => ({ label: d.native_id?.split(':')[1] || d.native_id, download_gb: +(d.file_size_bytes / 1e9).toFixed(1), memory_gb: roundUp(d.file_size_bytes / 1e9 * HW.overhead + HW.extraGb), basis: 'download size', source_url: d.url, ...(d.context && { context_tokens: d.context }) }));
   if (!options.length && (r.distributions || []).some((d) => ['downloadable', 'gated'].includes(d.availability))) {
     options = paramsInB(r.parameters?.value).flatMap((b) => [
       { label: `${b >= 1 ? +b.toFixed(1) + 'B' : Math.round(b * 1000) + 'M'} at 4-bit`, download_gb: null, memory_gb: roundUp(b * HW.q4PerB + HW.extraGb), basis: 'parameter count (4-bit quantized copy)', source_url: r.parameters?.source_url || null },
@@ -115,4 +115,73 @@ export function storeCountries(e) {
   const cs = Object.entries(e?.countries || {});
   if (!cs.length) return null;
   return { value: cs.filter(([, v]) => v).map(([c]) => c).sort(), checked_countries: cs.map(([c]) => c).sort(), checked: cs.length };
+}
+
+// ---- curation: which listing a format re-upload is grouped under (review 2, issues 2 and 23) ----
+export const FORMAT_TAG = /^(fp8|fp16|bf16|fp4|nvfp4|mxfp4|int4|int8|w4a16|w8a8|gguf|awq|gptq|exl2|exl3|mlx|onnx|openvino|ov|\d+bit|q\d\w*|iq\d\w*|dynamic|quantized|quant)$/i;
+export const normName = (n) => n.toLowerCase().split(/[-_\s.]+/).filter(Boolean);
+export const DERIVED_REL = new Set(['finetune_of', 'uncensored_variant_of', 'quantization_of', 'adapter_of', 'merge_of']);
+const pubOf = (r) => String(r.id || '').split(':')[2]?.split('/')[0] || String(r.publisher || '').toLowerCase();
+// The listing a model is grouped under (curation), or null. Tested by tools/test-review2-build.mjs.
+export function groupParent(r, { byId, byName, merge = new Map() }) {
+  if (merge.has(r.id)) { const p = byId.get(merge.get(r.id).into); return p && p !== r ? p : null; }
+  if (r.type !== 'model' || !r.import_source) return null;
+  const q = (r.relations || []).find((x) => x.type === 'quantization_of' && x.target !== r.id && byId.has(x.target));
+  if (q) return byId.get(q.target);
+  const t = normName(r.name); let cut = t.length;
+  while (cut > 1 && FORMAT_TAG.test(t[cut - 1])) cut--;
+  if (cut === t.length) return null;
+  const cands = (byName.get(t.slice(0, cut).join(' ')) || []).filter((p) => p !== r && p.id !== r.id);
+  const same = cands.find((p) => pubOf(p) === pubOf(r));
+  if (same) return same;
+  // Another publisher's listing that is itself made from this publisher's work is never its original.
+  const ok = cands.filter((p) => !(p.relations || []).some((x) => DERIVED_REL.has(x.type) && String(x.target || '').startsWith(`cf:model:${pubOf(r)}/`)));
+  // One candidate left: it. Several: an original (no derived-from relation), else none (unknown beats wrong).
+  return ok.length === 1 ? ok[0] : ok.find((p) => !(p.relations || []).some((x) => DERIVED_REL.has(x.type))) || null;
+}
+
+// ---- review 2, issue 16: which version an independent score applies to ----
+// The score measured the listing's own model (its stated size), not a smaller version offered under the same name.
+// applies_to = { parameters: the listing's size or null, memory_gb: the memory need of the download options of that
+// size (null when no option is that size, or the listing names several sizes), options: their labels }.
+export function benchAppliesTo(r) {
+  if (r.type !== 'model') return null;
+  const p = r.parameters?.value && r.parameters.value !== 'unknown' ? r.parameters.value : null;
+  const sizes = paramsInB(p);
+  const own = new Set((r.distributions || []).filter((d) => ['huggingface', 'modelscope', 'kaggle'].includes(d.source)).map((d) => String(d.native_id).toLowerCase()));
+  const opts = (r.hardware?.options || []).filter((o) => {
+    if (/^parameter/i.test(o.basis || '')) return sizes.length === 1;
+    if (own.has(String(o.label).toLowerCase())) return true;
+    const b = paramsInB(o.label); return sizes.length === 1 && b.length === 1 && Math.abs(b[0] - sizes[0]) <= 0.15 * sizes[0];
+  });
+  return { parameters: p, memory_gb: sizes.length > 1 || !opts.length ? null : Math.min(...opts.map((o) => o.memory_gb)), options: opts.map((o) => o.label) };
+}
+// ---- review 2, issue 22: a listing's context length is its own version's ----
+// From its own Ollama downloads (each tag records its own); several different lengths -> the smallest (true of every
+// version listed). None recorded -> null (never another family member's).
+export function ownContext(r) {
+  const toN = (c) => { const m = String(c).match(/^([\d.]+)\s*([KM]?)$/i); return m ? +m[1] * ({ K: 1e3, M: 1e6 }[m[2].toUpperCase()] || 1) : NaN; };
+  const cs = [...new Set((r.distributions || []).filter((d) => d.source === 'ollama' && d.context && liveDist(d)).map((d) => d.context))];
+  if (!cs.length) return null;
+  return cs.sort((a, b) => toN(a) - toN(b))[0];
+}
+
+// ---- review 2, issue 25: the GPU hosting guide lists only providers with evidence of rentable GPUs ----
+// A GPU cloud, or a server/VM provider with GPU types on record. An inference API alone rents no GPU.
+export function rentsGpus(r) {
+  const kinds = r.kinds || []; const gpus = r.gpu_types?.value;
+  return kinds.includes('gpu_cloud') || (Array.isArray(gpus) && gpus.length > 0 && kinds.some((k) => ['vm', 'bare_metal'].includes(k)));
+}
+
+// ---- review 2, issue 15: made by someone else from another publisher's model ----
+// True when the listing declares it was made (finetune, quantization, merge, adapter) from a model by another
+// publisher: it is a different model, so the original's independent scores don't belong to it.
+const ownerKey = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+export function derivedElsewhere(r) {
+  const own = ownerKey(String(r.id || '').split(':')[2]?.split('/')[0]);
+  return (r.relations || []).some((x) => {
+    if (!DERIVED_REL.has(x.type)) return false;
+    const t = String(x.target || ''); const owner = t.startsWith('cf:') ? t.split(':')[2]?.split('/')[0] : t.replace(/^https:\/\/huggingface\.co\//, '').split('/')[0];
+    return !owner || ownerKey(owner) !== own;
+  });
 }

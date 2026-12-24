@@ -56,6 +56,8 @@ const claim = (value, source_url, source_type = 'official') => (value === 'unkno
   : { value, source_url, source_type, observed_at: TODAY };
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9.]+/g, '-').replace(/^[-.]+|[-.]+$/g, '').replace(/\.{2,}/g, '.') || 'x';
 const ownerSlug = (s) => slug(s).replace(/\./g, '-');
+// The id an imported Hugging Face model gets (used by the build to find relation targets a seed record covers).
+export const importId = (hfId) => { const [owner, ...rest] = String(hfId).split('/'); return `cf:model:${ownerSlug(owner)}/${slug(rest.join('/') || owner)}`; };
 const tagValues = (tags, prefix) => (tags || []).filter((t) => t.startsWith(prefix)).map((t) => t.slice(prefix.length));
 const asList = (v) => (Array.isArray(v) ? v : v ? [v] : []).filter((x) => typeof x === 'string');
 const ISO639_1 = /^[a-z]{2,3}$/;
@@ -314,7 +316,9 @@ async function enrichOllama(models, families) {
     rec.local_ready = true;
     if (!rec.local_runtimes.includes('ollama')) rec.local_runtimes.push('ollama');
     if (!rec.formats.includes('gguf')) rec.formats = [...rec.formats, 'gguf'].sort();
-    rec.ollama = { family: fam.name, capabilities: fam.capabilities, context: Object.values(fam.tags || {})[0]?.context || null };
+    // The context length of this listing's own tags (review 2, issue 22), never the family's first tag.
+    const own = rec.distributions.filter((d) => d.source === 'ollama' && d.context).map((d) => d.context);
+    rec.ollama = { family: fam.name, capabilities: fam.capabilities, context: own[0] || null };
   };
   for (const fam of families) {
     // 1. name + size match against imported Hugging Face models
@@ -613,6 +617,18 @@ export function replicateRecord(m) {
     discovered_via: { source: 'replicate', url: m.url, created_at: m.version_at || (m.first_seen !== 'baseline' ? m.first_seen : null) },
   };
 }
+// Hugging Face id (lower case) -> published id: seed records first (they win), then imported ones.
+export function relationIndex(models, seeds = seedRecords()) {
+  const m = new Map();
+  for (const r of [...seeds.filter((x) => x.type === 'model'), ...(models || [])]) for (const d of r.distributions || []) if (d.source === 'huggingface' && d.native_id && !m.has(String(d.native_id).toLowerCase())) m.set(String(d.native_id).toLowerCase(), r.id);
+  return m;
+}
+export function resolveRelations(r, idByHf) {
+  const self = new Set([r.id, ...(r.distributions || []).filter((d) => d.source === 'huggingface').map((d) => String(d.native_id).toLowerCase())]);
+  return (r.relations || []).filter((x) => !(x.target_hf && self.has(String(x.target_hf).toLowerCase())) && x.target !== r.id)
+    .map((x) => (x.target_hf ? { type: x.type, target: idByHf.get(String(x.target_hf).toLowerCase()) || `${HF}/${x.target_hf}` } : x))
+    .filter((x) => x.target !== r.id);
+}
 const seedRecords = () => readdirSync(join(root, 'data', 'seed')).filter((x) => x.endsWith('.json')).flatMap((f) => JSON.parse(readFileSync(join(root, 'data', 'seed', f), 'utf8')));
 // OpenRouter's new API-only models (no Hugging Face id): candidate listings, like Replicate's, with OpenRouter as the way to use them.
 export function openrouterRecord(m) {
@@ -738,7 +754,7 @@ async function modelscopeAdds(existing, seed) {
       if (byHf.has(h.id.toLowerCase()) || !TASKS.includes(h.pipeline_tag) || QUANTIZERS.test(h.author || '') || (isQuantization(h) && !isUncensored(h.id, h.tags))) { skip = true; break; }
       const readme = await get(`${HF}/${h.id}/raw/main/README.md`, { json: false, headers: HF_HEADERS, tries: 2 }).catch(() => null);
       rec = modelRecord(h, readme); fromHf++;
-      rec.relations = rec.relations.map((x) => (x.target_hf ? { type: x.type, target: idByHf.get(x.target_hf.toLowerCase()) || `${HF}/${x.target_hf}` } : x));
+      rec.relations = resolveRelations(rec, idByHf);
       break;
     }
     if (skip) continue;
@@ -873,8 +889,10 @@ async function main() {
   if (models) {
     // Trace each derived model back to its original (base_model upstream), then resolve relations to catalog ids.
     try { await resolveOrigins(models, new Map(raw0.map((m) => [m.id, m]))); } catch (e) { console.warn(`Originals failed: ${e.message}`); }
-    const idByHf = new Map(models.map((r) => [r.distributions[0].native_id, r.id]));
-    for (const r of models) r.relations = r.relations.map((x) => ({ type: x.type, target: idByHf.get(x.target_hf) || `${HF}/${x.target_hf}` }));
+    // Relations resolve to the id the catalog publishes (a seed record's own id when it covers the model), never to
+    // the listing itself (review 2, issues 2 and 24).
+    const idByHf = relationIndex(models);
+    for (const r of models) r.relations = resolveRelations(r, idByHf);
     const { extra, standalone } = ollama.length ? await enrichOllama(models, ollama) : { extra: [], standalone: [] };
     console.log(`Ollama: ${extra.length} families linked to their Hugging Face original, ${standalone.length} listed on their own`);
     const all = [...models, ...extra, ...standalone].filter((r) => !inSeed(r));
@@ -925,8 +943,7 @@ async function xOnly() {
     const readme = await get(`${HF}/${m.id}/raw/main/README.md`, { json: false, headers: HF_HEADERS, tries: 2 }).catch(() => null);
     const r = modelRecord(m, readme); r.discovered_via = post;
     try { await resolveOrigins([r], new Map([[m.id, m]]), 30); } catch { /* keep going without the original */ }
-    const idByHf = new Map(models.map((x) => [x.distributions?.[0]?.native_id, x.id]));
-    r.relations = r.relations.map((x) => ({ type: x.type, target: idByHf.get(x.target_hf) || `${HF}/${x.target_hf}` }));
+    r.relations = resolveRelations(r, relationIndex(models));
     r.capabilities = capabilitiesOf(r, r.tags_seen); r.highlights = highlightsOf(r); applyPublisher(r);
     newM.push(r);
   }

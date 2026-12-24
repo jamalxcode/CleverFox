@@ -7,8 +7,8 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync
 // The live site's address. Change it when the custom domain (cleverfox.sala.company) is set.
 const SITE = process.env.SITE_URL || 'https://jamalxcode.github.io/CleverFox/';
 import { join, dirname } from 'node:path';
-import { slim, isEstimate } from './slim.mjs';
-import { hardware, platformsOf, paramSizes, isWithdrawn, liveDist, RUNTIMES as RULE_RUNTIMES, signupNeedsVerification, verificationMethod, openrouterPrices, storeInfo, storeCountries } from './build-rules.mjs';
+import { slim, isEstimate, isFreeRoute, routePrice } from './slim.mjs';
+import { derivedElsewhere, rentsGpus, groupParent, normName, benchAppliesTo, ownContext, hardware, platformsOf, paramSizes, isWithdrawn, liveDist, RUNTIMES as RULE_RUNTIMES, signupNeedsVerification, verificationMethod, openrouterPrices, storeInfo, storeCountries } from './build-rules.mjs';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -239,8 +239,6 @@ const prepared = records.map((r) => {
 // Nothing is silently lost: hidden and grouped listings are recorded in catalog.json, and their old
 // pages say where they went.
 const CORRECTIONS = CORR;
-const FORMAT_TAG = /^(fp8|fp16|bf16|fp4|nvfp4|mxfp4|int4|int8|w4a16|w8a8|gguf|awq|gptq|exl2|exl3|mlx|onnx|openvino|ov|\d+bit|q\d\w*|iq\d\w*|dynamic|quantized|quant)$/i;
-const normName = (n) => n.toLowerCase().split(/[-_\s.]+/).filter(Boolean);
 export function datasetQuality(r) {
   // A real dataset card: at least two of license, task, size, paper, language, its own summary. Very popular ones (100+ likes) pass.
   const likes = (r.popularity || []).reduce((n, p) => n + (p.likes || 0), 0);
@@ -260,23 +258,20 @@ function curate(all) {
     return true;
   });
   // Group: a listed model's format re-uploads (name = its name + format tags only) or declared quantizations.
-  const byName = new Map(list.filter((r) => r.type === 'model').map((r) => [normName(r.name).join(' '), r]));
+  // Review 2 (issues 2, 23): never a listing's own parent, never a chain or a loop (fold into the end of the chain),
+  // and by name the same publisher first; never an original publisher's listing under another publisher's derivative.
+  const byName = new Map();
+  for (const r of list) if (r.type === 'model') { const k = normName(r.name).join(' '); if (!byName.has(k)) byName.set(k, []); byName.get(k).push(r); }
   const byId = new Map(list.map((r) => [r.id, r]));
-  const parentOf = (r) => {
-    if (merge.has(r.id)) return byId.get(merge.get(r.id).into);
-    if (r.type !== 'model' || !r.import_source) return null;
-    const q = (r.relations || []).find((x) => x.type === 'quantization_of' && byId.has(x.target));
-    if (q) return byId.get(q.target);
-    const t = normName(r.name); let cut = t.length;
-    while (cut > 1 && FORMAT_TAG.test(t[cut - 1])) cut--;
-    if (cut === t.length) return null;
-    const p = byName.get(t.slice(0, cut).join(' '));
-    return p && p !== r ? p : null;
+  const parentOf = (r) => byId.get(groupParent(r, { byId, byName, merge })?.id) || null;
+  const rootOf = (r) => {
+    const seen = new Set([r.id]); let p = parentOf(r);
+    while (p) { if (seen.has(p.id)) return null; seen.add(p.id); const q = parentOf(p); if (!q) return p; p = q; }
+    return null;
   };
-  const moves = list.map((r) => [r, parentOf(r)]).filter(([, p]) => p);
+  const moves = list.map((r) => [r, rootOf(r)]).filter(([r, p]) => p && p !== r);
   const gone = new Set();
   for (const [r, p] of moves) {
-    if (gone.has(p.id)) continue; // never fold into something that is itself folded
     gone.add(r.id);
     const hf = (r.distributions || []).find((d) => d.source === 'huggingface');
     (p.variants ||= []).push({ id: r.id, name: r.name, publisher: r.publisher, url: hf?.url || r.official_urls?.[0], kind: merge.get(r.id)?.reason || 'format re-upload',
@@ -289,6 +284,8 @@ function curate(all) {
 }
 const CURATED = curate(prepared);
 const published = CURATED.list;
+// Review 2 (issue 22): context length from the listing's own Ollama versions, not the family's first tag.
+for (const r of published) if (r.ollama) r.ollama.context = ownContext(r);
 console.log(`Curation: ${CURATED.folded.length} re-uploads grouped under their original, ${CURATED.hidden.length} hidden (${CURATED.hidden.filter((h) => h.reason.startsWith('correction')).length} by corrections)`);
 
 // ---- answers to what people look for (spec section 12) ----
@@ -361,14 +358,19 @@ const runtimeDocs = Object.fromEntries(Object.entries(RUNTIMES).map(([k, v]) => 
 const benchFile = join(importDir, 'benchmarks.json');
 const BENCH = existsSync(benchFile) ? JSON.parse(readFileSync(benchFile, 'utf8')) : { models: {}, sources: {} };
 const bkey = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-let benchMatched = 0;
+let benchMatched = 0; let benchSkipped = 0;
 for (const r of published) {
   if (r.type !== 'model') continue;
   const names = [r.name, ...(r.distributions || []).filter((d) => ['huggingface', 'api'].includes(d.source)).map((d) => String(d.native_id).split('/').pop())];
   const keys = [...new Set(names.flatMap((n) => [bkey(n), bkey(String(n).replace(/[-_ ](instruct|it|chat|hf)$/i, ''))]))];
   const hit = keys.map((k) => BENCH.models[k]).find(Boolean);
-  if (hit) { r.independent_benchmarks = hit.results; benchMatched++; }
+  // Review 2 (issue 15): a finetune, quantization, merge or adapter is a different model, even under the same name;
+  // the score belongs to the original only. A maker's own instruct/chat release of its base model keeps it, and so do
+  // copies of the same files (mirrors).
+  if (hit && derivedElsewhere(r)) { benchSkipped++; continue; }
+  if (hit) { r.independent_benchmarks = hit.results.map((x) => ({ ...x })); benchMatched++; }
 }
+if (benchSkipped) console.log(`Independent benchmarks: ${benchSkipped} derived models not given their original's score`);
 if (BENCH.models && Object.keys(BENCH.models).length) console.log(`Independent benchmarks matched for ${benchMatched} models`);
 
 // ---- what people say on X (tools/x.mjs): praise, criticism and top posts, by listing id ----
@@ -414,6 +416,26 @@ if (xMatched) console.log(`X buzz attached to ${xMatched} listings`);
   const byHf = new Map(); const byId = new Map();
   for (const r of published) { byId.set(r.id, r); for (const d of r.distributions || []) if (d.source === 'huggingface') byHf.set(String(d.native_id).toLowerCase(), r); }
   const link = (hf) => { const r = byHf.get(String(hf).toLowerCase()); return r ? { listing: listingPath(r), name: r.name } : { url: `https://huggingface.co/${hf}` }; };
+  // Review 2 (issue 24): an imported relation names the id the importer gave its target; when a seed record (another
+  // id) covers that model, or the target was grouped under another listing, follow it there. A listing is never its
+  // own relation. What still reaches no published record is flagged (unresolved) and counted, never linked.
+  const { importId } = await import('./import.mjs');
+  const alias = new Map();
+  for (const r of published) for (const d of r.distributions || []) if (d.source === 'huggingface' && d.native_id) { const k = importId(d.native_id); if (!byId.has(k) && !alias.has(k)) alias.set(k, r.id); }
+  for (const g of CURATED.folded) if (!alias.has(g.id)) alias.set(g.id, g.into);
+  let dangling = 0;
+  for (const r of published) {
+    if (!r.relations?.length) continue;
+    r.relations = r.relations.filter((x) => x.target !== r.id);
+    for (const x of r.relations) {
+      const t = String(x.target || '');
+      if (!t.startsWith('cf:') || byId.has(t)) continue;
+      const to = alias.get(t);
+      if (to && to !== r.id && byId.has(to)) x.target = to; else { x.unresolved = true; dangling++; }
+    }
+    r.relations = r.relations.filter((x) => x.target !== r.id);
+  }
+  console.log(`Relations: ${dangling} reach no published listing (shown unlinked)`);
   let n = 0;
   for (const r of published) {
     if (r.type !== 'model') continue;
@@ -549,6 +571,26 @@ if (PROV) {
   if (rep.length || n) console.log(`Replicate: ${rep.length} new models found, shown on ${n} listings`);
 }
 
+// Official APIs (review 2, issue 18): a model its maker serves through its own API is usable online. Listed with the
+// maker as provider and the API page as link; prices only when recorded (none are yet), free only on an official free claim.
+{ let n = 0;
+  for (const r of published) {
+    if (r.type !== 'model') continue;
+    for (const d of r.distributions || []) {
+      if (d.source !== 'api' || d.availability === 'withdrawn' || (r.online ||= []).some((p) => p.provider === `official:${r.publisher}`)) continue;
+      const fv = d.access?.free; const free = !!fv && ['free', 'free_tier'].includes(fv.value) && fv.source_type === 'official';
+      r.online.unshift({ provider: `official:${r.publisher}`, name: `${r.publisher_name || r.publisher} (official API)`, url: d.url, host_id: null, official: true,
+        input: null, output: null, free, ...(fv?.value === 'free_tier' && free && { free_tier: true }), no_card: d.access?.no_card_needed ?? null,
+        source_url: free ? fv.source_url : d.url, observed_at: (free ? fv.observed_at : null) || d.observed_at || null });
+      n++;
+    }
+    if (!r.online?.length) delete r.online;
+  }
+  if (n) console.log(`Official APIs: ${n} models usable online from their maker`); }
+// Free means free on both sides (review 2, issue 1): a price on either side makes a route paid.
+for (const r of published) for (const p of r.online || []) p.free = isFreeRoute(p);
+for (const r of published) if (r.online?.length) r.online.sort((a, b) => (b.free - a.free) || ((routePrice(a) ?? 1e9) - (routePrice(b) ?? 1e9)));
+
 // ---- App Store check (tools/appstore.mjs) and store links (data/app-stores.json) ----
 const APPSTORE = existsSync(join(importDir, 'appstore.json')) ? JSON.parse(readFileSync(join(importDir, 'appstore.json'), 'utf8')) : null;
 const STORE_IDS = existsSync(join(root, 'data', 'app-stores.json')) ? JSON.parse(readFileSync(join(root, 'data', 'app-stores.json'), 'utf8')) : {};
@@ -623,6 +665,9 @@ for (const r of published) {
 // Where it runs: computed once store links (App Store check, Google Play) and ModelScope downloads are merged.
 for (const r of published) { const pl = platformsOf(r); if (pl) r.platforms = pl; else delete r.platforms; }
 for (const r of published) { r.answers = answers(r); const hw = hardware(r); if (hw) r.hardware = hw; else delete r.hardware; }
+// Review 2 (issue 16): which version an independent score measured (the listing's own size), so picks never pair a
+// small version's memory need with the full model's score.
+for (const r of published) for (const b of r.independent_benchmarks || []) { const a = benchAppliesTo(r); if (a) b.applies_to = a; else delete b.applies_to; }
 
 const counts = Object.fromEntries(VOCAB.type.map((t) => [t, published.filter((r) => r.type === t).length]));
 console.log(`OK: ${published.length} records (${counts.model} models, ${counts.dataset} datasets, ${counts.app} apps, ${counts.host} hosts)`);
@@ -954,7 +999,7 @@ async function writeGuides(records) {
     { slug: 'free-ai-models-online', title: 'Use strong AI models online for free', intro: 'Models you can use for free through an API provider: no GPU and no payment needed, within the provider\'s limits.',
       items: models.filter((r) => r.online?.some((p) => p.free)).sort((a, b) => eci(b) - eci(a) || R.popularity(b) - R.popularity(a)).map((r) => [r, `Free on ${r.online.filter((p) => p.free).map((p) => p.name).join(', ')}`]) },
     { slug: 'gpu-hosting-near-you', title: 'GPU hosting near you', intro: 'Providers that rent GPUs from data centers in Africa, the Middle East, South and Southeast Asia and Latin America.',
-      items: hosts.filter((r) => Array.isArray(r.data_centers?.value)).flatMap((r) => { const cs = r.data_centers.value.map((d) => d.country); const regs = Object.entries(REGIONS).filter(([, l]) => cs.some((c) => l.includes(c))).map(([n]) => n); return regs.length ? [[r, `${regs.join(', ')}: ${[...new Set(cs.filter((c) => Object.values(REGIONS).flat().includes(c)))].map(R.countryName).join(', ')}`]] : []; }) },
+      items: hosts.filter((r) => Array.isArray(r.data_centers?.value) && rentsGpus(r)).flatMap((r) => { const cs = r.data_centers.value.map((d) => d.country); const regs = Object.entries(REGIONS).filter(([, l]) => cs.some((c) => l.includes(c))).map(([n]) => n); return regs.length ? [[r, `${regs.join(', ')}: ${[...new Set(cs.filter((c) => Object.values(REGIONS).flat().includes(c)))].map(R.countryName).join(', ')}`]] : []; }) },
   ];
   const build = (process.env.GITHUB_SHA || 'dev').slice(0, 7);
   const page = (title, desc, canonical, body, depth) => `<!doctype html>
