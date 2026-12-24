@@ -149,7 +149,7 @@ function modelRecord(m, readme) {
     documentation_urls: [...links.code, ...links.docs],
     paper_urls: papers,
     evidence_urls: [api],
-    verification_status: 'verified',
+    verification_status: 'verified', verification_method: 'automated',
     warning: 'none',
     first_seen_at: TODAY,
     last_content_change_at: TODAY,
@@ -217,7 +217,7 @@ function datasetRecord(d, readme) {
     documentation_urls: [...links.code, ...links.docs],
     paper_urls: papers,
     evidence_urls: [api],
-    verification_status: 'verified',
+    verification_status: 'verified', verification_method: 'automated',
     warning: 'none',
     first_seen_at: TODAY,
     last_content_change_at: TODAY,
@@ -338,7 +338,7 @@ async function enrichOllama(models, families) {
       description: `Local model in the Ollama library${fam.sizes.length ? ` in ${fam.sizes.length === 1 ? 'size' : 'sizes'} ${fam.sizes.join(', ')}` : ''}${fam.capabilities.length ? `, with ${fam.capabilities.join(', ')}` : ''}.`,
       publisher: up?.author || 'Listed by Ollama', publisher_region: claim('unknown'),
       official_urls: [page, ...(up?.repos || []).map((m) => `${HF}/${m.id}`)], documentation_urls: [], paper_urls: [], evidence_urls: [page, `${page}/tags`, ...(up ? [`${HF}/${up.author}`] : [])],
-      verification_status: 'verified', warning: 'none', first_seen_at: TODAY, last_content_change_at: TODAY, relations: [], family: fam.name,
+      verification_status: 'verified', verification_method: 'automated', warning: 'none', first_seen_at: TODAY, last_content_change_at: TODAY, relations: [], family: fam.name,
       distributions: [], tasks, modalities: inputs.has('image') || fam.capabilities.includes('vision') ? ['text', 'image'] : ['text'],
       languages: claim('unknown'), formats: ['gguf'], local_runtimes: [], local_ready: true, official: false,
       license: fam.license ? claim(fam.license, page) : up?.repos?.[0] ? licenseOf(up.repos[0].cardData, up.repos[0].tags, `${HF}/${up.repos[0].id}`) : claim('unknown'),
@@ -639,7 +639,7 @@ export function refreshOpenrouter(records, all) {
     const d = (r.distributions || []).find((x) => x.source === 'aggregator' && /openrouter\.ai/.test(x.url || ''));
     if (!d || r.import_source !== 'openrouter') continue;
     const m = by.get(d.native_id);
-    if (m) { if (m.context != null) r.context = m.context; if (d.availability === 'withdrawn') { d.availability = 'api_only'; r.availability = claim('unknown'); delete r.listing_status; } }
+    if (m) { if (m.context != null) r.context = m.context; if (m.input != null && d.access?.free) { const v = m.input === 0 && m.output === 0 ? 'free' : 'paid_only'; if (d.access.free.value !== v) d.access.free = claim(v, 'https://openrouter.ai/api/v1/models', 'third_party'); } if (d.availability === 'withdrawn') { d.availability = 'api_only'; r.availability = claim('unknown'); delete r.listing_status; } }
     else if (d.availability !== 'withdrawn') { d.availability = 'withdrawn'; r.availability = claim('withdrawn', 'https://openrouter.ai/api/v1/models', 'third_party'); r.listing_status = { value: 'removed_at_source', since: TODAY, checked_at: TODAY }; gone++; }
   }
   return gone;
@@ -690,7 +690,7 @@ export function modelscopeRecord(m) {
     documentation_urls: [],
     paper_urls: [],
     evidence_urls: [api],
-    verification_status: 'verified',
+    verification_status: 'verified', verification_method: 'automated',
     warning: 'none',
     first_seen_at: TODAY,
     last_content_change_at: TODAY,
@@ -756,6 +756,15 @@ async function modelscopeAdds(existing, seed) {
 // ---- Never silently lost (decision 86): listings that leave the top lists are kept, re-checked, and marked ----
 // A listing not fetched this run stays, marked "not_in_top_lists". Up to 100 a run are re-checked at their source
 // (Hugging Face API, or the Ollama library page); a 404 marks it withdrawn ("removed at its source"), never deleted.
+// The Hugging Face id of an imported listing without distributions (datasets): from its stored page or API URL.
+export function hfIdOf(r) {
+  const kind = r.type === 'dataset' ? 'datasets/' : '';
+  for (const u of [...(r.official_urls || []), ...(r.evidence_urls || [])]) {
+    const m = String(u).match(new RegExp(`^https://huggingface\\.co/(?:api/)?${kind}([^/?#]+/[^/?#]+)/?$`));
+    if (m && (kind || !/^(api|datasets|spaces)$/.test(m[1].split('/')[0]))) return m[1];
+  }
+  return null;
+}
 export const KEEP = { recheckPerRun: 100, recheckDays: 7 };
 export async function carryForward(file, fresh, { inSeed = () => false, getImpl = get, today = TODAY, recover = [] } = {}) {
   const path = join(outDir, file);
@@ -778,7 +787,8 @@ export async function carryForward(file, fresh, { inSeed = () => false, getImpl 
     if (r.listing_status.value === 'removed_at_source' || checked >= KEEP.recheckPerRun) continue;
     if (r.listing_status.checked_at && (Date.parse(today) - Date.parse(r.listing_status.checked_at)) / 86400000 < KEEP.recheckDays) continue;
     const d = (r.distributions || [])[0];
-    const url = r.import_source === 'ollama' ? `https://ollama.com/library/${r.ollama?.family || r.name}` : r.import_source === 'modelscope' && d?.native_id ? `${MS_API}/models/${d.native_id}` : d?.native_id ? `${HF}/api/${r.type === 'dataset' ? 'datasets' : 'models'}/${d.native_id}` : null;
+    const hfId = d?.native_id || hfIdOf(r);
+    const url = r.import_source === 'ollama' ? `https://ollama.com/library/${r.ollama?.family || r.name}` : r.import_source === 'modelscope' && d?.native_id ? `${MS_API}/models/${d.native_id}` : hfId ? `${HF}/api/${r.type === 'dataset' ? 'datasets' : 'models'}/${hfId}` : null;
     if (!url) continue;
     checked++;
     const res = await getImpl(url, { json: r.import_source !== 'ollama', headers: HF_HEADERS, tries: 2 }).catch(() => undefined);
