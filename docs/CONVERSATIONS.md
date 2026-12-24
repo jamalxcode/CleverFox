@@ -12,8 +12,11 @@ Entry format:
 **Open:** ...
 ```
 
-## 2026-12-24: a tighter banner
-- The owner asked to keep the banner eye-catching but tighter. Built as decision 126: 211 px down to 111 px, with three quick links on the right.
+## 2026-12-24: a tighter banner, and the docs brought up to date
+**Where:** Claude Code session
+**Asked:** "make the banner still eye catchnig but tighter, taking less vertical space", then "update readme repo deisgn ideas convo".
+**Outcome:** decision 126: the banner went from 211 px to 111 px (smaller fox, one-line headline, three quick links on the right). The README was brought up to date (about 4,850 listings, 407 of 840 verified, the mockup's question, picks and My country panel, the slim banner and warm accent, the custom domain and SEO); DESIGN-IDEAS lists decisions 124–126 as built; the GitHub repo got a description (its homepage was already cleverfox.sala.company).
+**Open:** app icons appear after a scan records them; HTTPS on the custom domain to be confirmed in a browser.
 
 ## 2026-12-24: the custom domain
 - The owner asked for the DNS record for the custom domain (CNAME `cleverfox` → `jamalxcode.github.io`), added it, and said so. The domain was set through the Repo admin workflow and the site moved to https://cleverfox.sala.company/ (decision 124); the status page became owner-only as planned. The owner then asked to confirm GoatCounter is on every page (it was, except the noindex redirect pages, now fixed), to make the site SEO friendly and to show cleverfox.sala.company prominently in the header (decision 125).

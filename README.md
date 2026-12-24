@@ -7,7 +7,7 @@
 
 Most AI directories assume you live in San Francisco, own a Visa card and a big graphics card, and speak English. CleverFox doesn't.
 
-Tell the fox what you want to do, what you're using, and where you are. It sniffs through about **2,400 AI models, datasets, apps and hosting providers** and tells you what works for *you*:
+Tell the fox what you want to do, what you're using, and where you are. It sniffs through about **4,850 AI models, datasets, apps and hosting providers** (about 3,200 models, 800 datasets, 730 apps and 110 hosts) and tells you what works for *you*:
 
 - 🌍 Is it available in my country?
 - 💳 Can I pay without a Visa or Mastercard? (mobile money, UPI, Pix, crypto, app stores, phone bill…)
@@ -22,12 +22,15 @@ No sign-up. No tracking of you. Just answers, each with the source it came from.
 ## 🎯 Three questions, three picks
 
 ```
-I want to [ code ▾ ]  on  [ my computer ▾ ]   ▶ SHOW MY PICKS
+I want to [ chat ▾ ]  On [ the web ▾ ]  Language [ Arabic ▾ ]   ▶ SHOW MY PICKS
+Payment:  Free only · Pay without a card · ✓ Any method · More options
 ```
 
-The fox gives you three picks in each lane: **run it yourself**, **apps**, and **use it online**. Every pick comes with the reasons it was picked: "fits 8 GB", "pay without a card", "🗣️ Swahili", "ECI 151 (Epoch AI)". There's no secret score, so you can see why.
+Pick your country and language once, in the top bar. The fox lays out **three picks side by side**, each with a checklist built only from what the listing states: ✓ Available in Kuwait · ✓ Arabic interface · ✓ Free plan, plus the free plan's limit in one grey line ("? not stated" when a source doesn't say). Each pick has **How to start →** (the exact command for your memory, or the app download buttons) and **Cost & access**. Every pick comes with its reasons ("fits 8 GB", "pay without a card", "🗣️ Swahili", "ECI 151 (Epoch AI)"): there's no secret score, so you can see why.
 
-Then it gives you **one clear next step**, "How to start with qwen2.5-coder →", with the exact command for your memory, or the app download buttons.
+## 🌍 My country
+
+A panel beside the picks for wherever you are: the ways to pay that work there, grouped (🪙 no card, 🛒 Google Play carrier billing with the operators Google lists, such as Ooredoo, STC and Zain in Kuwait, 📱 mobile money, ₿ crypto, 💳 card), each with a link to the apps that take it. Set **My data budget** and the fox warns before a download bigger than your plan ("use Wi-Fi"), or **Check a download** before you start one.
 
 ## 🧲 Download by torrent, safely
 
@@ -102,21 +105,22 @@ The fox never quietly drops anything:
 
 ## 🔍 Trust, but verify
 
-- **82 of 133 apps and hosts are verified:** their facts were compared with quotes from their official pages. The rest wear a ⚠️ "not yet verified" badge and stay out of picks and guides.
+- **407 of 840 apps and hosts are verified:** their facts were compared with quotes from their official pages. The rest wear a ⚠️ "not yet verified" badge and stay out of picks and guides.
 - **Every fact has a source** behind ⓘ, with the date it was checked.
 - **Sites that block bots stay blocked.** The fox doesn't sneak in. Those listings simply stay unverified.
 - **The App Store check** finds the official app and flags look-alikes.
 
 ## 😎 The look
 
-Calm and app-store clean: one easy-to-read typeface, soft cards, and emojis only where they mean something (🆕 new, 🔥 trending, 💬 talked about on X, ▶️ on YouTube). Every card shows its answers as short chips ("✓ Fits 8 GB", "✓ No card needed"), with a coloured badge for its maker; switch to **List** to scan a dozen at a glance. The fox picks one thing a day for you (🦊 Today's pick), hops when you save something, and has keyboard shortcuts for the impatient (`?`). Underneath it's still the **Matrix** look, neon green with faint digital rain on your first visit, and every colour passes WCAG AA. Prefer daylight? One tap cycles 🌗 **In between** (softer slate, colour-blind-friendly) and ☀️ **Light**. The interface also comes in English, العربية, हिन्दी, Português, Bahasa Indonesia and Kiswahili.
+Calm and app-store clean: a slim fox banner ("AI you can actually use, **wherever you live.**") with three quick links (🆓 Free to start · 🪙 Pay without a card · 💻 Runs on your computer), one easy-to-read typeface, soft cards with the real app icon from the App Store (or a coloured badge for the maker), and emojis only where they mean something (🆕 new, 🔥 trending, 💬 talked about on X, ▶️ on YouTube). Every card shows its answers as short chips ("✓ Fits 8 GB", "✓ No card needed"); switch to **List** to scan a dozen at a glance. The fox picks one thing a day for you (🦊 Today's pick), hops when you save something, and has keyboard shortcuts for the impatient (`?`). Underneath it's still the **Matrix** look, neon green with faint digital rain and a warm orange accent, and every colour passes WCAG AA. Prefer daylight? One tap cycles 🌗 **In between** (softer slate, colour-blind-friendly) and ☀️ **Light**. The interface also comes in English, العربية, हिन्दी, Português, Bahasa Indonesia and Kiswahili.
 
 ## 🧰 Under the hood
 
-- **Plain HTML, CSS and JavaScript.** No framework, no build step for the page, no backend. Hosted on GitHub Pages.
+- **Plain HTML, CSS and JavaScript.** No framework, no build step for the page, no backend. Hosted on GitHub Pages at [cleverfox.sala.company](https://cleverfox.sala.company/).
 - **Node 22 pipeline** in GitHub Actions, started by cron-job.org, with no npm dependencies.
-- **Every deploy is gated** by offline tests and a page check: no sideways scrolling on phones, and colour contrast in both looks.
-- **Light on data:** each tab loads a slim list, and full details load only when you open a card.
+- **Every deploy is gated** by offline tests and a page check: no sideways scrolling on phones (down to 320 px), and colour contrast in all three looks.
+- **Light on data:** each tab loads a slim list, and full details load only when you open a card. First load is about 165 KB.
+- **Easy to find:** every listing has its own page with structured data (from stated facts only), canonical links, link previews and a dated sitemap.
 
 ### Run it yourself
 
