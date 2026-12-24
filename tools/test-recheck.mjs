@@ -53,4 +53,31 @@ const pmFact = facts.find((f) => f.field === 'payment_methods');
 assert.deepEqual(pmFact.want, ['mobile_money', 'paypal'], '"other" is not checkable');
 assert.equal(pmFact.status, 'partly'); assert.deepEqual(pmFact.missing, ['paypal']);
 assert.equal(facts.find((f) => f.field === 'free').status, 'confirmed');
+
+// Review issue 7: failed checks never make old evidence look current. The page last loaded on Dec 15; nine
+// failed tries later the fact is still dated Dec 15, with the latest try kept apart.
+const pagesL = { 'https://l.example/terms': '<p>Free to use. Pay through the App Store.</p>'.repeat(20) };
+const appL = { type: 'app', access: { free: { value: 'free', source_url: 'https://l.example/terms', observed_at: '2026-11-01T00:00:00Z' } } };
+let dL = await run({ records: [appL], fetchImpl: async (u) => ({ ok: true, status: 200, text: async () => pagesL[u] }), now: '2026-12-15T04:01:41Z', log: () => {} });
+for (let day = 16; day <= 23; day++) dL = await run({ records: [appL], prev: dL, fetchImpl: async () => ({ ok: false, status: 404 }), now: `2026-12-${day}T19:48:18Z`, log: () => {} });
+dL = await run({ records: [appL], prev: dL, fetchImpl: async () => { throw new Error('fetch failed'); }, now: '2026-12-23T23:00:00Z', log: () => {} });
+assert.equal(dL.urls['https://l.example/terms'].fails, 9);
+const cL = accessCheck(appL, dL);
+const fL = cL.facts.find((f) => f.field === 'free');
+assert.equal(fL.status, 'confirmed');
+assert.equal(fL.checked_at, '2026-12-15T04:01:41Z', 'the fact is dated by the last successful read');
+assert.equal(fL.attempted_at, '2026-12-23T23:00:00Z');
+assert.equal(fL.failing, true);
+assert.equal(cL.checked_at, '2026-12-15T04:01:41Z', 'pages re-checked = last time one loaded');
+assert.equal(cL.attempted_at, '2026-12-23T23:00:00Z');
+// A short page (bot wall) loads but isn't read: the fact keeps the date of the last real read.
+dL = await run({ records: [appL], prev: dL, fetchImpl: async () => ({ ok: true, status: 200, text: async () => 'Just a moment' }), now: '2026-12-24T00:00:00Z', log: () => {} });
+assert.equal(accessCheck(appL, dL).facts[0].checked_at, '2026-12-15T04:01:41Z');
+assert.equal(accessCheck(appL, dL).facts[0].failing, undefined);
+// Data saved before read_at existed falls back to ok_at, never to the latest attempt.
+const legacy = { urls: { 'https://l.example/terms': { checked_at: '2026-12-23T19:48:18Z', ok_at: '2026-12-15T04:01:41Z', fails: 9, status: 404, terms: ['free'] } } };
+assert.equal(accessCheck(appL, legacy).facts[0].checked_at, '2026-12-15T04:01:41Z');
+// Never loaded at all: no "re-checked" date, but the attempt is kept.
+const never = { urls: { 'https://l.example/terms': { checked_at: '2026-12-23T19:48:18Z', fails: 3, status: 0 } } };
+assert.equal(accessCheck(appL, never).checked_at, null); assert.equal(accessCheck(appL, never).attempted_at, '2026-12-23T19:48:18Z');
 console.log('All re-check tests passed.');

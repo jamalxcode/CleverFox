@@ -61,14 +61,15 @@ export async function checkUrl(url, fetchImpl = fetch) {
   } catch (e) { return { status: 0, error: e.name === 'AbortError' ? 'timeout' : String(e.message || e).slice(0, 80) }; } finally { clearTimeout(t); }
 }
 
-// Merge one check into the stored state for that URL.
+// Merge one check into the stored state for that URL. `checked_at` is the latest attempt, `ok_at` the latest
+// time the page loaded, `read_at` the latest time its text was read (hash and terms); evidence is dated by the last two.
 export function update(prev, res, now) {
   const s = { ...(prev || {}), checked_at: now };
   if (res.hash) {
     // Very short pages are usually bot walls or JavaScript shells: don't treat them as content changes.
     const usable = res.length >= 400;
     if (usable && s.hash && s.hash !== res.hash) s.changed_at = now;
-    if (usable) { s.hash = res.hash; s.length = res.length; s.terms = res.terms || []; }
+    if (usable) { s.hash = res.hash; s.length = res.length; s.terms = res.terms || []; s.read_at = now; }
     s.ok_at = now; s.fails = 0; s.status = res.status;
   } else {
     s.fails = (s.fails || 0) + 1; s.status = res.status; s.error = res.error;
@@ -106,10 +107,12 @@ export function accessCheck(r, data) {
   const seen = new Map();
   for (const a of accs) for (const f of ACCESS_FIELDS) { const c = a[f]; if (c?.source_url) seen.set(c.source_url, [...(seen.get(c.source_url) || []), { field: f, observed_at: c.observed_at }]); }
   if (!seen.size) return null;
-  const changed = []; const broken = []; const facts = []; let checked = null;
+  // checked_at: the latest time a source page actually loaded; attempted_at: the latest try, loaded or not.
+  const changed = []; const broken = []; const facts = []; let checked = null; let attempted = null;
   for (const [u, facts] of seen) {
     const s = data.urls[u]; if (!s) continue;
-    if (!checked || s.checked_at > checked) checked = s.checked_at;
+    if (s.checked_at && (!attempted || s.checked_at > attempted)) attempted = s.checked_at;
+    if (s.ok_at && (!checked || s.ok_at > checked)) checked = s.ok_at;
     const oldest = facts.map((x) => x.observed_at).filter(Boolean).sort()[0];
     if (s.changed_at && oldest && s.changed_at > oldest) changed.push({ url: u, changed_at: s.changed_at, fields: facts.map((x) => x.field) });
     // Only a page that is really gone counts; bot walls (401/403/429) and network errors don't.
@@ -120,16 +123,20 @@ export function accessCheck(r, data) {
     const pm = a.payment_methods; const s = pm?.source_url && data.urls[pm.source_url];
     if (Array.isArray(pm?.value) && s?.terms) {
       const want = [...new Set(pm.value.map((m) => m.method).filter((m) => TERMS[m]))];
-      if (want.length) facts.push(factResult('payment_methods', pm.source_url, want, s.terms, s.checked_at));
+      if (want.length) facts.push(factResult('payment_methods', pm.source_url, want, s));
     }
     const fr = a.free; const f = fr?.source_url && data.urls[fr.source_url];
-    if (['free', 'free_tier', 'trial'].includes(fr?.value) && f?.terms) facts.push(factResult('free', fr.source_url, ['free'], f.terms, f.checked_at));
+    if (['free', 'free_tier', 'trial'].includes(fr?.value) && f?.terms) facts.push(factResult('free', fr.source_url, ['free'], f));
   }
-  return checked ? { checked_at: checked, changed, broken, facts } : null;
+  return attempted ? { checked_at: checked, attempted_at: attempted, changed, broken, facts } : null;
 }
-function factResult(field, url, want, terms, at) {
-  const found = want.filter((w) => terms.includes(w));
-  return { field, url, want, found, missing: want.filter((w) => !found.includes(w)), status: found.length === want.length ? 'confirmed' : found.length ? 'partly' : 'not_found', checked_at: at };
+// A fact's checked_at is when its words were last read on the page (read_at; ok_at for data saved before read_at
+// existed), never a later failed attempt; attempted_at is the latest try, and failing is set while the page won't load.
+function factResult(field, url, want, s) {
+  const found = want.filter((w) => s.terms.includes(w));
+  const out = { field, url, want, found, missing: want.filter((w) => !found.includes(w)), status: found.length === want.length ? 'confirmed' : found.length ? 'partly' : 'not_found', checked_at: s.read_at || s.ok_at || null, attempted_at: s.checked_at || null };
+  if (s.fails > 0) out.failing = true;
+  return out;
 }
 
 async function main() {
