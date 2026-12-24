@@ -23,4 +23,15 @@ assert.deepEqual(Object.keys(out.huggingface), ['a', 'b', 'c']);
 const fake = async (url) => ({ ok: true, status: 200, headers: { get: () => null }, json: async () => (url.includes('openrouter') ? { data: [] } : [{ id: 'a/a', inferenceProviderMapping: [{ provider: 'groq', status: 'live' }] }]) });
 const out2 = await run({ prev, fetchImpl: fake, log: () => {} });
 assert.deepEqual(Object.keys(out2.huggingface), ['a', 'b', 'c'], 'shrunk below 80%: kept');
+
+// Kept (rejected) data keeps its own observation date; accepted data gets today's (review issue 20).
+const prevDated = { ...prev, sources: { huggingface: { observed_at: '2026-12-01T00:00:00Z' }, openrouter: { observed_at: '2026-12-02T00:00:00Z' } } };
+const out3 = await run({ prev: prevDated, fetchImpl: fake, now: '2026-12-24T00:00:00Z', log: () => {} });
+assert.equal(out3.sources.huggingface.observed_at, '2026-12-01T00:00:00Z', 'a shrunken Hugging Face update keeps the old date');
+assert.equal(out3.sources.openrouter.observed_at, '2026-12-02T00:00:00Z', 'a shrunken OpenRouter update keeps the old date');
+const out4 = await run({ prev: { ...prevDated, huggingface: { a: [] } }, fetchImpl: fake, now: '2026-12-24T00:00:00Z', log: () => {} });
+assert.equal(out4.sources.huggingface.observed_at, '2026-12-24T00:00:00Z', 'an accepted update is dated now');
+assert.deepEqual(Object.keys(out4.huggingface), ['a/a']);
+const out5 = await run({ prev: prevDated, fetchImpl: async () => { throw new Error('down'); }, now: '2026-12-24T00:00:00Z', log: () => {} });
+assert.equal(out5.sources.huggingface.observed_at, '2026-12-01T00:00:00Z', 'a failed source keeps the old date');
 console.log('All provider tests passed.');

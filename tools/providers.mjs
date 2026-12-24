@@ -79,14 +79,17 @@ export async function run({ fetchImpl = fetch, prev = null, now = new Date().toI
     or = fromOpenRouter(data?.data);
     log(`Providers: OpenRouter lists ${Object.keys(or).length} models with a Hugging Face id`);
   } catch (e) { log(`Providers: OpenRouter failed (${e.message}); keeping the last data`); }
+  // A source's data is used only when it came back and didn't shrink too much; otherwise the last data is kept
+  // with its own observation date, so rejected updates never look fresh.
   const keep = (fresh, old, label) => {
-    if (!fresh) return old || {};
-    if (old && Object.keys(fresh).length < Object.keys(old).length * RULES.shrink) { log(`Providers: ${label} shrank; keeping the last data`); return old; }
+    if (!fresh) return null;
+    if (old && Object.keys(fresh).length < Object.keys(old).length * RULES.shrink) { log(`Providers: ${label} shrank; keeping the last data`); return null; }
     return fresh;
   };
+  const hfKept = keep(hf, prev?.huggingface, 'Hugging Face'); const orKept = keep(or, prev?.openrouter, 'OpenRouter');
   return {
-    sources: { huggingface: { url: HF_URL, observed_at: hf ? now : prev?.sources?.huggingface?.observed_at || null }, openrouter: { url: OR_URL, observed_at: or ? now : prev?.sources?.openrouter?.observed_at || null } },
-    huggingface: keep(hf, prev?.huggingface, 'Hugging Face'), openrouter: keep(or, prev?.openrouter, 'OpenRouter'),
+    sources: { huggingface: { url: HF_URL, observed_at: hfKept ? now : prev?.sources?.huggingface?.observed_at || null }, openrouter: { url: OR_URL, observed_at: orKept ? now : prev?.sources?.openrouter?.observed_at || null } },
+    huggingface: hfKept || prev?.huggingface || {}, openrouter: orKept || prev?.openrouter || {},
   };
 }
 
