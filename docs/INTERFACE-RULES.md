@@ -216,3 +216,6 @@ The same search, choices and counts as decision 98 in about 40% of the height (5
 
 ### The address in the header (decision 125)
 Every page header shows cleverfox.sala.company under the CleverFox name; on the main page at 360 px and narrower it replaces the name beside the fox. It must stay readable (no clipping) and cause no sideways scrolling at 320 px.
+
+### The banner (decision 126)
+The banner stays at most about 120 px tall on desktop: the fox at 104 px, the headline on one line, the tagline under it, and three quick links on the right from 1,100 px (hidden below). Each quick link opens a real view, never a dead end.

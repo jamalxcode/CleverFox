@@ -850,3 +850,8 @@ See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questi
 - GoatCounter checked on all 5,109 generated pages; the redirect pages for hidden and merged listings (noindex) were the only ones without it and now carry it.
 **Why:** search engines and link previews read these; nothing is claimed that the record doesn't state (never invent metadata).
 
+### 126. A tighter banner
+**Situation:** the owner asked to keep the banner eye-catching but make it take less vertical space (it was 211 px tall on desktop).
+**Decision:** the fox shrinks to 104 px, the headline sits on one line (warm second half kept), the tagline is smaller under it, and three quick links fill the empty space on the right from 1,100 px: 🆓 Free to start (the Free AI view), 🪙 Pay without a card (the My country panel), 💻 Runs on your computer (models that run locally). The banner is now 111 px tall. Returning visitors get a 64 px fox with the links in a row; phones keep the headline only (decision 123).
+**Why:** the same warmth and message in about half the height, so the Find area starts higher; the space on the right now does something.
+

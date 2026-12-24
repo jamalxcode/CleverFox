@@ -12,6 +12,9 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-24: a tighter banner
+- The owner asked to keep the banner eye-catching but tighter. Built as decision 126: 211 px down to 111 px, with three quick links on the right.
+
 ## 2026-12-24: the custom domain
 - The owner asked for the DNS record for the custom domain (CNAME `cleverfox` → `jamalxcode.github.io`), added it, and said so. The domain was set through the Repo admin workflow and the site moved to https://cleverfox.sala.company/ (decision 124); the status page became owner-only as planned. The owner then asked to confirm GoatCounter is on every page (it was, except the noindex redirect pages, now fixed), to make the site SEO friendly and to show cleverfox.sala.company prominently in the header (decision 125).
 
