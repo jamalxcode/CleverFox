@@ -739,6 +739,16 @@ function applyTheme(t) {
 $('#look').addEventListener('click', () => { const cur = document.documentElement.dataset.theme || ''; const t = LOOKS[(LOOKS.indexOf(cur) + 1) % LOOKS.length]; store.set('look', t); applyTheme(t); toast(`Look: ${LOOK_ICON[t][1]}`); });
 // The More menu closes when you tap elsewhere or pick a link.
 document.addEventListener('click', (e) => { const m = $('#more-menu'); if (m.open && !e.target.closest('#more-menu')) m.open = false; });
+// The More menu is position: fixed (so the scrolling top-bar row can't clip it); place it right under its button each
+// time it opens, kept inside the screen. Without top/left, Safari put it where the button was before scrolling.
+function placeMore() {
+  const m = $('#more-menu'); const pop = m?.querySelector('.more-pop'); if (!m?.open || !pop) return;
+  const r = m.querySelector('summary').getBoundingClientRect();
+  pop.style.top = `${Math.round(r.bottom + 6)}px`;
+  pop.style.left = `${Math.round(Math.max(8, Math.min(r.left, innerWidth - pop.offsetWidth - 8)))}px`;
+}
+$('#more-menu')?.addEventListener('toggle', placeMore);
+addEventListener('resize', placeMore); addEventListener('scroll', placeMore, { passive: true });
 applyTheme(LOOKS.includes(store.get('look')) ? store.get('look') : '');
 
 // ---- start ----

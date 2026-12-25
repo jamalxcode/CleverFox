@@ -148,3 +148,6 @@ The page check passed here but failed on GitHub's runner: 9 px of sideways scrol
 
 ## The page check failed on the scan, not on the push (24 Dec 2026)
 The 10:28 PM Kuwait scan failed its page check (12 px of sideways scrolling at 320 px) although the push before it passed: the scan's newer data made a card's meta row ("61M parameters · 15.6M ⬇ · +3 community versions") longer, and `.cmeta` never wrapped. Because saving the data comes after the page check, the scan's imports were lost too. Fixes: card meta may wrap on phones, and `tools/ui-check.cjs` now names the elements past the edge, since the runner's data and fonts can't be reproduced here. Test with wide letter-spacing (0.14em) across `/`, `#app`, `#host` and `#dataset`.
+
+## The More menu opened far below its button in Safari (25 Dec 2026)
+`.more-pop` was `position: fixed` with no top or left (so the scrolling top-bar row couldn't clip it). Browsers then use its "static position", and Safari kept it where the button was before the page scrolled. It also sat under the sticky search row, which shares z-index 30 and comes later in the page. Fixed: the menu is placed under its button by script on open, scroll and resize, and the top bar is z-index 35. A fixed-position popup always needs explicit coordinates.

@@ -726,7 +726,7 @@ body::before { display: none; } /* no scanlines */
 .more-menu summary { list-style: none; cursor: pointer; min-height: 36px; display: inline-flex; align-items: center; color: var(--text); }
 .more-menu summary::-webkit-details-marker { display: none; }
 .more-menu summary::after { content: " ▾"; color: var(--muted); }
-.more-pop { position: fixed; z-index: 40; margin-top: 6px; display: flex; flex-direction: column; min-width: 170px; padding: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
+.more-pop { position: fixed; z-index: 70; margin-top: 0; display: flex; flex-direction: column; min-width: 170px; padding: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow); }
 .more-pop a { padding: 8px 10px; border-radius: 6px; text-decoration: none; color: var(--text); }
 .more-pop a:hover, .more-pop a:focus-visible { background: var(--chip); }
 .topnav { overflow: visible; }
@@ -1345,3 +1345,5 @@ html.returning .hero-points { flex-direction: row; }
   .cmeta { white-space: normal; min-width: 0; text-align: right; overflow-wrap: anywhere; }
   .crow { flex-wrap: wrap; min-width: 0; }
 }
+/* The top bar (and its More menu) above the sticky search row, which shares z-index 30 and comes later in the page. */
+.topbar { z-index: 35; }
