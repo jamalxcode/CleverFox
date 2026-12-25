@@ -105,7 +105,7 @@ The fox never quietly drops anything:
 
 ## 🔍 Trust, but verify
 
-- **Apps and hosts are verified at their official sources:** 407 of 840 by comparing their facts with quotes from their official pages, and (since decision 127) more confirmed by rules from official data: the App Store's price and in-app purchases, Google Play, F-Droid, a repository's open-source licence, and Hugging Face's own word that ZeroGPU Spaces are free to use (117 more in a local run, 524 of 840). The rest wear a "not yet verified" badge and stay out of picks and guides.
+- **560 of 840 apps and hosts are verified at their official sources:** by comparing their facts with quotes from their official pages, and (since decision 127) automatically from official data: App Store listings, open-source licences on code repositories and Hugging Face's own docs for free ZeroGPU Spaces. Facts checked automatically say so; each confirmed fact shows ✓ with its source even when the rest of a listing isn't checked yet. The rest wear a ⚠️ "not yet verified" badge and stay out of picks and guides.
 - **Checked fact by fact:** every price or payment fact confirmed at an official source shows ✔ with where and when, even on listings that aren't fully verified yet ("✓ free plan checked · rest not yet").
 - **Makers can help:** "Is this your app?" asks only for the address of the official pricing page, and only addresses on the app's own site are read.
 - **Every fact has a source** behind ⓘ, with the date it was checked.
