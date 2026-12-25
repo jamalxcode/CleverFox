@@ -5,7 +5,9 @@
    "title": "Create the \"official-page\" label",
    "why": "\"Is this your app?\" (decision 127) opens an issue form that labels the issue official-page; GitHub drops a template's label if it doesn't exist. The scan also reads issues titled \"Official pricing page:\", so nothing is lost meanwhile.",
    "todo": "In the repository's Issues > Labels, create a label named official-page (or ask a Claude session with repository access).",
-   "link": "https://github.com/jamalxcode/CleverFox/labels"
+   "link": "https://github.com/jamalxcode/CleverFox/labels",
+   "done": true,
+   "done_note": "Created 25 Dec 2026."
   },
   {
    "title": "Ask native speakers to review the translations",
