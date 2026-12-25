@@ -149,6 +149,17 @@ let records = sourceFiles.flatMap((f) => {
   const vp = join(root, 'data', 'reviews', 'verifications.json');
   if (existsSync(vp)) { const n = applyVerifications(records, JSON.parse(readFileSync(vp, 'utf8')), (r) => importedRecs.has(r)); console.log(`Verification reviews: ${n.applied} imported listings applied, ${n.stale} no longer match their reviewed facts`); }
 }
+// Rule-based verification from official data (tools/autoverify.mjs, decision 127): App Store, Google Play, F-Droid,
+// repository licences and Hugging Face ZeroGPU Spaces confirm facts with quotes; a listing whose every stated price or
+// payment fact is checked becomes verified (method "automated"). Hidden and merged listings are skipped by the tool.
+{
+  const ap = join(root, 'data', 'imported', 'autoverify.json');
+  if (existsSync(ap)) {
+    const { applyAutoVerify } = await import('./autoverify.mjs');
+    const n = applyAutoVerify(records.filter((r) => r.type === 'app' || r.type === 'host'), JSON.parse(readFileSync(ap, 'utf8')));
+    console.log(`Official data: ${n.facts} facts checked, ${n.verified} listings verified by rules, ${n.partly} partly checked`);
+  }
+}
 
 const seenIds = new Set();
 const seenDist = new Map();

@@ -514,7 +514,11 @@ export function cardBadges(r) {
   const warn = []; const calm = []; const good = []; const a = r.answers || {}; const ah = r.type === 'app' || r.type === 'host';
   // Routine facts about how a listing was collected are calm notes, not warnings (decision 113); a failed check stays a warning.
   if (r.verification_status === 'check_failed') warn.push(badge('⚠️ Last check failed', 'b-warn'));
-  else if (r.verification_status !== 'verified' && ah) calm.push(`<span class="badge b-info" title="${r.research ? 'Read automatically from its official pages, with quotes' : 'From search results'}; nobody has compared these facts with the official pages yet">${r.research ? 'Collected automatically' : 'Not yet checked by hand'}</span>`);
+  else if (r.verification_status !== 'verified' && ah) {
+    const fc = factChecks(r); const done = fc.filter((f) => f.check || f.partly);
+    if (done.length) calm.push(`<span class="badge b-info fact-badge" title="${esc(fc.map((f) => f.check ? `✓ ${f.label}: ${checkTitle(f.check)}` : f.partly ? `✓ ${f.label}: ${payNames(f.partly.methods)} checked; not yet: ${payNames(f.partly.rest)}` : `? ${f.label}: not yet checked`).join('\n'))}">✓ ${esc(done.map((f) => f.check ? f.label.toLowerCase() : 'some ways to pay').join(', '))} checked · rest not yet</span>`);
+    else calm.push(`<span class="badge b-info" title="${r.research ? 'Read automatically from its official pages, with quotes' : 'From search results'}; nobody has compared these facts with the official pages yet">${r.research ? 'Collected automatically' : 'Not yet checked by hand'}</span>`);
+  }
   if (r.warning === 'dont_touch') warn.push(badge('☠️ Don\'t touch', 'b-no'));
   else if (r.warning === 'reported') warn.push(badge('⚠️ Reported', 'b-warn'));
   if (r.possibly_discontinued) warn.push(`<span class="badge b-warn" title="${esc(r.possibly_discontinued.reason)}">⚠️ Possibly discontinued</span>`);
@@ -610,8 +614,38 @@ export function src(c) {
   const type = { official: 'official', third_party: 'third-party', independently_verified: 'independently verified', web_reported: 'public reports' }[c.source_type] || '';
   let host = '';
   try { host = new URL(c.source_url).hostname.replace(/^www\./, ''); } catch { /* bad URL */ }
+  // A fact with its own check (decision 127) is ✔ whatever the listing's status: confirmed at the official source, with a quote.
+  if (c.check) return `<a class="src-i src-ok" href="${esc(c.check.url || c.source_url)}" rel="noopener" target="_blank" title="${esc(checkTitle(c.check))}" aria-label="Source: ${esc(host)}, checked">✔</a>`;
   const sure = ctx.verified && ['official', 'independently_verified'].includes(c.source_type);
   return `<a class="src-i ${sure ? 'src-ok' : 'src-auto'}" href="${esc(c.source_url)}" rel="noopener" target="_blank" title="${sure ? 'Checked at the source' : 'Read automatically, not checked by hand'}: ${esc(host)} · ${esc(type)} · ${esc(fmtDate(c.observed_at))}" aria-label="Source: ${esc(host)}${sure ? ', checked' : ', collected automatically'}">${sure ? '✔' : '~'}</a>`;
+}
+// Per-fact checks (decision 127): which price and payment facts were confirmed at an official source, and how.
+export const CHECK_BY = { review: 'official pages read', app_store: 'App Store data', google_play: 'Google Play listing', f_droid: 'F-Droid', licence: 'licence stated by the repository', hf_space: 'Hugging Face docs and Space status' };
+export const checkTitle = (k) => `Checked at the official source (${CHECK_BY[k.by] || k.by}${k.archived ? `, archived copy of ${fmtDate(k.archived)}` : ''}), ${fmtDate(k.at)}${k.quote ? `: “${String(k.quote).slice(0, 140)}”` : ''}`;
+export function factChecks(r) {
+  const a = r.access || {}; const out = [];
+  if (known(a.free)) out.push({ key: 'free', label: 'Free plan', check: a.free.check || null });
+  const pm = a.payment_methods;
+  if (Array.isArray(pm?.value) && pm.value.length) {
+    const methods = pm.value.map((m) => m.method); const done = pm.check ? (pm.check.methods || methods) : [];
+    const all = methods.every((m) => done.includes(m));
+    out.push({ key: 'payment_methods', label: 'Ways to pay', check: pm.check && all ? pm.check : null, partly: pm.check && !all ? { check: pm.check, methods: pm.value.filter((m) => done.includes(m.method)), rest: pm.value.filter((m) => !done.includes(m.method)) } : null });
+  }
+  return out;
+}
+function factChecksList(r) {
+  const fc = factChecks(r); if (!fc.length || !fc.some((f) => f.check || f.partly)) return '';
+  const li = (f) => f.check ? `<li><span class="yes">✓</span> ${esc(f.label)}: checked (${esc(CHECK_BY[f.check.by] || f.check.by)}, ${esc(fmtDate(f.check.at))})${f.check.quote ? ` <span class="muted">“${esc(String(f.check.quote).slice(0, 140))}”</span>` : ''}</li>`
+    : f.partly ? `<li><span class="yes">✓</span> ${esc(f.label)}: ${esc(payNames(f.partly.methods))} checked (${esc(CHECK_BY[f.partly.check.by] || f.partly.check.by)}); <span class="unknown">?</span> ${esc(payNames(f.partly.rest))} not yet checked</li>`
+      : `<li><span class="unknown">?</span> ${esc(f.label)}: not yet checked</li>`;
+  return `<ul class="fact-checks">${fc.map(li).join('')}</ul>`;
+}
+// "Is this your app?" (decision 127): a maker tells us only the address of their official pricing page.
+export const ISSUE_REPO = 'https://github.com/jamalxcode/CleverFox';
+export function makerLink(r) {
+  if (!(r.type === 'app' || r.type === 'host') || r.verification_status === 'verified') return '';
+  const q = new URLSearchParams({ template: 'official-page.yml', title: `Official pricing page: ${r.name}`, listing: r.id });
+  return `<p class="ln muted maker-ln">Is this your ${r.type === 'host' ? 'service' : 'app'}? <a href="${ISSUE_REPO}/issues/new?${esc(q.toString())}" rel="noopener" target="_blank">Tell us the address of its official pricing page</a> so we can check it.</p>`;
 }
 export const unknownTxt = '<span class="unknown">? not stated</span>';
 export const countryList = (v) => v.map((c) => `${flag(c)} ${esc(countryName(c))}`).join(', ');
@@ -871,8 +905,9 @@ export function detail(r) {
   else if (view.base) h += '<span id="sources"></span>';
   // How we checked this (decision 113): the check details, folded, instead of warnings.
   const vh = verifiedHow(r);
-  const how = vh === 'manual' ? (r.verified_by ? `Checked by hand (${esc(r.verified_by)})` : 'Checked by hand at an official source') : vh === 'automated' ? 'Read automatically from its official source; not checked by hand' : vh === 'unknown' ? 'Confirmed at an official source' : r.verification_status === 'check_failed' ? 'The last check failed' : r.research ? 'Collected automatically from its official pages, with quotes; not yet checked by hand' : 'Collected automatically; not yet checked by hand';
-  h += `<details class="howcheck"><summary>How we checked this: ${how}</summary>${accessCheckLine(r)}<p class="ln muted">First seen ${esc(fmtDate(r.first_seen_at))} · ${r.evidence_urls?.length || 0} sources · <a href="${esc(view.base)}glossary/#verified">what "checked" means</a></p></details>`;
+  const how = vh === 'manual' ? (r.verified_by ? `Checked by hand (${esc(r.verified_by)})` : 'Checked by hand at an official source') : vh === 'automated' ? (r.verified_by_rules ? `Confirmed automatically from official data (${esc(r.verified_by_rules)}); not checked by hand` : 'Read automatically from its official source; not checked by hand') : vh === 'unknown' ? 'Confirmed at an official source' : r.verification_status === 'check_failed' ? 'The last check failed' : r.research ? 'Collected automatically from its official pages, with quotes; not yet checked by hand' : 'Collected automatically; not yet checked by hand';
+  h += `<details class="howcheck"><summary>How we checked this: ${how}</summary>${factChecksList(r)}${accessCheckLine(r)}<p class="ln muted">First seen ${esc(fmtDate(r.first_seen_at))} · ${r.evidence_urls?.length || 0} sources · <a href="${esc(view.base)}glossary/#verified">what "checked" means</a></p></details>`;
+  h += makerLink(r);
   return h + '</div>';
 }
 // How well a listing suits the visitor's choices (device memory, country): 0 best, 1 unknown, 2 doesn't.

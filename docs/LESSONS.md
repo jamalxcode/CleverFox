@@ -148,3 +148,7 @@ The page check passed here but failed on GitHub's runner: 9 px of sideways scrol
 
 ## The page check failed on the scan, not on the push (24 Dec 2026)
 The 10:28 PM Kuwait scan failed its page check (12 px of sideways scrolling at 320 px) although the push before it passed: the scan's newer data made a card's meta row ("61M parameters · 15.6M ⬇ · +3 community versions") longer, and `.cmeta` never wrapped. Because saving the data comes after the page check, the scan's imports were lost too. Fixes: card meta may wrap on phones, and `tools/ui-check.cjs` now names the elements past the edge, since the runner's data and fonts can't be reproduced here. Test with wide letter-spacing (0.14em) across `/`, `#app`, `#host` and `#dataset`.
+
+## The App Store speaks the storefront's language (25 Dec 2026)
+Reading in-app purchases from Apple's listing pages first failed for 35 of 80 apps: pages from the China and other storefronts came in Chinese ("信息" for Information), the China storefront has no Seller line at all (it names the developer at the top), and Apple's `formattedPrice` is localized ("免费", not "Free"). Fixed by asking for English (`?l=en-GB`), accepting the developer line, and using the numeric `price` from the lookup instead of the formatted text. Apple also writes "In‑App Purchases" with a non-breaking hyphen (U+2011) under the app's name, so text is normalized before matching.
+

@@ -1345,3 +1345,7 @@ html.returning .hero-points { flex-direction: row; }
   .cmeta { white-space: normal; min-width: 0; text-align: right; overflow-wrap: anywhere; }
   .crow { flex-wrap: wrap; min-width: 0; }
 }
+/* Per-fact checks in "How we checked this" (decision 127) */
+.fact-checks { list-style: none; padding-left: 0; margin: 6px 0; }
+.fact-checks li { margin: 3px 0; }
+.maker-ln { margin-top: 6px; }

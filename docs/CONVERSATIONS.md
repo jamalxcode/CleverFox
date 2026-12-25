@@ -12,6 +12,12 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-25: getting more apps verified
+**Where:** Claude Code session
+**Asked:** "give me 20 suggestions to get more apps verified", then "do it all" (the owner approved all 20 and was away).
+**Outcome:** decision 127: rule-based verification from official data (`tools/autoverify.mjs`: App Store, code repository licences, ZeroGPU Spaces, Google Play, F-Droid), per-fact checks with "verified" = every stated price or payment fact checked, better page reading in `tools/fetch-pages.mjs` (more paths, links, sitemaps, help centres, rendered pages, archived copies, retries, payment logos), reach order, likely junk set aside, a daily fetch, "Is this your app?" with `tools/suggested-pages.mjs`, "Needs a URL" and "Check before review" on the admin page, and `docs/REVIEW-BRIEF.md`. A local run verified 117 more (43 from App Store data, 74 ZeroGPU Spaces): 524 of 840. GitHub's API and Google Play were outside this session's network, so licence and Play numbers come from the next scan.
+**Open:** create the `official-page` label in the repository; the 48 repository listings and 40 F-Droid apps get their licence checks on the next scans; CPU Spaces stay unverified (no official statement about visitors' cost).
+
 ## 2026-12-25: review next 250 (fifth round)
 **Where:** Claude Code session
 **Asked:** "Review next 250".

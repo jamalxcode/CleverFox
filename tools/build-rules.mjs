@@ -98,6 +98,8 @@ export function signupNeedsVerification(text) {
 export function verificationMethod(r, imported) {
   if (r.verification_status !== 'verified') return null;
   if (r.verified_by) return 'manual';
+  // Verified by rules from official data (tools/autoverify.mjs, decision 127): never "checked by hand".
+  if (r.verified_by_rules) return 'automated';
   return imported ? 'automated' : 'manual';
 }
 

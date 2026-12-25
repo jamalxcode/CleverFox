@@ -8,6 +8,7 @@ A catalog of AI you can actually use where you live. Every model, app and host c
 
 ## Built
 
+- **More apps verified** (127): facts confirmed by rules from official data (App Store price and in-app purchases, Google Play, F-Droid licences, repository licences, free ZeroGPU Spaces), per-fact ✔ checks on every listing, a review brief, more pages read per listing (paths, links, sitemaps, help centres, payment logos, retries, archived copies of pages that failed), review order by reach, likely junk set aside, daily page fetches, "Is this your app?" for makers and a "Needs a URL" list for the owner.
 - **A tighter banner** (126): fox at 104 px, the headline on one line, a smaller tagline and three quick links on the right (Free to start, Pay without a card, Runs on your computer); 211 px down to 111 px.
 - **Search-engine friendly, the address in the header** (125): JSON-LD from stated facts (Dataset, SoftwareApplication, Service, CreativeWork, breadcrumbs), canonical links, full preview tags, a dated sitemap, cleverfox.sala.company under the name on every page, GoatCounter on all generated pages.
 - **The custom domain** (124): cleverfox.sala.company with a `CNAME` file; the status page owner-only like the admin page.

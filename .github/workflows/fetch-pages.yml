@@ -1,12 +1,14 @@
 name: Fetch pages for verification
-# Started by hand. Downloads the official pages behind unverified apps and hosts (readable text only) to the
-# `pages-cache` branch, so a review session can compare each listing's facts with its own pages.
+# Daily at 05:17 UTC (after the 03:41 scan, decision 127) and by hand. Downloads the official pages behind unverified
+# apps and hosts (readable text only) to the `pages-cache` branch, so a review session can compare each listing's facts
+# with its own pages. Scheduled runs take every listing that is due, highest reach first, within the time limit.
 on:
+  schedule: [{ cron: '17 5 * * *' }]
   workflow_dispatch:
     inputs:
       all: { description: 'Also fetch pages for listings that are already verified', type: boolean, default: false }
-      max_listings: { description: 'Listings per run (hand-researched first, then automatically researched ones in turn)', type: string, default: '250' }
-      offset: { description: 'Where to start among the automatically researched listings (empty: moves each day)', type: string, default: '' }
+      max_listings: { description: 'Listings per run (hand-researched first, then automatically researched ones by reach); empty: every listing that is due', type: string, default: '' }
+      offset: { description: 'Where to start among the automatically researched listings (empty: the highest reach first)', type: string, default: '' }
 permissions: { contents: write }
 concurrency: { group: fetch-pages, cancel-in-progress: true }
 jobs:
@@ -19,13 +21,17 @@ jobs:
         with: { node-version: 22 }
       - name: Restore the automatically researched apps and hosts from the data branch
         run: bash tools/restore-data.sh
+      - name: Restore the last run's retry list from the pages-cache branch (technical failures are tried again later)
+        run: |
+          mkdir -p pages-cache-prev
+          git fetch -q --depth=1 origin pages-cache 2>/dev/null && git show FETCH_HEAD:retries.json > pages-cache-prev/retries.json 2>/dev/null || echo '{}' > pages-cache-prev/retries.json
       - name: Install a headless browser (only for pages that need JavaScript to show their text)
         run: |
           npm i --no-save --no-audit --no-fund playwright@1.49.1
           npx playwright install --with-deps chromium
       - name: Fetch the pages
         env: { MAX_LISTINGS: "${{ inputs.max_listings }}", OFFSET: "${{ inputs.offset }}" }
-        run: node tools/fetch-pages.mjs ${{ inputs.all && '--all' || '' }} --max-listings "${MAX_LISTINGS:-250}" ${OFFSET:+--offset "$OFFSET"}
+        run: node tools/fetch-pages.mjs ${{ inputs.all && '--all' || '' }} ${MAX_LISTINGS:+--max-listings "$MAX_LISTINGS"} ${OFFSET:+--offset "$OFFSET"} --retries pages-cache-prev/retries.json
       - name: Save to the pages-cache branch (one commit, overwritten)
         run: |
           header="$(git config --get http.https://github.com/.extraheader || true)"

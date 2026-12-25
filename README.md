@@ -105,7 +105,9 @@ The fox never quietly drops anything:
 
 ## 🔍 Trust, but verify
 
-- **407 of 840 apps and hosts are verified:** their facts were compared with quotes from their official pages. The rest wear a ⚠️ "not yet verified" badge and stay out of picks and guides.
+- **Apps and hosts are verified at their official sources:** 407 of 840 by comparing their facts with quotes from their official pages, and (since decision 127) more confirmed by rules from official data: the App Store's price and in-app purchases, Google Play, F-Droid, a repository's open-source licence, and Hugging Face's own word that ZeroGPU Spaces are free to use (117 more in a local run, 524 of 840). The rest wear a "not yet verified" badge and stay out of picks and guides.
+- **Checked fact by fact:** every price or payment fact confirmed at an official source shows ✔ with where and when, even on listings that aren't fully verified yet ("✓ free plan checked · rest not yet").
+- **Makers can help:** "Is this your app?" asks only for the address of the official pricing page, and only addresses on the app's own site are read.
 - **Every fact has a source** behind ⓘ, with the date it was checked.
 - **Sites that block bots stay blocked.** The fox doesn't sneak in. Those listings simply stay unverified.
 - **The App Store check** finds the official app and flags look-alikes.
@@ -140,7 +142,7 @@ npm run serve                  # then open http://localhost:8000
 | [Business rules](docs/BUSINESS-RULES.md) | every rule and number the code applies |
 | [Interface rules](docs/INTERFACE-RULES.md) | how the pages look and behave |
 | [Workflow](docs/WORKFLOW.md) | the daily pipeline and how changes are made |
-| [Decisions](docs/DECISIONS.md) | 126 numbered decisions, each with the why |
+| [Decisions](docs/DECISIONS.md) | 127 numbered decisions, each with the why |
 | [Design ideas](docs/DESIGN-IDEAS.md) | built, planned, still open, and turned down (with reasons) |
 | [Lessons learned](docs/LESSONS.md) | what broke or surprised us, so it doesn't happen twice |
 | [Conversation log](docs/CONVERSATIONS.md) | notes from every design session |

@@ -79,7 +79,9 @@ export async function run({ apps = candidates(), prev = {}, fetchImpl = fetch, n
         if (!hit) { const was = e.apple || {}; e.apple = { ...was, id: a.apple_id, found: false, confirmed: false, ever_confirmed: !!(was.ever_confirmed || was.confirmed), confirmed_at: was.confirmed_at || (was.confirmed && was.found !== false ? was.checked_at : null) || null, missing: (was.missing || 0) + 1, checked_at: now }; continue; }
         const ok = sellerMatches(hit.sellerName, a.expected) || sellerMatches(hit.artistName, a.expected);
         e.apple = { id: a.apple_id, found: true, confirmed: ok, ever_confirmed: ok || !!e.apple?.ever_confirmed, confirmed_at: ok ? now : e.apple?.confirmed_at || null, missing: 0, seller: hit.sellerName || hit.artistName, name: hit.trackName, url: (hit.trackViewUrl || '').split('?')[0],
-          rating: hit.averageUserRating ? +hit.averageUserRating.toFixed(1) : null, ratings: hit.userRatingCount || 0, price: hit.formattedPrice || null, languages: (hit.languageCodesISO2A || []).map((l) => String(l).toLowerCase()),
+          rating: hit.averageUserRating ? +hit.averageUserRating.toFixed(1) : null, ratings: hit.userRatingCount || 0, price: hit.formattedPrice || null,
+          // Price as Apple states it (decision 127): the number and its currency, used by tools/autoverify.mjs.
+          price_value: Number.isFinite(+hit.price) && hit.price !== undefined && hit.price !== null ? +hit.price : null, currency: hit.currency || null, languages: (hit.languageCodesISO2A || []).map((l) => String(l).toLowerCase()),
           // The app's icon and download size from the same lookup (decision 123): linked on cards, never stored as files.
           icon: hit.artworkUrl100 || hit.artworkUrl60 || null, size_bytes: +hit.fileSizeBytes || null, store, checked_at: now };
         ok ? confirmed++ : rejected++;
