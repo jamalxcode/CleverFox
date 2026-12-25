@@ -4009,6 +4009,14 @@
   "facts_hash": "a1641d44e9da6976",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (6 fetched, 2 quoted); 2 quoted confirmations, corrected or added: access.free.value. Only one free summary, then paid plans with a 3-day trial."
  },
+ "cf:app:lakonik/pi-h3": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-25",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "79b6fd715963e48b",
+  "note": "Verification review 2026-12-25: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space; the Space page states no price or way to pay (the site-wide pages fetched were Hugging Face's own, one a user profile)."
+ },
  "cf:app:langchain-com/langchain": {
   "verification_status": "verified",
   "verified_by": "official pages read, 2026-12-24",
@@ -4111,6 +4119,22 @@
   "facts_hash": "42a88df104281381",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations. In-app subscriptions confirmed."
  },
+ "cf:app:lightricks/ltx-2-3": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-25",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "fac94da8ad336c5a",
+  "note": "Verification review 2026-12-25: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space; the Space page states no price or way to pay (the site-wide pages fetched were Hugging Face's own, one a user profile)."
+ },
+ "cf:app:lightricks/ltx-video-distilled": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-25",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "029c1f73a9285e2e",
+  "note": "Verification review 2026-12-25: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space; the Space page states no price or way to pay (the site-wide pages fetched were Hugging Face's own, one a user profile)."
+ },
  "cf:app:liner-corp/olio": {
   "verification_status": "candidate",
   "reviewed_at": "2026-12-24",
@@ -4125,6 +4149,22 @@
   },
   "facts_hash": "5ca1b5828639e047",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations, corrected or added: access.free.value; not verified: no price or payment fact is stated to confirm. App Store shows Free with no in-app purchases."
+ },
+ "cf:app:linoyts/qwen-image-2-1-realtime": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-25",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "6d7463c5e8d52551",
+  "note": "Verification review 2026-12-25: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space; the Space page states no price or way to pay (the site-wide pages fetched were Hugging Face's own, one a user profile)."
+ },
+ "cf:app:linoyts/qwen-image-edit-angles": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-25",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "10966884b7b253cb",
+  "note": "Verification review 2026-12-25: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space; the Space page states no price or way to pay (the site-wide pages fetched were Hugging Face's own, one a user profile)."
  },
  "cf:app:liquid-ai-inc/liquid-apollo": {
   "verification_status": "verified",
@@ -4211,6 +4251,14 @@
   "set_quotes": {},
   "facts_hash": "e38b73e657ae7f2b",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (2 fetched, 1 quoted); 1 quoted confirmations. 10,000 free credits a month confirmed."
+ },
+ "cf:app:lllyasviel/ic-light": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-25",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "d2f47e8a0f0e9323",
+  "note": "Verification review 2026-12-25: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space; the Space page states no price or way to pay (the site-wide pages fetched were Hugging Face's own, one a user profile)."
  },
  "cf:app:llm-datasette-io/llm": {
   "verification_status": "candidate",
@@ -4498,6 +4546,14 @@
   },
   "facts_hash": "60f6abb21208a09a",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 1 quoted); 2 quoted confirmations, corrected or added: access.free.value, access.payment_methods.value; not verified: no price or payment fact is stated to confirm. Pay-as-you-go credits; no free plan stated for generations."
+ },
+ "cf:app:mediasynthesismuseum/stable-video-diffusion": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-25",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "0f6a899bc15ff17e",
+  "note": "Verification review 2026-12-25: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space; the Space page states no price or way to pay (the site-wide pages fetched were Hugging Face's own, one a user profile)."
  },
  "cf:app:meetjamie-ai/jamie": {
   "verification_status": "candidate",
@@ -5201,6 +5257,14 @@
   "facts_hash": "c81fc24273041d13",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (1 fetched, 0 quoted); 0 quoted confirmations. Only the Hugging Face pricing page was fetched; the Space's own page is missing, so nothing is confirmed."
  },
+ "cf:app:nihalgazi/text-to-speech-unlimited": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-25",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "0cdfae4e27382164",
+  "note": "Verification review 2026-12-25: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space; the Space page states no price or way to pay (the site-wide pages fetched were Hugging Face's own, one a user profile)."
+ },
  "cf:app:nine-thirty-five-llc/fliki": {
   "verification_status": "verified",
   "verified_by": "official pages read, 2026-12-24",
@@ -5277,6 +5341,14 @@
   "set_quotes": {},
   "facts_hash": "b957b1cb1edddc8f",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 0 quoted); 0 quoted confirmations; not found on the pages: access.free. Pricing page mentions a free tier after the trial, but the terms say access requires a paid subscription."
+ },
+ "cf:app:not-lain/background-removal": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-25",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "7729c21bc205a7ff",
+  "note": "Verification review 2026-12-25: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space; the Space page states no price or way to pay (the site-wide pages fetched were Hugging Face's own, one a user profile)."
  },
  "cf:app:notion-labs-incorporated/notion": {
   "verification_status": "verified",
@@ -5385,6 +5457,14 @@
   "facts_hash": "2227df02c4efc3f1",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 1 quoted); 1 quoted confirmations. In-app subscriptions confirmed; no free plan stated, so free stays unknown."
  },
+ "cf:app:onise/qwen-image-edit-2509-loras-fast2": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-25",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "3cea281a626ed89b",
+  "note": "Verification review 2026-12-25: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space; the Space page states no price or way to pay (the site-wide pages fetched were Hugging Face's own, one a user profile)."
+ },
  "cf:app:open-notebook-ai/open-notebook": {
   "verification_status": "candidate",
   "reviewed_at": "2026-12-24",
@@ -5392,6 +5472,14 @@
   "set_quotes": {},
   "facts_hash": "b54592a1b581de0d",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (1 fetched, 0 quoted); 0 quoted confirmations. MIT-licensed open source; the page states no price."
+ },
+ "cf:app:openai/whisper": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-25",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "4d76ddb402850e3d",
+  "note": "Verification review 2026-12-25: compared with the official pages fetched that day (3 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space; the Space page states no price or way to pay (the site-wide pages fetched were Hugging Face's own, one a user profile)."
  },
  "cf:app:openart-ai/openart": {
   "verification_status": "verified",
@@ -5628,6 +5716,14 @@
   },
   "facts_hash": "ac09e3b917932426",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (3 fetched, 1 quoted); 2 quoted confirmations, corrected or added: access.free.value. Three free coached sessions a week; Pro subscription or lifetime."
+ },
+ "cf:app:pharmapsychotic/clip-interrogator": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-25",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "9cc82ac65e50a324",
+  "note": "Verification review 2026-12-25: compared with the official pages fetched that day (1 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space; the Space page states no price or way to pay (the site-wide pages fetched were Hugging Face's own, one a user profile)."
  },
  "cf:app:photoroom/photoroom": {
   "verification_status": "verified",

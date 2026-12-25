@@ -12,6 +12,12 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-25: review next 250 (fifth round)
+**Where:** Claude Code session
+**Asked:** "Review next 250".
+**Outcome:** only 64 listings were due (everything else was reviewed in the last 30 days): 37 of them were hidden or merged listings, 15 still had no readable page, and the 12 reviewable ones were Hugging Face Spaces whose pages state no price or way to pay, so they stay "not yet verified" (stored as reviewed, not fetched again for 30 days). Verified stays at 407 of 840. The page fetch now skips hidden and merged listings, and no longer adds /pricing, /plans, /faq or /terms on shared sites (Hugging Face, GitHub, the app stores), where they are the site's own pages (huggingface.co/terms is even a user's profile).
+**Open:** 17 listings are due next (15 with no readable page so far); the rest come due as their 30 days pass or new apps are researched.
+
 ## 2026-12-24: the admin page after the first scans with the free launch sources
 **Where:** Claude Code session
 **Asked:** "check the admin page after the scan".

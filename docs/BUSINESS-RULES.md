@@ -609,3 +609,7 @@ The interface rules behind these (one primary action, defaults, continuation, pr
 - Sitemap `lastmod`: a listing's `last_content_change_at`, else `first_seen_at`; the main page and guides use the build date; New this week and the glossary have none.
 - Not indexed: `admin/`, `status/` (robots.txt Disallow and noindex) and the redirect pages of hidden and merged listings (noindex, canonical to the target).
 - Every generated page carries the shared GoatCounter snippet.
+
+## Verification page fetch (decision 117, refined 25 Dec 2026)
+- Hidden or merged listings are not fetched for review.
+- /pricing, /plans, /faq and /terms are added only on a listing's own site, never on shared sites (Hugging Face, GitHub, GitLab, Codeberg, F-Droid, the App Store, Google Play).

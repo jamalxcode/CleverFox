@@ -4,6 +4,7 @@
 // where the network reaches these sites; output goes to the `pages-cache` branch.
 //
 // Usage: node tools/fetch-pages.mjs [--all] [--max-listings 250] [--offset N] [--out pages-cache]   (--all: verified listings too)
+import { domainOf, SHARED_SITE } from './sitekey.mjs';
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,7 +30,9 @@ export function urlsOf(r) {
   // The publisher's own store listings, and its pricing, plans, FAQ and terms pages if they exist.
   out.push(...(r.app_store_urls || []));
   out.push(...(r.evidence_urls || []));
-  try { const o = new URL(r.url || r.official_urls?.[0]).origin; out.push(...EXTRA_PATHS.map((p) => o + p)); } catch {}
+  // Not on shared sites (Hugging Face, GitHub, the app stores…): their /pricing and /terms are the site's own, not the
+  // app's, and huggingface.co/terms is a user's profile.
+  try { const u = new URL(r.url || r.official_urls?.[0]); if (!(domainOf(u.href) in SHARED_SITE)) out.push(...EXTRA_PATHS.map((p) => u.origin + p)); } catch {}
   return [...new Set(out.filter((u) => typeof u === 'string' && /^https?:\/\//.test(u)))].slice(0, RULES.perListing);
 }
 
@@ -91,7 +94,10 @@ export function toReview({ root: dir = root, all = false, max = Infinity, offset
   // fetched again until then, so each run reaches listings no one has looked at yet.
   const recent = (d) => d && (now - new Date(d)) / 86400000 < 30;
   const reviewedLately = (r) => recent(verifs[r.id]?.reviewed_at) || [...String(r.research_notes || '').matchAll(/Verification review (\d{4}-\d{2}-\d{2})/g)].some((m) => recent(m[1]));
-  const want = (r) => (r.type === 'app' || r.type === 'host') && (all || (r.verification_status !== 'verified' && verifs[r.id]?.verification_status !== 'verified' && !reviewedLately(r)));
+  // Hidden or merged by a hand correction: not listed, so not worth fetching.
+  const corr = readJ(join(dir, 'data', 'corrections.json')) || {};
+  const gone = new Set([...(corr.hide || []), ...(corr.merge || [])].map((c) => c.id));
+  const want = (r) => !gone.has(r.id) && (r.type === 'app' || r.type === 'host') && (all || (r.verification_status !== 'verified' && verifs[r.id]?.verification_status !== 'verified' && !reviewedLately(r)));
   const s = seed.filter(want); const im = imported.filter(want).sort((a, b) => a.id.localeCompare(b.id));
   const room = Math.max(0, max - s.length);
   if (im.length <= room) return [...s, ...im];
