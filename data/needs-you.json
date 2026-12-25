@@ -2,6 +2,12 @@
  "_about": "Hand-kept items for the status page's \"Needs you\" section (tools/health.mjs adds the ones it works out from the data). Set \"done\": true or remove an item once it's handled.",
  "items": [
   {
+   "title": "Create the \"official-page\" label",
+   "why": "\"Is this your app?\" (decision 127) opens an issue form that labels the issue official-page; GitHub drops a template's label if it doesn't exist. The scan also reads issues titled \"Official pricing page:\", so nothing is lost meanwhile.",
+   "todo": "In the repository's Issues > Labels, create a label named official-page (or ask a Claude session with repository access).",
+   "link": "https://github.com/jamalxcode/CleverFox/labels"
+  },
+  {
    "title": "Ask native speakers to review the translations",
    "why": "The Arabic, Hindi, Portuguese, Indonesian and Swahili interface text is a draft. More text and languages wait for this review.",
    "todo": "Share i18n.js (or the main page in each language) with a native speaker, and send their corrections to a Claude session.",

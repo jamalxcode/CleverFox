@@ -260,7 +260,9 @@ export async function fdroid({ fetchImpl = fetch } = {}) {
     const name = a.name || loc.name; const summary = a.summary || loc.summary || '';
     if (!name || !AI_DESC.test(`${name} ${summary}`) && !AI_NAME_STRICT.test(name)) continue;
     const site = a.webSite || a.sourceCode; if (!site) continue;
-    out.push({ key: `fdroid:${a.packageName}`, from: 'fdroid', name, tagline: summary || null, website: site, maker: a.authorName || null, source_url: `https://f-droid.org/packages/${a.packageName}/`, android: true });
+    out.push({ key: `fdroid:${a.packageName}`, from: 'fdroid', name, tagline: summary || null, website: site, maker: a.authorName || null, source_url: `https://f-droid.org/packages/${a.packageName}/`, android: true,
+      // F-Droid's stated licence (SPDX), the evidence tools/autoverify.mjs uses for the free fact (decision 127).
+      ...(a.license ? { license: String(a.license).slice(0, 80) } : {}) });
   }
   return out;
 }

@@ -17,11 +17,14 @@ const OUT = join(root, 'data', 'imported', 'recheck.json');
 export const RULES = { perListing: 6, concurrency: 6, timeoutMs: 20000, brokenAfter: 2, maxUrls: 800, perHostGapMs: 1000, budgetMs: 12 * 60000 };
 const ACCESS_FIELDS = ['free', 'payment_methods', 'countries_available', 'countries_unavailable', 'signup_requirements', 'local_currency_pricing'];
 
+// web.archive.org/web/<timestamp>/<url> -> <url>; any other address unchanged.
+export const liveUrl = (u) => String(u || '').replace(/^https?:\/\/web\.archive\.org\/web\/\d{4,14}[a-z_]*\/(?=https?:\/\/)/, '') || u;
 // The URLs worth watching for one record: where its access facts came from.
 export function watchUrls(r) {
   const accs = r.access ? [r.access] : (r.distributions || []).map((d) => d.access).filter(Boolean);
   const urls = [];
-  for (const a of accs) for (const f of ACCESS_FIELDS) { const u = a[f]?.source_url; if (u && /^https?:\/\//.test(u)) urls.push(u); }
+  // A fact read from an archived copy (decision 127) is re-checked on the live page it copied.
+  for (const a of accs) for (const f of ACCESS_FIELDS) { const u = liveUrl(a[f]?.source_url); if (u && /^https?:\/\//.test(u)) urls.push(u); }
   // The app's or provider's own homepage too: if it's gone, the listing may be discontinued.
   if (r.url && /^https?:\/\//.test(r.url)) urls.unshift(r.url);
   return [...new Set(urls)].slice(0, RULES.perListing + 1);

@@ -1347,3 +1347,8 @@ html.returning .hero-points { flex-direction: row; }
 }
 /* The top bar (and its More menu) above the sticky search row, which shares z-index 30 and comes later in the page. */
 .topbar { z-index: 35; }
+
+/* Per-fact checks in "How we checked this" (decision 127) */
+.fact-checks { list-style: none; padding-left: 0; margin: 6px 0; }
+.fact-checks li { margin: 3px 0; }
+.maker-ln { margin-top: 6px; }

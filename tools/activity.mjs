@@ -8,6 +8,8 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { junkReason, reach, pricingPageFound } from './priority.mjs';
+import { SHARED_SITE, domainOf } from './sitekey.mjs';
 
 export const RULES = {
   days: 30, // the timeline covers today and the 30 UTC days before it
@@ -56,6 +58,7 @@ export function loadInputs(dir = root) {
     appSources: imp('app-sources.json'), appsResearched: imp('apps-researched.json'), hostsResearched: imp('hosts-researched.json'),
     torrents: imp('torrents.json'), mirrors: imp('mirrors.json'), nostrface: imp('nostrface.json'), modelscope: imp('modelscope.json'),
     recheck: imp('recheck.json'), appstore: imp('appstore.json'), benchmarks: imp('benchmarks.json'),
+    autoverify: imp('autoverify.json'), suggested: imp('suggested-pages.json'),
   };
 }
 
@@ -470,7 +473,7 @@ function sourcesHtml(rows, now) {
   const tr = (r) => `<tr class="st-${r.status}${r.sub ? ' sub' : ''}"><th scope="row">${r.sub ? '<span aria-hidden="true">↳ </span>' : ''}${esc(r.name)}</th><td>${esc(r.about)}${r.note ? `<br><span class="muted small">${esc(r.note)}</span>` : ''}</td><td class="muted">${esc(r.from)}</td><td>${r.at ? `${esc(ago(now, r.at))}<br><span class="muted small">${esc(utc(r.at))}</span>` : '<span class="muted">never</span>'}</td><td class="num">${r.count == null ? '<span class="muted">–</span>' : esc(fmtN(r.count))}</td><td><span class="pill pill-${r.status}">${esc(STATUS_LABEL[r.status])}</span>${r.reason ? `<br><span class="small">${esc(r.reason)}</span>` : ''}</td></tr>`;
   return `<div class="cmp-scroll adm-scroll"><table class="cmp adm-table"><thead><tr><th scope="col">Source</th><th scope="col">What it is</th><th scope="col">Read from</th><th scope="col">Last checked</th><th scope="col">Items</th><th scope="col">Status</th></tr></thead><tbody>${rows.map(tr).join('')}</tbody></table></div>`;
 }
-export function adminPage({ rows, tl, now = new Date() }) {
+export function adminPage({ rows, tl, now = new Date(), ver = null }) {
   const n = (s) => rows.filter((r) => r.status === s).length;
   const failed = n('failed'); const look = n('look'); const skipped = n('skipped');
   const head = failed || look ? `⚠️ ${failed} failed · ${look} need${look === 1 ? 's' : ''} a look` : '✅ Every source answered';
@@ -506,6 +509,8 @@ export function adminPage({ rows, tl, now = new Date() }) {
 .adm-chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
 .adm-chip .cnt { font-variant-numeric: tabular-nums; opacity: 1; }
 .adm-day h3 { font-size: 1.05rem; margin: 22px 0 2px; }
+.adm-list { padding-left: 22px; overflow-wrap: anywhere; }
+.adm-list li { margin: 3px 0; }
 .adm-daykinds { margin: 0 0 8px; }
 .adm-events { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
 .ev { display: flex; gap: 10px; padding: 6px 0 6px 10px; border-bottom: 1px solid var(--line); min-width: 0; }
@@ -524,10 +529,11 @@ export function adminPage({ rows, tl, now = new Date() }) {
 <h1>🛠️ Admin: sources and activity</h1>
 <p class="adm-sum"><strong>${head}</strong> <span class="muted">· ${rows.length} sources and feeds${skipped ? `, ${skipped} skipped` : ''} · made ${esc(utc(now))}</span></p>
 <p class="muted">Not for the public: where every feed comes from, and what each one brought, newest first. X posts show links and counts only, never their text.</p>
-<p><a href="#sources-h">Sources</a> · <a href="#activity-h">Activity</a> · <a href="activity.json">activity.json</a></p>
+<p><a href="#sources-h">Sources</a> · ${ver ? '<a href="#verify-h">Verification</a> · ' : ''}<a href="#activity-h">Activity</a> · <a href="activity.json">activity.json</a></p>
 <h2 id="sources-h">📡 Sources</h2>
 <p class="muted">Every source on the <a href="../status/">status page</a>, with each makers' news feed, YouTube channel and app source on its own row, plus the daily access re-check, App Store check and benchmarks.</p>
 ${sourcesHtml(rows, now)}
+${ver ? verifyHtml(ver) : ''}
 <h2 id="activity-h">🗓️ Activity</h2>
 <p class="muted">Today back ${RULES.days} days (UTC), newest first: ${fmtN(tl.items)} updates in ${fmtN(tl.entries)} entries${tl.truncated ? ` (the oldest ${fmtN(tl.truncated)} entries left out)` : ''}. Each item sits at its own date (posted, published or first listed); items with no date of their own sit at the time a scan saw them and are marked <span class="ev-seen">seen</span>. A dot instead of a time means a date only. More than ${RULES.foldAfter} items of one kind on one day are folded into one entry.</p>
 ${chips}
@@ -566,6 +572,36 @@ ${chips}
 `;
 }
 
+// ---------- verification (decision 127) ----------
+// Where verification stands, the "Check before review" list (likely junk, set aside before pages are fetched; item 17)
+// and "Needs a URL" (the unverified listings with the most reach whose pricing page wasn't found; item 20).
+export const VERIFY_LISTS = { needsUrl: 30, junk: 60 };
+export function verification(inp = {}, now = new Date()) {
+  const recs = arr(inp.catalog?.records).filter((r) => r.type === 'app' || r.type === 'host');
+  const appstore = inp.appstore?.apps || {}; const xbuzz = inp.x?.buzz || {}; const sugg = inp.suggested?.listings || {};
+  const un = recs.filter((r) => r.verification_status !== 'verified');
+  const ver = recs.filter((r) => r.verification_status === 'verified');
+  const byRules = {}; for (const r of ver.filter((x) => x.verified_by_rules)) { const k = String(r.verified_by_rules).replace(/, \d{4}-.*$/, ''); byRules[k] = (byRules[k] || 0) + 1; }
+  const partly = un.filter((r) => r.access?.free?.check || r.access?.payment_methods?.check).length;
+  const junk = un.map((r) => ({ r, why: junkReason(r, { appstore }) })).filter((x) => x.why).slice(0, VERIFY_LISTS.junk);
+  const own = (r) => { const d = domainOf(r.url || r.official_urls?.[0]); return d && !(d in SHARED_SITE); };
+  const needsUrl = un.filter((r) => own(r) && !pricingPageFound(r) && !junkReason(r, { appstore }) && !sugg[r.id]?.length)
+    .map((r) => ({ r, reach: reach(r, { appstore, xbuzz, seed: !r.research }) })).sort((a, b) => b.reach - a.reach || a.r.id.localeCompare(b.r.id)).slice(0, VERIFY_LISTS.needsUrl);
+  return { total: recs.length, verified: ver.length, manual: ver.filter((r) => r.verification_method === 'manual').length, byRules, partly, junk, needsUrl, suggested: Object.values(sugg).flat().length, checkedAt: inp.autoverify?.checked_at || null };
+}
+const listingLink = (r) => { const p = r.id.replace(/^cf:/, '').replace(/:/, '/'); return `<a href="../l/${esc(p)}/">${esc(r.name)}</a>`; };
+function verifyHtml(v) {
+  const rules = Object.entries(v.byRules).map(([k, n]) => `${esc(k)} ${fmtN(n)}`).join(' · ') || 'none yet';
+  return `<h2 id="verify-h">✅ Verification</h2>
+<p><strong>${fmtN(v.verified)} of ${fmtN(v.total)}</strong> apps and hosts verified: ${fmtN(v.manual)} by reading their official pages, ${fmtN(v.verified - v.manual)} from official data by rules (${rules}). ${fmtN(v.partly)} more have some facts checked. ${v.suggested ? `${fmtN(v.suggested)} pricing pages suggested by makers are on the fetch list.` : ''}</p>
+<h3 id="needs-url-h">🔗 Needs a URL</h3>
+<p class="muted">The unverified listings with the most reach whose pricing or plans page wasn't found on their own site. Paste the address into the listing's seed record (or its <code>official_urls</code>) so the next page fetch reads it.</p>
+${v.needsUrl.length ? `<ol class="adm-list">${v.needsUrl.map(({ r }) => `<li>${listingLink(r)} <span class="muted small">· ${esc(r.publisher_name || r.publisher || '')} · <a href="${esc(r.url || r.official_urls?.[0] || '')}" rel="noopener">${esc(domainOf(r.url || r.official_urls?.[0]) || '')}</a> · <code>${esc(r.id)}</code></span></li>`).join('')}</ol>` : '<p class="muted">None.</p>'}
+<h3 id="junk-h">🧐 Check before review</h3>
+<p class="muted">Likely not an AI app, or a look-alike (the rules of decision 112). Their pages are not fetched for review. Nothing is hidden automatically: to hide one, add it to <code>data/corrections.json</code> with a reason.</p>
+${v.junk.length ? `<ul class="adm-list">${v.junk.map(({ r, why }) => `<li>${listingLink(r)} <span class="muted small">· ${esc(why)} · <code>${esc(r.id)}</code></span></li>`).join('')}</ul>` : '<p class="muted">None.</p>'}`;
+}
+
 // activity.json: the same as the page, as data (no X post text: it is never collected).
 export function toJson({ rows, tl, now }) {
   const it = (x) => ({ kind: x.kind, at: x.dateOnly ? dayKey(x.at) : x.at.toISOString(), seen: x.seen || undefined, title: x.title, url: x.url || undefined, listings: arr(x.listings).length ? x.listings : undefined, meta: arr(x.meta).filter(Boolean) });
@@ -580,7 +616,10 @@ export function toJson({ rows, tl, now }) {
 export function build(inp, now = new Date()) {
   const rows = safe(() => sourceRows(inp, now), []);
   const tl = safe(() => timeline(collect(inp, now), now), { days: [], counts: {}, items: 0, entries: 0, truncated: 0 });
-  return { rows, tl, html: adminPage({ rows, tl, now }), json: toJson({ rows, tl, now }) };
+  const ver = safe(() => verification(inp, now), null);
+  const json = toJson({ rows, tl, now });
+  if (ver) json.verification = { verified: ver.verified, total: ver.total, manual: ver.manual, by_rules: ver.byRules, partly: ver.partly, needs_url: ver.needsUrl.map(({ r, reach: n }) => ({ id: r.id, name: r.name, url: r.url || null, reach: n })), check_before_review: ver.junk.map(({ r, why }) => ({ id: r.id, name: r.name, reason: why })) };
+  return { rows, tl, ver, html: adminPage({ rows, tl, now, ver }), json };
 }
 
 async function main() {

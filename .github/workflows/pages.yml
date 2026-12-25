@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       mode: { description: 'auto (full refresh if the last was 20+ hours ago, else a quick X scan), full or x', type: choice, options: [auto, full, x], default: auto }
-permissions: { contents: write, pages: write, id-token: write }
+permissions: { contents: write, pages: write, id-token: write, issues: read }
 concurrency: { group: pages, cancel-in-progress: false }
 jobs:
   deploy:
@@ -45,10 +45,12 @@ jobs:
         if: steps.mode.outputs.mode == 'x'
         env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}" }
         run: node tools/import.mjs --x-only && node tools/providers.mjs && node tools/autoresearch.mjs && node tools/hostresearch.mjs && node tools/mirrors.mjs && node tools/nostrface.mjs && node tools/pirateface.mjs
-      - name: Full refresh - import from Hugging Face and the Ollama library, benchmarks, providers, App Store, re-check
+      # Decision 127: after the App Store check, official data confirms facts by rules (App Store, Google Play, F-Droid,
+      # repository licences, Hugging Face ZeroGPU Spaces), and makers' suggested pricing pages are read from issues.
+      - name: Full refresh - import from Hugging Face and the Ollama library, benchmarks, providers, App Store, official data, re-check
         if: steps.mode.outputs.mode == 'full'
-        env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}", AA_API_KEY: "${{ secrets.AA_API_KEY }}" }
-        run: node tools/import.mjs && node tools/benchmarks.mjs && node tools/providers.mjs && node tools/autoresearch.mjs && node tools/hostresearch.mjs && node tools/appstore.mjs && node tools/recheck.mjs && node tools/mirrors.mjs && node tools/nostrface.mjs && node tools/pirateface.mjs
+        env: { HF_TOKEN: "${{ secrets.HF_TOKEN }}", AA_API_KEY: "${{ secrets.AA_API_KEY }}", GH_TOKEN: "${{ github.token }}" }
+        run: node tools/import.mjs && node tools/benchmarks.mjs && node tools/providers.mjs && node tools/autoresearch.mjs && node tools/hostresearch.mjs && node tools/appstore.mjs && node tools/autoverify.mjs && node tools/suggested-pages.mjs && node tools/recheck.mjs && node tools/mirrors.mjs && node tools/nostrface.mjs && node tools/pirateface.mjs
       - name: Validate and build the catalog
         # health.mjs gets only whether each secret is set (true/false), for the status page's "Needs you".
         env:

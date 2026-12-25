@@ -175,6 +175,8 @@ The same search, choices and counts as decision 98 in about 40% of the height (5
 
 - **Every fact links to its source** behind ⓘ, with the date it was checked.
 - **Unchecked apps and hosts** show "⚠️ Not yet verified" as their first badge (auto-researched ones say "collected automatically from official pages"), with a dashed border, and are kept out of picks and guides.
+- **Per-fact checks (decision 127):** a price or payment fact confirmed at an official source shows ✔ (its title names how: official pages read, App Store data, Google Play listing, F-Droid, the repository's licence, Hugging Face docs and Space status, with the date and quote) wherever it appears, also on listings that aren't verified. A card of an unverified listing with some facts checked says "✓ free plan checked · rest not yet" (or "some ways to pay") in place of "Collected automatically"; "How we checked this" lists each fact as checked or not yet. Listings verified by rules read "Confirmed automatically from official data (…); not checked by hand".
+- **"Is this your app?" (decision 127):** unverified app and host pages end with one quiet line, "Is this your app? Tell us the address of its official pricing page so we can check it.", linking to a pre-filled GitHub issue form that asks only for the address.
 - **Removed at its source:** a listing whose source page is gone stays, with "⚠️ Removed at its source" (decision 86).
 - **Community versions are grouped:** copies of a listed model by other publishers sit under the original ("+N community versions"). A filter or any search shows them, and each keeps its own page.
 - **Estimates say so:** "≈ 4 GB+ recommended (estimate)". Publishers' own benchmark scores say "self-reported".

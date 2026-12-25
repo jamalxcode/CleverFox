@@ -151,3 +151,7 @@ The 10:28 PM Kuwait scan failed its page check (12 px of sideways scrolling at 3
 
 ## The More menu opened far below its button in Safari (25 Dec 2026)
 `.more-pop` was `position: fixed` with no top or left (so the scrolling top-bar row couldn't clip it). Browsers then use its "static position", and Safari kept it where the button was before the page scrolled. It also sat under the sticky search row, which shares z-index 30 and comes later in the page. Fixed: the menu is placed under its button by script on open, scroll and resize, and the top bar is z-index 35. A fixed-position popup always needs explicit coordinates.
+
+## The App Store speaks the storefront's language (25 Dec 2026)
+Reading in-app purchases from Apple's listing pages first failed for 35 of 80 apps: pages from the China and other storefronts came in Chinese ("信息" for Information), the China storefront has no Seller line at all (it names the developer at the top), and Apple's `formattedPrice` is localized ("免费", not "Free"). Fixed by asking for English (`?l=en-GB`), accepting the developer line, and using the numeric `price` from the lookup instead of the formatted text. Apple also writes "In‑App Purchases" with a non-breaking hyphen (U+2011) under the app's name, so text is normalized before matching.
+

@@ -57,7 +57,31 @@ function applySet(obj, path, value, sq, date) {
     return;
   }
   if (!sq?.url) return;
-  if (claim && typeof claim === 'object') Object.assign(claim, { source_url: sq.url, source_type: 'official', observed_at: date ? `${date}T00:00:00Z` : claim.observed_at, quote: sq.quote });
+  // A fact read from an archived copy (Wayback Machine, decision 127) is dated by the copy, not the review.
+  const arch = archivedAt(sq.url);
+  if (claim && typeof claim === 'object') Object.assign(claim, { source_url: sq.url, source_type: 'official', observed_at: arch || (date ? `${date}T00:00:00Z` : claim.observed_at), quote: sq.quote });
+}
+// The date of a Wayback Machine copy (web.archive.org/web/<YYYYMMDDhhmmss>/<url>), or null.
+export function archivedAt(url) {
+  const m = String(url || '').match(/^https?:\/\/web\.archive\.org\/web\/(\d{4})(\d{2})(\d{2})(\d{2})?(\d{2})?(\d{2})?[a-z_]*\//);
+  return m ? `${m[1]}-${m[2]}-${m[3]}T${m[4] || '00'}:${m[5] || '00'}:${m[6] || '00'}Z` : null;
+}
+// Per-fact checks (decision 127): each material fact a review confirmed or corrected with a quote, so a listing shows
+// which facts were checked even when it isn't verified as a whole.
+export function reviewChecks(rv) {
+  const out = {};
+  for (const p of MATERIAL) {
+    const sq = Object.entries(rv.set_quotes || {}).find(([k]) => k === p || k.startsWith(p + '.'))?.[1];
+    const c = sq || (rv.confirmed || []).find((x) => covers(x.field, p));
+    if (c?.url && c.quote) out[p] = { url: c.url, quote: String(c.quote).slice(0, 300), ...(archivedAt(c.url) ? { archived: archivedAt(c.url) } : {}) };
+  }
+  return out;
+}
+export function applyChecks(rec, checks, date) {
+  for (const [p, c] of Object.entries(checks || {})) {
+    const claim = getPath(rec, p);
+    if (claim && typeof claim === 'object' && !Array.isArray(claim) && stated(claim)) claim.check = { by: 'review', at: date ? `${String(date).slice(0, 10)}T00:00:00Z` : null, url: c.url, quote: c.quote, ...(c.archived ? { archived: c.archived } : {}) };
+  }
 }
 const stated = (c) => c != null && !(typeof c === 'object' && !Array.isArray(c) && (c.value === 'unknown' || c.value == null)) && c !== 'unknown';
 // Field names in reviews may be "access.free", "access.free.value" or just "free".
@@ -103,6 +127,7 @@ export function applyVerifications(records, verifs, isImported = () => true) {
     for (const [p, val] of Object.entries(v.set || {})) applySet(copy, p, val, v.set_quotes?.[p], v.reviewed_at);
     if (v.facts_hash && factsHash(copy) !== v.facts_hash) { n.stale++; r.verification_status = r.verification_status === 'verified' ? 'candidate' : r.verification_status; delete r.verified_by; continue; }
     for (const [p, val] of Object.entries(v.set || {})) applySet(r, p, val, v.set_quotes?.[p], v.reviewed_at);
+    applyChecks(r, v.checks, v.reviewed_at);
     if (v.verification_status === 'verified') { r.verification_status = 'verified'; r.verified_by = v.verified_by; }
     else { if (r.verification_status === 'verified') r.verification_status = 'candidate'; delete r.verified_by; }
     if (v.note) r.research_notes = `${r.research_notes ? r.research_notes + ' ' : ''}${v.note}`;
@@ -131,11 +156,12 @@ export function applyReviews(reviews, { pagesDir, date, findRecord, texts: texts
     if (kind === 'seed') {
       for (const [p, v] of Object.entries(rv.set || {})) { applySet(rec, p, v, rv.set_quotes?.[p], date); report.corrections++; }
       rec.research_notes = `${rec.research_notes ? rec.research_notes + ' ' : ''}${summary}`;
+      applyChecks(rec, reviewChecks(rv), date);
       setStatus(rec, verified, date);
     } else {
       const after = structuredClone(rec);
       for (const [p, v] of Object.entries(rv.set || {})) { applySet(after, p, v, rv.set_quotes?.[p], date); report.corrections++; }
-      verifs[rv.id] = { verification_status: verified ? 'verified' : 'candidate', ...(verified ? { verified_by: `official pages read, ${date}` } : {}), reviewed_at: date, set: rv.set || {}, set_quotes: rv.set_quotes || {}, facts_hash: factsHash(after), note: summary };
+      verifs[rv.id] = { verification_status: verified ? 'verified' : 'candidate', ...(verified ? { verified_by: `official pages read, ${date}` } : {}), reviewed_at: date, set: rv.set || {}, set_quotes: rv.set_quotes || {}, facts_hash: factsHash(after), checks: reviewChecks(rv), note: summary };
       report.imported++;
     }
     if (verified) report.verified.push(rv.id);

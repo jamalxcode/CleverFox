@@ -1,0 +1,23 @@
+name: Official pricing page for a listing
+description: Is this your app or service? Tell us only the address of its official pricing or plans page.
+title: "Official pricing page: "
+labels: ["official-page"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        CleverFox checks a listing's facts only on its own official pages. Give the address of your official pricing or plans page: we read that page automatically, and only what it says is used. The address must be on the listing's own website. Nothing else written here is used.
+  - type: input
+    id: listing
+    attributes:
+      label: Listing
+      description: The CleverFox listing id (filled in when you come from the listing page), for example cf:app:maker/name
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Official pricing or plans page
+      description: An address on the listing's own website, for example https://example.com/pricing
+    validations:
+      required: true
