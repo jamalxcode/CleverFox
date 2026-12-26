@@ -155,3 +155,8 @@ The 10:28 PM Kuwait scan failed its page check (12 px of sideways scrolling at 3
 ## The App Store speaks the storefront's language (25 Dec 2026)
 Reading in-app purchases from Apple's listing pages first failed for 35 of 80 apps: pages from the China and other storefronts came in Chinese ("信息" for Information), the China storefront has no Seller line at all (it names the developer at the top), and Apple's `formattedPrice` is localized ("免费", not "Free"). Fixed by asking for English (`?l=en-GB`), accepting the developer line, and using the numeric `price` from the lookup instead of the formatted text. Apple also writes "In‑App Purchases" with a non-breaking hyphen (U+2011) under the app's name, so text is normalized before matching.
 
+## Blender from a script (decision 129)
+- Joining parts keeps the active object's scale: apply transforms before reading vertex positions, or painted colours land in the wrong places.
+- Fur from geometry nodes on a mesh object comes out as plain curves that Cycles doesn't draw; put the node tree on a hair curves object that reads the body with Object Info.
+- The "AgX" view turned saturated orange salmon; Filmic kept the fox's colour. Ubuntu's Blender has no denoiser, so renders need more samples.
+

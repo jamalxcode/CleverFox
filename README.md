@@ -114,7 +114,7 @@ The fox never quietly drops anything:
 
 ## 😎 The look
 
-Calm and app-store clean: a slim fox banner ("AI you can actually use, **wherever you live.**") with three quick links (🆓 Free to start · 🪙 Pay without a card · 💻 Runs on your computer), a Find card with My country beside the picks, both columns level top and bottom, one easy-to-read typeface, soft cards with the real app icon from the App Store (or a coloured badge for the maker), and emojis only where they mean something (🆕 new, 🔥 trending, 💬 talked about on X, ▶️ on YouTube). Every card shows its answers as short chips ("✓ Fits 8 GB", "✓ No card needed"); switch to **List** to scan a dozen at a glance. The fox picks one thing a day for you (🦊 Today's pick), hops when you save something, and has keyboard shortcuts for the impatient (`?`). Underneath it's still the **Matrix** look, neon green with faint digital rain and a warm orange accent, and every colour passes WCAG AA. Prefer daylight? One tap cycles 🌗 **In between** (softer slate, colour-blind-friendly) and ☀️ **Light**. The interface also comes in English, العربية, हिन्दी, Português, Bahasa Indonesia and Kiswahili.
+Calm and app-store clean: a 3D fox mascot with real fur and sunglasses (rendered in Blender), a slim banner ("AI you can actually use, **wherever you live.**") with three quick links (🆓 Free to start · 🪙 Pay without a card · 💻 Runs on your computer), a Find card with My country beside the picks, both columns level top and bottom, one easy-to-read typeface, soft cards with the real app icon from the App Store (or a coloured badge for the maker), and emojis only where they mean something (🆕 new, 🔥 trending, 💬 talked about on X, ▶️ on YouTube). Every card shows its answers as short chips ("✓ Fits 8 GB", "✓ No card needed"); switch to **List** to scan a dozen at a glance. The fox picks one thing a day for you (🦊 Today's pick), hops when you save something, and has keyboard shortcuts for the impatient (`?`). Underneath it's still the **Matrix** look, neon green with faint digital rain and a warm orange accent, and every colour passes WCAG AA. Prefer daylight? One tap cycles 🌗 **In between** (softer slate, colour-blind-friendly) and ☀️ **Light**. The interface also comes in English, العربية, हिन्दी, Português, Bahasa Indonesia and Kiswahili.
 
 ## 🧰 Under the hood
 
@@ -142,7 +142,7 @@ npm run serve                  # then open http://localhost:8000
 | [Business rules](docs/BUSINESS-RULES.md) | every rule and number the code applies |
 | [Interface rules](docs/INTERFACE-RULES.md) | how the pages look and behave |
 | [Workflow](docs/WORKFLOW.md) | the daily pipeline and how changes are made |
-| [Decisions](docs/DECISIONS.md) | 128 numbered decisions, each with the why |
+| [Decisions](docs/DECISIONS.md) | 129 numbered decisions, each with the why |
 | [Design ideas](docs/DESIGN-IDEAS.md) | built, planned, still open, and turned down (with reasons) |
 | [Lessons learned](docs/LESSONS.md) | what broke or surprised us, so it doesn't happen twice |
 | [Conversation log](docs/CONVERSATIONS.md) | notes from every design session |

@@ -12,6 +12,11 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-26: the mascot in 3D
+**Where:** Claude Code session
+**Asked:** "run the graphics through blender to bring the look to a more modern 3D style, almost real shapes".
+**Outcome:** decision 129: the fox rebuilt as a Blender script (Blender 4.0 from Ubuntu's packages; blender.org is blocked here), with fur from geometry nodes and Cycles renders; new banner fox, logo, favicon, app icon and link preview, same sizes. Page check passed.
+
 ## 2026-12-26: an even Find card
 **Where:** Claude Code session
 **Asked:** "my country box is kind of lopsided, how can we fix it? give me 5 suggestions" (with a Safari screenshot), then "do 2 and 1", then "update repo readme design ideas convo".

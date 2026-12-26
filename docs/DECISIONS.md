@@ -879,3 +879,8 @@ See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questi
 **Why:** both columns now share a top and a bottom and read as one card; the change is CSS only and keeps everything where people expect it.
 **Not done (open):** filling the empty middle before a country is chosen (a greyed preview of ways to pay), moving My country into the picks row as a fourth card, or a slim country strip above the picks.
 
+### 129. The mascot in 3D
+**Situation:** the owner asked to "run the graphics through blender to bring the look to a more modern 3D style, almost real shapes" (26 Dec 2026). The mascot, logo, icons and link-preview image were flat illustrations.
+**Decision:** the fox is rebuilt in Blender (`img/source/fox3d.py`): solid shapes fused into one body with the original's pose and markings (orange coat, cream chest, cheeks and tail tip, dark legs and ear tips, pale inner ears), real fur grown with geometry nodes, glossy round sunglasses, rendered in Cycles with soft studio light and a contact shadow. From the renders come `fox.webp`, `fox-logo.webp`, `favicon-32.png` (the face only, so it reads at 32 px), `apple-touch-icon.png` and `og.jpg` (same text, new fox). Every image keeps its size and shape, so no page layout changes. The mascot's alt text drops "smiling" (the smile is hidden by the fur).
+**Why:** a plush, almost real fox looks current while keeping the character people know; a script rather than hand modelling means the mascot can be re-rendered (new poses, sizes) by anyone with Blender.
+
