@@ -1,0 +1,9411 @@
+{
+ "at": "2026-12-26T19:47:45.692Z",
+ "rows": {
+  "Hugging Face models (import)": {
+   "count": 3541,
+   "at": "2026-12-26T01:07:35Z",
+   "every": "daily"
+  },
+  "Hugging Face datasets (import)": {
+   "count": 909,
+   "at": "2026-12-26T01:10:55Z",
+   "every": "daily"
+  },
+  "Ollama (import)": {
+   "count": 294,
+   "at": "2026-12-26T01:07:35Z",
+   "every": "daily"
+  },
+  "X": {
+   "count": 37,
+   "at": "2026-12-19T00:13:50.345Z",
+   "every": "scan",
+   "paused": "X paused: its credits are used up (HTTP 402) since 24 December; tried again once a day",
+   "note": "0 of today's 215 reads used, 705 this month · launches meanwhile from free sources: 68 this week"
+  },
+  "Hugging Face new releases": {
+   "count": 126,
+   "at": "2026-12-26T19:41:36.063Z",
+   "every": "scan"
+  },
+  "llm-releases.com": {
+   "count": 108,
+   "at": "2026-12-26T19:41:36.300Z",
+   "every": "scan"
+  },
+  "GitHub": {
+   "count": 576,
+   "at": "2026-12-26T19:41:45.723Z",
+   "every": "scan"
+  },
+  "YouTube": {
+   "count": 132,
+   "at": "2026-12-26T19:41:52.709Z",
+   "every": "scan",
+   "note": "reviews for 103 listings"
+  },
+  "OpenRouter": {
+   "count": 493,
+   "at": "2026-12-26T19:42:07.570Z",
+   "every": "scan",
+   "note": "31 new"
+  },
+  "Makers' news feeds": {
+   "count": 70,
+   "at": "2026-12-26T19:42:07.621Z",
+   "every": "scan",
+   "note": ""
+  },
+  "Hugging Face Daily Papers": {
+   "count": 15,
+   "at": "2026-12-26T19:42:09.151Z",
+   "every": "scan"
+  },
+  "Hacker News": {
+   "count": 1,
+   "at": "2026-12-26T19:42:09.566Z",
+   "every": "scan",
+   "quiet": true
+  },
+  "App Store searches": {
+   "count": 60,
+   "at": "2026-12-26T17:59:22.403Z",
+   "every": "daily"
+  },
+  "Product Hunt": {
+   "count": 20,
+   "at": "2026-12-26T19:42:10.833Z",
+   "every": "scan"
+  },
+  "Replicate": {
+   "count": 101,
+   "at": "2026-12-26T19:41:59.761Z",
+   "every": "scan"
+  },
+  "Auto-research": {
+   "count": 746,
+   "at": "2026-12-26T19:45:18.327Z",
+   "every": "scan"
+  },
+  "App sources": {
+   "count": 806,
+   "at": "2026-12-26T19:44:32.217Z",
+   "every": "daily",
+   "bad": false,
+   "note": "charts 150, china 38, makers 20, developers 51, spaces 110, homebrew 150, fdroid 50, wikidata 87, awesome 150"
+  },
+  "Quarantined records": {
+   "count": 0,
+   "at": "2026-12-26T19:47:14.289Z",
+   "every": "scan",
+   "quiet": true,
+   "bad": false,
+   "note": ""
+  },
+  "Host research": {
+   "count": 74,
+   "at": "2026-12-26T19:45:18.523Z",
+   "every": "scan",
+   "note": "80 skipped (not readable or no AI hosting found)"
+  },
+  "Official torrents": {
+   "count": 1,
+   "at": "2026-12-26T19:44:32.254Z",
+   "every": "scan",
+   "bad": false,
+   "note": "1 official page(s)"
+  },
+  "ModelScope": {
+   "count": 1935,
+   "at": "2026-12-26T19:44:32.154Z",
+   "every": "scan",
+   "note": "1080 from watched makers"
+  },
+  "Pirate Face": {
+   "count": 1976,
+   "at": "2026-12-26T19:45:36.409Z",
+   "every": "scan",
+   "note": "2142 CleverFox models there; 60 pages read this run"
+  },
+  "Verified mirrors (OpenFace)": {
+   "count": 776,
+   "at": "2026-12-26T19:45:21.596Z",
+   "every": "daily",
+   "note": "2 checked this run"
+  },
+  "Verified mirrors (NostrFace)": {
+   "count": 1337,
+   "at": "2026-12-26T19:45:30.118Z",
+   "every": "scan",
+   "note": "4406 archives there; 100 checked this run, 2 via OpenFace's check"
+  },
+  "API model lists": {
+   "count": 12,
+   "at": "2026-12-26T19:42:11.194Z",
+   "every": "scan",
+   "bad": false,
+   "note": "0 new model name(s) in 14 days · not read: Fireworks AI (no model names found (705558 characters; drawn by scripts?))"
+  },
+  "Changelogs": {
+   "count": 11,
+   "at": "2026-12-26T19:42:23.906Z",
+   "every": "scan",
+   "bad": false,
+   "note": "4 change(s) in 14 days · not read: Gemini API changelog (page too short (45 characters; a bot wall or drawn by scripts))"
+  },
+  "Makers' Hugging Face": {
+   "count": 83,
+   "at": "2026-12-26T19:42:34.048Z",
+   "every": "scan",
+   "note": "150 of 282 organisations read this scan"
+  },
+  "Bluesky": {
+   "count": 37,
+   "at": "2026-12-26T19:42:59.461Z",
+   "every": "scan",
+   "quiet": true,
+   "note": "11 of 11 accounts read"
+  },
+  "Techmeme": {
+   "count": 23,
+   "at": "2026-12-26T19:43:03.211Z",
+   "every": "scan",
+   "quiet": true
+  },
+  "Google News": {
+   "count": 0,
+   "at": "2026-12-26T19:43:03.734Z",
+   "every": "scan",
+   "quiet": true,
+   "skipped": "news.google.com's robots.txt disallows /rss/search, so Google News isn't read"
+  },
+  "Labs' GitHub": {
+   "count": 33,
+   "at": "2026-12-26T19:43:03.754Z",
+   "every": "scan",
+   "quiet": true,
+   "note": "21 of 21 accounts read"
+  },
+  "Launch signals (free sources)": {
+   "count": 143,
+   "at": "2026-12-26T19:42:11.194Z",
+   "every": "scan",
+   "quiet": true,
+   "note": "hf-maker 83, github-lab 33, hf-new 19, openrouter 18, changelog 4, bluesky 2"
+  },
+  "Catalog": {
+   "count": 5100,
+   "at": "2026-12-26T19:47:15Z",
+   "every": "scan"
+  }
+ },
+ "flagged": {
+  "Hugging Face models (import)": [],
+  "Hugging Face datasets (import)": [],
+  "Ollama (import)": [],
+  "X": [
+   "paused: X paused: its credits are used up (HTTP 402) since 24 December; tried again once a day"
+  ],
+  "Hugging Face new releases": [],
+  "llm-releases.com": [],
+  "GitHub": [],
+  "YouTube": [],
+  "OpenRouter": [],
+  "Makers' news feeds": [],
+  "Hugging Face Daily Papers": [],
+  "Hacker News": [],
+  "App Store searches": [],
+  "Product Hunt": [],
+  "Replicate": [],
+  "Auto-research": [],
+  "App sources": [],
+  "Quarantined records": [],
+  "Host research": [],
+  "Official torrents": [],
+  "ModelScope": [],
+  "Pirate Face": [],
+  "Verified mirrors (OpenFace)": [],
+  "Verified mirrors (NostrFace)": [],
+  "API model lists": [],
+  "Changelogs": [],
+  "Makers' Hugging Face": [],
+  "Bluesky": [],
+  "Techmeme": [],
+  "Google News": [
+   "skipped: news.google.com's robots.txt disallows /rss/search, so Google News isn't read"
+  ],
+  "Labs' GitHub": [],
+  "Launch signals (free sources)": [],
+  "Catalog": []
+ },
+ "problems": 0,
+ "needs": [
+  {
+   "title": "Check 287 apps and hosts at their official pages",
+   "why": "Until then they show \"not yet verified\" and stay out of picks and guides.",
+   "todo": "Run the \"Fetch pages for verification\" workflow, then ask a Claude session to review the saved pages and apply the verification.",
+   "link": "https://github.com/jamalxcode/CleverFox/actions/workflows/fetch-pages.yml",
+   "items": "Karnak Chat, BelMasry, Z.ai Chat, Kanana, Botnoi Voice, Kimi and 281 more"
+  },
+  {
+   "title": "Re-check 38 listings whose pages no longer show a listed fact",
+   "why": "The daily re-check found a free plan or a way to pay missing from its official page, or the page gone. Those listings show a warning meanwhile.",
+   "todo": "Ask a Claude session to re-verify these listings against their official pages and update the facts.",
+   "items": "ChatGPT, Gemini, uLesson, Falcon Chat, Vira, Wrtn and 32 more"
+  },
+  {
+   "title": "Research 170 queued apps by hand",
+   "why": "Popular in app stores, but auto-research couldn't find enough on their own pages (for example, no website), so they aren't listed yet.",
+   "todo": "Ask a Claude session to research them, or leave them.",
+   "items": "Grok - AI Assistant (already researched from another source), Meta AI (already researched from another source), Chatbot AI Assistant - Genie (already researched from another source), Character AI: Chat, Talk, Text (already researched from another source), AI Chat Assistant – ChatNow (already researched from another source), Chat AI: Ask Agent Anything (already researched from another source) and 164 more",
+   "optional": true
+  },
+  {
+   "title": "Add an Artificial Analysis key",
+   "why": "Adds Artificial Analysis scores beside Epoch AI's benchmarks.",
+   "todo": "Get a free API key at artificialanalysis.ai, then add it as the repository secret AA_API_KEY.",
+   "link": "https://artificialanalysis.ai/",
+   "optional": true
+  },
+  {
+   "title": "Turn on the weekly X post",
+   "why": "Every Monday, one post on X with what's new.",
+   "todo": "Add the X posting keys (X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET, with write access) as secrets, then set the repository variable X_POST_ENABLED to true.",
+   "link": "https://github.com/jamalxcode/CleverFox/settings/variables/actions",
+   "optional": true
+  },
+  {
+   "title": "Ask native speakers to review the translations",
+   "why": "The Arabic, Hindi, Portuguese, Indonesian and Swahili interface text is a draft. More text and languages wait for this review.",
+   "todo": "Share i18n.js (or the main page in each language) with a native speaker, and send their corrections to a Claude session.",
+   "link": "https://github.com/jamalxcode/CleverFox/blob/main/i18n.js",
+   "optional": false
+  },
+  {
+   "title": "Decide two publisher countries",
+   "why": "Wikidata gives Hugging Face France (it describes it as an American company) and SYSTRAN South Korea (a French company owned by a Korean group).",
+   "todo": "Tell a Claude session which country each should show, and it will add a correction.",
+   "link": "",
+   "optional": false
+  }
+ ],
+ "history": [
+  {
+   "at": "2026-11-27T03:38:00.430Z",
+   "run": "2026-11-27T03:33:43.615Z",
+   "run_id": "45934866701",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1398
+    },
+    "Hugging Face datasets (import)": {
+     "count": 468
+    },
+    "Ollama (import)": {
+     "count": 285
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 145
+    },
+    "llm-releases.com": {
+     "count": 95
+    },
+    "GitHub": {
+     "count": 278
+    },
+    "YouTube": {
+     "count": 127
+    },
+    "OpenRouter": {
+     "count": 477
+    },
+    "Makers' news feeds": {
+     "count": 93
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 0
+    },
+    "App Store searches": {
+     "count": 43
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 153
+    },
+    "Auto-research": {
+     "count": 44
+    },
+    "Quarantined records": {
+     "count": 8
+    },
+    "Catalog": {
+     "count": 1919
+    }
+   }
+  },
+  {
+   "at": "2026-11-27T15:06:31.088Z",
+   "run": "2026-11-27T14:50:38.456Z",
+   "run_id": "46019518516",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1421
+    },
+    "Hugging Face datasets (import)": {
+     "count": 479
+    },
+    "Ollama (import)": {
+     "count": 285
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 147
+    },
+    "llm-releases.com": {
+     "count": 96
+    },
+    "GitHub": {
+     "count": 283
+    },
+    "YouTube": {
+     "count": 130
+    },
+    "OpenRouter": {
+     "count": 477
+    },
+    "Makers' news feeds": {
+     "count": 91
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 1
+    },
+    "App Store searches": {
+     "count": 43
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 153
+    },
+    "Auto-research": {
+     "count": 44
+    },
+    "Quarantined records": {
+     "count": 8
+    },
+    "Catalog": {
+     "count": 1950
+    }
+   }
+  },
+  {
+   "at": "2026-11-28T03:15:57.660Z",
+   "run": "2026-11-28T03:11:30.549Z",
+   "run_id": "46101637226",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1425
+    },
+    "Hugging Face datasets (import)": {
+     "count": 483
+    },
+    "Ollama (import)": {
+     "count": 285
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 154
+    },
+    "llm-releases.com": {
+     "count": 96
+    },
+    "GitHub": {
+     "count": 292
+    },
+    "YouTube": {
+     "count": 126
+    },
+    "OpenRouter": {
+     "count": 476
+    },
+    "Makers' news feeds": {
+     "count": 88
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 1
+    },
+    "App Store searches": {
+     "count": 41
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 153
+    },
+    "Auto-research": {
+     "count": 44
+    },
+    "Quarantined records": {
+     "count": 8
+    },
+    "Catalog": {
+     "count": 1957
+    }
+   }
+  },
+  {
+   "at": "2026-11-28T14:17:04.185Z",
+   "run": "2026-11-28T13:59:13.665Z",
+   "run_id": "46152296403",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1443
+    },
+    "Hugging Face datasets (import)": {
+     "count": 487
+    },
+    "Ollama (import)": {
+     "count": 285
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 157
+    },
+    "llm-releases.com": {
+     "count": 96
+    },
+    "GitHub": {
+     "count": 295
+    },
+    "YouTube": {
+     "count": 127
+    },
+    "OpenRouter": {
+     "count": 476
+    },
+    "Makers' news feeds": {
+     "count": 88
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 0
+    },
+    "App Store searches": {
+     "count": 41
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 153
+    },
+    "Auto-research": {
+     "count": 44
+    },
+    "Quarantined records": {
+     "count": 8
+    },
+    "Catalog": {
+     "count": 1980
+    }
+   }
+  },
+  {
+   "at": "2026-11-29T01:59:50.534Z",
+   "run": "2026-11-29T01:55:46.486Z",
+   "run_id": "46213394638",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1444
+    },
+    "Hugging Face datasets (import)": {
+     "count": 487
+    },
+    "Ollama (import)": {
+     "count": 285
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 151
+    },
+    "llm-releases.com": {
+     "count": 96
+    },
+    "GitHub": {
+     "count": 308
+    },
+    "YouTube": {
+     "count": 127
+    },
+    "OpenRouter": {
+     "count": 476
+    },
+    "Makers' news feeds": {
+     "count": 88
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 1
+    },
+    "App Store searches": {
+     "count": 43
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 153
+    },
+    "Auto-research": {
+     "count": 44
+    },
+    "Quarantined records": {
+     "count": 8
+    },
+    "Catalog": {
+     "count": 1981
+    }
+   }
+  },
+  {
+   "at": "2026-11-29T14:17:37.113Z",
+   "run": "2026-11-29T14:01:33.913Z",
+   "run_id": "46270527752",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1461
+    },
+    "Hugging Face datasets (import)": {
+     "count": 494
+    },
+    "Ollama (import)": {
+     "count": 285
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 149
+    },
+    "llm-releases.com": {
+     "count": 118
+    },
+    "GitHub": {
+     "count": 311
+    },
+    "YouTube": {
+     "count": 124
+    },
+    "OpenRouter": {
+     "count": 475
+    },
+    "Makers' news feeds": {
+     "count": 88
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 1
+    },
+    "App Store searches": {
+     "count": 43
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 153
+    },
+    "Auto-research": {
+     "count": 44
+    },
+    "Quarantined records": {
+     "count": 8
+    },
+    "Catalog": {
+     "count": 2006
+    }
+   }
+  },
+  {
+   "at": "2026-11-30T02:38:17.969Z",
+   "run": "2026-11-30T02:34:06.420Z",
+   "run_id": "46341649117",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1465
+    },
+    "Hugging Face datasets (import)": {
+     "count": 496
+    },
+    "Ollama (import)": {
+     "count": 285
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 151
+    },
+    "llm-releases.com": {
+     "count": 96
+    },
+    "GitHub": {
+     "count": 358
+    },
+    "YouTube": {
+     "count": 124
+    },
+    "OpenRouter": {
+     "count": 475
+    },
+    "Makers' news feeds": {
+     "count": 81
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 1
+    },
+    "App Store searches": {
+     "count": 45
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 153
+    },
+    "Auto-research": {
+     "count": 45
+    },
+    "Quarantined records": {
+     "count": 8
+    },
+    "Catalog": {
+     "count": 2012
+    }
+   }
+  },
+  {
+   "at": "2026-11-30T16:58:27.116Z",
+   "run": "2026-11-30T16:42:43.834Z",
+   "run_id": "46464990219",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1483
+    },
+    "Hugging Face datasets (import)": {
+     "count": 505
+    },
+    "Ollama (import)": {
+     "count": 285
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 152
+    },
+    "llm-releases.com": {
+     "count": 95
+    },
+    "GitHub": {
+     "count": 403
+    },
+    "YouTube": {
+     "count": 121
+    },
+    "OpenRouter": {
+     "count": 469
+    },
+    "Makers' news feeds": {
+     "count": 74
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 2
+    },
+    "App Store searches": {
+     "count": 45
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 153
+    },
+    "Auto-research": {
+     "count": 45
+    },
+    "Quarantined records": {
+     "count": 8
+    },
+    "Catalog": {
+     "count": 2036
+    }
+   }
+  },
+  {
+   "at": "2026-12-01T09:53:02.391Z",
+   "run": "2026-12-01T09:48:12.066Z",
+   "run_id": "46620125125",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1497
+    },
+    "Hugging Face datasets (import)": {
+     "count": 518
+    },
+    "Ollama (import)": {
+     "count": 285
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 136
+    },
+    "llm-releases.com": {
+     "count": 95
+    },
+    "GitHub": {
+     "count": 416
+    },
+    "YouTube": {
+     "count": 114
+    },
+    "OpenRouter": {
+     "count": 472
+    },
+    "Makers' news feeds": {
+     "count": 71
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 2
+    },
+    "App Store searches": {
+     "count": 40
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 154
+    },
+    "Auto-research": {
+     "count": 45
+    },
+    "Quarantined records": {
+     "count": 8
+    },
+    "Catalog": {
+     "count": 2063
+    }
+   }
+  },
+  {
+   "at": "2026-12-02T11:52:43.800Z",
+   "run": "2026-12-02T11:41:02.623Z",
+   "run_id": "46873578305",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1533
+    },
+    "Hugging Face datasets (import)": {
+     "count": 538
+    },
+    "Ollama (import)": {
+     "count": 285
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 139
+    },
+    "llm-releases.com": {
+     "count": 88
+    },
+    "GitHub": {
+     "count": 435
+    },
+    "YouTube": {
+     "count": 130
+    },
+    "OpenRouter": {
+     "count": 465
+    },
+    "Makers' news feeds": {
+     "count": 79
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 4
+    },
+    "App Store searches": {
+     "count": 41
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 154
+    },
+    "Auto-research": {
+     "count": 45
+    },
+    "Quarantined records": {
+     "count": 8
+    },
+    "Catalog": {
+     "count": 2121
+    }
+   }
+  },
+  {
+   "at": "2026-12-03T15:59:40.421Z",
+   "run": "2026-12-03T15:45:24.155Z",
+   "run_id": "47142333526",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1568
+    },
+    "Hugging Face datasets (import)": {
+     "count": 552
+    },
+    "Ollama (import)": {
+     "count": 287
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 119
+    },
+    "llm-releases.com": {
+     "count": 90
+    },
+    "GitHub": {
+     "count": 448
+    },
+    "YouTube": {
+     "count": 140
+    },
+    "OpenRouter": {
+     "count": 468
+    },
+    "Makers' news feeds": {
+     "count": 84
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 4
+    },
+    "App Store searches": {
+     "count": 43
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 159
+    },
+    "Auto-research": {
+     "count": 45
+    },
+    "Quarantined records": {
+     "count": 8
+    },
+    "Catalog": {
+     "count": 2169
+    }
+   }
+  },
+  {
+   "at": "2026-12-04T10:37:05.729Z",
+   "run": "2026-12-04T10:34:25.456Z",
+   "run_id": "47317159881",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1592
+    },
+    "Hugging Face datasets (import)": {
+     "count": 562
+    },
+    "Ollama (import)": {
+     "count": 290
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 130
+    },
+    "llm-releases.com": {
+     "count": 89
+    },
+    "GitHub": {
+     "count": 463
+    },
+    "YouTube": {
+     "count": 149
+    },
+    "OpenRouter": {
+     "count": 468
+    },
+    "Makers' news feeds": {
+     "count": 87
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 5
+    },
+    "App Store searches": {
+     "count": 43
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 167
+    },
+    "Auto-research": {
+     "count": 45
+    },
+    "Quarantined records": {
+     "count": 8
+    },
+    "Catalog": {
+     "count": 2201
+    }
+   }
+  },
+  {
+   "at": "2026-12-04T21:38:39.809Z",
+   "run": "2026-12-04T21:26:05.126Z",
+   "run_id": "47428547352",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1614
+    },
+    "Hugging Face datasets (import)": {
+     "count": 566
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 140
+    },
+    "llm-releases.com": {
+     "count": 90
+    },
+    "GitHub": {
+     "count": 468
+    },
+    "YouTube": {
+     "count": 145
+    },
+    "OpenRouter": {
+     "count": 474
+    },
+    "Makers' news feeds": {
+     "count": 89
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 2
+    },
+    "App Store searches": {
+     "count": 45
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 167
+    },
+    "Auto-research": {
+     "count": 45
+    },
+    "Quarantined records": {
+     "count": 8
+    },
+    "Catalog": {
+     "count": 2225
+    }
+   }
+  },
+  {
+   "at": "2026-12-05T14:09:14.769Z",
+   "run": "2026-12-05T14:07:19.133Z",
+   "run_id": "47528700664",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1623
+    },
+    "Hugging Face datasets (import)": {
+     "count": 568
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 143
+    },
+    "llm-releases.com": {
+     "count": 114
+    },
+    "GitHub": {
+     "count": 477
+    },
+    "YouTube": {
+     "count": 146
+    },
+    "OpenRouter": {
+     "count": 472
+    },
+    "Makers' news feeds": {
+     "count": 90
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 45
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 167
+    },
+    "Auto-research": {
+     "count": 46
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Catalog": {
+     "count": 2236
+    }
+   }
+  },
+  {
+   "at": "2026-12-06T02:23:54.286Z",
+   "run": "2026-12-06T02:11:53.578Z",
+   "run_id": "47596944911",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1636
+    },
+    "Hugging Face datasets (import)": {
+     "count": 577
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 144
+    },
+    "llm-releases.com": {
+     "count": 92
+    },
+    "GitHub": {
+     "count": 483
+    },
+    "YouTube": {
+     "count": 145
+    },
+    "OpenRouter": {
+     "count": 464
+    },
+    "Makers' news feeds": {
+     "count": 90
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 45
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 166
+    },
+    "Auto-research": {
+     "count": 49
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Catalog": {
+     "count": 2259
+    }
+   }
+  },
+  {
+   "at": "2026-12-06T14:17:45.837Z",
+   "run": "2026-12-06T14:16:05.608Z",
+   "run_id": "47659799079",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1644
+    },
+    "Hugging Face datasets (import)": {
+     "count": 578
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 146
+    },
+    "llm-releases.com": {
+     "count": 94
+    },
+    "GitHub": {
+     "count": 488
+    },
+    "YouTube": {
+     "count": 144
+    },
+    "OpenRouter": {
+     "count": 464
+    },
+    "Makers' news feeds": {
+     "count": 90
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 45
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 166
+    },
+    "Auto-research": {
+     "count": 49
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Catalog": {
+     "count": 2268
+    }
+   }
+  },
+  {
+   "at": "2026-12-07T02:35:20.901Z",
+   "run": "2026-12-07T02:22:56.025Z",
+   "run_id": "47735196832",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1670
+    },
+    "Hugging Face datasets (import)": {
+     "count": 582
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 148
+    },
+    "llm-releases.com": {
+     "count": 94
+    },
+    "GitHub": {
+     "count": 495
+    },
+    "YouTube": {
+     "count": 139
+    },
+    "OpenRouter": {
+     "count": 464
+    },
+    "Makers' news feeds": {
+     "count": 89
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 44
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 178
+    },
+    "Auto-research": {
+     "count": 49
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Catalog": {
+     "count": 2297
+    }
+   }
+  },
+  {
+   "at": "2026-12-07T16:49:00.712Z",
+   "run": "2026-12-07T16:46:59.033Z",
+   "run_id": "47870649362",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1674
+    },
+    "Hugging Face datasets (import)": {
+     "count": 584
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 137
+    },
+    "llm-releases.com": {
+     "count": 93
+    },
+    "GitHub": {
+     "count": 503
+    },
+    "YouTube": {
+     "count": 142
+    },
+    "OpenRouter": {
+     "count": 464
+    },
+    "Makers' news feeds": {
+     "count": 88
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 4
+    },
+    "App Store searches": {
+     "count": 44
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 178
+    },
+    "Auto-research": {
+     "count": 49
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Catalog": {
+     "count": 2301
+    }
+   }
+  },
+  {
+   "at": "2026-12-08T07:16:09.720Z",
+   "run": "2026-12-08T07:01:38.719Z",
+   "run_id": "48007070771",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1698
+    },
+    "Hugging Face datasets (import)": {
+     "count": 593
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 148
+    },
+    "llm-releases.com": {
+     "count": 93
+    },
+    "GitHub": {
+     "count": 515
+    },
+    "YouTube": {
+     "count": 144
+    },
+    "OpenRouter": {
+     "count": 471
+    },
+    "Makers' news feeds": {
+     "count": 83
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 4
+    },
+    "App Store searches": {
+     "count": 44
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 181
+    },
+    "Auto-research": {
+     "count": 49
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Catalog": {
+     "count": 2332
+    }
+   }
+  },
+  {
+   "at": "2026-12-09T00:00:23.558Z",
+   "run": "2026-12-08T23:58:17.278Z",
+   "run_id": "48191658040",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1718
+    },
+    "Hugging Face datasets (import)": {
+     "count": 598
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 152
+    },
+    "llm-releases.com": {
+     "count": 95
+    },
+    "GitHub": {
+     "count": 527
+    },
+    "YouTube": {
+     "count": 138
+    },
+    "OpenRouter": {
+     "count": 476
+    },
+    "Makers' news feeds": {
+     "count": 87
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 44
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 190
+    },
+    "Auto-research": {
+     "count": 49
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Catalog": {
+     "count": 2355
+    }
+   }
+  },
+  {
+   "at": "2026-12-09T18:58:20.610Z",
+   "run": "2026-12-09T18:45:31.813Z",
+   "run_id": "48377614584",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1744
+    },
+    "Hugging Face datasets (import)": {
+     "count": 611
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 148
+    },
+    "llm-releases.com": {
+     "count": 95
+    },
+    "GitHub": {
+     "count": 544
+    },
+    "YouTube": {
+     "count": 138
+    },
+    "OpenRouter": {
+     "count": 475
+    },
+    "Makers' news feeds": {
+     "count": 89
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 2
+    },
+    "App Store searches": {
+     "count": 46
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 190
+    },
+    "Auto-research": {
+     "count": 49
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Catalog": {
+     "count": 2391
+    }
+   }
+  },
+  {
+   "at": "2026-12-10T09:20:03.644Z",
+   "run": "2026-12-10T09:18:00.666Z",
+   "run_id": "48513064811",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1750
+    },
+    "Hugging Face datasets (import)": {
+     "count": 622
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 160
+    },
+    "llm-releases.com": {
+     "count": 95
+    },
+    "GitHub": {
+     "count": 553
+    },
+    "YouTube": {
+     "count": 138
+    },
+    "OpenRouter": {
+     "count": 474
+    },
+    "Makers' news feeds": {
+     "count": 91
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 2
+    },
+    "App Store searches": {
+     "count": 46
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 187
+    },
+    "Auto-research": {
+     "count": 49
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Catalog": {
+     "count": 2407
+    }
+   }
+  },
+  {
+   "at": "2026-12-11T06:43:44.483Z",
+   "run": "2026-12-11T06:29:20.373Z",
+   "run_id": "48728653939",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1780
+    },
+    "Hugging Face datasets (import)": {
+     "count": 634
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 155
+    },
+    "llm-releases.com": {
+     "count": 98
+    },
+    "GitHub": {
+     "count": 566
+    },
+    "YouTube": {
+     "count": 144
+    },
+    "OpenRouter": {
+     "count": 474
+    },
+    "Makers' news feeds": {
+     "count": 104
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 5
+    },
+    "App Store searches": {
+     "count": 45
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 131
+    },
+    "Auto-research": {
+     "count": 49
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Catalog": {
+     "count": 2447
+    }
+   }
+  },
+  {
+   "at": "2026-12-11T15:45:26.611Z",
+   "run": "2026-12-11T15:43:15.783Z",
+   "run_id": "48814811497",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1788
+    },
+    "Hugging Face datasets (import)": {
+     "count": 635
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 152
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 571
+    },
+    "YouTube": {
+     "count": 148
+    },
+    "OpenRouter": {
+     "count": 464
+    },
+    "Makers' news feeds": {
+     "count": 107
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 5
+    },
+    "App Store searches": {
+     "count": 45
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 131
+    },
+    "Auto-research": {
+     "count": 49
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "Catalog": {
+     "count": 2457
+    }
+   }
+  },
+  {
+   "at": "2026-12-12T04:03:11.095Z",
+   "run": "2026-12-12T03:49:53.071Z",
+   "run_id": "48927064951",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1810
+    },
+    "Hugging Face datasets (import)": {
+     "count": 641
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 155
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 580
+    },
+    "YouTube": {
+     "count": 156
+    },
+    "OpenRouter": {
+     "count": 466
+    },
+    "Makers' news feeds": {
+     "count": 108
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 6
+    },
+    "App Store searches": {
+     "count": 45
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 134
+    },
+    "Auto-research": {
+     "count": 49
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 60
+    },
+    "Catalog": {
+     "count": 2485
+    }
+   }
+  },
+  {
+   "at": "2026-12-12T04:18:57.458Z",
+   "run": "2026-12-12T04:09:35.064Z",
+   "run_id": "48928836582",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1810
+    },
+    "Hugging Face datasets (import)": {
+     "count": 641
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 156
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 580
+    },
+    "YouTube": {
+     "count": 156
+    },
+    "OpenRouter": {
+     "count": 466
+    },
+    "Makers' news feeds": {
+     "count": 108
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 6
+    },
+    "App Store searches": {
+     "count": 45
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 134
+    },
+    "Auto-research": {
+     "count": 49
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 118
+    },
+    "Catalog": {
+     "count": 2485
+    }
+   }
+  },
+  {
+   "at": "2026-12-12T04:26:57.659Z",
+   "run": "2026-12-12T04:23:44.106Z",
+   "run_id": "48930448517",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1820
+    },
+    "Hugging Face datasets (import)": {
+     "count": 641
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 156
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 580
+    },
+    "YouTube": {
+     "count": 156
+    },
+    "OpenRouter": {
+     "count": 466
+    },
+    "Makers' news feeds": {
+     "count": 108
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 6
+    },
+    "App Store searches": {
+     "count": 45
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 134
+    },
+    "Auto-research": {
+     "count": 49
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 128
+    },
+    "Catalog": {
+     "count": 2495
+    }
+   }
+  },
+  {
+   "at": "2026-12-12T04:47:14.868Z",
+   "run": "2026-12-12T04:45:20.333Z",
+   "run_id": "48932441367",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1834
+    },
+    "Hugging Face datasets (import)": {
+     "count": 641
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 155
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 580
+    },
+    "YouTube": {
+     "count": 156
+    },
+    "OpenRouter": {
+     "count": 466
+    },
+    "Makers' news feeds": {
+     "count": 108
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 6
+    },
+    "App Store searches": {
+     "count": 45
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 134
+    },
+    "Auto-research": {
+     "count": 49
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 142
+    },
+    "Catalog": {
+     "count": 2509
+    }
+   }
+  },
+  {
+   "at": "2026-12-12T04:52:58.845Z",
+   "run": "2026-12-12T04:49:49.278Z",
+   "run_id": "48932625873",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1842
+    },
+    "Hugging Face datasets (import)": {
+     "count": 641
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 155
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 580
+    },
+    "YouTube": {
+     "count": 156
+    },
+    "OpenRouter": {
+     "count": 466
+    },
+    "Makers' news feeds": {
+     "count": 108
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 6
+    },
+    "App Store searches": {
+     "count": 45
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 134
+    },
+    "Auto-research": {
+     "count": 49
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 150
+    },
+    "Catalog": {
+     "count": 2517
+    }
+   }
+  },
+  {
+   "at": "2026-12-12T06:28:37.342Z",
+   "run": "2026-12-12T06:26:39.703Z",
+   "run_id": "48941556431",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1851
+    },
+    "Hugging Face datasets (import)": {
+     "count": 641
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 53
+    },
+    "Hugging Face new releases": {
+     "count": 153
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 581
+    },
+    "YouTube": {
+     "count": 158
+    },
+    "OpenRouter": {
+     "count": 466
+    },
+    "Makers' news feeds": {
+     "count": 108
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 7
+    },
+    "App Store searches": {
+     "count": 45
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 134
+    },
+    "Auto-research": {
+     "count": 49
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 160
+    },
+    "Catalog": {
+     "count": 2526
+    }
+   }
+  },
+  {
+   "at": "2026-12-12T07:46:23.983Z",
+   "run": "2026-12-12T07:44:06.795Z",
+   "run_id": "48948488390",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1867
+    },
+    "Hugging Face datasets (import)": {
+     "count": 641
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 52
+    },
+    "Hugging Face new releases": {
+     "count": 151
+    },
+    "llm-releases.com": {
+     "count": 126
+    },
+    "GitHub": {
+     "count": 581
+    },
+    "YouTube": {
+     "count": 158
+    },
+    "OpenRouter": {
+     "count": 466
+    },
+    "Makers' news feeds": {
+     "count": 108
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 7
+    },
+    "App Store searches": {
+     "count": 45
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 134
+    },
+    "Auto-research": {
+     "count": 49
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 175
+    },
+    "Catalog": {
+     "count": 2542
+    }
+   }
+  },
+  {
+   "at": "2026-12-12T08:20:18.729Z",
+   "run": "2026-12-12T08:18:02.427Z",
+   "run_id": "48951160239",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1886
+    },
+    "Hugging Face datasets (import)": {
+     "count": 641
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 52
+    },
+    "Hugging Face new releases": {
+     "count": 151
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 582
+    },
+    "YouTube": {
+     "count": 158
+    },
+    "OpenRouter": {
+     "count": 466
+    },
+    "Makers' news feeds": {
+     "count": 108
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 7
+    },
+    "App Store searches": {
+     "count": 45
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 134
+    },
+    "Auto-research": {
+     "count": 49
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Host research": {
+     "count": 4
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 195
+    },
+    "Catalog": {
+     "count": 2565
+    }
+   }
+  },
+  {
+   "at": "2026-12-12T11:50:39.748Z",
+   "run": "2026-12-12T11:41:19.446Z",
+   "run_id": "48969931829",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1901
+    },
+    "Hugging Face datasets (import)": {
+     "count": 641
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 52
+    },
+    "Hugging Face new releases": {
+     "count": 151
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 584
+    },
+    "YouTube": {
+     "count": 158
+    },
+    "OpenRouter": {
+     "count": 466
+    },
+    "Makers' news feeds": {
+     "count": 108
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 7
+    },
+    "App Store searches": {
+     "count": 45
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 134
+    },
+    "Auto-research": {
+     "count": 49
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Host research": {
+     "count": 4
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 217
+    },
+    "Catalog": {
+     "count": 2580
+    }
+   }
+  },
+  {
+   "at": "2026-12-12T19:43:26.849Z",
+   "run": "2026-12-12T19:41:23.328Z",
+   "run_id": "49017626119",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1918
+    },
+    "Hugging Face datasets (import)": {
+     "count": 641
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 49
+    },
+    "Hugging Face new releases": {
+     "count": 149
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 588
+    },
+    "YouTube": {
+     "count": 158
+    },
+    "OpenRouter": {
+     "count": 466
+    },
+    "Makers' news feeds": {
+     "count": 108
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 7
+    },
+    "App Store searches": {
+     "count": 45
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 135
+    },
+    "Auto-research": {
+     "count": 49
+    },
+    "Quarantined records": {
+     "count": 10
+    },
+    "Host research": {
+     "count": 7
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 247
+    },
+    "Catalog": {
+     "count": 2598
+    }
+   }
+  },
+  {
+   "at": "2026-12-13T03:15:19.422Z",
+   "run": "2026-12-13T03:06:16.236Z",
+   "run_id": "49059599155",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1944
+    },
+    "Hugging Face datasets (import)": {
+     "count": 641
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 49
+    },
+    "Hugging Face new releases": {
+     "count": 145
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 590
+    },
+    "YouTube": {
+     "count": 157
+    },
+    "OpenRouter": {
+     "count": 466
+    },
+    "Makers' news feeds": {
+     "count": 108
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 7
+    },
+    "App Store searches": {
+     "count": 46
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 135
+    },
+    "Auto-research": {
+     "count": 50
+    },
+    "Quarantined records": {
+     "count": 10
+    },
+    "Host research": {
+     "count": 10
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1659
+    },
+    "Pirate Face": {
+     "count": 59
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 282
+    },
+    "Catalog": {
+     "count": 2624
+    }
+   }
+  },
+  {
+   "at": "2026-12-13T03:55:41.585Z",
+   "run": "2026-12-13T03:41:24.928Z",
+   "run_id": "49062777799",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 1968
+    },
+    "Hugging Face datasets (import)": {
+     "count": 641
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 49
+    },
+    "Hugging Face new releases": {
+     "count": 143
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 590
+    },
+    "YouTube": {
+     "count": 157
+    },
+    "OpenRouter": {
+     "count": 466
+    },
+    "Makers' news feeds": {
+     "count": 108
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 7
+    },
+    "App Store searches": {
+     "count": 46
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 134
+    },
+    "Auto-research": {
+     "count": 50
+    },
+    "Quarantined records": {
+     "count": 10
+    },
+    "Host research": {
+     "count": 17
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1659
+    },
+    "Pirate Face": {
+     "count": 82
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 295
+    },
+    "Catalog": {
+     "count": 2655
+    }
+   }
+  },
+  {
+   "at": "2026-12-13T04:03:12.464Z",
+   "run": "2026-12-13T03:57:35.141Z",
+   "run_id": "49063726149",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2006
+    },
+    "Hugging Face datasets (import)": {
+     "count": 641
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 49
+    },
+    "Hugging Face new releases": {
+     "count": 143
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 590
+    },
+    "YouTube": {
+     "count": 157
+    },
+    "OpenRouter": {
+     "count": 466
+    },
+    "Makers' news feeds": {
+     "count": 108
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 7
+    },
+    "App Store searches": {
+     "count": 46
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 134
+    },
+    "Auto-research": {
+     "count": 50
+    },
+    "Quarantined records": {
+     "count": 10
+    },
+    "Host research": {
+     "count": 22
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1659
+    },
+    "Pirate Face": {
+     "count": 142
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 313
+    },
+    "Catalog": {
+     "count": 2697
+    }
+   }
+  },
+  {
+   "at": "2026-12-13T05:13:26.829Z",
+   "run": "2026-12-13T05:08:25.173Z",
+   "run_id": "49070095389",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2042
+    },
+    "Hugging Face datasets (import)": {
+     "count": 641
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 49
+    },
+    "Hugging Face new releases": {
+     "count": 143
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 590
+    },
+    "YouTube": {
+     "count": 157
+    },
+    "OpenRouter": {
+     "count": 466
+    },
+    "Makers' news feeds": {
+     "count": 108
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 7
+    },
+    "App Store searches": {
+     "count": 46
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 134
+    },
+    "Auto-research": {
+     "count": 50
+    },
+    "Quarantined records": {
+     "count": 11
+    },
+    "Host research": {
+     "count": 29
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1659
+    },
+    "Pirate Face": {
+     "count": 202
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 334
+    },
+    "Catalog": {
+     "count": 2738
+    }
+   }
+  },
+  {
+   "at": "2026-12-13T09:59:28.834Z",
+   "run": "2026-12-13T09:54:03.831Z",
+   "run_id": "49095178810",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2078
+    },
+    "Hugging Face datasets (import)": {
+     "count": 641
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 48
+    },
+    "Hugging Face new releases": {
+     "count": 145
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 591
+    },
+    "YouTube": {
+     "count": 157
+    },
+    "OpenRouter": {
+     "count": 466
+    },
+    "Makers' news feeds": {
+     "count": 108
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 7
+    },
+    "App Store searches": {
+     "count": 46
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 134
+    },
+    "Auto-research": {
+     "count": 50
+    },
+    "Quarantined records": {
+     "count": 11
+    },
+    "Host research": {
+     "count": 31
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1659
+    },
+    "Pirate Face": {
+     "count": 231
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 353
+    },
+    "Catalog": {
+     "count": 2774
+    }
+   }
+  },
+  {
+   "at": "2026-12-13T14:24:19.510Z",
+   "run": "2026-12-13T14:05:15.616Z",
+   "run_id": "49118968923",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2116
+    },
+    "Hugging Face datasets (import)": {
+     "count": 641
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 48
+    },
+    "Hugging Face new releases": {
+     "count": 142
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 596
+    },
+    "YouTube": {
+     "count": 158
+    },
+    "OpenRouter": {
+     "count": 466
+    },
+    "Makers' news feeds": {
+     "count": 108
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 8
+    },
+    "App Store searches": {
+     "count": 46
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 132
+    },
+    "Auto-research": {
+     "count": 68
+    },
+    "App sources": {
+     "count": 814
+    },
+    "Quarantined records": {
+     "count": 20
+    },
+    "Host research": {
+     "count": 33
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1659
+    },
+    "Pirate Face": {
+     "count": 239
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 369
+    },
+    "Catalog": {
+     "count": 2823
+    }
+   }
+  },
+  {
+   "at": "2026-12-13T19:48:04.472Z",
+   "run": "2026-12-13T19:41:26.633Z",
+   "run_id": "49154770278",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2161
+    },
+    "Hugging Face datasets (import)": {
+     "count": 643
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 40
+    },
+    "Hugging Face new releases": {
+     "count": 140
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 599
+    },
+    "YouTube": {
+     "count": 161
+    },
+    "OpenRouter": {
+     "count": 466
+    },
+    "Makers' news feeds": {
+     "count": 108
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 7
+    },
+    "App Store searches": {
+     "count": 46
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 132
+    },
+    "Auto-research": {
+     "count": 82
+    },
+    "App sources": {
+     "count": 814
+    },
+    "Quarantined records": {
+     "count": 28
+    },
+    "Host research": {
+     "count": 34
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1659
+    },
+    "Pirate Face": {
+     "count": 299
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 391
+    },
+    "Catalog": {
+     "count": 2877
+    }
+   }
+  },
+  {
+   "at": "2026-12-14T04:00:53.148Z",
+   "run": "2026-12-14T03:41:29.029Z",
+   "run_id": "49207027752",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2187
+    },
+    "Hugging Face datasets (import)": {
+     "count": 647
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 38
+    },
+    "Hugging Face new releases": {
+     "count": 141
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 603
+    },
+    "YouTube": {
+     "count": 159
+    },
+    "OpenRouter": {
+     "count": 466
+    },
+    "Makers' news feeds": {
+     "count": 106
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 5
+    },
+    "App Store searches": {
+     "count": 44
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 132
+    },
+    "Auto-research": {
+     "count": 99
+    },
+    "App sources": {
+     "count": 814
+    },
+    "Quarantined records": {
+     "count": 34
+    },
+    "Host research": {
+     "count": 34
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1659
+    },
+    "Pirate Face": {
+     "count": 359
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 401
+    },
+    "Catalog": {
+     "count": 2917
+    }
+   }
+  },
+  {
+   "at": "2026-12-14T06:27:30.041Z",
+   "run": "2026-12-14T06:20:22.706Z",
+   "run_id": "49225885220",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2240
+    },
+    "Hugging Face datasets (import)": {
+     "count": 661
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 38
+    },
+    "Hugging Face new releases": {
+     "count": 138
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 603
+    },
+    "YouTube": {
+     "count": 159
+    },
+    "OpenRouter": {
+     "count": 466
+    },
+    "Makers' news feeds": {
+     "count": 106
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 5
+    },
+    "App Store searches": {
+     "count": 44
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 132
+    },
+    "Auto-research": {
+     "count": 117
+    },
+    "App sources": {
+     "count": 814
+    },
+    "Quarantined records": {
+     "count": 44
+    },
+    "Host research": {
+     "count": 34
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1659
+    },
+    "Pirate Face": {
+     "count": 419
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 416
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 466
+    },
+    "Catalog": {
+     "count": 2987
+    }
+   }
+  },
+  {
+   "at": "2026-12-14T09:35:40.866Z",
+   "run": "2026-12-14T09:27:46.380Z",
+   "run_id": "49254373450",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2280
+    },
+    "Hugging Face datasets (import)": {
+     "count": 661
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 38
+    },
+    "Hugging Face new releases": {
+     "count": 140
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 608
+    },
+    "YouTube": {
+     "count": 159
+    },
+    "OpenRouter": {
+     "count": 466
+    },
+    "Makers' news feeds": {
+     "count": 105
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 4
+    },
+    "App Store searches": {
+     "count": 44
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 132
+    },
+    "Auto-research": {
+     "count": 138
+    },
+    "App sources": {
+     "count": 814
+    },
+    "Quarantined records": {
+     "count": 53
+    },
+    "Host research": {
+     "count": 34
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1659
+    },
+    "Pirate Face": {
+     "count": 478
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 432
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 480
+    },
+    "Catalog": {
+     "count": 3039
+    }
+   }
+  },
+  {
+   "at": "2026-12-14T09:56:59.765Z",
+   "run": "2026-12-14T09:47:59.614Z",
+   "run_id": "49257967528",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2325
+    },
+    "Hugging Face datasets (import)": {
+     "count": 661
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 38
+    },
+    "Hugging Face new releases": {
+     "count": 139
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 608
+    },
+    "YouTube": {
+     "count": 159
+    },
+    "OpenRouter": {
+     "count": 466
+    },
+    "Makers' news feeds": {
+     "count": 105
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 4
+    },
+    "App Store searches": {
+     "count": 44
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 132
+    },
+    "Auto-research": {
+     "count": 155
+    },
+    "App sources": {
+     "count": 814
+    },
+    "Quarantined records": {
+     "count": 61
+    },
+    "Host research": {
+     "count": 39
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1659
+    },
+    "Pirate Face": {
+     "count": 538
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 453
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 502
+    },
+    "Catalog": {
+     "count": 3095
+    }
+   }
+  },
+  {
+   "at": "2026-12-14T10:38:44.749Z",
+   "run": "2026-12-14T10:17:50.993Z",
+   "run_id": "49262979728",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2376
+    },
+    "Hugging Face datasets (import)": {
+     "count": 661
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 38
+    },
+    "Hugging Face new releases": {
+     "count": 138
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 608
+    },
+    "YouTube": {
+     "count": 164
+    },
+    "OpenRouter": {
+     "count": 468
+    },
+    "Makers' news feeds": {
+     "count": 105
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 4
+    },
+    "App Store searches": {
+     "count": 44
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 132
+    },
+    "Auto-research": {
+     "count": 173
+    },
+    "App sources": {
+     "count": 812
+    },
+    "Quarantined records": {
+     "count": 1
+    },
+    "Host research": {
+     "count": 42
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1659
+    },
+    "Pirate Face": {
+     "count": 597
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 484
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 521
+    },
+    "Catalog": {
+     "count": 3200
+    }
+   }
+  },
+  {
+   "at": "2026-12-14T11:47:53.710Z",
+   "run": "2026-12-14T11:41:22.124Z",
+   "run_id": "49277997115",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2413
+    },
+    "Hugging Face datasets (import)": {
+     "count": 661
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 38
+    },
+    "Hugging Face new releases": {
+     "count": 134
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 616
+    },
+    "YouTube": {
+     "count": 165
+    },
+    "OpenRouter": {
+     "count": 468
+    },
+    "Makers' news feeds": {
+     "count": 104
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 4
+    },
+    "App Store searches": {
+     "count": 44
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 132
+    },
+    "Auto-research": {
+     "count": 188
+    },
+    "App sources": {
+     "count": 812
+    },
+    "Quarantined records": {
+     "count": 1
+    },
+    "Host research": {
+     "count": 48
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1659
+    },
+    "Pirate Face": {
+     "count": 657
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 501
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 532
+    },
+    "Catalog": {
+     "count": 3258
+    }
+   }
+  },
+  {
+   "at": "2026-12-14T19:47:59.414Z",
+   "run": "2026-12-14T19:41:28.123Z",
+   "run_id": "49375567214",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2453
+    },
+    "Hugging Face datasets (import)": {
+     "count": 661
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 33
+    },
+    "Hugging Face new releases": {
+     "count": 143
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 621
+    },
+    "YouTube": {
+     "count": 167
+    },
+    "OpenRouter": {
+     "count": 469
+    },
+    "Makers' news feeds": {
+     "count": 102
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 44
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 132
+    },
+    "Auto-research": {
+     "count": 206
+    },
+    "App sources": {
+     "count": 812
+    },
+    "Quarantined records": {
+     "count": 1
+    },
+    "Host research": {
+     "count": 55
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1659
+    },
+    "Pirate Face": {
+     "count": 705
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 543
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 544
+    },
+    "Catalog": {
+     "count": 3322
+    }
+   }
+  },
+  {
+   "at": "2026-12-15T04:09:21.357Z",
+   "run": "2026-12-15T03:41:23.738Z",
+   "run_id": "49456977838",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2530
+    },
+    "Hugging Face datasets (import)": {
+     "count": 669
+    },
+    "Ollama (import)": {
+     "count": 289
+    },
+    "X": {
+     "count": 29
+    },
+    "Hugging Face new releases": {
+     "count": 151
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 625
+    },
+    "YouTube": {
+     "count": 170
+    },
+    "OpenRouter": {
+     "count": 469
+    },
+    "Makers' news feeds": {
+     "count": 106
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 132
+    },
+    "Auto-research": {
+     "count": 227
+    },
+    "App sources": {
+     "count": 812
+    },
+    "Quarantined records": {
+     "count": 1
+    },
+    "Host research": {
+     "count": 59
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1659
+    },
+    "Pirate Face": {
+     "count": 762
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 577
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 553
+    },
+    "Catalog": {
+     "count": 3432
+    }
+   }
+  },
+  {
+   "at": "2026-12-15T10:56:36.069Z",
+   "run": "2026-12-15T10:43:28.149Z",
+   "run_id": "49521527098",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2567
+    },
+    "Hugging Face datasets (import)": {
+     "count": 671
+    },
+    "Ollama (import)": {
+     "count": 289
+    },
+    "X": {
+     "count": 26
+    },
+    "Hugging Face new releases": {
+     "count": 152
+    },
+    "llm-releases.com": {
+     "count": 126
+    },
+    "GitHub": {
+     "count": 630
+    },
+    "YouTube": {
+     "count": 169
+    },
+    "OpenRouter": {
+     "count": 470
+    },
+    "Makers' news feeds": {
+     "count": 97
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 132
+    },
+    "Auto-research": {
+     "count": 246
+    },
+    "App sources": {
+     "count": 808
+    },
+    "Quarantined records": {
+     "count": 1
+    },
+    "Host research": {
+     "count": 61
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1659
+    },
+    "Pirate Face": {
+     "count": 779
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 593
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 587
+    },
+    "Catalog": {
+     "count": 3490
+    }
+   }
+  },
+  {
+   "at": "2026-12-15T19:46:24.805Z",
+   "run": "2026-12-15T19:41:20.331Z",
+   "run_id": "49630221451",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2615
+    },
+    "Hugging Face datasets (import)": {
+     "count": 671
+    },
+    "Ollama (import)": {
+     "count": 289
+    },
+    "X": {
+     "count": 27
+    },
+    "Hugging Face new releases": {
+     "count": 146
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 522
+    },
+    "YouTube": {
+     "count": 176
+    },
+    "OpenRouter": {
+     "count": 470
+    },
+    "Makers' news feeds": {
+     "count": 105
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 135
+    },
+    "Auto-research": {
+     "count": 265
+    },
+    "App sources": {
+     "count": 808
+    },
+    "Quarantined records": {
+     "count": 3
+    },
+    "Host research": {
+     "count": 68
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1658
+    },
+    "Pirate Face": {
+     "count": 779
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 637
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 687
+    },
+    "Catalog": {
+     "count": 3560
+    }
+   }
+  },
+  {
+   "at": "2026-12-16T04:05:29.445Z",
+   "run": "2026-12-16T03:41:30.311Z",
+   "run_id": "49712053986",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2664
+    },
+    "Hugging Face datasets (import)": {
+     "count": 677
+    },
+    "Ollama (import)": {
+     "count": 289
+    },
+    "X": {
+     "count": 28
+    },
+    "Hugging Face new releases": {
+     "count": 143
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 521
+    },
+    "YouTube": {
+     "count": 168
+    },
+    "OpenRouter": {
+     "count": 473
+    },
+    "Makers' news feeds": {
+     "count": 96
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 4
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 135
+    },
+    "Auto-research": {
+     "count": 285
+    },
+    "App sources": {
+     "count": 808
+    },
+    "Quarantined records": {
+     "count": 3
+    },
+    "Host research": {
+     "count": 70
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1658
+    },
+    "Pirate Face": {
+     "count": 833
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 664
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 688
+    },
+    "Catalog": {
+     "count": 3637
+    }
+   }
+  },
+  {
+   "at": "2026-12-16T06:33:12.742Z",
+   "run": "2026-12-16T06:26:44.537Z",
+   "run_id": "49734876167",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2720
+    },
+    "Hugging Face datasets (import)": {
+     "count": 678
+    },
+    "Ollama (import)": {
+     "count": 289
+    },
+    "X": {
+     "count": 28
+    },
+    "Hugging Face new releases": {
+     "count": 145
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 521
+    },
+    "YouTube": {
+     "count": 168
+    },
+    "OpenRouter": {
+     "count": 473
+    },
+    "Makers' news feeds": {
+     "count": 95
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 4
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 135
+    },
+    "Auto-research": {
+     "count": 302
+    },
+    "App sources": {
+     "count": 808
+    },
+    "Quarantined records": {
+     "count": 4
+    },
+    "Host research": {
+     "count": 70
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1658
+    },
+    "Pirate Face": {
+     "count": 893
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 691
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 721
+    },
+    "Catalog": {
+     "count": 3707
+    }
+   }
+  },
+  {
+   "at": "2026-12-16T11:53:45.784Z",
+   "run": "2026-12-16T11:41:23.621Z",
+   "run_id": "49788227498",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2752
+    },
+    "Hugging Face datasets (import)": {
+     "count": 680
+    },
+    "Ollama (import)": {
+     "count": 289
+    },
+    "X": {
+     "count": 29
+    },
+    "Hugging Face new releases": {
+     "count": 143
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 525
+    },
+    "YouTube": {
+     "count": 172
+    },
+    "OpenRouter": {
+     "count": 473
+    },
+    "Makers' news feeds": {
+     "count": 93
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 135
+    },
+    "Auto-research": {
+     "count": 311
+    },
+    "App sources": {
+     "count": 811
+    },
+    "Quarantined records": {
+     "count": 5
+    },
+    "Host research": {
+     "count": 70
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1657
+    },
+    "Pirate Face": {
+     "count": 952
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 697
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 727
+    },
+    "Catalog": {
+     "count": 3749
+    }
+   }
+  },
+  {
+   "at": "2026-12-16T19:49:38.915Z",
+   "run": "2026-12-16T19:41:20.876Z",
+   "run_id": "49887428258",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2789
+    },
+    "Hugging Face datasets (import)": {
+     "count": 684
+    },
+    "Ollama (import)": {
+     "count": 289
+    },
+    "X": {
+     "count": 28
+    },
+    "Hugging Face new releases": {
+     "count": 144
+    },
+    "llm-releases.com": {
+     "count": 100
+    },
+    "GitHub": {
+     "count": 526
+    },
+    "YouTube": {
+     "count": 172
+    },
+    "OpenRouter": {
+     "count": 473
+    },
+    "Makers' news feeds": {
+     "count": 96
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 136
+    },
+    "Auto-research": {
+     "count": 334
+    },
+    "App sources": {
+     "count": 789
+    },
+    "Quarantined records": {
+     "count": 6
+    },
+    "Host research": {
+     "count": 71
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1657
+    },
+    "Pirate Face": {
+     "count": 953
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 707
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 779
+    },
+    "Catalog": {
+     "count": 3812
+    }
+   }
+  },
+  {
+   "at": "2026-12-16T21:43:57.161Z",
+   "run": "2026-12-16T21:37:34.830Z",
+   "run_id": "49911063545",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2823
+    },
+    "Hugging Face datasets (import)": {
+     "count": 686
+    },
+    "Ollama (import)": {
+     "count": 290
+    },
+    "X": {
+     "count": 28
+    },
+    "Hugging Face new releases": {
+     "count": 144
+    },
+    "llm-releases.com": {
+     "count": 100
+    },
+    "GitHub": {
+     "count": 526
+    },
+    "YouTube": {
+     "count": 168
+    },
+    "OpenRouter": {
+     "count": 473
+    },
+    "Makers' news feeds": {
+     "count": 95
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 136
+    },
+    "Auto-research": {
+     "count": 357
+    },
+    "App sources": {
+     "count": 789
+    },
+    "Quarantined records": {
+     "count": 6
+    },
+    "Host research": {
+     "count": 71
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1657
+    },
+    "Pirate Face": {
+     "count": 1011
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 717
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 789
+    },
+    "Catalog": {
+     "count": 3869
+    }
+   }
+  },
+  {
+   "at": "2026-12-17T04:10:38.596Z",
+   "run": "2026-12-17T03:41:30.216Z",
+   "run_id": "49969654822",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2852
+    },
+    "Hugging Face datasets (import)": {
+     "count": 689
+    },
+    "Ollama (import)": {
+     "count": 290
+    },
+    "X": {
+     "count": 29
+    },
+    "Hugging Face new releases": {
+     "count": 145
+    },
+    "llm-releases.com": {
+     "count": 127
+    },
+    "GitHub": {
+     "count": 525
+    },
+    "YouTube": {
+     "count": 165
+    },
+    "OpenRouter": {
+     "count": 473
+    },
+    "Makers' news feeds": {
+     "count": 94
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 4
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 136
+    },
+    "Auto-research": {
+     "count": 379
+    },
+    "App sources": {
+     "count": 789
+    },
+    "Quarantined records": {
+     "count": 6
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1657
+    },
+    "Pirate Face": {
+     "count": 1065
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 716
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 788
+    },
+    "Catalog": {
+     "count": 3924
+    }
+   }
+  },
+  {
+   "at": "2026-12-17T11:44:20.467Z",
+   "run": "2026-12-17T11:32:47.128Z",
+   "run_id": "50043029895",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2861
+    },
+    "Hugging Face datasets (import)": {
+     "count": 690
+    },
+    "Ollama (import)": {
+     "count": 290
+    },
+    "X": {
+     "count": 31
+    },
+    "Hugging Face new releases": {
+     "count": 142
+    },
+    "llm-releases.com": {
+     "count": 100
+    },
+    "GitHub": {
+     "count": 528
+    },
+    "YouTube": {
+     "count": 167
+    },
+    "OpenRouter": {
+     "count": 472
+    },
+    "Makers' news feeds": {
+     "count": 94
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 5
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 136
+    },
+    "Auto-research": {
+     "count": 398
+    },
+    "App sources": {
+     "count": 796
+    },
+    "Quarantined records": {
+     "count": 7
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1657
+    },
+    "Pirate Face": {
+     "count": 1103
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 718
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 791
+    },
+    "Catalog": {
+     "count": 3950
+    }
+   }
+  },
+  {
+   "at": "2026-12-17T11:51:52.793Z",
+   "run": "2026-12-17T11:46:37.211Z",
+   "run_id": "50044506888",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2861
+    },
+    "Hugging Face datasets (import)": {
+     "count": 690
+    },
+    "Ollama (import)": {
+     "count": 290
+    },
+    "X": {
+     "count": 31
+    },
+    "Hugging Face new releases": {
+     "count": 142
+    },
+    "llm-releases.com": {
+     "count": 100
+    },
+    "GitHub": {
+     "count": 528
+    },
+    "YouTube": {
+     "count": 167
+    },
+    "OpenRouter": {
+     "count": 472
+    },
+    "Makers' news feeds": {
+     "count": 94
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 5
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 136
+    },
+    "Auto-research": {
+     "count": 421
+    },
+    "App sources": {
+     "count": 796
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1657
+    },
+    "Pirate Face": {
+     "count": 1163
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 718
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 791
+    },
+    "Catalog": {
+     "count": 3971
+    }
+   }
+  },
+  {
+   "at": "2026-12-17T18:22:25.321Z",
+   "run": "2026-12-17T18:17:33.042Z",
+   "run_id": "50124158615",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2867
+    },
+    "Hugging Face datasets (import)": {
+     "count": 693
+    },
+    "Ollama (import)": {
+     "count": 290
+    },
+    "X": {
+     "count": 32
+    },
+    "Hugging Face new releases": {
+     "count": 138
+    },
+    "llm-releases.com": {
+     "count": 100
+    },
+    "GitHub": {
+     "count": 519
+    },
+    "YouTube": {
+     "count": 167
+    },
+    "OpenRouter": {
+     "count": 473
+    },
+    "Makers' news feeds": {
+     "count": 91
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 4
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 135
+    },
+    "Auto-research": {
+     "count": 431
+    },
+    "App sources": {
+     "count": 796
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1656
+    },
+    "Pirate Face": {
+     "count": 1221
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 723
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 796
+    },
+    "Catalog": {
+     "count": 3990
+    }
+   }
+  },
+  {
+   "at": "2026-12-17T19:46:33.166Z",
+   "run": "2026-12-17T19:41:43.478Z",
+   "run_id": "50141015440",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2870
+    },
+    "Hugging Face datasets (import)": {
+     "count": 713
+    },
+    "Ollama (import)": {
+     "count": 291
+    },
+    "X": {
+     "count": 32
+    },
+    "Hugging Face new releases": {
+     "count": 135
+    },
+    "llm-releases.com": {
+     "count": 100
+    },
+    "GitHub": {
+     "count": 519
+    },
+    "YouTube": {
+     "count": 167
+    },
+    "OpenRouter": {
+     "count": 473
+    },
+    "Makers' news feeds": {
+     "count": 93
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 4
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 135
+    },
+    "Auto-research": {
+     "count": 454
+    },
+    "App sources": {
+     "count": 796
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1656
+    },
+    "Pirate Face": {
+     "count": 1234
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 723
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 832
+    },
+    "Catalog": {
+     "count": 4036
+    }
+   }
+  },
+  {
+   "at": "2026-12-18T00:44:16.999Z",
+   "run": "2026-12-18T00:21:59.458Z",
+   "run_id": "50191613004",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2879
+    },
+    "Hugging Face datasets (import)": {
+     "count": 736
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 32
+    },
+    "Hugging Face new releases": {
+     "count": 136
+    },
+    "llm-releases.com": {
+     "count": 100
+    },
+    "GitHub": {
+     "count": 526
+    },
+    "YouTube": {
+     "count": 170
+    },
+    "OpenRouter": {
+     "count": 471
+    },
+    "Makers' news feeds": {
+     "count": 90
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 4
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 129
+    },
+    "Auto-research": {
+     "count": 472
+    },
+    "App sources": {
+     "count": 796
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1655
+    },
+    "Pirate Face": {
+     "count": 1293
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 723
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 853
+    },
+    "Catalog": {
+     "count": 4083
+    }
+   }
+  },
+  {
+   "at": "2026-12-18T03:46:23.179Z",
+   "run": "2026-12-18T03:41:27.203Z",
+   "run_id": "50219015899",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2883
+    },
+    "Hugging Face datasets (import)": {
+     "count": 741
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 32
+    },
+    "Hugging Face new releases": {
+     "count": 134
+    },
+    "llm-releases.com": {
+     "count": 100
+    },
+    "GitHub": {
+     "count": 523
+    },
+    "YouTube": {
+     "count": 163
+    },
+    "OpenRouter": {
+     "count": 472
+    },
+    "Makers' news feeds": {
+     "count": 90
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 4
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 120
+    },
+    "Auto-research": {
+     "count": 495
+    },
+    "App sources": {
+     "count": 796
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1654
+    },
+    "Pirate Face": {
+     "count": 1326
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 731
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 861
+    },
+    "Catalog": {
+     "count": 4115
+    }
+   }
+  },
+  {
+   "at": "2026-12-18T11:16:46.467Z",
+   "run": "2026-12-18T11:05:02.517Z",
+   "run_id": "50282058881",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2888
+    },
+    "Hugging Face datasets (import)": {
+     "count": 747
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 33
+    },
+    "Hugging Face new releases": {
+     "count": 124
+    },
+    "llm-releases.com": {
+     "count": 100
+    },
+    "GitHub": {
+     "count": 528
+    },
+    "YouTube": {
+     "count": 153
+    },
+    "OpenRouter": {
+     "count": 472
+    },
+    "Makers' news feeds": {
+     "count": 91
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 5
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 120
+    },
+    "Auto-research": {
+     "count": 504
+    },
+    "App sources": {
+     "count": 798
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1654
+    },
+    "Pirate Face": {
+     "count": 1386
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 731
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 867
+    },
+    "Catalog": {
+     "count": 4136
+    }
+   }
+  },
+  {
+   "at": "2026-12-18T11:46:15.807Z",
+   "run": "2026-12-18T11:41:23.090Z",
+   "run_id": "50287870512",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2892
+    },
+    "Hugging Face datasets (import)": {
+     "count": 747
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 33
+    },
+    "Hugging Face new releases": {
+     "count": 125
+    },
+    "llm-releases.com": {
+     "count": 100
+    },
+    "GitHub": {
+     "count": 528
+    },
+    "YouTube": {
+     "count": 152
+    },
+    "OpenRouter": {
+     "count": 472
+    },
+    "Makers' news feeds": {
+     "count": 91
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 5
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 120
+    },
+    "Auto-research": {
+     "count": 526
+    },
+    "App sources": {
+     "count": 798
+    },
+    "Quarantined records": {
+     "count": 9
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1654
+    },
+    "Pirate Face": {
+     "count": 1446
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 731
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 870
+    },
+    "Catalog": {
+     "count": 4161
+    }
+   }
+  },
+  {
+   "at": "2026-12-18T18:05:50.566Z",
+   "run": "2026-12-18T18:01:50.693Z",
+   "run_id": "50355835863",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2912
+    },
+    "Hugging Face datasets (import)": {
+     "count": 754
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 35
+    },
+    "Hugging Face new releases": {
+     "count": 121
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 522
+    },
+    "YouTube": {
+     "count": 152
+    },
+    "OpenRouter": {
+     "count": 475
+    },
+    "Makers' news feeds": {
+     "count": 94
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 6
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 122
+    },
+    "Auto-research": {
+     "count": 544
+    },
+    "App sources": {
+     "count": 798
+    },
+    "Quarantined records": {
+     "count": 10
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1654
+    },
+    "Pirate Face": {
+     "count": 1446
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 733
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 885
+    },
+    "Catalog": {
+     "count": 4201
+    }
+   }
+  },
+  {
+   "at": "2026-12-18T19:46:38.878Z",
+   "run": "2026-12-18T19:41:38.833Z",
+   "run_id": "50373952599",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2920
+    },
+    "Hugging Face datasets (import)": {
+     "count": 758
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 35
+    },
+    "Hugging Face new releases": {
+     "count": 121
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 523
+    },
+    "YouTube": {
+     "count": 153
+    },
+    "OpenRouter": {
+     "count": 475
+    },
+    "Makers' news feeds": {
+     "count": 94
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 6
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 125
+    },
+    "Auto-research": {
+     "count": 566
+    },
+    "App sources": {
+     "count": 798
+    },
+    "Quarantined records": {
+     "count": 10
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1654
+    },
+    "Pirate Face": {
+     "count": 1481
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 734
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 898
+    },
+    "Catalog": {
+     "count": 4235
+    }
+   }
+  },
+  {
+   "at": "2026-12-19T00:34:28.933Z",
+   "run": "2026-12-19T00:13:50.287Z",
+   "run_id": "50416411169",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2934
+    },
+    "Hugging Face datasets (import)": {
+     "count": 766
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 125
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 527
+    },
+    "YouTube": {
+     "count": 159
+    },
+    "OpenRouter": {
+     "count": 477
+    },
+    "Makers' news feeds": {
+     "count": 98
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 6
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 125
+    },
+    "Auto-research": {
+     "count": 583
+    },
+    "App sources": {
+     "count": 798
+    },
+    "Quarantined records": {
+     "count": 12
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1654
+    },
+    "Pirate Face": {
+     "count": 1514
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 734
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 898
+    },
+    "Catalog": {
+     "count": 4273
+    }
+   }
+  },
+  {
+   "at": "2026-12-19T03:45:45.151Z",
+   "run": "2026-12-19T03:41:28.223Z",
+   "run_id": "50438998885",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2938
+    },
+    "Hugging Face datasets (import)": {
+     "count": 766
+    },
+    "Ollama (import)": {
+     "count": 292
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 126
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 521
+    },
+    "YouTube": {
+     "count": 158
+    },
+    "OpenRouter": {
+     "count": 475
+    },
+    "Makers' news feeds": {
+     "count": 99
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 5
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 125
+    },
+    "Auto-research": {
+     "count": 603
+    },
+    "App sources": {
+     "count": 798
+    },
+    "Quarantined records": {
+     "count": 13
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1654
+    },
+    "Pirate Face": {
+     "count": 1516
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 737
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 905
+    },
+    "Catalog": {
+     "count": 4296
+    }
+   }
+  },
+  {
+   "at": "2026-12-19T10:46:55.267Z",
+   "run": "2026-12-19T10:35:40.868Z",
+   "run_id": "50476960877",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2955
+    },
+    "Hugging Face datasets (import)": {
+     "count": 778
+    },
+    "Ollama (import)": {
+     "count": 293
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 126
+    },
+    "llm-releases.com": {
+     "count": 118
+    },
+    "GitHub": {
+     "count": 522
+    },
+    "YouTube": {
+     "count": 159
+    },
+    "OpenRouter": {
+     "count": 479
+    },
+    "Makers' news feeds": {
+     "count": 98
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 4
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 125
+    },
+    "Auto-research": {
+     "count": 627
+    },
+    "App sources": {
+     "count": 802
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1654
+    },
+    "Pirate Face": {
+     "count": 1517
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 737
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 926
+    },
+    "Catalog": {
+     "count": 4347
+    }
+   }
+  },
+  {
+   "at": "2026-12-19T11:45:29.598Z",
+   "run": "2026-12-19T11:41:24.657Z",
+   "run_id": "50482972768",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2955
+    },
+    "Hugging Face datasets (import)": {
+     "count": 778
+    },
+    "Ollama (import)": {
+     "count": 293
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 126
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 522
+    },
+    "YouTube": {
+     "count": 159
+    },
+    "OpenRouter": {
+     "count": 479
+    },
+    "Makers' news feeds": {
+     "count": 98
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 4
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 125
+    },
+    "Auto-research": {
+     "count": 646
+    },
+    "App sources": {
+     "count": 802
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1654
+    },
+    "Pirate Face": {
+     "count": 1517
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 738
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 926
+    },
+    "Catalog": {
+     "count": 4366
+    }
+   }
+  },
+  {
+   "at": "2026-12-19T17:34:36.384Z",
+   "run": "2026-12-19T17:30:23.385Z",
+   "run_id": "50517568938",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2967
+    },
+    "Hugging Face datasets (import)": {
+     "count": 799
+    },
+    "Ollama (import)": {
+     "count": 293
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 124
+    },
+    "llm-releases.com": {
+     "count": 104
+    },
+    "GitHub": {
+     "count": 523
+    },
+    "YouTube": {
+     "count": 162
+    },
+    "OpenRouter": {
+     "count": 479
+    },
+    "Makers' news feeds": {
+     "count": 98
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 4
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 123
+    },
+    "Auto-research": {
+     "count": 664
+    },
+    "App sources": {
+     "count": 802
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1653
+    },
+    "Pirate Face": {
+     "count": 1517
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 738
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 957
+    },
+    "Catalog": {
+     "count": 4417
+    }
+   }
+  },
+  {
+   "at": "2026-12-19T19:47:47.058Z",
+   "run": "2026-12-19T19:41:23.337Z",
+   "run_id": "50531160313",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2972
+    },
+    "Hugging Face datasets (import)": {
+     "count": 799
+    },
+    "Ollama (import)": {
+     "count": 293
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 125
+    },
+    "llm-releases.com": {
+     "count": 104
+    },
+    "GitHub": {
+     "count": 523
+    },
+    "YouTube": {
+     "count": 163
+    },
+    "OpenRouter": {
+     "count": 479
+    },
+    "Makers' news feeds": {
+     "count": 98
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 4
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 120
+    },
+    "Auto-research": {
+     "count": 674
+    },
+    "App sources": {
+     "count": 802
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1653
+    },
+    "Pirate Face": {
+     "count": 1517
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 738
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 962
+    },
+    "Catalog": {
+     "count": 4432
+    }
+   }
+  },
+  {
+   "at": "2026-12-20T00:10:40.952Z",
+   "run": "2026-12-19T23:48:12.223Z",
+   "run_id": "50555666148",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2984
+    },
+    "Hugging Face datasets (import)": {
+     "count": 806
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 132
+    },
+    "llm-releases.com": {
+     "count": 104
+    },
+    "GitHub": {
+     "count": 525
+    },
+    "YouTube": {
+     "count": 164
+    },
+    "OpenRouter": {
+     "count": 479
+    },
+    "Makers' news feeds": {
+     "count": 98
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 2
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 118
+    },
+    "Auto-research": {
+     "count": 674
+    },
+    "App sources": {
+     "count": 802
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1652
+    },
+    "Pirate Face": {
+     "count": 1527
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 739
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 964
+    },
+    "Catalog": {
+     "count": 4451
+    }
+   }
+  },
+  {
+   "at": "2026-12-20T03:46:35.613Z",
+   "run": "2026-12-20T03:41:36.556Z",
+   "run_id": "50576870902",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2988
+    },
+    "Hugging Face datasets (import)": {
+     "count": 809
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 129
+    },
+    "llm-releases.com": {
+     "count": 104
+    },
+    "GitHub": {
+     "count": 518
+    },
+    "YouTube": {
+     "count": 164
+    },
+    "OpenRouter": {
+     "count": 479
+    },
+    "Makers' news feeds": {
+     "count": 98
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 1
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 116
+    },
+    "Auto-research": {
+     "count": 674
+    },
+    "App sources": {
+     "count": 802
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1652
+    },
+    "Pirate Face": {
+     "count": 1527
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 739
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 976
+    },
+    "Catalog": {
+     "count": 4458
+    }
+   }
+  },
+  {
+   "at": "2026-12-20T10:53:18.936Z",
+   "run": "2026-12-20T10:41:44.483Z",
+   "run_id": "50614695189",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2994
+    },
+    "Hugging Face datasets (import)": {
+     "count": 812
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 127
+    },
+    "llm-releases.com": {
+     "count": 104
+    },
+    "GitHub": {
+     "count": 523
+    },
+    "YouTube": {
+     "count": 164
+    },
+    "OpenRouter": {
+     "count": 479
+    },
+    "Makers' news feeds": {
+     "count": 98
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 1
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 116
+    },
+    "Auto-research": {
+     "count": 689
+    },
+    "App sources": {
+     "count": 796
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1652
+    },
+    "Pirate Face": {
+     "count": 1527
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 739
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 987
+    },
+    "Catalog": {
+     "count": 4482
+    }
+   }
+  },
+  {
+   "at": "2026-12-20T11:45:04.368Z",
+   "run": "2026-12-20T11:41:24.670Z",
+   "run_id": "50620437706",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 2994
+    },
+    "Hugging Face datasets (import)": {
+     "count": 812
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 125
+    },
+    "llm-releases.com": {
+     "count": 104
+    },
+    "GitHub": {
+     "count": 524
+    },
+    "YouTube": {
+     "count": 164
+    },
+    "OpenRouter": {
+     "count": 479
+    },
+    "Makers' news feeds": {
+     "count": 98
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 1
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 116
+    },
+    "Auto-research": {
+     "count": 689
+    },
+    "App sources": {
+     "count": 796
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1652
+    },
+    "Pirate Face": {
+     "count": 1527
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 740
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 987
+    },
+    "Catalog": {
+     "count": 4482
+    }
+   }
+  },
+  {
+   "at": "2026-12-20T17:44:08.994Z",
+   "run": "2026-12-20T17:39:56.093Z",
+   "run_id": "50658004215",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3001
+    },
+    "Hugging Face datasets (import)": {
+     "count": 815
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 129
+    },
+    "llm-releases.com": {
+     "count": 104
+    },
+    "GitHub": {
+     "count": 524
+    },
+    "YouTube": {
+     "count": 165
+    },
+    "OpenRouter": {
+     "count": 479
+    },
+    "Makers' news feeds": {
+     "count": 98
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 0
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 116
+    },
+    "Auto-research": {
+     "count": 689
+    },
+    "App sources": {
+     "count": 796
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1652
+    },
+    "Pirate Face": {
+     "count": 1527
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 742
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 995
+    },
+    "Catalog": {
+     "count": 4492
+    }
+   }
+  },
+  {
+   "at": "2026-12-20T19:46:10.299Z",
+   "run": "2026-12-20T19:41:26.788Z",
+   "run_id": "50671045156",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3004
+    },
+    "Hugging Face datasets (import)": {
+     "count": 815
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 129
+    },
+    "llm-releases.com": {
+     "count": 104
+    },
+    "GitHub": {
+     "count": 524
+    },
+    "YouTube": {
+     "count": 165
+    },
+    "OpenRouter": {
+     "count": 479
+    },
+    "Makers' news feeds": {
+     "count": 98
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 0
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 116
+    },
+    "Auto-research": {
+     "count": 689
+    },
+    "App sources": {
+     "count": 796
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1652
+    },
+    "Pirate Face": {
+     "count": 1527
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 742
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 998
+    },
+    "Catalog": {
+     "count": 4495
+    }
+   }
+  },
+  {
+   "at": "2026-12-21T00:43:28.685Z",
+   "run": "2026-12-21T00:19:27.874Z",
+   "run_id": "50700040247",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3017
+    },
+    "Hugging Face datasets (import)": {
+     "count": 820
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 129
+    },
+    "llm-releases.com": {
+     "count": 104
+    },
+    "GitHub": {
+     "count": 532
+    },
+    "YouTube": {
+     "count": 167
+    },
+    "OpenRouter": {
+     "count": 479
+    },
+    "Makers' news feeds": {
+     "count": 97
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 0
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 115
+    },
+    "Auto-research": {
+     "count": 688
+    },
+    "App sources": {
+     "count": 796
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1651
+    },
+    "Pirate Face": {
+     "count": 1527
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 742
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 998
+    },
+    "Catalog": {
+     "count": 4512
+    }
+   }
+  },
+  {
+   "at": "2026-12-21T03:45:55.481Z",
+   "run": "2026-12-21T03:41:24.401Z",
+   "run_id": "50722862938",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3017
+    },
+    "Hugging Face datasets (import)": {
+     "count": 821
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 127
+    },
+    "llm-releases.com": {
+     "count": 104
+    },
+    "GitHub": {
+     "count": 526
+    },
+    "YouTube": {
+     "count": 166
+    },
+    "OpenRouter": {
+     "count": 480
+    },
+    "Makers' news feeds": {
+     "count": 97
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 0
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 115
+    },
+    "Auto-research": {
+     "count": 688
+    },
+    "App sources": {
+     "count": 796
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1652
+    },
+    "Pirate Face": {
+     "count": 1527
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 742
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1006
+    },
+    "Catalog": {
+     "count": 4512
+    }
+   }
+  },
+  {
+   "at": "2026-12-21T11:53:50.300Z",
+   "run": "2026-12-21T11:41:26.655Z",
+   "run_id": "50792738206",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3029
+    },
+    "Hugging Face datasets (import)": {
+     "count": 824
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 122
+    },
+    "llm-releases.com": {
+     "count": 104
+    },
+    "GitHub": {
+     "count": 530
+    },
+    "YouTube": {
+     "count": 165
+    },
+    "OpenRouter": {
+     "count": 482
+    },
+    "Makers' news feeds": {
+     "count": 97
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 0
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 115
+    },
+    "Auto-research": {
+     "count": 694
+    },
+    "App sources": {
+     "count": 796
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1660
+    },
+    "Pirate Face": {
+     "count": 1527
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 742
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1015
+    },
+    "Catalog": {
+     "count": 4531
+    }
+   }
+  },
+  {
+   "at": "2026-12-21T12:54:50.110Z",
+   "run": "2026-12-21T12:49:19.904Z",
+   "run_id": "50804212080",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3030
+    },
+    "Hugging Face datasets (import)": {
+     "count": 825
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 119
+    },
+    "llm-releases.com": {
+     "count": 104
+    },
+    "GitHub": {
+     "count": 552
+    },
+    "YouTube": {
+     "count": 165
+    },
+    "OpenRouter": {
+     "count": 482
+    },
+    "Makers' news feeds": {
+     "count": 97
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 0
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 115
+    },
+    "Auto-research": {
+     "count": 694
+    },
+    "App sources": {
+     "count": 796
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1660
+    },
+    "Pirate Face": {
+     "count": 1529
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 742
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 994
+    },
+    "Catalog": {
+     "count": 4533
+    }
+   }
+  },
+  {
+   "at": "2026-12-21T19:46:14.847Z",
+   "run": "2026-12-21T19:41:25.103Z",
+   "run_id": "50883095811",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3055
+    },
+    "Hugging Face datasets (import)": {
+     "count": 825
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 119
+    },
+    "llm-releases.com": {
+     "count": 104
+    },
+    "GitHub": {
+     "count": 556
+    },
+    "YouTube": {
+     "count": 162
+    },
+    "OpenRouter": {
+     "count": 485
+    },
+    "Makers' news feeds": {
+     "count": 101
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 0
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 115
+    },
+    "Auto-research": {
+     "count": 694
+    },
+    "App sources": {
+     "count": 796
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1660
+    },
+    "Pirate Face": {
+     "count": 1528
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 744
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 994
+    },
+    "Catalog": {
+     "count": 4553
+    }
+   }
+  },
+  {
+   "at": "2026-12-21T21:58:15.637Z",
+   "run": "2026-12-21T21:37:22.508Z",
+   "run_id": "50905008766",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3082
+    },
+    "Hugging Face datasets (import)": {
+     "count": 831
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 123
+    },
+    "llm-releases.com": {
+     "count": 104
+    },
+    "GitHub": {
+     "count": 556
+    },
+    "YouTube": {
+     "count": 163
+    },
+    "OpenRouter": {
+     "count": 487
+    },
+    "Makers' news feeds": {
+     "count": 104
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 0
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 115
+    },
+    "Auto-research": {
+     "count": 695
+    },
+    "App sources": {
+     "count": 796
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 72
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1660
+    },
+    "Pirate Face": {
+     "count": 1488
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 744
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1028
+    },
+    "Catalog": {
+     "count": 4584
+    }
+   }
+  },
+  {
+   "at": "2026-12-22T03:47:00.249Z",
+   "run": "2026-12-22T03:41:27.039Z",
+   "run_id": "50965279962",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3109
+    },
+    "Hugging Face datasets (import)": {
+     "count": 832
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 117
+    },
+    "llm-releases.com": {
+     "count": 104
+    },
+    "GitHub": {
+     "count": 552
+    },
+    "YouTube": {
+     "count": 160
+    },
+    "OpenRouter": {
+     "count": 488
+    },
+    "Makers' news feeds": {
+     "count": 102
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 0
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 115
+    },
+    "Auto-research": {
+     "count": 695
+    },
+    "App sources": {
+     "count": 796
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 73
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1660
+    },
+    "Pirate Face": {
+     "count": 1492
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 746
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1051
+    },
+    "Catalog": {
+     "count": 4613
+    }
+   }
+  },
+  {
+   "at": "2026-12-22T11:54:00.235Z",
+   "run": "2026-12-22T11:41:29.380Z",
+   "run_id": "51048354113",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3129
+    },
+    "Hugging Face datasets (import)": {
+     "count": 839
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 119
+    },
+    "llm-releases.com": {
+     "count": 104
+    },
+    "GitHub": {
+     "count": 560
+    },
+    "YouTube": {
+     "count": 159
+    },
+    "OpenRouter": {
+     "count": 488
+    },
+    "Makers' news feeds": {
+     "count": 100
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 0
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 115
+    },
+    "Auto-research": {
+     "count": 703
+    },
+    "App sources": {
+     "count": 799
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 73
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1660
+    },
+    "Pirate Face": {
+     "count": 1492
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 746
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1061
+    },
+    "Catalog": {
+     "count": 4643
+    }
+   }
+  },
+  {
+   "at": "2026-12-22T12:36:55.159Z",
+   "run": "2026-12-22T12:31:54.887Z",
+   "run_id": "51058131684",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3139
+    },
+    "Hugging Face datasets (import)": {
+     "count": 843
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 118
+    },
+    "llm-releases.com": {
+     "count": 104
+    },
+    "GitHub": {
+     "count": 560
+    },
+    "YouTube": {
+     "count": 159
+    },
+    "OpenRouter": {
+     "count": 489
+    },
+    "Makers' news feeds": {
+     "count": 100
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 0
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 115
+    },
+    "Auto-research": {
+     "count": 703
+    },
+    "App sources": {
+     "count": 799
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 73
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1660
+    },
+    "Pirate Face": {
+     "count": 1495
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 746
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1074
+    },
+    "Catalog": {
+     "count": 4657
+    }
+   }
+  },
+  {
+   "at": "2026-12-22T20:15:09.914Z",
+   "run": "2026-12-22T19:41:27.159Z",
+   "run_id": "51151941295",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3164
+    },
+    "Hugging Face datasets (import)": {
+     "count": 853
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 123
+    },
+    "llm-releases.com": {
+     "count": 104
+    },
+    "GitHub": {
+     "count": 557
+    },
+    "YouTube": {
+     "count": 155
+    },
+    "OpenRouter": {
+     "count": 488
+    },
+    "Makers' news feeds": {
+     "count": 99
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 0
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 116
+    },
+    "Auto-research": {
+     "count": 705
+    },
+    "App sources": {
+     "count": 798
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 73
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1659
+    },
+    "Pirate Face": {
+     "count": 1536
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 750
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1076
+    },
+    "Catalog": {
+     "count": 4690
+    }
+   }
+  },
+  {
+   "at": "2026-12-22T20:24:14.080Z",
+   "run": "2026-12-22T20:19:34.612Z",
+   "run_id": "51154152104",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3178
+    },
+    "Hugging Face datasets (import)": {
+     "count": 853
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 126
+    },
+    "llm-releases.com": {
+     "count": 104
+    },
+    "GitHub": {
+     "count": 557
+    },
+    "YouTube": {
+     "count": 158
+    },
+    "OpenRouter": {
+     "count": 488
+    },
+    "Makers' news feeds": {
+     "count": 98
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 0
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 116
+    },
+    "Auto-research": {
+     "count": 705
+    },
+    "App sources": {
+     "count": 798
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 73
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1659
+    },
+    "Pirate Face": {
+     "count": 1569
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 750
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1097
+    },
+    "Catalog": {
+     "count": 4702
+    }
+   }
+  },
+  {
+   "at": "2026-12-23T01:16:57.554Z",
+   "run": "2026-12-23T01:12:02.855Z",
+   "run_id": "51215896315",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3198
+    },
+    "Hugging Face datasets (import)": {
+     "count": 853
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 128
+    },
+    "llm-releases.com": {
+     "count": 104
+    },
+    "GitHub": {
+     "count": 565
+    },
+    "YouTube": {
+     "count": 155
+    },
+    "OpenRouter": {
+     "count": 487
+    },
+    "Makers' news feeds": {
+     "count": 97
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 0
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 115
+    },
+    "Auto-research": {
+     "count": 705
+    },
+    "App sources": {
+     "count": 798
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 73
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1659
+    },
+    "Pirate Face": {
+     "count": 1593
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 750
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1115
+    },
+    "Catalog": {
+     "count": 4720
+    }
+   }
+  },
+  {
+   "at": "2026-12-23T03:47:08.508Z",
+   "run": "2026-12-23T03:41:39.625Z",
+   "run_id": "51239933965",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3206
+    },
+    "Hugging Face datasets (import)": {
+     "count": 866
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 128
+    },
+    "llm-releases.com": {
+     "count": 104
+    },
+    "GitHub": {
+     "count": 561
+    },
+    "YouTube": {
+     "count": 155
+    },
+    "OpenRouter": {
+     "count": 488
+    },
+    "Makers' news feeds": {
+     "count": 97
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 0
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 115
+    },
+    "Auto-research": {
+     "count": 705
+    },
+    "App sources": {
+     "count": 798
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 73
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1657
+    },
+    "Pirate Face": {
+     "count": 1637
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 750
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1135
+    },
+    "Catalog": {
+     "count": 4738
+    }
+   }
+  },
+  {
+   "at": "2026-12-23T11:53:30.031Z",
+   "run": "2026-12-23T11:41:25.757Z",
+   "run_id": "51323373275",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3237
+    },
+    "Hugging Face datasets (import)": {
+     "count": 869
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 130
+    },
+    "llm-releases.com": {
+     "count": 104
+    },
+    "GitHub": {
+     "count": 563
+    },
+    "YouTube": {
+     "count": 158
+    },
+    "OpenRouter": {
+     "count": 488
+    },
+    "Makers' news feeds": {
+     "count": 96
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 0
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 115
+    },
+    "Auto-research": {
+     "count": 721
+    },
+    "App sources": {
+     "count": 810
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 73
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1657
+    },
+    "Pirate Face": {
+     "count": 1637
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 751
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1159
+    },
+    "Catalog": {
+     "count": 4785
+    }
+   }
+  },
+  {
+   "at": "2026-12-23T12:11:37.887Z",
+   "run": "2026-12-23T12:06:38.981Z",
+   "run_id": "51328062812",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3254
+    },
+    "Hugging Face datasets (import)": {
+     "count": 869
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 131
+    },
+    "llm-releases.com": {
+     "count": 104
+    },
+    "GitHub": {
+     "count": 563
+    },
+    "YouTube": {
+     "count": 158
+    },
+    "OpenRouter": {
+     "count": 488
+    },
+    "Makers' news feeds": {
+     "count": 96
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 0
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 115
+    },
+    "Auto-research": {
+     "count": 721
+    },
+    "App sources": {
+     "count": 810
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 73
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1657
+    },
+    "Pirate Face": {
+     "count": 1637
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 752
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1173
+    },
+    "Catalog": {
+     "count": 4801
+    }
+   }
+  },
+  {
+   "at": "2026-12-23T19:59:47.045Z",
+   "run": "2026-12-23T19:30:56.079Z",
+   "run_id": "51419492692",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3275
+    },
+    "Hugging Face datasets (import)": {
+     "count": 874
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 131
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 567
+    },
+    "YouTube": {
+     "count": 154
+    },
+    "OpenRouter": {
+     "count": 489
+    },
+    "Makers' news feeds": {
+     "count": 92
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 2
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 115
+    },
+    "Auto-research": {
+     "count": 721
+    },
+    "App sources": {
+     "count": 810
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 73
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1657
+    },
+    "Pirate Face": {
+     "count": 1623
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 752
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1182
+    },
+    "Catalog": {
+     "count": 4822
+    }
+   }
+  },
+  {
+   "at": "2026-12-23T20:07:50.171Z",
+   "run": "2026-12-23T20:02:16.175Z",
+   "run_id": "51421595611",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3280
+    },
+    "Hugging Face datasets (import)": {
+     "count": 876
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 133
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 568
+    },
+    "YouTube": {
+     "count": 155
+    },
+    "OpenRouter": {
+     "count": 489
+    },
+    "Makers' news feeds": {
+     "count": 92
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 2
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 115
+    },
+    "Auto-research": {
+     "count": 721
+    },
+    "App sources": {
+     "count": 810
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 73
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1657
+    },
+    "Pirate Face": {
+     "count": 1639
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 752
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1186
+    },
+    "Catalog": {
+     "count": 4829
+    }
+   }
+  },
+  {
+   "at": "2026-12-24T01:22:34.611Z",
+   "run": "2026-12-24T01:18:00.346Z",
+   "run_id": "51481043413",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3286
+    },
+    "Hugging Face datasets (import)": {
+     "count": 879
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 133
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 585
+    },
+    "YouTube": {
+     "count": 152
+    },
+    "OpenRouter": {
+     "count": 489
+    },
+    "Makers' news feeds": {
+     "count": 87
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 2
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 115
+    },
+    "Auto-research": {
+     "count": 721
+    },
+    "App sources": {
+     "count": 810
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 74
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1656
+    },
+    "Pirate Face": {
+     "count": 1641
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 752
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1188
+    },
+    "Catalog": {
+     "count": 4839
+    }
+   }
+  },
+  {
+   "at": "2026-12-24T03:45:35.695Z",
+   "run": "2026-12-24T03:41:23.684Z",
+   "run_id": "51502523403",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3288
+    },
+    "Hugging Face datasets (import)": {
+     "count": 881
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 134
+    },
+    "llm-releases.com": {
+     "count": 102
+    },
+    "GitHub": {
+     "count": 589
+    },
+    "YouTube": {
+     "count": 151
+    },
+    "OpenRouter": {
+     "count": 489
+    },
+    "Makers' news feeds": {
+     "count": 88
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 2
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 114
+    },
+    "Auto-research": {
+     "count": 721
+    },
+    "App sources": {
+     "count": 810
+    },
+    "Quarantined records": {
+     "count": 14
+    },
+    "Host research": {
+     "count": 74
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1656
+    },
+    "Pirate Face": {
+     "count": 1664
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 752
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1189
+    },
+    "Catalog": {
+     "count": 4843
+    }
+   }
+  },
+  {
+   "at": "2026-12-24T11:50:52.680Z",
+   "run": "2026-12-24T11:41:26.191Z",
+   "run_id": "51577499976",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3296
+    },
+    "Hugging Face datasets (import)": {
+     "count": 884
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 135
+    },
+    "llm-releases.com": {
+     "count": 113
+    },
+    "GitHub": {
+     "count": 588
+    },
+    "YouTube": {
+     "count": 152
+    },
+    "OpenRouter": {
+     "count": 490
+    },
+    "Makers' news feeds": {
+     "count": 86
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 114
+    },
+    "Auto-research": {
+     "count": 726
+    },
+    "App sources": {
+     "count": 809
+    },
+    "Quarantined records": {
+     "count": 0
+    },
+    "Host research": {
+     "count": 74
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1656
+    },
+    "Pirate Face": {
+     "count": 1664
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 756
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1194
+    },
+    "Catalog": {
+     "count": 4859
+    }
+   }
+  },
+  {
+   "at": "2026-12-24T12:25:52.482Z",
+   "run": "2026-12-24T12:18:53.772Z",
+   "run_id": "51582988227",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3296
+    },
+    "Hugging Face datasets (import)": {
+     "count": 885
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 134
+    },
+    "llm-releases.com": {
+     "count": 113
+    },
+    "GitHub": {
+     "count": 589
+    },
+    "YouTube": {
+     "count": 152
+    },
+    "OpenRouter": {
+     "count": 490
+    },
+    "Makers' news feeds": {
+     "count": 85
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 114
+    },
+    "Auto-research": {
+     "count": 726
+    },
+    "App sources": {
+     "count": 809
+    },
+    "Quarantined records": {
+     "count": 0
+    },
+    "Host research": {
+     "count": 74
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1656
+    },
+    "Pirate Face": {
+     "count": 1664
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 757
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1194
+    },
+    "Catalog": {
+     "count": 4864
+    }
+   }
+  },
+  {
+   "at": "2026-12-24T21:08:41.242Z",
+   "run": "2026-12-24T20:39:37.568Z",
+   "run_id": "51662868166",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3343
+    },
+    "Hugging Face datasets (import)": {
+     "count": 891
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 141
+    },
+    "llm-releases.com": {
+     "count": 105
+    },
+    "GitHub": {
+     "count": 592
+    },
+    "YouTube": {
+     "count": 150
+    },
+    "OpenRouter": {
+     "count": 489
+    },
+    "Makers' news feeds": {
+     "count": 75
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 104
+    },
+    "Auto-research": {
+     "count": 726
+    },
+    "App sources": {
+     "count": 809
+    },
+    "Quarantined records": {
+     "count": 0
+    },
+    "Host research": {
+     "count": 74
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1936
+    },
+    "Pirate Face": {
+     "count": 1594
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 760
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1194
+    },
+    "API model lists": {
+     "count": 12
+    },
+    "Changelogs": {
+     "count": 11
+    },
+    "Makers' Hugging Face": {
+     "count": 70
+    },
+    "Bluesky": {
+     "count": 32
+    },
+    "Techmeme": {
+     "count": 7
+    },
+    "Google News": {
+     "count": 0
+    },
+    "Labs' GitHub": {
+     "count": 18
+    },
+    "Launch signals (free sources)": {
+     "count": 107
+    },
+    "Catalog": {
+     "count": 4902
+    }
+   }
+  },
+  {
+   "at": "2026-12-25T01:19:04.888Z",
+   "run": "2026-12-25T01:12:19.868Z",
+   "run_id": "51699755599",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3393
+    },
+    "Hugging Face datasets (import)": {
+     "count": 892
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 136
+    },
+    "llm-releases.com": {
+     "count": 105
+    },
+    "GitHub": {
+     "count": 588
+    },
+    "YouTube": {
+     "count": 150
+    },
+    "OpenRouter": {
+     "count": 489
+    },
+    "Makers' news feeds": {
+     "count": 72
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 104
+    },
+    "Auto-research": {
+     "count": 726
+    },
+    "App sources": {
+     "count": 809
+    },
+    "Quarantined records": {
+     "count": 0
+    },
+    "Host research": {
+     "count": 74
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1936
+    },
+    "Pirate Face": {
+     "count": 1648
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 760
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1217
+    },
+    "API model lists": {
+     "count": 12
+    },
+    "Changelogs": {
+     "count": 11
+    },
+    "Makers' Hugging Face": {
+     "count": 92
+    },
+    "Bluesky": {
+     "count": 34
+    },
+    "Techmeme": {
+     "count": 8
+    },
+    "Google News": {
+     "count": 0
+    },
+    "Labs' GitHub": {
+     "count": 21
+    },
+    "Launch signals (free sources)": {
+     "count": 132
+    },
+    "Catalog": {
+     "count": 4948
+    }
+   }
+  },
+  {
+   "at": "2026-12-25T03:46:53.313Z",
+   "run": "2026-12-25T03:16:58.834Z",
+   "run_id": "51715665777",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3426
+    },
+    "Hugging Face datasets (import)": {
+     "count": 893
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 134
+    },
+    "llm-releases.com": {
+     "count": 105
+    },
+    "GitHub": {
+     "count": 588
+    },
+    "YouTube": {
+     "count": 149
+    },
+    "OpenRouter": {
+     "count": 489
+    },
+    "Makers' news feeds": {
+     "count": 72
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 104
+    },
+    "Auto-research": {
+     "count": 726
+    },
+    "App sources": {
+     "count": 809
+    },
+    "Quarantined records": {
+     "count": 0
+    },
+    "Host research": {
+     "count": 74
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1936
+    },
+    "Pirate Face": {
+     "count": 1675
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 760
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1217
+    },
+    "API model lists": {
+     "count": 12
+    },
+    "Changelogs": {
+     "count": 11
+    },
+    "Makers' Hugging Face": {
+     "count": 91
+    },
+    "Bluesky": {
+     "count": 34
+    },
+    "Techmeme": {
+     "count": 9
+    },
+    "Google News": {
+     "count": 0
+    },
+    "Labs' GitHub": {
+     "count": 21
+    },
+    "Launch signals (free sources)": {
+     "count": 131
+    },
+    "Catalog": {
+     "count": 4967
+    }
+   }
+  },
+  {
+   "at": "2026-12-25T03:55:44.455Z",
+   "run": "2026-12-25T03:49:14.634Z",
+   "run_id": "51718752188",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3426
+    },
+    "Hugging Face datasets (import)": {
+     "count": 893
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 133
+    },
+    "llm-releases.com": {
+     "count": 105
+    },
+    "GitHub": {
+     "count": 588
+    },
+    "YouTube": {
+     "count": 149
+    },
+    "OpenRouter": {
+     "count": 489
+    },
+    "Makers' news feeds": {
+     "count": 72
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 104
+    },
+    "Auto-research": {
+     "count": 726
+    },
+    "App sources": {
+     "count": 809
+    },
+    "Quarantined records": {
+     "count": 0
+    },
+    "Host research": {
+     "count": 74
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1936
+    },
+    "Pirate Face": {
+     "count": 1680
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 760
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1233
+    },
+    "API model lists": {
+     "count": 12
+    },
+    "Changelogs": {
+     "count": 11
+    },
+    "Makers' Hugging Face": {
+     "count": 91
+    },
+    "Bluesky": {
+     "count": 34
+    },
+    "Techmeme": {
+     "count": 9
+    },
+    "Google News": {
+     "count": 0
+    },
+    "Labs' GitHub": {
+     "count": 21
+    },
+    "Launch signals (free sources)": {
+     "count": 130
+    },
+    "Catalog": {
+     "count": 4967
+    }
+   }
+  },
+  {
+   "at": "2026-12-25T11:55:33.308Z",
+   "run": "2026-12-25T11:41:31.218Z",
+   "run_id": "51779430731",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3452
+    },
+    "Hugging Face datasets (import)": {
+     "count": 895
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 132
+    },
+    "llm-releases.com": {
+     "count": 105
+    },
+    "GitHub": {
+     "count": 588
+    },
+    "YouTube": {
+     "count": 151
+    },
+    "OpenRouter": {
+     "count": 489
+    },
+    "Makers' news feeds": {
+     "count": 72
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 102
+    },
+    "Auto-research": {
+     "count": 737
+    },
+    "App sources": {
+     "count": 810
+    },
+    "Quarantined records": {
+     "count": 0
+    },
+    "Host research": {
+     "count": 74
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1936
+    },
+    "Pirate Face": {
+     "count": 1706
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 761
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1265
+    },
+    "API model lists": {
+     "count": 12
+    },
+    "Changelogs": {
+     "count": 11
+    },
+    "Makers' Hugging Face": {
+     "count": 86
+    },
+    "Bluesky": {
+     "count": 34
+    },
+    "Techmeme": {
+     "count": 13
+    },
+    "Google News": {
+     "count": 0
+    },
+    "Labs' GitHub": {
+     "count": 24
+    },
+    "Launch signals (free sources)": {
+     "count": 131
+    },
+    "Catalog": {
+     "count": 5000
+    }
+   }
+  },
+  {
+   "at": "2026-12-25T12:08:32.756Z",
+   "run": "2026-12-25T12:00:48.680Z",
+   "run_id": "51781683697",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3475
+    },
+    "Hugging Face datasets (import)": {
+     "count": 895
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 132
+    },
+    "llm-releases.com": {
+     "count": 105
+    },
+    "GitHub": {
+     "count": 588
+    },
+    "YouTube": {
+     "count": 151
+    },
+    "OpenRouter": {
+     "count": 489
+    },
+    "Makers' news feeds": {
+     "count": 72
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 102
+    },
+    "Auto-research": {
+     "count": 737
+    },
+    "App sources": {
+     "count": 810
+    },
+    "Quarantined records": {
+     "count": 0
+    },
+    "Host research": {
+     "count": 74
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1936
+    },
+    "Pirate Face": {
+     "count": 1714
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 761
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1282
+    },
+    "API model lists": {
+     "count": 12
+    },
+    "Changelogs": {
+     "count": 11
+    },
+    "Makers' Hugging Face": {
+     "count": 86
+    },
+    "Bluesky": {
+     "count": 34
+    },
+    "Techmeme": {
+     "count": 14
+    },
+    "Google News": {
+     "count": 0
+    },
+    "Labs' GitHub": {
+     "count": 24
+    },
+    "Launch signals (free sources)": {
+     "count": 131
+    },
+    "Catalog": {
+     "count": 5019
+    }
+   }
+  },
+  {
+   "at": "2026-12-25T19:33:06.849Z",
+   "run": "2026-12-25T19:15:42.061Z",
+   "run_id": "51834923610",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3483
+    },
+    "Hugging Face datasets (import)": {
+     "count": 895
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 131
+    },
+    "llm-releases.com": {
+     "count": 107
+    },
+    "GitHub": {
+     "count": 578
+    },
+    "YouTube": {
+     "count": 142
+    },
+    "OpenRouter": {
+     "count": 490
+    },
+    "Makers' news feeds": {
+     "count": 70
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 101
+    },
+    "Auto-research": {
+     "count": 739
+    },
+    "App sources": {
+     "count": 809
+    },
+    "Quarantined records": {
+     "count": 0
+    },
+    "Host research": {
+     "count": 74
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1936
+    },
+    "Pirate Face": {
+     "count": 1689
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 768
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1289
+    },
+    "API model lists": {
+     "count": 12
+    },
+    "Changelogs": {
+     "count": 11
+    },
+    "Makers' Hugging Face": {
+     "count": 85
+    },
+    "Bluesky": {
+     "count": 36
+    },
+    "Techmeme": {
+     "count": 16
+    },
+    "Google News": {
+     "count": 0
+    },
+    "Labs' GitHub": {
+     "count": 25
+    },
+    "Launch signals (free sources)": {
+     "count": 135
+    },
+    "Catalog": {
+     "count": 5028
+    }
+   }
+  },
+  {
+   "at": "2026-12-25T19:48:16.601Z",
+   "run": "2026-12-25T19:41:27.219Z",
+   "run_id": "51838022796",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3503
+    },
+    "Hugging Face datasets (import)": {
+     "count": 897
+    },
+    "Ollama (import)": {
+     "count": 295
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 131
+    },
+    "llm-releases.com": {
+     "count": 107
+    },
+    "GitHub": {
+     "count": 579
+    },
+    "YouTube": {
+     "count": 140
+    },
+    "OpenRouter": {
+     "count": 490
+    },
+    "Makers' news feeds": {
+     "count": 70
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 101
+    },
+    "Auto-research": {
+     "count": 739
+    },
+    "App sources": {
+     "count": 809
+    },
+    "Quarantined records": {
+     "count": 0
+    },
+    "Host research": {
+     "count": 74
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1936
+    },
+    "Pirate Face": {
+     "count": 1748
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 768
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1310
+    },
+    "API model lists": {
+     "count": 12
+    },
+    "Changelogs": {
+     "count": 11
+    },
+    "Makers' Hugging Face": {
+     "count": 88
+    },
+    "Bluesky": {
+     "count": 36
+    },
+    "Techmeme": {
+     "count": 16
+    },
+    "Google News": {
+     "count": 0
+    },
+    "Labs' GitHub": {
+     "count": 25
+    },
+    "Launch signals (free sources)": {
+     "count": 139
+    },
+    "Catalog": {
+     "count": 5046
+    }
+   }
+  },
+  {
+   "at": "2026-12-26T01:28:54.278Z",
+   "run": "2026-12-26T01:00:34.958Z",
+   "run_id": "51874447070",
+   "mode": "full",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3528
+    },
+    "Hugging Face datasets (import)": {
+     "count": 902
+    },
+    "Ollama (import)": {
+     "count": 294
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 131
+    },
+    "llm-releases.com": {
+     "count": 107
+    },
+    "GitHub": {
+     "count": 582
+    },
+    "YouTube": {
+     "count": 131
+    },
+    "OpenRouter": {
+     "count": 490
+    },
+    "Makers' news feeds": {
+     "count": 70
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 101
+    },
+    "Auto-research": {
+     "count": 739
+    },
+    "App sources": {
+     "count": 809
+    },
+    "Quarantined records": {
+     "count": 0
+    },
+    "Host research": {
+     "count": 74
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1935
+    },
+    "Pirate Face": {
+     "count": 1787
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 768
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1325
+    },
+    "API model lists": {
+     "count": 12
+    },
+    "Changelogs": {
+     "count": 11
+    },
+    "Makers' Hugging Face": {
+     "count": 86
+    },
+    "Bluesky": {
+     "count": 36
+    },
+    "Techmeme": {
+     "count": 17
+    },
+    "Google News": {
+     "count": 0
+    },
+    "Labs' GitHub": {
+     "count": 26
+    },
+    "Launch signals (free sources)": {
+     "count": 138
+    },
+    "Catalog": {
+     "count": 5074
+    }
+   }
+  },
+  {
+   "at": "2026-12-26T03:48:10.254Z",
+   "run": "2026-12-26T03:41:23.953Z",
+   "run_id": "51891826198",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3529
+    },
+    "Hugging Face datasets (import)": {
+     "count": 902
+    },
+    "Ollama (import)": {
+     "count": 294
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 134
+    },
+    "llm-releases.com": {
+     "count": 107
+    },
+    "GitHub": {
+     "count": 578
+    },
+    "YouTube": {
+     "count": 131
+    },
+    "OpenRouter": {
+     "count": 490
+    },
+    "Makers' news feeds": {
+     "count": 70
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 101
+    },
+    "Auto-research": {
+     "count": 739
+    },
+    "App sources": {
+     "count": 809
+    },
+    "Quarantined records": {
+     "count": 0
+    },
+    "Host research": {
+     "count": 74
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1935
+    },
+    "Pirate Face": {
+     "count": 1807
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 768
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1325
+    },
+    "API model lists": {
+     "count": 12
+    },
+    "Changelogs": {
+     "count": 11
+    },
+    "Makers' Hugging Face": {
+     "count": 86
+    },
+    "Bluesky": {
+     "count": 36
+    },
+    "Techmeme": {
+     "count": 18
+    },
+    "Google News": {
+     "count": 0
+    },
+    "Labs' GitHub": {
+     "count": 26
+    },
+    "Launch signals (free sources)": {
+     "count": 138
+    },
+    "Catalog": {
+     "count": 5075
+    }
+   }
+  },
+  {
+   "at": "2026-12-26T11:46:19.916Z",
+   "run": "2026-12-26T11:32:53.540Z",
+   "run_id": "51941652862",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3540
+    },
+    "Hugging Face datasets (import)": {
+     "count": 906
+    },
+    "Ollama (import)": {
+     "count": 294
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 134
+    },
+    "llm-releases.com": {
+     "count": 107
+    },
+    "GitHub": {
+     "count": 579
+    },
+    "YouTube": {
+     "count": 129
+    },
+    "OpenRouter": {
+     "count": 491
+    },
+    "Makers' news feeds": {
+     "count": 70
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 101
+    },
+    "Auto-research": {
+     "count": 744
+    },
+    "App sources": {
+     "count": 806
+    },
+    "Quarantined records": {
+     "count": 0
+    },
+    "Host research": {
+     "count": 74
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1935
+    },
+    "Pirate Face": {
+     "count": 1849
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 776
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1331
+    },
+    "API model lists": {
+     "count": 12
+    },
+    "Changelogs": {
+     "count": 11
+    },
+    "Makers' Hugging Face": {
+     "count": 84
+    },
+    "Bluesky": {
+     "count": 36
+    },
+    "Techmeme": {
+     "count": 20
+    },
+    "Google News": {
+     "count": 0
+    },
+    "Labs' GitHub": {
+     "count": 31
+    },
+    "Launch signals (free sources)": {
+     "count": 141
+    },
+    "Catalog": {
+     "count": 5094
+    }
+   }
+  },
+  {
+   "at": "2026-12-26T11:55:28.318Z",
+   "run": "2026-12-26T11:48:25.756Z",
+   "run_id": "51942570370",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3540
+    },
+    "Hugging Face datasets (import)": {
+     "count": 906
+    },
+    "Ollama (import)": {
+     "count": 294
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 134
+    },
+    "llm-releases.com": {
+     "count": 107
+    },
+    "GitHub": {
+     "count": 579
+    },
+    "YouTube": {
+     "count": 129
+    },
+    "OpenRouter": {
+     "count": 491
+    },
+    "Makers' news feeds": {
+     "count": 70
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 3
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 101
+    },
+    "Auto-research": {
+     "count": 744
+    },
+    "App sources": {
+     "count": 806
+    },
+    "Quarantined records": {
+     "count": 0
+    },
+    "Host research": {
+     "count": 74
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1935
+    },
+    "Pirate Face": {
+     "count": 1858
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 776
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1331
+    },
+    "API model lists": {
+     "count": 12
+    },
+    "Changelogs": {
+     "count": 11
+    },
+    "Makers' Hugging Face": {
+     "count": 84
+    },
+    "Bluesky": {
+     "count": 36
+    },
+    "Techmeme": {
+     "count": 20
+    },
+    "Google News": {
+     "count": 0
+    },
+    "Labs' GitHub": {
+     "count": 31
+    },
+    "Launch signals (free sources)": {
+     "count": 141
+    },
+    "Catalog": {
+     "count": 5094
+    }
+   }
+  },
+  {
+   "at": "2026-12-26T18:13:52.839Z",
+   "run": "2026-12-26T17:58:36.427Z",
+   "run_id": "51986206846",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3540
+    },
+    "Hugging Face datasets (import)": {
+     "count": 906
+    },
+    "Ollama (import)": {
+     "count": 294
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 127
+    },
+    "llm-releases.com": {
+     "count": 108
+    },
+    "GitHub": {
+     "count": 575
+    },
+    "YouTube": {
+     "count": 133
+    },
+    "OpenRouter": {
+     "count": 493
+    },
+    "Makers' news feeds": {
+     "count": 70
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 1
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 101
+    },
+    "Auto-research": {
+     "count": 746
+    },
+    "App sources": {
+     "count": 806
+    },
+    "Quarantined records": {
+     "count": 0
+    },
+    "Host research": {
+     "count": 74
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1935
+    },
+    "Pirate Face": {
+     "count": 1917
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 776
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1332
+    },
+    "API model lists": {
+     "count": 12
+    },
+    "Changelogs": {
+     "count": 11
+    },
+    "Makers' Hugging Face": {
+     "count": 82
+    },
+    "Bluesky": {
+     "count": 37
+    },
+    "Techmeme": {
+     "count": 23
+    },
+    "Google News": {
+     "count": 0
+    },
+    "Labs' GitHub": {
+     "count": 33
+    },
+    "Launch signals (free sources)": {
+     "count": 142
+    },
+    "Catalog": {
+     "count": 5096
+    }
+   }
+  },
+  {
+   "at": "2026-12-26T19:47:45.692Z",
+   "run": "2026-12-26T19:41:28.660Z",
+   "run_id": "51998661351",
+   "mode": "x",
+   "sources": {
+    "Hugging Face models (import)": {
+     "count": 3541
+    },
+    "Hugging Face datasets (import)": {
+     "count": 909
+    },
+    "Ollama (import)": {
+     "count": 294
+    },
+    "X": {
+     "count": 37
+    },
+    "Hugging Face new releases": {
+     "count": 126
+    },
+    "llm-releases.com": {
+     "count": 108
+    },
+    "GitHub": {
+     "count": 576
+    },
+    "YouTube": {
+     "count": 132
+    },
+    "OpenRouter": {
+     "count": 493
+    },
+    "Makers' news feeds": {
+     "count": 70
+    },
+    "Hugging Face Daily Papers": {
+     "count": 15
+    },
+    "Hacker News": {
+     "count": 1
+    },
+    "App Store searches": {
+     "count": 60
+    },
+    "Product Hunt": {
+     "count": 20
+    },
+    "Replicate": {
+     "count": 101
+    },
+    "Auto-research": {
+     "count": 746
+    },
+    "App sources": {
+     "count": 806
+    },
+    "Quarantined records": {
+     "count": 0
+    },
+    "Host research": {
+     "count": 74
+    },
+    "Official torrents": {
+     "count": 1
+    },
+    "ModelScope": {
+     "count": 1935
+    },
+    "Pirate Face": {
+     "count": 1976
+    },
+    "Verified mirrors (OpenFace)": {
+     "count": 776
+    },
+    "Verified mirrors (NostrFace)": {
+     "count": 1337
+    },
+    "API model lists": {
+     "count": 12
+    },
+    "Changelogs": {
+     "count": 11
+    },
+    "Makers' Hugging Face": {
+     "count": 83
+    },
+    "Bluesky": {
+     "count": 37
+    },
+    "Techmeme": {
+     "count": 23
+    },
+    "Google News": {
+     "count": 0
+    },
+    "Labs' GitHub": {
+     "count": 33
+    },
+    "Launch signals (free sources)": {
+     "count": 143
+    },
+    "Catalog": {
+     "count": 5100
+    }
+   }
+  }
+ ]
+}
