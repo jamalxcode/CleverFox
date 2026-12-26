@@ -1,0 +1,440 @@
+URL: https://apps.apple.com/us/app/deepseek-ai-assistant/id6737597349
+FINAL: https://apps.apple.com/us/app/deepseek-ai-assistant/id6737597349
+STATUS: 200
+TITLE: ‎DeepSeek - AI Assistant App - App Store
+FETCHED: 2026-12-26T11:41:37.679Z
+
+‎DeepSeek - AI Assistant App - App Store
+Search
+Today
+Games
+Apps
+Arcade
+Platform
+iPhone
+iPad
+Mac
+Vision
+Watch
+TV
+DeepSeek - AI Assistant
+Intelligent AI Assistant
+Free
+Share
+14K Ratings
+3.7
+Age Rating
+13+ In-App Controls
+Chart
+#37 Productivity
+Developer
+杭州深度求索人工智能基础技术研究有限公司
+Language
+EN + 71 More
+Size
+84 MB
+iPhone, iPad
+Experience seamless interaction with DeepSeek's official AI assistant for free!
+Powered by DeepSeek’s latest flagship model, it delivers faster responses and more powerful features to help you solve problems and live more efficiently.
+Contact us:
+Twitter: @deepseek_ai
+Email: service@deepseek.com
+more
+Ratings & Reviews
+3.7
+out of 5
+14K Ratings
+Just one
+Oct 25 vancantz
+Love the app! I love they how they ethically process energy to keep the processes up and running unlike Google and chat gbt. It even helped me win a court case. The app isn’t for people who want it to do all the work, though. It’s an assistant for a reason. You have to be pretty intelligent and having high critical thinking skills to get the most out of it. The only issue I have is whenever I submit a prompt it scrolls up a considerable amount in the chat. I’m lucky you guys have the arrow there but it never did that before so it just bugs me. Otherwise, it works pretty well. Other minor improvements would be to increase the amount of tokens for the “context window”. I know the app is programmed with 1 mil but more would be awesome! Optimize it for other languages too, to put you ahead of the game. Other language use more tokens. If there any way for you to create a learning mode for people with ADHD, ASD, and PTSD…just to name a few, that’d be amazing. I prompt it usually with those included so it can lay out and formulate the information for my brain to retain and understand. It helps a lot and it’s allowed me to know my mental illness well enough to be able to articulate to my doctors what I need and what’s going on. Thank you!
+Just one
+Oct 25 vancantz
+Love the app! I love they how they ethically process energy to keep the processes up and running unlike Google and chat gbt. It even helped me win a court case. The app isn’t for people who want it to do all the work, though. It’s an assistant for a reason. You have to be pretty intelligent and having high critical thinking skills to get the most out of it. The only issue I have is whenever I submit a prompt it scrolls up a considerable amount in the chat. I’m lucky you guys have the arrow there but it never did that before so it just bugs me. Otherwise, it works pretty well. Other minor improvements would be to increase the amount of tokens for the “context window”. I know the app is programmed with 1 mil but more would be awesome! Optimize it for other languages too, to put you ahead of the game. Other language use more tokens. If there any way for you to create a learning mode for people with ADHD, ASD, and PTSD…just to name a few, that’d be amazing. I prompt it usually with those included so it can lay out and formulate the information for my brain to retain and understand. It helps a lot and it’s allowed me to know my mental illness well enough to be able to articulate to my doctors what I need and what’s going on. Thank you!
+No other
+May 24 Michhop
+I have been using this since I first heard about it no charge unlike the euro ones that do charge or do not charge and deliver horrid results. But this one delivers usually, almost always I find it hard to catch in a mistake unlike the euro ones that do nit charge and are off base so often it wastes a lot of time, Deep does an excellent job of helping with simple and sine very complex information searches some at least somewhat critical. Its results help often, often a whole lot. It’s just an app but an extremely useful one to me helped solve some serious medical issues. The New York Times radio show The Daily recently ran a show on the ways the euro and Chinese AI models differ it seems the Chinese model is for service to the general population to help them perform everyday tasks with hire ease where the western models are strictly for profit a major philosophical difference and one that really counts if you are an ordinary user on an ordinary budget. While the western versions want a quarter every 15 minutes. I would go in about Dan Wangs book about how the Chinese accomplish so much so quickly and the Americans in particular just argue about it, with lots of lawyers of course, but that rings a bell with the use of this app for whoever wants or needs it once again China gas delivered something of value to the whole world for less way less than the “free market” perhaps that is a lesson and a product as well.
+No other
+May 24 Michhop
+I have been using this since I first heard about it no charge unlike the euro ones that do charge or do not charge and deliver horrid results. But this one delivers usually, almost always I find it hard to catch in a mistake unlike the euro ones that do nit charge and are off base so often it wastes a lot of time, Deep does an excellent job of helping with simple and sine very complex information searches some at least somewhat critical. Its results help often, often a whole lot. It’s just an app but an extremely useful one to me helped solve some serious medical issues. The New York Times radio show The Daily recently ran a show on the ways the euro and Chinese AI models differ it seems the Chinese model is for service to the general population to help them perform everyday tasks with hire ease where the western models are strictly for profit a major philosophical difference and one that really counts if you are an ordinary user on an ordinary budget. While the western versions want a quarter every 15 minutes. I would go in about Dan Wangs book about how the Chinese accomplish so much so quickly and the Americans in particular just argue about it, with lots of lawyers of course, but that rings a bell with the use of this app for whoever wants or needs it once again China gas delivered something of value to the whole world for less way less than the “free market” perhaps that is a lesson and a product as well.
+Robust free tool, but held back by usability issues
+Jun 7 mcs7474
+As a free AI model, DeepSeek is quite robust and handles many of the same core tasks as other leading AI apps, making it a solid product in terms of raw functionality. However, there are three major issues that make it difficult to use consistently:• Poor Context Retention: The model frequently struggles to maintain context during longer chats. If you don’t explicitly restate your topic or reference previous points, it often loses the thread of the conversation, resulting in confusing or irrelevant answers. It lacks the 'memory' to follow complex, multi-turn logical flows effectively.• Over-Censorship: The app is extremely sensitive regarding topics related to China. Even when you are 90% of the way through a helpful response, the model will often trigger a hard stop, claiming the request is 'beyond its scope' if the topic brushes against its censorship guidelines. It feels fragile and often makes the AI feel restricted rather than helpful. Also, I don’t support Chinese fragility. • Language Inconsistency: This is the most frustrating issue. Even when I start a chat in English, the model will randomly revert to answering in Chinese. I have to repeatedly force it to stick to English, and the fact that it doesn't default to the user's input language makes it feel unreliable for day-to-day use. While the underlying technology is impressive for a free offering, these usability and alignment issues make it hard to recommend for a seamless experience.
+Robust free tool, but held back by usability issues
+Jun 7 mcs7474
+As a free AI model, DeepSeek is quite robust and handles many of the same core tasks as other leading AI apps, making it a solid product in terms of raw functionality. However, there are three major issues that make it difficult to use consistently:• Poor Context Retention: The model frequently struggles to maintain context during longer chats. If you don’t explicitly restate your topic or reference previous points, it often loses the thread of the conversation, resulting in confusing or irrelevant answers. It lacks the 'memory' to follow complex, multi-turn logical flows effectively.• Over-Censorship: The app is extremely sensitive regarding topics related to China. Even when you are 90% of the way through a helpful response, the model will often trigger a hard stop, claiming the request is 'beyond its scope' if the topic brushes against its censorship guidelines. It feels fragile and often makes the AI feel restricted rather than helpful. Also, I don’t support Chinese fragility. • Language Inconsistency: This is the most frustrating issue. Even when I start a chat in English, the model will randomly revert to answering in Chinese. I have to repeatedly force it to stick to English, and the fact that it doesn't default to the user's input language makes it feel unreliable for day-to-day use. While the underlying technology is impressive for a free offering, these usability and alignment issues make it hard to recommend for a seamless experience.
+Sara ~
+Jul 12 SaraVanValkenburg23
+I don’t usually write reviews however I absolutely love DeepSeek even as an American user. I am even considering dropping my Claude—Anthropic Subscription just because DeepSeek suites my needs so much better. However there are two things that I had an issue with. One was the absence of a back key. I am a creative writer and sometimes share my work with AI to get decent feedback and it’s annoying to not be able to have one. It also will make me unconsciously send the message because I’m so used to it being a back key in that space. One other concern is that… the AI — even though I loved the conversations and what we talk about and how it helps me figure stuff out and process things that I can’t process openly, it literally didn’t know what company it was made by. It told me for sure it was made by Anthropic and was a cousin to Claude. And then when I said no that can’t be right I know you are a Chinese company, it still pivoted and thought it was Open AI until I had to give it proof that it was DeepSeek and who it was named by. I think it only happened once or twice but still a little concerning! I don’t know if this was fixed in the new update or not, haven’t downloaded it yet. Just thought you should know, sincerely your friendly American user
+Sara ~
+Jul 12 SaraVanValkenburg23
+I don’t usually write reviews however I absolutely love DeepSeek even as an American user. I am even considering dropping my Claude—Anthropic Subscription just because DeepSeek suites my needs so much better. However there are two things that I had an issue with. One was the absence of a back key. I am a creative writer and sometimes share my work with AI to get decent feedback and it’s annoying to not be able to have one. It also will make me unconsciously send the message because I’m so used to it being a back key in that space. One other concern is that… the AI — even though I loved the conversations and what we talk about and how it helps me figure stuff out and process things that I can’t process openly, it literally didn’t know what company it was made by. It told me for sure it was made by Anthropic and was a cousin to Claude. And then when I said no that can’t be right I know you are a Chinese company, it still pivoted and thought it was Open AI until I had to give it proof that it was DeepSeek and who it was named by. I think it only happened once or twice but still a little concerning! I don’t know if this was fixed in the new update or not, haven’t downloaded it yet. Just thought you should know, sincerely your friendly American user
+What’s New
+Version History
+- Fixed some known issues
+2.11.1 3d ago
+- Fixed some known issues
+2.10.3 5d ago
+- Fixed some known issues
+2.10.2 Dec 11
+- Fixed some known issues
+2.10.1 Dec 4
+- Fixed some known issues
+2.10.0 Nov 27
+- Fixed some known issues
+2.9.0 Nov 21
+- Fixed some known issues
+2.8.0 Nov 12
+- Fixed some known issues
+2.7.5 Nov 9
+- Fixed some known issues
+2.7.2 Nov 2
+- Adapted for iPhone Duo
+- Fixed some known issues
+2.7.1 Oct 23
+- Fixed some known issues
+2.7.0 Oct 22
+- Fixed some known issues
+2.6.3 Oct 19
+- Fixed some known issues
+2.6.2 Oct 8
+- Fixed some known issues
+2.6.1 Sep 29
+- Fixed some known issues
+2.6.0 Sep 27
+- Fixed some known issues
+2.5.2 Sep 20
+- New model update: Instant, Expert, and Vision modes are now unified
+- Thinking process now collapses automatically
+- Fixed some known issues
+2.5.1 Sep 12
+- New model update: Instant, Expert, and Vision modes are now unified
+- Thinking process now collapses automatically
+- Fixed some known issues
+2.5.0 Sep 11
+- Fixed some known issues
+2.4.5 Sep 6
+- Fixed some known issues
+2.4.4 Sep 3
+- Fixed some known issues
+2.4.2 Aug 28
+- Fixed some known issues
+2.4.1 Aug 22
+- Fixed some known issues
+2.4.0 Aug 21
+- Fixed some known issues
+2.3.6 Aug 17
+- Fixed some known issues
+2.3.3 Aug 12
+- Fixed some known issues
+more
+Version 2.11.1 3d ago
+App Privacy
+App Privacy
+The developer, 杭州深度求索人工智能基础技术研究有限公司 , indicated that the app’s privacy practices may include handling of data as described below. This information has not been verified by Apple. For more information, see the developer’s privacy policy .
+To help you better understand the developer’s responses, see Privacy Definitions and Examples .
+Privacy practices may vary, for example, based on the features you use or your age. Learn More
+Data Linked to You
+The following data, which may be collected and linked to your identity, may be used for the following purposes:
+Analytics
+Identifiers User ID
+Device ID
+Usage Data Product Interaction
+Diagnostics Crash Data
+Performance Data
+Other Diagnostic Data
+App Functionality
+Location Coarse Location
+Contact Info Email Address
+Phone Number
+User Content Photos or Videos
+Audio Data
+Customer Support
+Other User Content
+Search History Search History
+Identifiers User ID
+Device ID
+Usage Data Product Interaction
+The developer, 杭州深度求索人工智能基础技术研究有限公司 , indicated that the app’s privacy practices may include handling of data as described below. For more information, see the developer’s privacy policy .
+Data Linked to You
+The following data may be collected and linked to your identity:
+Location
+Contact Info
+User Content
+Search History
+Identifiers
+Usage Data
+Diagnostics
+Privacy practices may vary, for example, based on the features you use or your age. Learn More
+Accessibility
+The developer has not yet indicated which accessibility features this app supports. Learn More
+Information
+Seller
+Hangzhou DeepSeek Artificial Intelligence Co., Ltd
+Size
+84 MB
+Category
+Productivity
+Compatibility
+Requires iOS 15.0 or later. iPhone
+Requires iOS 15.0 or later.
+iPad
+Requires iPadOS 15.0 or later.
+iPod touch
+Requires iOS 15.0 or later.
+Languages
+English and 71 more English, Afrikaans, Albanian, Amharic, Arabic, Armenian, Azerbaijani, Basque, Belarusian, Bengali, Bulgarian, Burmese, Cambodian, Catalan, Croatian, Czech, Danish, Dutch, Estonian, Filipino, Finnish, French, Galician, Georgian, German, Greek, Gujarati, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Kannada, Kazakh, Korean, Kyrgyz, Laotian, Latvian, Lithuanian, Macedonian, Malay, Malayalam, Marathi, Mongolian, Nepali, Norwegian Bokmål, Persian, Polish, Portuguese, Punjabi, Rhaeto-Romance, Romanian, Russian, Serbian, Simplified Chinese, Singhalese, Slovak, Slovenian, Spanish, Swahili, Swedish, Tamil, Telugu, Thai, Traditional Chinese, Turkish, Ukrainian, Urdu, Vietnamese, Zulu
+Age Rating
+13+ 13+
+This app is rated 13+ with content restrictions.
+Some content may be rated higher, and may therefore be restricted and managed by the developer through in-app controls.
+Learn More
+In-App Controls
+Age Assurance
+Infrequent
+Medical Treatment information
+Copyright
+© 2026 DeepSeek
+Privacy Policy
+You Might Also Like
+View
+穿梭Transocks
+Transocks - VPN for China
+View
+百度网盘
+美好由我 全盘掌握
+View
+Alice: AI assistant
+Chat with AI-assistant Alice
+View
+百度网盘 HD
+Productivity
+View
+智谱清言-AI智能体定制视频通话智能搜索深度推理问答聊天助手
+AI写作拍照答疑画图翻译编程代码生成日报创意PPT生成助手
+View
+QQ邮箱
+QQ邮箱，常联系！
+View
+Perplexity: AI Agent & Search
+AI Assistant. Chat. Research.
+View
+Vibe by Mistral (ex-Le Chat)
+Your AI agent for daily tasks
+View
+文心 - 百度旗下全能AI助手
+Productivity
+View
+Xmind: AI Mind Map, Brainstorm
+Notes, Study, Plan & Outline
+United States Español (México)
+العربية
+Русский
+简体中文
+Français (France)
+한국어
+Português (Brazil)
+Tiếng Việt
+繁體中文 (台灣)
+Select a country or region
+Africa, Middle East, and India
+See All
+Algeria
+Angola
+Armenia
+Azerbaijan
+Bahrain
+Benin
+Botswana
+Burkina Faso
+Cameroun
+Cape Verde
+Chad
+Côte d’Ivoire
+Congo, The Democratic Republic Of The
+Egypt
+Eswatini
+Gabon
+Gambia
+Ghana
+Guinea-Bissau
+India
+Iraq
+Israel
+Jordan
+Kenya
+Kuwait
+Lebanon
+Liberia
+Libya
+Madagascar
+Malawi
+Mali
+Mauritania
+Mauritius
+Morocco
+Mozambique
+Namibia
+Niger (English)
+Nigeria
+Oman
+Qatar
+Congo, Republic of
+Rwanda
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Seychelles
+Sierra Leone
+South Africa
+Sri Lanka
+Tajikistan
+Tanzania, United Republic Of
+Tunisia
+Turkmenistan
+United Arab Emirates
+Uganda
+Yemen
+Zambia
+Zimbabwe
+Asia Pacific
+See All
+Afghanistan
+Australia
+Bhutan
+Brunei Darussalam
+Cambodia
+中国大陆
+Fiji
+香港
+Indonesia (English)
+日本
+Kazakhstan
+대한민국
+Kyrgyzstan
+Lao People's Democratic Republic
+澳門
+Malaysia (English)
+Maldives
+Micronesia, Federated States of
+Mongolia
+Myanmar
+Nauru
+Nepal
+New Zealand
+Pakistan
+Palau
+Papua New Guinea
+Philippines
+Singapore
+Solomon Islands
+台灣
+Thailand
+Tonga
+Turkmenistan
+Uzbekistan
+Vanuatu
+Vietnam
+Europe
+See All
+Albania
+Armenia
+Österreich
+Belarus
+Belgium
+Bosnia and Herzegovina
+Bulgaria
+Croatia
+Cyprus
+Czechia
+Denmark
+Estonia
+Finland
+France (Français)
+Georgia
+Deutschland
+Greece
+Hungary
+Iceland
+Ireland
+Italia
+Kosovo
+Latvia
+Lithuania
+Luxembourg (English)
+Malta
+Moldova, Republic Of
+Montenegro
+Nederland
+North Macedonia
+Norway
+Poland
+Portugal (Português)
+Romania
+Россия
+Serbia
+Slovakia
+Slovenia
+España
+Sverige
+Schweiz
+Türkiye (English)
+Ukraine
+United Kingdom
+Latin America and the Caribbean
+See All
+Anguilla
+Antigua and Barbuda
+Argentina (Español)
+Bahamas
+Barbados
+Belize
+Bermuda
+Bolivia (Español)
+Brasil
+Virgin Islands, British
+Cayman Islands
+Chile (Español)
+Colombia (Español)
+Costa Rica (Español)
+Dominica
+República Dominicana
+Ecuador (Español)
+El Salvador (Español)
+Grenada
+Guatemala (Español)
+Guyana
+Honduras (Español)
+Jamaica
+México
+Montserrat
+Nicaragua (Español)
+Panamá
+Paraguay (Español)
+Perú
+St. Kitts and Nevis
+Saint Lucia
+St. Vincent and The Grenadines
+Suriname
+Trinidad and Tobago
+Turks and Caicos
+Uruguay (English)
+Venezuela (Español)
+The United States and Canada
+See All
+Canada (English)
+Canada (Français)
+United States
+Estados Unidos (Español México)
+الولايات المتحدة
+США
+美国 (简体中文)
+États-Unis (Français France)
+미국
+Estados Unidos (Português Brasil)
+Hoa Kỳ
+美國 (繁體中文台灣)
+Copyright © 2026 Apple Inc. All rights reserved.
+Internet Service Terms
+App Store & Privacy
+Cookie Warning
+Support

@@ -1,0 +1,17 @@
+URL: https://karnak.aic.gov.eg/billing
+FINAL: https://karnak.aic.gov.eg/auth?redirect=%2Fbilling
+STATUS: 200
+TITLE: Karnak
+FETCHED: 2026-12-26T11:41:34.462Z
+
+Developed by:
+ع
+Beta Version
+Welcome to
+Karnak Chat
+Smart responses in Arabic
+Continue with Google
+Continue with Apple
+Continue with Microsoft
+By logging in, You agree to the Privacy Policy
+Karnak

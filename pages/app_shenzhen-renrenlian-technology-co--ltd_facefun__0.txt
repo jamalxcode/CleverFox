@@ -1,0 +1,16 @@
+URL: https://www.facefunapp.com
+FINAL: https://www.facefunapp.com/
+STATUS: 200
+TITLE: FaceFun
+FETCHED: 2026-12-26T11:41:43.498Z
+
+FaceFun
+MAIN
+TEAMS OF SERVICE
+PRIVACY POLICY
+FaceFun is an advanced AI-powered multimedia creation app that lets you craft unique AI
+videos, blend images, swap faces in content, and create personalized photo albums.
+AI-Animated Videos : Upload one or more photos, and through our AI technology, bring the characters in your images to life with interactive scenes.
+AI Group Photos : Use the image fusion feature to merge multiple photos into a single ideal group photo, perfect for creating memorable wedding portraits or warm family snapshots.
+Freeform Face Swapping : With over 500 free templates at your disposal, effortlessly swap faces within photos or videos.
+AI Personal Portraits : Just upload a selfie, and FaceFun will generate a series of exquisite personalized portrait photos for you.

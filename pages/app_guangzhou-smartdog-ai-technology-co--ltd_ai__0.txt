@@ -1,0 +1,407 @@
+URL: https://apps.apple.com/cn/app/%E8%81%AA%E6%98%8E%E7%8B%97ai/id6736891501
+FINAL: https://apps.apple.com/cn/app/%E8%81%AA%E6%98%8E%E7%8B%97ai/id6736891501
+STATUS: 200
+TITLE: ‎聪明狗AI App - App Store
+FETCHED: 2026-12-26T11:41:47.582Z
+
+‎聪明狗AI App - App Store
+搜索
+Today
+游戏
+App
+平台
+iPhone
+iPad
+Mac
+Vision
+Watch
+聪明狗AI
+挖牛股票分析智能体
+仅适用于 iPhone
+免费 · App 内购买 · 专为 iPhone 设计。未针对 macOS 验证。
+分享
+4个评分
+4.0
+年龄分级
+4+ 岁
+类别
+效率
+开发者
+广州聪明狗人工智能科技有限公司
+语言
+EN 英语
+大小
+56.2 MB
+iPhone
+一、核心功能：你的AI Agent，重新定义效率
+1. 智能写作与创作
+一键生成高质量内容：周报、论文、数据分析报告、旅行攻略，输入需求秒出结果。
+多模态生成：支持文生文、文生图、文生视频，满足自媒体、职场、学术多场景需求。
+AI校对优化：自动检查语法逻辑，提供学术级润色建议。
+2. 自动化任务处理
+智能订票与下单：自动比价航班酒店，7*24小时监控折扣并完成支付。
+跨平台协作：同步微信/钉钉/邮箱，自动整理待办事项并生成执行规划。
+私人行程管家：根据你的偏好，定制旅行路线、餐厅预订、景点预约全流程。
+3. 决策与数据分析
+深度学习模型：分析历史数据，预测任务优先级并提供最优解。
+企业级看板：自动生成月度经营报告、用户画像可视化图表，助力商业决策。
+二、技术优势：前沿AI，极致体验
+自动化工作流引擎：可自定义任务链（如「收集数据→生成报告→邮件发送」全自动完成）。
+私有化部署：企业用户支持本地数据加密，保障隐私与安全。
+三、适用场景
+学生/学者：文献综述、论文排版、实验数据分析一键搞定。
+职场人：30秒生成周报，自动整理会议纪要，告别996。
+企业管理者：自动化生成财报、智能排期、供应链风险预警。
+旅行爱好者：从攻略生成到机票酒店预订，全程无脑托管。
+四、用户评价
+「论文季用AI Agent Pro生成文献框架，效率提升5倍！」—— 某985高校研究生
+「自动订票功能帮我抢到演唱会门票，终于不用熬夜蹲点了！」—— 旅行达人
+「公司采购后，月度经营分析从3天缩短到2小时，老板狂赞！」—— 某科技公司运营总监
+五、为什么选择聪明狗AI Agent ？
+更懂中文场景：针对中文写作、本土化需求深度优化。
+真·自主决策：不仅是生成工具，更能分析需求、拆分步骤、自动执行。
+持续进化：每周更新模型与功能，你的需求就是我们迭代的方向！
+立即下载，让AI Agent 成为你的第二大脑！
+更多
+评分及评论
+4.0
+满分 5 分
+4 个评分
+超级棒
+2025/04/09 1886666987
+超级棒，大家快来体验吧
+超级棒
+2025/04/09 1886666987
+超级棒，大家快来体验吧
+BUG
+2024/12/26 鲨人胸手。
+填写手机号，根本收不到验证码，没办法登录！
+BUG
+2024/12/26 鲨人胸手。
+填写手机号，根本收不到验证码，没办法登录！
+新功能
+版本历史记录
+提升用户体验并修复已知问题
+2.0.5 1月30日
+优化用户体验并修复一些已知的问题
+2.0.4 1月16日
+优化用户体验并修复一些已知问题
+2.0.3 1月12日
+UI优化并修复了一些已知的问题
+2.0.2 1月8日
+全新UI改版，优化用户体验
+2.0.1 1月8日
+修复一些问题。
+1.0.14 2025/09/09
+修复一些问题。
+1.0.13 2025/07/01
+VIP会员优化
+1.0.12 2025/06/26
+VIP会员优化
+1.0.11 2025/06/24
+新增VIP会员服务
+1.0.10 2025/06/20
+高考志愿AI超级智能体隆重上线
+1.0.9 2025/06/16
+本次更新主要是修改推广文案
+1.0.8 2025/06/09
+首页优化并修复一些问题
+1.0.7 2025/03/25
+首页新增智能体入口
+1.0.6 2025/03/17
+新增微信分享并优化用户体验
+1.0.5 2025/02/14
+修复一些已知的问题
+1.0.4 2025/02/10
+1、新增保存图片及视频至相册
+2、修复一些已知的问题
+1.0.3 2025/01/23
+UI交互优化并修复一些已知问题
+1.0.2 2025/01/17
+优化交互体验。解决一些已知的问题。
+1.0.1 2024/12/23
+1.0.0 2024/12/16
+提升用户体验并修复已知问题
+更多
+版本 2.0.5 1月30日
+App 隐私
+App 隐私
+开发者“ 广州聪明狗人工智能科技有限公司 ”已表明该 App 的隐私规范可能包括下述数据处理方式。此信息未经 Apple 验证。更多相关信息，请参阅 开发者隐私政策 。
+了解开发者如何让你 管理你的隐私选项 。
+为帮助你进一步理解开发者的回应，请参阅 隐私定义和示例 。
+隐私规范可能因你使用的功能或你的年龄等因素而异。 进一步了解
+未收集数据
+开发者不会从此 App 中收集任何数据。
+开发者“ 广州聪明狗人工智能科技有限公司 ”已表明该 App 的隐私规范可能包括下述数据处理方式。更多相关信息，请参阅 开发者隐私政策 。
+未收集数据
+开发者不会从此 App 中收集任何数据。
+隐私规范可能因你使用的功能或你的年龄等因素而异。 进一步了解
+辅助功能
+开发者尚未表明此 App 支持哪些辅助功能。 进一步了解
+信息
+大小
+56.2 MB
+类别
+效率
+兼容性
+设备需装有 iOS 12.0 或更高版本。 iPhone
+设备需装有 iOS 12.0 或更高版本。
+iPod touch
+设备需装有 iOS 12.0 或更高版本。
+Mac
+需要 macOS 11.0 或更高版本以及装有 Apple M1 或更高版本芯片的 Mac。
+Apple Vision
+设备需装有 visionOS 1.0 或更高版本。
+语言
+英语
+年龄分级
+4+ 4+
+了解更多
+App内购买
+是 单次超级智能体使用卡 ¥99.00
+包年VIP会员服务费 ¥999.00
+单月VIP ¥299.00
+单次VIP会员 ¥1.00
+进一步了解
+提供者
+广州聪明狗人工智能科技有限公司 名称或姓名
+广州聪明狗人工智能科技有限公司
+统一社会信用代码
+91440105MADP4T5M6T
+版权
+© 广州聪明狗人工智能科技有限公司
+隐私政策
+你可能还喜欢
+查看
+妙想
+国内首款基于金融大模型的智能应用
+查看
+Jarith
+你真正的个人智能助理
+查看
+GreatAI - AI人工智能聊天创作新体验
+AI智慧体、AI聊天、AI文案、AI写作、虚拟情感陪伴
+查看
+得理律助
+专为律师打造的智能助手
+查看
+小黑 OmniBox
+内容收集、文件解析、知识整理、问答与创作，一个就够了
+查看
+Pixso企业私有化版
+使用 Pixso 移动端实时预览，让创意即刻呈现。
+查看
+AI选股通
+选股通
+查看
+一键文章生成器
+效率工作助手
+查看
+量信
+量信
+查看
+当贝AI - 极速不卡顿
+多模型AI助手，一站式AI体验！
+选择国家或地区
+非洲、中东和印度
+查看全部
+Algeria
+Angola
+Armenia
+Azerbaijan
+Bahrain
+Benin
+Botswana
+Burkina Faso
+Cameroun
+Cape Verde
+Chad
+Côte d’Ivoire
+Congo, The Democratic Republic Of The
+Egypt
+Eswatini
+Gabon
+Gambia
+Ghana
+Guinea-Bissau
+India
+Iraq
+Israel
+Jordan
+Kenya
+Kuwait
+Lebanon
+Liberia
+Libya
+Madagascar
+Malawi
+Mali
+Mauritania
+Mauritius
+Morocco
+Mozambique
+Namibia
+Niger (English)
+Nigeria
+Oman
+Qatar
+Congo, Republic of
+Rwanda
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Seychelles
+Sierra Leone
+South Africa
+Sri Lanka
+Tajikistan
+Tanzania, United Republic Of
+Tunisia
+Turkmenistan
+United Arab Emirates
+Uganda
+Yemen
+Zambia
+Zimbabwe
+亚太地区
+查看全部
+Afghanistan
+Australia
+Bhutan
+Brunei Darussalam
+Cambodia
+中国大陆
+Fiji
+香港
+Indonesia (English)
+日本
+Kazakhstan
+대한민국
+Kyrgyzstan
+Lao People's Democratic Republic
+澳門
+Malaysia (English)
+Maldives
+Micronesia, Federated States of
+Mongolia
+Myanmar
+Nauru
+Nepal
+New Zealand
+Pakistan
+Palau
+Papua New Guinea
+Philippines
+Singapore
+Solomon Islands
+台灣
+Thailand
+Tonga
+Turkmenistan
+Uzbekistan
+Vanuatu
+Vietnam
+欧洲
+查看全部
+Albania
+Armenia
+Österreich
+Belarus
+Belgium
+Bosnia and Herzegovina
+Bulgaria
+Croatia
+Cyprus
+Czechia
+Denmark
+Estonia
+Finland
+France (Français)
+Georgia
+Deutschland
+Greece
+Hungary
+Iceland
+Ireland
+Italia
+Kosovo
+Latvia
+Lithuania
+Luxembourg (English)
+Malta
+Moldova, Republic Of
+Montenegro
+Nederland
+North Macedonia
+Norway
+Poland
+Portugal (Português)
+Romania
+Россия
+Serbia
+Slovakia
+Slovenia
+España
+Sverige
+Schweiz
+Türkiye (English)
+Ukraine
+United Kingdom
+拉丁美洲和加勒比海地区
+查看全部
+Anguilla
+Antigua and Barbuda
+Argentina (Español)
+Bahamas
+Barbados
+Belize
+Bermuda
+Bolivia (Español)
+Brasil
+Virgin Islands, British
+Cayman Islands
+Chile (Español)
+Colombia (Español)
+Costa Rica (Español)
+Dominica
+República Dominicana
+Ecuador (Español)
+El Salvador (Español)
+Grenada
+Guatemala (Español)
+Guyana
+Honduras (Español)
+Jamaica
+México
+Montserrat
+Nicaragua (Español)
+Panamá
+Paraguay (Español)
+Perú
+St. Kitts and Nevis
+Saint Lucia
+St. Vincent and The Grenadines
+Suriname
+Trinidad and Tobago
+Turks and Caicos
+Uruguay (English)
+Venezuela (Español)
+美国和加拿大
+查看全部
+Canada (English)
+Canada (Français)
+United States
+Estados Unidos (Español México)
+الولايات المتحدة
+США
+美国 (简体中文)
+États-Unis (Français France)
+미국
+Estados Unidos (Português Brasil)
+Hoa Kỳ
+美國 (繁體中文台灣)
+Copyright © 2026 Apple Inc. 保留所有权利。
+互联网服务条款
+App Store 与隐私
+Cookie 警告
+支持

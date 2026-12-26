@@ -1,0 +1,272 @@
+{
+ "https://english.ahram.org.eg/NewsContentP/1/574904/Egypt/Egypt-launches-free-%E2%80%98BelMasry%E2%80%99-AI-platform-support.aspx": {
+  "refused": "HTTP 403",
+  "at": "2026-12-26T11:40:22.345Z"
+ },
+ "https://belmasry.aic.gov.eg/terms": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:40:42.245Z",
+  "next_try": "2026-12-28T11:40:42.245Z"
+ },
+ "https://belmasry.aic.gov.eg/faq": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:40:42.247Z",
+  "next_try": "2026-12-28T11:40:42.247Z"
+ },
+ "https://belmasry.aic.gov.eg/plans": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:40:42.247Z",
+  "next_try": "2026-12-28T11:40:42.247Z"
+ },
+ "https://belmasry.aic.gov.eg/pricing": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:40:42.247Z",
+  "next_try": "2026-12-28T11:40:42.247Z"
+ },
+ "https://belmasry.aic.gov.eg/login": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:40:42.247Z",
+  "next_try": "2026-12-28T11:40:42.247Z"
+ },
+ "https://belmasry.aic.gov.eg/": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:40:42.248Z",
+  "next_try": "2026-12-28T11:40:42.248Z"
+ },
+ "https://belmasry.aic.gov.eg/upgrade": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:40:54.236Z",
+  "next_try": "2026-12-28T11:40:54.236Z"
+ },
+ "https://belmasry.aic.gov.eg/premium": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:40:54.234Z",
+  "next_try": "2026-12-28T11:40:54.234Z"
+ },
+ "https://belmasry.aic.gov.eg/billing": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:40:53.235Z",
+  "next_try": "2026-12-28T11:40:53.235Z"
+ },
+ "https://belmasry.aic.gov.eg/subscribe": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:40:54.734Z",
+  "next_try": "2026-12-28T11:40:54.734Z"
+ },
+ "https://belmasry.aic.gov.eg/help/billing": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:40:55.633Z",
+  "next_try": "2026-12-28T11:40:55.633Z"
+ },
+ "https://belmasry.aic.gov.eg/legal/terms": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:40:57.731Z",
+  "next_try": "2026-12-28T11:40:57.731Z"
+ },
+ "https://english.ahram.org.eg/NewsContent/1/2/576301/Egypt/Society/Egypt-launches-Karnak-Chat,-Loghat-AI-apps-to-supp.aspx": {
+  "refused": "HTTP 403",
+  "at": "2026-12-26T11:40:58.195Z"
+ },
+ "https://belmasry.aic.gov.eg/tos": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:41:04.725Z",
+  "next_try": "2026-12-28T11:41:04.725Z"
+ },
+ "https://karnak.aic.gov.eg/plans": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:41:15.713Z",
+  "next_try": "2026-12-28T11:41:15.713Z"
+ },
+ "https://karnak.aic.gov.eg/pricing": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:41:14.715Z",
+  "next_try": "2026-12-28T11:41:14.715Z"
+ },
+ "https://karnak.aic.gov.eg/": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:41:14.717Z",
+  "next_try": "2026-12-28T11:41:14.717Z"
+ },
+ "https://www.aic.gov.eg/news/43/": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:41:15.216Z",
+  "next_try": "2026-12-28T11:41:15.216Z"
+ },
+ "https://www.aic.gov.eg/projects/38/": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:41:15.214Z",
+  "next_try": "2026-12-28T11:41:15.214Z"
+ },
+ "https://mcit.gov.eg/en/Media_Center/Latest_News/News/117415": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:41:16.213Z",
+  "next_try": "2026-12-28T11:41:16.213Z"
+ },
+ "https://www.stc.com.sa/en/personal/home.html": {
+  "refused": "HTTP 403",
+  "at": "2026-12-26T11:41:47.321Z"
+ },
+ "https://www.stc.com.sa/en/business/digital-portfolio/cloud/sccc.html": {
+  "refused": "HTTP 403",
+  "at": "2026-12-26T11:41:47.311Z"
+ },
+ "https://www.stc.com.sa/en/personal/lifestyle/direct-billing.html": {
+  "refused": "HTTP 403",
+  "at": "2026-12-26T11:41:47.306Z"
+ },
+ "https://www.stc.com.sa/en/business/digital-portfolio/data-ai/location-based-sms-lbs.html": {
+  "refused": "HTTP 403",
+  "at": "2026-12-26T11:41:47.304Z"
+ },
+ "https://www.stc.com.sa/en/wholesale/infrastructure-and-solutions/solutions/dc-colocation-and-hosting.html": {
+  "refused": "HTTP 403",
+  "at": "2026-12-26T11:41:47.305Z"
+ },
+ "https://www.stc.com.sa/plans": {
+  "refused": "HTTP 403",
+  "at": "2026-12-26T11:41:47.334Z"
+ },
+ "https://www.stc.com.sa/pricing": {
+  "refused": "HTTP 403",
+  "at": "2026-12-26T11:41:47.368Z"
+ },
+ "https://www.stc.com.sa/terms": {
+  "refused": "HTTP 403",
+  "at": "2026-12-26T11:41:47.370Z"
+ },
+ "https://www.stc.com.sa/billing": {
+  "refused": "HTTP 403",
+  "at": "2026-12-26T11:41:47.350Z"
+ },
+ "https://www.stc.com.sa/faq": {
+  "refused": "HTTP 403",
+  "at": "2026-12-26T11:41:47.367Z"
+ },
+ "https://www.stc.com.sa/premium": {
+  "refused": "HTTP 403",
+  "at": "2026-12-26T11:41:47.363Z"
+ },
+ "https://www.stc.com.sa/upgrade": {
+  "refused": "HTTP 403",
+  "at": "2026-12-26T11:41:47.380Z"
+ },
+ "https://www.stc.com.sa/subscribe": {
+  "refused": "HTTP 403",
+  "at": "2026-12-26T11:41:47.391Z"
+ },
+ "https://www.stc.com.sa/legal/terms": {
+  "refused": "HTTP 403",
+  "at": "2026-12-26T11:41:47.396Z"
+ },
+ "https://www.stc.com.sa/help/billing": {
+  "refused": "HTTP 403",
+  "at": "2026-12-26T11:41:47.395Z"
+ },
+ "https://www.stc.com.sa/tos": {
+  "refused": "HTTP 403",
+  "at": "2026-12-26T11:41:47.400Z"
+ },
+ "https://www.stc.com.sa/docs/payment-methods": {
+  "refused": "HTTP 403",
+  "at": "2026-12-26T11:41:47.440Z"
+ },
+ "https://www.stc.com.sa/help/payment": {
+  "refused": "HTTP 403",
+  "at": "2026-12-26T11:41:47.436Z"
+ },
+ "https://www.stc.com.sa/docs/billing": {
+  "refused": "HTTP 403",
+  "at": "2026-12-26T11:41:47.415Z"
+ },
+ "https://openworker.com/": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:41:47.465Z",
+  "next_try": "2026-12-28T11:41:47.465Z"
+ },
+ "https://openworker.com/pricing": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:41:47.465Z",
+  "next_try": "2026-12-28T11:41:47.465Z"
+ },
+ "https://openworker.com/plans": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:41:47.526Z",
+  "next_try": "2026-12-28T11:41:47.526Z"
+ },
+ "https://openworker.com/faq": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:41:47.584Z",
+  "next_try": "2026-12-28T11:41:47.584Z"
+ },
+ "https://openworker.com/terms": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:41:52.814Z",
+  "next_try": "2026-12-28T11:41:52.814Z"
+ },
+ "https://openworker.com/billing": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:41:53.058Z",
+  "next_try": "2026-12-28T11:41:53.058Z"
+ },
+ "https://openworker.com/premium": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:41:53.219Z",
+  "next_try": "2026-12-28T11:41:53.219Z"
+ },
+ "https://openworker.com/upgrade": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:41:53.463Z",
+  "next_try": "2026-12-28T11:41:53.463Z"
+ },
+ "https://openworker.com/subscribe": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:41:55.265Z",
+  "next_try": "2026-12-28T11:41:55.265Z"
+ },
+ "https://openworker.com/help/billing": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:41:58.157Z",
+  "next_try": "2026-12-28T11:41:58.157Z"
+ },
+ "https://openworker.com/legal/terms": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:41:58.752Z",
+  "next_try": "2026-12-28T11:41:58.752Z"
+ },
+ "https://openworker.com/tos": {
+  "failures": 2,
+  "last_error": "fetch failed",
+  "at": "2026-12-26T11:41:59.662Z",
+  "next_try": "2026-12-28T11:41:59.662Z"
+ }
+}

@@ -1,0 +1,18 @@
+URL: https://huggingface.co/spaces/tencent/Hunyuan3D-2
+FINAL: https://huggingface.co/spaces/tencent/Hunyuan3D-2
+STATUS: 200
+TITLE: Hunyuan3D-2.0 - a Hugging Face Space by tencent
+FETCHED: 2026-12-26T11:42:18.341Z
+
+Hunyuan3D-2.0 - a Hugging Face Space by tencent
+Spaces
+tencent /
+Hunyuan3D-2
+Like 3.49k
+Instructions for AI agents to use this Space Agents
+Running on Zero
+Get PRO More actions
+App Files Files Community 64
+More actions
+Fetching metadata from the HF Docker repository...
+Refreshing

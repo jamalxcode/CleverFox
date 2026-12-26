@@ -1,0 +1,523 @@
+URL: https://apps.apple.com/ng/app/clevertype-ai-keyboard/id6560110828
+FINAL: https://apps.apple.com/ng/app/clevertype-ai-keyboard/id6560110828
+STATUS: 200
+TITLE: ‎CleverType - AI Keyboard App - App Store
+FETCHED: 2026-12-26T11:41:38.403Z
+
+‎CleverType - AI Keyboard App - App Store
+Search
+Today
+Games
+Apps
+Arcade
+Platform
+iPhone
+iPad
+Mac
+Watch
+TV
+CleverType - AI Keyboard
+Perfect Typing With AI
+Free · In-App Purchases · Designed for iPad. Not verified for macOS.
+Share
+10 Ratings
+4.6
+Age Rating
+4+ Years
+Chart
+No. 99 Productivity
+Developer
+Anjal Saneen
+Language
+EN + 54 More
+Size
+54 MB
+iPhone, iPad
+Fix grammar, AI voice typing, change the tone of your writing, and rewrite text, all with the CleverType keyboard.
+AI keyboard designed for Grammar correction, Rephrase, AI on your Keyboard, Translate and 20+ writing assistants . CleverType is more than just a keyboard app. Whether you need a grammar check, want to paraphrase sentences, or use AI writing assistants, CleverType is the writing tool you need for every situation.
+Key Features of CleverType AI Keyboard
+- Smart Grammar Correction & AI Grammar Checker
+Fix grammar, spelling, and punctuation errors instantly with our AI grammar checker. The grammar correction feature supports over 40 languages, making it easy to write error-free English and other languages. One tap is all it takes for a grammar correction fix, so you can write emails, messages, and documents without mistakes.
+- Rephrase, Paraphrase & Change Tone
+Easily rephrase sentences or paraphrase your text to match any tone: professional, casual, polite, funny, romantic, formal, sarcastic, poetic, and more. Use the AI rephraser and formal rephrase tool to adjust your message for different contexts. The rephraser, paraphraser, and ai paraphrasing tools make rewriting and rephrasing simple. With tone detection, ensure your message is always understood as intended.
+- AI Writing Assistants
+Access 30+ AI writing assistants directly from your keyboard. These assistants help with grammar correction, grammar check, rephrase, paraphraser ai, paraphrasing, translation, summarizing, and adding emoji. You can create your own ai writing assistant by giving custom instructions. Perfect for anyone who needs a writing tool for advance automation, social media posts, ai email, or business communication.
+- AI Translate & Translation Tools
+CleverType includes a translation for over 40 languages. Translate text quickly and naturally with context-aware translation. Whether you’re translating text for chatting in English, Spanish, French, or any other supported language, the AI translation keeps your sentences clear and accurate. Turn your keyboard into a translator with seamless ai typing and ai writing.
+- Smart Autocorrect & Spell Check
+Avoid mistakes with smart autocorrect and reliable spell check. The keyboard AI checks your writing in real time, helping you fix sentences and avoid common errors. Whether you need advanced grammar correction or a quick grammar correction fix, CleverType is your smart writing assistant.
+- Privacy
+Your privacy is important. CleverType never tracks or saves your typing data. You can trust that your information stays private with our secure privacy commitment. For more information, read our privacy policy.
+Why Choose CleverType AI Keyboard?
+• Enjoy seamless grammar correction and clear writing every time
+• Rephrase and paraphrase text with one tap
+• Use a writing for emails, social posts, and business communication
+• Access 30+ ai writing assistants for grammar, translation, summarizing, and more
+• Translate and chat in 40+ languages with ai translate
+• Benefit from smart autocorrect, spell check, and grammar check
+• Fix sentences and get formal rephrase options instantly
+• Customize your keyboard ai with your own instructions
+• Free to download with the option to upgrade for unlimited use
+Download CleverType today and experience the benefits of an ai grammar checker, rephraser, paraphraser, translator, and writing tool – all in your pocket.
+We’re dedicated to improving your typing and writing experience with regular updates. For support or feedback, contact us at support@clevertype.co.
+Terms of Use: https://www.clevertype.co/terms-and-conditions
+more
+Ratings & Reviews
+4.6
+out of 5
+10 Ratings
+Good one
+2 Feb Crownstar 22
+Straightforward words
+Good one
+2 Feb Crownstar 22
+Straightforward words
+What’s New
+Version History
+A fresh new keyboard
+• New "Auto" language for Fix Grammar and Change Tone. CleverType detects the language you write in, so you never have to switch.
+• Long messages now work smoothly. CleverType reads your whole text and replaces only what it rewrote, keeping everything around it intact.
+Better voice typing
+• A new voice panel shows when CleverType is listening, with "Tap to add more" to keep dictating.
+• Cleaner results with no stray spaces between sentences.
+A smoother app
+• New sign-in screens, plus a profile button on Home so your account is always one tap away.
+• In your keyboard list, the keyboard is now simply called "CleverType".
+• The keyboard is now fully translated into all 55 supported languages.
+Thank you for using CleverType! If you enjoy it, a review on the App Store helps us a lot.
+2.18.0 30 Oct
+A fresh new keyboard
+• New "Auto" language for Fix Grammar and Change Tone. CleverType detects the language you write in, so you never have to switch.
+• Long messages now work smoothly. CleverType reads your whole text and replaces only what it rewrote, keeping everything around it intact.
+Better voice typing
+• A new voice panel shows when CleverType is listening, with "Tap to add more" to keep dictating.
+• Cleaner results with no stray spaces between sentences.
+A smoother app
+• New sign-in screens, plus a profile button on Home so your account is always one tap away.
+• In your keyboard list, the keyboard is now simply called "CleverType".
+• The keyboard is now fully translated into all 55 supported languages.
+Thank you for using CleverType! If you enjoy it, a review on the App Store helps us a lot.
+2.17.0 23 Oct
+• Improved AI Voice Typing
+2.16.0 15 Oct
+• Crash fixes and performance improvements.
+• AI Voice Typing
+2.15.0 7 Oct
+• Crash fixes and performance improvements.
+• AI Voice Typing
+2.14.0 1 Oct
+• AI Voice Typing
+• 55 languages: the app and keyboard are now fully translated.
+• Custom tones now sync across your devices.
+• Crash fixes and performance improvements.
+2.13.0 8 Sept
+• AI Voice Typing
+• 55 languages: the app and keyboard are now fully translated.
+• Custom tones now sync across your devices.
+• Crash fixes and performance improvements.
+2.12.1 4 Sept
+• AI Voice Typing
+• 55 languages: the app and keyboard are now fully translated.
+• Custom tones now sync across your devices.
+• Crash fixes and performance improvements.
+2.12.0 30 Aug
+• 55 languages: the app and keyboard are now fully translated.
+• Custom tones now sync across your devices.
+• Crash fixes and performance improvements.
+2.11.0 27 Aug
+- More accurate AI suggestions
+- Cleaner design and improved responsiveness
+- Various bug fixes and optimizations
+2.10.5 29 Jun
+- More accurate AI suggestions
+- Cleaner design and improved responsiveness
+- Various bug fixes and optimizations
+2.10.4 20 Jun
+• More accurate grammar corrections and tone suggestions
+• Cleaner, faster, and smoother UI
+• General bug fixes and stability improvements
+2.10.3 4 Jun
+• More accurate grammar corrections and tone suggestions
+• Cleaner, faster, and smoother UI
+• General bug fixes and stability improvements
+2.10.2 20 May
+• More accurate grammar corrections and tone suggestions
+• Cleaner, faster, and smoother UI
+• General bug fixes and stability improvements
+2.10.1 29 Apr
+• More accurate grammar corrections and tone suggestions
+• Cleaner, faster, and smoother UI
+• General bug fixes and stability improvements
+2.10.0 22 Apr
+• More accurate grammar corrections and tone suggestions
+• Cleaner, faster, and smoother UI
+• General bug fixes and stability improvements
+2.9.0 8 Apr
+• Improved grammar correction and tone-change models for better suggestions
+• Enhanced UI for a smoother experience
+• Bug fixes and stability improvements
+2.8.0 12 Mar
+Bug fixes for iOS 26.4 Beta
+2.7.4 24 Feb
+Faster and smoother performance.
+General bug fixes and stability improvements.
+2.7.3 29 Jan
+Faster and smoother performance.
+Logout option added.
+General bug fixes and stability improvements.
+2.7.1 15 Jan
+Improved performance for a smoother experience.
+Fixed bugs to enhance stability
+2.7.0 7 Jan
+Upgraded AI – Access improved grammar correction and rephrasing abilities that ensure clearer and more authentic outcomes.
+Bug Fixes – Rectified various bugs to enhance application stability. The app is now markedly improved. Update now to experience the enhancements!
+2.6.0 04/12/2025
+We’ve been working hard to make your experience smoother, faster, and smarter!
+UI/UX Refresh – A cleaner, more modern look that’s easier to use.
+Smarter AI – Improved grammar correction and rephraser to give you sharper, more natural results.
+Bug Fixes – Squashed those annoying issues for a more stable app.
+The app just got a whole lot better—update now and feel the difference!
+2.5.3 02/10/2025
+Fresh, modern UI/UX with cleaner layouts and smoother navigation.
+More intuitive interactions for a faster, simpler experience.
+Performance Boost:
+Keyboard now responds quicker with smoother typing.
+Grammar fixes and Word Tone features optimized for faster results.
+Reduced lag and improved overall stability.
+Fixes:
+Minor bugs squashed for a more reliable app.
+2.5.2 18/09/2025
+Fresh, modern UI/UX with cleaner layouts and smoother navigation.
+More intuitive interactions for a faster, simpler experience.
+Performance Boost:
+Keyboard now responds quicker with smoother typing.
+Grammar fixes and Word Tone features optimized for faster results.
+Reduced lag and improved overall stability.
+Fixes:
+Minor bugs squashed for a more reliable app.
+2.5.1 16/09/2025
+A fresh new keyboard
+• New "Auto" language for Fix Grammar and Change Tone. CleverType detects the language you write in, so you never have to switch.
+• Long messages now work smoothly. CleverType reads your whole text and replaces only what it rewrote, keeping everything around it intact.
+Better voice typing
+• A new voice panel shows when CleverType is listening, with "Tap to add more" to keep dictating.
+• Cleaner results with no stray spaces between sentences.
+A smoother app
+• New sign-in screens, plus a profile button on Home so your account is always one tap away.
+• In your keyboard list, the keyboard is now simply called "CleverType".
+• The keyboard is now fully translated into all 55 supported languages.
+Thank you for using CleverType! If you enjoy it, a review on the App Store helps us a lot.
+more
+Version 2.18.0 30 Oct
+App Privacy
+App Privacy
+The developer, Anjal Saneen , indicated that the app’s privacy practices may include handling of data as described below. This information has not been verified by Apple. For more information, see the developer’s privacy policy .
+To help you better understand the developer’s responses, see Privacy Definitions and Examples .
+Privacy practices may vary based, for example, on the features you use or your age. Learn More
+Data Used to Track You
+The following data may be used to track you across apps and websites owned by other companies:
+Identifiers
+Data Linked to You
+The following data, which may be collected and linked to your identity, may be used for the following purposes:
+App Functionality
+Contact Info Email Address
+Name
+Identifiers User ID
+Data Not Linked to You
+The following data, which may be collected but is not linked to your identity, may be used for the following purposes:
+App Functionality
+Diagnostics Crash Data
+Performance Data
+Other Diagnostic Data
+Other Purposes
+Identifiers Device ID
+The developer, Anjal Saneen , indicated that the app’s privacy practices may include handling of data as described below. For more information, see the developer’s privacy policy .
+Data Used to Track You
+The following data may be used to track you across apps and websites owned by other companies:
+Identifiers
+Data Linked to You
+The following data may be collected and linked to your identity:
+Contact Info
+Identifiers
+Data Not Linked to You
+The following data may be collected but it is not linked to your identity:
+Identifiers
+Diagnostics
+Privacy practices may vary based, for example, on the features you use or your age. Learn More
+Accessibility
+The developer has not yet indicated which accessibility features this app supports. Learn More
+Information
+Provider
+Anjal Saneen
+Size
+54 MB
+Category
+Productivity
+Compatibility
+Requires iOS 15.6 or later. iPhone
+Requires iOS 15.6 or later.
+iPad
+Requires iPadOS 15.6 or later.
+iPod touch
+Requires iOS 15.6 or later.
+Mac
+Requires macOS 12.5 or later and a Mac with Apple M1 chip or later.
+Apple Vision
+Requires visionOS 1.0 or later.
+Languages
+English and 54 more English, Arabic, Armenian, Asturian, Azerbaijani, Bengali, Bulgarian, Central Kurdish, Czech, Dutch, Egyptian Arabic, Filipino, Finnish, French, Georgian, German, Greek, Gujarati, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Javanese, Kannada, Korean, Lahnda, Latvian, Lithuanian, Malay, Malayalam, Marathi, Nigerian Pidgin, Norwegian Bokmål, Persian, Polish, Portuguese, Romanian, Russian, Rusyn, Simplified Chinese, Slovak, Spanish, Swahili, Swedish, Tamil, Telugu, Thai, Traditional Chinese, Turkish, Ukrainian, Urdu, Vietnamese, Wu Chinese
+Age Rating
+4+ 4+
+Learn More
+In-App Purchases
+Yes Premium On Mobile and Desktop ₦ 2,500.00
+Premium On Mobile and Desktop ₦ 22,500.00
+Premium On Mobile & Desktop ₦ 99,900.00
+Premium On Mobile ₦ 7,900.00
+Premium On Mobile ₦ 69,900.00
+Premium On Mobile & Desktop ₦ 9,900.00
+Learn More
+Copyright
+© 2025 CleverType. All rights reserved.
+Developer Website
+Privacy Policy
+Licence Agreement
+More by Anjal Saneen
+View
+CleverParro: AI Voice Typing
+Speech to Text Keyboard
+You Might Also Like
+View
+AI Voice to Text - Superflow
+Speak. Translate. Send.
+View
+Twik - AI Voice keyboard
+Voice Dictation & Translator
+View
+AI Writing Tools - CleverText
+AI in your keyboard and more
+View
+Scalio - Run Marketing 24/7
+AI Video Ads & Photoshoots
+View
+Indic Keyboard
+Transliteration & Voice Typing
+View
+Ezhuthaani Keyboard : Official
+Type, Write & Speak
+View
+Pikabox: Cloud Space & Live TV
+Cloud storage, Player
+View
+ECINET
+Productivity
+View
+Dhanda
+Tool to grow your business!
+View
+PDF Scanner : Maker & Editor •
+Edit, Sign, Convert Doc Files
+Nigeria
+Select a country or region
+Africa, Middle East, and India
+See All
+Algeria
+Angola
+Armenia
+Azerbaijan
+Bahrain
+Benin
+Botswana
+Burkina Faso
+Cameroun
+Cape Verde
+Chad
+Côte d’Ivoire
+Congo, The Democratic Republic Of The
+Egypt
+Eswatini
+Gabon
+Gambia
+Ghana
+Guinea-Bissau
+India
+Iraq
+Israel
+Jordan
+Kenya
+Kuwait
+Lebanon
+Liberia
+Libya
+Madagascar
+Malawi
+Mali
+Mauritania
+Mauritius
+Morocco
+Mozambique
+Namibia
+Niger (English)
+Nigeria
+Oman
+Qatar
+Congo, Republic of
+Rwanda
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Seychelles
+Sierra Leone
+South Africa
+Sri Lanka
+Tajikistan
+Tanzania, United Republic Of
+Tunisia
+Turkmenistan
+United Arab Emirates
+Uganda
+Yemen
+Zambia
+Zimbabwe
+Asia Pacific
+See All
+Afghanistan
+Australia
+Bhutan
+Brunei Darussalam
+Cambodia
+中国大陆
+Fiji
+香港
+Indonesia (English)
+日本
+Kazakhstan
+대한민국
+Kyrgyzstan
+Lao People's Democratic Republic
+澳門
+Malaysia (English)
+Maldives
+Micronesia, Federated States of
+Mongolia
+Myanmar
+Nauru
+Nepal
+New Zealand
+Pakistan
+Palau
+Papua New Guinea
+Philippines
+Singapore
+Solomon Islands
+台灣
+Thailand
+Tonga
+Turkmenistan
+Uzbekistan
+Vanuatu
+Vietnam
+Europe
+See All
+Albania
+Armenia
+Österreich
+Belarus
+Belgium
+Bosnia and Herzegovina
+Bulgaria
+Croatia
+Cyprus
+Czechia
+Denmark
+Estonia
+Finland
+France (Français)
+Georgia
+Deutschland
+Greece
+Hungary
+Iceland
+Ireland
+Italia
+Kosovo
+Latvia
+Lithuania
+Luxembourg (English)
+Malta
+Moldova, Republic Of
+Montenegro
+Nederland
+North Macedonia
+Norway
+Poland
+Portugal (Português)
+Romania
+Россия
+Serbia
+Slovakia
+Slovenia
+España
+Sverige
+Schweiz
+Türkiye (English)
+Ukraine
+United Kingdom
+Latin America and the Caribbean
+See All
+Anguilla
+Antigua and Barbuda
+Argentina (Español)
+Bahamas
+Barbados
+Belize
+Bermuda
+Bolivia (Español)
+Brasil
+Virgin Islands, British
+Cayman Islands
+Chile (Español)
+Colombia (Español)
+Costa Rica (Español)
+Dominica
+República Dominicana
+Ecuador (Español)
+El Salvador (Español)
+Grenada
+Guatemala (Español)
+Guyana
+Honduras (Español)
+Jamaica
+México
+Montserrat
+Nicaragua (Español)
+Panamá
+Paraguay (Español)
+Perú
+St. Kitts and Nevis
+Saint Lucia
+St. Vincent and The Grenadines
+Suriname
+Trinidad and Tobago
+Turks and Caicos
+Uruguay (English)
+Venezuela (Español)
+The United States and Canada
+See All
+Canada (English)
+Canada (Français)
+United States
+Estados Unidos (Español México)
+الولايات المتحدة
+США
+美国 (简体中文)
+États-Unis (Français France)
+미국
+Estados Unidos (Português Brasil)
+Hoa Kỳ
+美國 (繁體中文台灣)
+Copyright © 2026 Apple Inc. All rights reserved.
+Internet Service Terms
+App Store & Privacy
+Cookie Warning
+Support

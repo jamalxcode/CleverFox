@@ -1,0 +1,465 @@
+URL: https://apps.apple.com/ke/app/facefun-ai-video-generator/id1600676108
+FINAL: https://apps.apple.com/ke/app/facefun-ai-video-generator/id1600676108
+STATUS: 200
+TITLE: ‎FaceFun: AI Video Generator App - App Store
+FETCHED: 2026-12-26T11:41:38.823Z
+
+‎FaceFun: AI Video Generator App - App Store
+Search
+Today
+Games
+Apps
+Arcade
+Platform
+iPhone
+iPad
+Mac
+Watch
+TV
+FaceFun: AI Video Generator
+Face Swap & Merge Photo
+Only for iPhone
+Free · In-App Purchases · Designed for iPhone. Not verified for macOS.
+Share
+4 Ratings
+5.0
+Age Rating
+13+ Years
+Chart
+No. 52 Photo & Video
+Developer
+Shenzhen RenRenLian Technology Co., Ltd.
+Language
+EN + 6 More
+Size
+83.3 MB
+iPhone
+Turn Photos into Stunning AI Videos & Avatars in Seconds
+Just upload a single photo and watch yourself transform into a stunning bride, a fashion model, or even a soccer star! No editing skills needed—let FaceFun's AI do the magic.
+Discover Your Most Beautiful Self
+Explore our massive collection of female-focused templates. Try on gorgeous wedding dresses, elegant evening gowns, vintage styles, and red-carpet fashion. Instantly see yourself in beautiful, cinematic portraits and share your stunning new looks with friends.
+Join the 2026 Soccer Fever!
+Ready for the biggest global football event? Put your face into epic soccer videos, become a sports star, and show support for your favorite national team! Celebrate the football season with our exclusive sports templates and go viral on social media.
+Heartfelt Greetings & Photo Animation
+Bring your favorite photos to life! Turn still selfies into moving, smiling, and singing videos. Create personalized, warm video messages for Birthdays, Weddings, Anniversaries, and everyday family moments.
+Pro-Level AI Face Swap & Personalization
+FaceFun uses advanced AI to seamlessly blend your face into highly realistic video templates, avatars, and portrait scenes with perfect lighting and natural expressions.
+WHAT YOU CAN CREATE IN FACEFUN:
+Gorgeous wedding, bridal & fashion video templates
+2026 Soccer fever & sports fan face swaps
+Beautiful AI portraits and elegant avatars
+Talking, singing, and moving photo animations
+Warm family greeting & memory videos
+1-Tap sharing to Instagram, TikTok, WhatsApp, Facebook, and Messenger
+Download FaceFun today to explore your most beautiful styles and join the global sports trend with stunning AI videos!
+more
+Ratings & Reviews
+5.0
+out of 5
+4 Ratings
+What’s New
+Version History
+1.Added support for swiping up and down to switch videos, providing a smoother viewing experience!
+2.Larger and clearer video playback.
+3.Bug fixes and overall user experience optimisations.
+3.3.2 24 Aug
+1. AI Video now supports videos up to 15 seconds long and 1080p resolution!
+2. Fixed some bugs to improve the experience.
+3.3.0 15 Jun
+Bug fixes and user experience improvements.
+3.2.1 1 Jun
+This is the update you've been asking for. We're putting you in the director's chair with a powerful new way to guide our AI.
+- NEW: Use Reference Images. Guide the AI with an image to perfectly match any style or character. Your vision, now with stunning accuracy.
+- Cinematic Results, Made Easy. Create blockbuster-quality videos effortlessly, now that the AI truly understands you.
+- Next-Gen Engine. Powered by our upgraded AI for smoother motion, sharper detail, and rock-solid stability.
+3.2.0 1 Apr
+- Fix some crash and bugs
+3.1.4 13 Jan
+- Performance Boost for a Smoother Ride.
+- Polished Details, Better Experience.
+3.1.3 22/12/2025
+- Performance Boost for a Smoother Ride.
+3.1.2 03/12/2025
+- Improved performance and fixed bugs.
+3.1.1 30/09/2025
+- Improved user experience
+3.1.0 28/08/2025
+1. Optimize the new user guide process.
+2. Improved model capabilities, leading to more stable output.
+3. Fixed bugs.
+3.0.5 19/08/2025
+- Invite Friends, Earn Rewards! Successfully invite friends to join FaceFun and receive free usage credits instantly.
+- New Feature Alerts. Get notified about the latest features as soon as they drop!
+- Optimized performance.
+- Bug Fixes
+3.0.3 22/07/2025
+Dear users, thank you for your continued support! We have just released a new version with significantly improved template synthesis speed and expanded template library to provide more creative options, added diverse gameplay modes to cater to different preferences, and optimized overall performance with bug fixes for a smoother, more immersive experience. We are committed to continuously enhancing your journey with us. Thank you for your understanding and support!
+3.0.2 31/03/2025
+Dear users, thank you for your continued support! We have just released a new version focused on bug fixes and experience enhancements to improve your satisfaction.
+Highlights of the update:
+Optimized reminder interactions.
+Improved smoothness and response speed during page transitions.
+We are constantly working to serve you better. Thank you for your understanding and support!
+3.0.1 21/01/2025
+Dear users, thank you for your support! The new version introduces three new AI features: Dual-Image Video Creation, Single-Image Video Creation, and AI Photo Combination, along with UX improvements and bug fixes.
+Highlights of the update:
+Create interactive videos with Dual-Image Video.
+Easily generate personal videos from a single image.
+Customize photo combinations with loved ones.
+Enhanced app stability and performance.
+We are constantly working to serve you better. Thank you for your understanding and support!
+3.0.0 09/01/2025
+Dear users, we are pleased to announce the release of a new version that enhances loading speed and compatibility. This update also addresses latency issues, providing you with an improved video loading experience and image interactions. We appreciate your continued support!
+2.9.4 09/09/2024
+- Improved loading speeds on the home page and template showcase, and introduced pagination.
+- Enhanced compatibility across different devices.
+- Fixed delays and stuttering during page transitions.
+2.9.3 21/08/2024
+App Update Alert!
+Dear users, thank you for your continued support! We have just released a new version focused on bug fixes and experience enhancements to improve your satisfaction.
+Highlights of the update:
+- Fixed known bugs for enhanced app stability.
+- Optimized user interface for smoother operation.
+We are constantly working to serve you better. Thank you for your understanding and support!
+2.9.2 11/07/2024
+-Bug fixes and performance improvements
+2.8.6 09/01/2024
+-Added Christmas-themed face swapping feature to enhance user experience during the festive season.
+-Bug fixes and performance improvements
+2.8.5 13/12/2023
+We focus on AI technology to make your videos more realistic. Try FaceFun to make fun face swap videos.
+- Optimize new user operations experience
+2.8.4 20/11/2023
+1.The AI photo mode has been upgraded, and the effect is more realistic
+2.Bug fixes and performance improvements
+2.8.3 03/11/2023
+We focus on AI technology to make your videos more realistic. Try FaceFun to make fun face swap videos.
+-Added Halloween-themed face swapping feature to enhance user experience during the festive season.
+-Integrated social media sharing functionality, allowing users to easily share their AI-generated face swaps with their friends and followers.
+-Fixed minor bugs and optimized overall app stability.
+2.8.2 25/10/2023
+We specialize in AI technology to make your videos and images more realistic. Try FaceFun for creating fun face-swapping videos and pictures.
+-Enhance user experience
+-Bug fixes
+2.8.1 27/09/2023
+1. Realistic templates is available now. Unleash your imagination!
+2.More wonderful templates added! Transform into beloved characters. Enjoy!
+2.8.0 11/09/2023
+We focus on AI technology to make your videos more realistic. Try FaceFun to make fun face swap videos.
+-Optimize the operation experience of community functions
+-Bug fixes
+2.7.0 17/08/2023
+1.Added support for swiping up and down to switch videos, providing a smoother viewing experience!
+2.Larger and clearer video playback.
+3.Bug fixes and overall user experience optimisations.
+more
+Version 3.3.2 24 Aug
+App Privacy
+App Privacy
+The developer, Shenzhen RenRenLian Technology Co., Ltd. , indicated that the app’s privacy practices may include handling of data as described below. This information has not been verified by Apple. For more information, see the developer’s privacy policy .
+Learn how the developer lets you manage your privacy choices .
+To help you better understand the developer’s responses, see Privacy Definitions and Examples .
+Privacy practices may vary based, for example, on the features you use or your age. Learn More
+Data Used to Track You
+The following data may be used to track you across apps and websites owned by other companies:
+Identifiers
+Data Not Linked to You
+The following data, which may be collected but is not linked to your identity, may be used for the following purposes:
+Product Personalisation
+Identifiers Device ID
+The developer, Shenzhen RenRenLian Technology Co., Ltd. , indicated that the app’s privacy practices may include handling of data as described below. For more information, see the developer’s privacy policy .
+Data Used to Track You
+The following data may be used to track you across apps and websites owned by other companies:
+Identifiers
+Data Not Linked to You
+The following data may be collected but it is not linked to your identity:
+Identifiers
+Privacy practices may vary based, for example, on the features you use or your age. Learn More
+Accessibility
+The developer has not yet indicated which accessibility features this app supports. Learn More
+Information
+Provider
+Shenzhen RenRenLian Technology Co., Ltd.
+Size
+83.3 MB
+Category
+Photo & Video
+Compatibility
+Requires iOS 13.0 or later. iPhone
+Requires iOS 13.0 or later.
+iPod touch
+Requires iOS 13.0 or later.
+Mac
+Requires macOS 11.0 or later and a Mac with Apple M1 chip or later.
+Apple Vision
+Requires visionOS 1.0 or later.
+Languages
+English and 6 more English, Indonesian, Japanese, Spanish, Thai, Turkish, Vietnamese
+Age Rating
+13+ 13+
+Learn More
+Infrequent
+Mature or Suggestive Themes
+Horror/Fear Themes
+Sexual Content or Nudity
+Contains
+User-Generated Content
+In-App Purchases
+Yes FaceFun Weekly USD 6.99
+FaceFun Weekly USD 4.99
+FaceFun Yearly USD 37.99
+FaceFun Weekly USD 6.99
+Facefun - AI Profile Photos USD 5.99
+FaceFun Weekly USD 6.99
+FaceFun Yearly USD 49.99
+FaceFun Yearly USD 49.99
+Facefun - AI Profile Photos USD 229.99
+Facefun - AI Profile Photos USD 59.99
+Learn More
+Copyright
+© 2021 Shenzhen RenRenLian Technology Co., Ltd.
+Developer Website
+Privacy Policy
+Licence Agreement
+More by Shenzhen RenRenLian Technology Co., Ltd.
+View
+Animator - AI photo dance
+Prank Your Mates & Go Viral
+View
+DragMagic - Drag Photo Editor
+AI Modify: Face, Pose, Element
+You Might Also Like
+View
+Hype AI - AI Photo & Video
+Turn Moments into Hype
+View
+Priz AI: Video & Photo Editor
+Create Viral AI Videos & Clips
+View
+FaceAlly: AI Baby & Age Editor
+Age Filter, Cartoon & Retouch
+View
+Genie AI - AI Video Generator
+Animate Photos & AI Dance
+View
+Fotura: AI PhotoKit
+All-in-One AI Photo Editor
+View
+FaceShow-Batch AI Face Swap
+AI faceswap video maker
+View
+PhotoTool - AI Photo Enhancer
+AI photo enhancer & editor
+View
+AI Marvels - AI Photo Editor
+AI animation&AI avatar&Filters
+View
+Swagme: AI Dance Animator
+Dance Your Photos
+View
+Face Swap AI Headshot FaceFake
+AI video Face changer & editor
+Kenya
+Select a country or region
+Africa, Middle East, and India
+See All
+Algeria
+Angola
+Armenia
+Azerbaijan
+Bahrain
+Benin
+Botswana
+Burkina Faso
+Cameroun
+Cape Verde
+Chad
+Côte d’Ivoire
+Congo, The Democratic Republic Of The
+Egypt
+Eswatini
+Gabon
+Gambia
+Ghana
+Guinea-Bissau
+India
+Iraq
+Israel
+Jordan
+Kenya
+Kuwait
+Lebanon
+Liberia
+Libya
+Madagascar
+Malawi
+Mali
+Mauritania
+Mauritius
+Morocco
+Mozambique
+Namibia
+Niger (English)
+Nigeria
+Oman
+Qatar
+Congo, Republic of
+Rwanda
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Seychelles
+Sierra Leone
+South Africa
+Sri Lanka
+Tajikistan
+Tanzania, United Republic Of
+Tunisia
+Turkmenistan
+United Arab Emirates
+Uganda
+Yemen
+Zambia
+Zimbabwe
+Asia Pacific
+See All
+Afghanistan
+Australia
+Bhutan
+Brunei Darussalam
+Cambodia
+中国大陆
+Fiji
+香港
+Indonesia (English)
+日本
+Kazakhstan
+대한민국
+Kyrgyzstan
+Lao People's Democratic Republic
+澳門
+Malaysia (English)
+Maldives
+Micronesia, Federated States of
+Mongolia
+Myanmar
+Nauru
+Nepal
+New Zealand
+Pakistan
+Palau
+Papua New Guinea
+Philippines
+Singapore
+Solomon Islands
+台灣
+Thailand
+Tonga
+Turkmenistan
+Uzbekistan
+Vanuatu
+Vietnam
+Europe
+See All
+Albania
+Armenia
+Österreich
+Belarus
+Belgium
+Bosnia and Herzegovina
+Bulgaria
+Croatia
+Cyprus
+Czechia
+Denmark
+Estonia
+Finland
+France (Français)
+Georgia
+Deutschland
+Greece
+Hungary
+Iceland
+Ireland
+Italia
+Kosovo
+Latvia
+Lithuania
+Luxembourg (English)
+Malta
+Moldova, Republic Of
+Montenegro
+Nederland
+North Macedonia
+Norway
+Poland
+Portugal (Português)
+Romania
+Россия
+Serbia
+Slovakia
+Slovenia
+España
+Sverige
+Schweiz
+Türkiye (English)
+Ukraine
+United Kingdom
+Latin America and the Caribbean
+See All
+Anguilla
+Antigua and Barbuda
+Argentina (Español)
+Bahamas
+Barbados
+Belize
+Bermuda
+Bolivia (Español)
+Brasil
+Virgin Islands, British
+Cayman Islands
+Chile (Español)
+Colombia (Español)
+Costa Rica (Español)
+Dominica
+República Dominicana
+Ecuador (Español)
+El Salvador (Español)
+Grenada
+Guatemala (Español)
+Guyana
+Honduras (Español)
+Jamaica
+México
+Montserrat
+Nicaragua (Español)
+Panamá
+Paraguay (Español)
+Perú
+St. Kitts and Nevis
+Saint Lucia
+St. Vincent and The Grenadines
+Suriname
+Trinidad and Tobago
+Turks and Caicos
+Uruguay (English)
+Venezuela (Español)
+The United States and Canada
+See All
+Canada (English)
+Canada (Français)
+United States
+Estados Unidos (Español México)
+الولايات المتحدة
+США
+美国 (简体中文)
+États-Unis (Français France)
+미국
+Estados Unidos (Português Brasil)
+Hoa Kỳ
+美國 (繁體中文台灣)
+Copyright © 2026 Apple Inc. All rights reserved.
+Internet Service Terms
+App Store & Privacy
+Cookie Warning
+Support

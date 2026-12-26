@@ -1,0 +1,2057 @@
+{
+ "fetched_at": "2026-12-26T11:42:30.045Z",
+ "listings": 24,
+ "pages": 191,
+ "readable": 56,
+ "archived": 0,
+ "note": "",
+ "junk": [
+  {
+   "id": "cf:app:shenzhen-renrenlian-technology-co--ltd/animator",
+   "name": "Animator",
+   "reason": "no AI words in its name or description (found via app-store-charts)"
+  },
+  {
+   "id": "cf:app:reidxsoft-yazilim-ticaret-limited-sirketi/fluo",
+   "name": "Fluo",
+   "reason": "no AI words in its name or description (found via app-store-charts)"
+  },
+  {
+   "id": "cf:app:google-llc/youtube",
+   "name": "YouTube",
+   "reason": "no AI words in its name or description (found via app-store)"
+  }
+ ],
+ "index": {
+  "cf:app:aic-egypt/belmasry": {
+   "file": "apps-regional-africa-mena.json",
+   "pages": [
+    {
+     "url": "https://english.ahram.org.eg/NewsContentP/1/574904/Egypt/Egypt-launches-free-%E2%80%98BelMasry%E2%80%99-AI-platform-support.aspx",
+     "kind": "listed",
+     "file": null,
+     "status": 403,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://english.ahram.org.eg/NewsContentP/1/574904/Egypt/Egypt-launches-free-%E2%80%98BelMasry%E2%80%99-AI-platform-support.aspx"
+    },
+    {
+     "url": "https://belmasry.aic.gov.eg/pricing",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://belmasry.aic.gov.eg/terms",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://belmasry.aic.gov.eg/plans",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://belmasry.aic.gov.eg/login",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://belmasry.aic.gov.eg/faq",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://belmasry.aic.gov.eg/",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://belmasry.aic.gov.eg/billing",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://belmasry.aic.gov.eg/upgrade",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://belmasry.aic.gov.eg/subscribe",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://belmasry.aic.gov.eg/premium",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://belmasry.aic.gov.eg/help/billing",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://belmasry.aic.gov.eg/legal/terms",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://belmasry.aic.gov.eg/tos",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    }
+   ]
+  },
+  "cf:app:aic-egypt/karnak-chat": {
+   "file": "apps-regional-africa-mena.json",
+   "pages": [
+    {
+     "url": "https://english.ahram.org.eg/NewsContent/1/2/576301/Egypt/Society/Egypt-launches-Karnak-Chat,-Loghat-AI-apps-to-supp.aspx",
+     "kind": "listed",
+     "file": null,
+     "status": 403,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://english.ahram.org.eg/NewsContent/1/2/576301/Egypt/Society/Egypt-launches-Karnak-Chat,-Loghat-AI-apps-to-supp.aspx"
+    },
+    {
+     "url": "https://karnak.aic.gov.eg/pricing",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://www.aic.gov.eg/projects/38/",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://mcit.gov.eg/en/Media_Center/Latest_News/News/117415",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://karnak.aic.gov.eg/",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://www.aic.gov.eg/news/43/",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://karnak.aic.gov.eg/plans",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://karnak.aic.gov.eg/faq",
+     "kind": "listed",
+     "file": "pages/app_aic-egypt_karnak-chat__7.txt",
+     "status": 200,
+     "chars": 196,
+     "rendered": true,
+     "error": null,
+     "final_url": "https://karnak.aic.gov.eg/auth?redirect=%2Ffaq"
+    },
+    {
+     "url": "https://karnak.aic.gov.eg/upgrade",
+     "kind": "listed",
+     "file": "pages/app_aic-egypt_karnak-chat__11.txt",
+     "status": 200,
+     "chars": 196,
+     "rendered": true,
+     "error": null,
+     "final_url": "https://karnak.aic.gov.eg/auth?redirect=%2Fupgrade"
+    },
+    {
+     "url": "https://karnak.aic.gov.eg/subscribe",
+     "kind": "listed",
+     "file": "pages/app_aic-egypt_karnak-chat__12.txt",
+     "status": 200,
+     "chars": 196,
+     "rendered": true,
+     "error": null,
+     "final_url": "https://karnak.aic.gov.eg/auth?redirect=%2Fsubscribe"
+    },
+    {
+     "url": "https://karnak.aic.gov.eg/premium",
+     "kind": "listed",
+     "file": "pages/app_aic-egypt_karnak-chat__10.txt",
+     "status": 200,
+     "chars": 196,
+     "rendered": true,
+     "error": null,
+     "final_url": "https://karnak.aic.gov.eg/auth?redirect=%2Fpremium"
+    },
+    {
+     "url": "https://karnak.aic.gov.eg/terms",
+     "kind": "listed",
+     "file": "pages/app_aic-egypt_karnak-chat__8.txt",
+     "status": 200,
+     "chars": 196,
+     "rendered": true,
+     "error": null,
+     "final_url": "https://karnak.aic.gov.eg/auth?redirect=%2Fterms"
+    },
+    {
+     "url": "https://karnak.aic.gov.eg/billing",
+     "kind": "listed",
+     "file": "pages/app_aic-egypt_karnak-chat__9.txt",
+     "status": 200,
+     "chars": 196,
+     "rendered": true,
+     "error": null,
+     "final_url": "https://karnak.aic.gov.eg/auth?redirect=%2Fbilling"
+    },
+    {
+     "url": "https://karnak.aic.gov.eg/legal/terms",
+     "kind": "listed",
+     "file": "pages/app_aic-egypt_karnak-chat__14.txt",
+     "status": 200,
+     "chars": 196,
+     "rendered": true,
+     "error": null,
+     "final_url": "https://karnak.aic.gov.eg/auth?redirect=%2Flegal%2Fterms"
+    },
+    {
+     "url": "https://karnak.aic.gov.eg/tos",
+     "kind": "listed",
+     "file": "pages/app_aic-egypt_karnak-chat__15.txt",
+     "status": 200,
+     "chars": 196,
+     "rendered": true,
+     "error": null,
+     "final_url": "https://karnak.aic.gov.eg/auth?redirect=%2Ftos"
+    },
+    {
+     "url": "https://karnak.aic.gov.eg/help/billing",
+     "kind": "listed",
+     "file": "pages/app_aic-egypt_karnak-chat__13.txt",
+     "status": 200,
+     "chars": 196,
+     "rendered": true,
+     "error": null,
+     "final_url": "https://karnak.aic.gov.eg/auth?redirect=%2Fhelp%2Fbilling"
+    }
+   ]
+  },
+  "cf:app:skywork-ai-pte-ltd/mureka": {
+   "file": "imported/apps-researched.json",
+   "pages": [
+    {
+     "url": "https://www.mureka.ai/",
+     "kind": "listed",
+     "file": "pages/app_skywork-ai-pte-ltd_mureka__0.txt",
+     "status": 200,
+     "chars": 20373,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.mureka.ai/"
+    },
+    {
+     "url": "https://itunes.apple.com/lookup?id=6677033144",
+     "kind": "listed",
+     "file": "pages/app_skywork-ai-pte-ltd_mureka__2.txt",
+     "status": 200,
+     "chars": 8464,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://itunes.apple.com/lookup?id=6677033144"
+    },
+    {
+     "url": "https://www.mureka.ai/pricing",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.mureka.ai/pricing"
+    },
+    {
+     "url": "https://apps.apple.com/us/app/mureka-ai-radio-music-maker/id6677033144",
+     "kind": "listed",
+     "file": "pages/app_skywork-ai-pte-ltd_mureka__1.txt",
+     "status": 200,
+     "chars": 21776,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://apps.apple.com/us/app/mureka-ai-radio-music-maker/id6677033144"
+    },
+    {
+     "url": "https://www.mureka.ai/plans",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.mureka.ai/plans"
+    },
+    {
+     "url": "https://www.mureka.ai/terms",
+     "kind": "listed",
+     "file": "pages/app_skywork-ai-pte-ltd_mureka__6.txt",
+     "status": 200,
+     "chars": 56378,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.mureka.ai/terms"
+    },
+    {
+     "url": "https://www.mureka.ai/faq",
+     "kind": "listed",
+     "file": "pages/app_skywork-ai-pte-ltd_mureka__5.txt",
+     "status": 200,
+     "chars": 7906,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.mureka.ai/faq"
+    },
+    {
+     "url": "https://www.mureka.ai/billing",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.mureka.ai/billing"
+    },
+    {
+     "url": "https://www.mureka.ai/premium",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.mureka.ai/premium"
+    },
+    {
+     "url": "https://www.mureka.ai/upgrade",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.mureka.ai/upgrade"
+    },
+    {
+     "url": "https://www.mureka.ai/subscribe",
+     "kind": "listed",
+     "file": "pages/app_skywork-ai-pte-ltd_mureka__10.txt",
+     "status": 200,
+     "chars": 2979,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.mureka.ai/subscribe"
+    },
+    {
+     "url": "https://www.mureka.ai/help/billing",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.mureka.ai/help/billing"
+    },
+    {
+     "url": "https://www.mureka.ai/legal/terms",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.mureka.ai/legal/terms"
+    },
+    {
+     "url": "https://www.mureka.ai/tos",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.mureka.ai/tos"
+    }
+   ]
+  },
+  "cf:app:seven-seas-link-pte--ltd/ai-chatbot-design-assistant": {
+   "file": "imported/apps-researched.json",
+   "pages": [
+    {
+     "url": "https://app.chat-apps.ai/",
+     "kind": "listed",
+     "file": "pages/app_seven-seas-link-pte--ltd_ai-chatbot-design-assistant__0.txt",
+     "status": 200,
+     "chars": 831,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://app.chat-apps.ai/"
+    },
+    {
+     "url": "https://itunes.apple.com/lookup?id=6743953410&country=za",
+     "kind": "listed",
+     "file": "pages/app_seven-seas-link-pte--ltd_ai-chatbot-design-assistant__2.txt",
+     "status": 200,
+     "chars": 12014,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://itunes.apple.com/lookup?id=6743953410&country=za"
+    },
+    {
+     "url": "https://app.chat-apps.ai/pricing",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://app.chat-apps.ai/pricing"
+    },
+    {
+     "url": "https://app.chat-apps.ai/faq",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://app.chat-apps.ai/faq"
+    },
+    {
+     "url": "https://app.chat-apps.ai/terms",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://app.chat-apps.ai/terms"
+    },
+    {
+     "url": "https://app.chat-apps.ai/plans",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://app.chat-apps.ai/plans"
+    },
+    {
+     "url": "https://app.chat-apps.ai/billing",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://app.chat-apps.ai/billing"
+    },
+    {
+     "url": "https://app.chat-apps.ai/premium",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://app.chat-apps.ai/premium"
+    },
+    {
+     "url": "https://app.chat-apps.ai/upgrade",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://app.chat-apps.ai/upgrade"
+    },
+    {
+     "url": "https://app.chat-apps.ai/subscribe",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://app.chat-apps.ai/subscribe"
+    },
+    {
+     "url": "https://app.chat-apps.ai/help/billing",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://app.chat-apps.ai/help/billing"
+    },
+    {
+     "url": "https://app.chat-apps.ai/legal/terms",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://app.chat-apps.ai/legal/terms"
+    },
+    {
+     "url": "https://app.chat-apps.ai/tos",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://app.chat-apps.ai/tos"
+    },
+    {
+     "url": "https://apps.apple.com/za/app/ai-chatbot-design-assistant/id6743953410",
+     "kind": "listed",
+     "file": "pages/app_seven-seas-link-pte--ltd_ai-chatbot-design-assistant__1.txt",
+     "status": 200,
+     "chars": 18497,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://apps.apple.com/za/app/ai-chatbot-design-assistant/id6743953410"
+    }
+   ]
+  },
+  "cf:app:examcrush-ltd/examcrush": {
+   "file": "imported/apps-researched.json",
+   "pages": [
+    {
+     "url": "https://apps.apple.com/ng/app/examcrush-ai-quiz-maker/id6636534059",
+     "kind": "listed",
+     "file": "pages/app_examcrush-ltd_examcrush__2.txt",
+     "status": 200,
+     "chars": 15507,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://apps.apple.com/ng/app/examcrush-ai-quiz-maker/id6636534059"
+    },
+    {
+     "url": "https://itunes.apple.com/lookup?id=6636534059&country=ng",
+     "kind": "listed",
+     "file": "pages/app_examcrush-ltd_examcrush__3.txt",
+     "status": 200,
+     "chars": 11583,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://itunes.apple.com/lookup?id=6636534059&country=ng"
+    },
+    {
+     "url": "https://www.examcrush.app/pricing",
+     "kind": "listed",
+     "file": "pages/app_examcrush-ltd_examcrush__1.txt",
+     "status": 200,
+     "chars": 4940,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.examcrush.app/pricing"
+    },
+    {
+     "url": "https://www.examcrush.app/",
+     "kind": "listed",
+     "file": "pages/app_examcrush-ltd_examcrush__0.txt",
+     "status": 200,
+     "chars": 5167,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.examcrush.app/"
+    },
+    {
+     "url": "https://www.examcrush.app/plans",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.examcrush.app/plans"
+    },
+    {
+     "url": "https://www.examcrush.app/faq",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.examcrush.app/faq"
+    },
+    {
+     "url": "https://www.examcrush.app/billing",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.examcrush.app/billing"
+    },
+    {
+     "url": "https://www.examcrush.app/terms",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.examcrush.app/terms"
+    },
+    {
+     "url": "https://www.examcrush.app/premium",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.examcrush.app/premium"
+    },
+    {
+     "url": "https://www.examcrush.app/subscribe",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.examcrush.app/subscribe"
+    },
+    {
+     "url": "https://www.examcrush.app/upgrade",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.examcrush.app/upgrade"
+    },
+    {
+     "url": "https://www.examcrush.app/tos",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.examcrush.app/tos"
+    },
+    {
+     "url": "https://www.examcrush.app/help/billing",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.examcrush.app/help/billing"
+    },
+    {
+     "url": "https://www.examcrush.app/legal/terms",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.examcrush.app/legal/terms"
+    },
+    {
+     "url": "https://www.examcrush.app/login/onboarding/pricing",
+     "kind": "found",
+     "file": "pages/app_examcrush-ltd_examcrush__15.txt",
+     "status": 200,
+     "chars": 2339,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.examcrush.app/login/onboarding/pricing"
+    },
+    {
+     "url": "https://www.examcrush.app/payment/cancel",
+     "kind": "found",
+     "file": "pages/app_examcrush-ltd_examcrush__16.txt",
+     "status": 200,
+     "chars": 217,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.examcrush.app/payment/cancel"
+    },
+    {
+     "url": "https://www.examcrush.app/dashboard/pricing",
+     "kind": "found",
+     "file": "pages/app_examcrush-ltd_examcrush__14.txt",
+     "status": 200,
+     "chars": 368,
+     "rendered": true,
+     "error": null,
+     "final_url": "https://www.examcrush.app/login"
+    }
+   ]
+  },
+  "cf:app:wowoo-dijital-hizmetler-limited-sirketi/chatbot-ai-assistant-chatprime": {
+   "file": "imported/apps-researched.json",
+   "pages": [
+    {
+     "url": "https://itunes.apple.com/lookup?id=6749363102&country=za",
+     "kind": "listed",
+     "file": "pages/app_wowoo-dijital-hizmetler-limited-sirketi_chatbot-ai-assistant-chatprime__2.txt",
+     "status": 200,
+     "chars": 10185,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://itunes.apple.com/lookup?id=6749363102&country=za"
+    },
+    {
+     "url": "https://apps.apple.com/za/app/chatbot-ai-assistant-chatprime/id6749363102",
+     "kind": "listed",
+     "file": "pages/app_wowoo-dijital-hizmetler-limited-sirketi_chatbot-ai-assistant-chatprime__1.txt",
+     "status": 200,
+     "chars": 16412,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://apps.apple.com/za/app/chatbot-ai-assistant-chatprime/id6749363102"
+    },
+    {
+     "url": "https://wowooapps.com/pricing",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://wowooapps.com/pricing"
+    },
+    {
+     "url": "https://wowooapps.com/",
+     "kind": "listed",
+     "file": "pages/app_wowoo-dijital-hizmetler-limited-sirketi_chatbot-ai-assistant-chatprime__0.txt",
+     "status": 200,
+     "chars": 2159,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://wowooapps.com/"
+    },
+    {
+     "url": "https://wowooapps.com/plans",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://wowooapps.com/plans"
+    },
+    {
+     "url": "https://wowooapps.com/faq",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://wowooapps.com/faq"
+    },
+    {
+     "url": "https://wowooapps.com/terms",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://wowooapps.com/terms"
+    },
+    {
+     "url": "https://wowooapps.com/billing",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://wowooapps.com/billing"
+    },
+    {
+     "url": "https://wowooapps.com/upgrade",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://wowooapps.com/upgrade"
+    },
+    {
+     "url": "https://wowooapps.com/premium",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://wowooapps.com/premium"
+    },
+    {
+     "url": "https://wowooapps.com/subscribe",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://wowooapps.com/subscribe"
+    },
+    {
+     "url": "https://wowooapps.com/help/billing",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://wowooapps.com/help/billing"
+    },
+    {
+     "url": "https://wowooapps.com/legal/terms",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://wowooapps.com/legal/terms"
+    },
+    {
+     "url": "https://wowooapps.com/tos",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://wowooapps.com/tos"
+    }
+   ]
+  },
+  "cf:app:hangzhou-deepseek-artificial-intelligence-co--ltd/deepseek": {
+   "file": "imported/apps-researched.json",
+   "pages": [
+    {
+     "url": "https://apps.apple.com/us/app/deepseek-ai-assistant/id6737597349",
+     "kind": "listed",
+     "file": "pages/app_hangzhou-deepseek-artificial-intelligence-co--ltd_deepseek__0.txt",
+     "status": 200,
+     "chars": 18995,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://apps.apple.com/us/app/deepseek-ai-assistant/id6737597349"
+    },
+    {
+     "url": "https://itunes.apple.com/lookup?id=6737597349",
+     "kind": "listed",
+     "file": "pages/app_hangzhou-deepseek-artificial-intelligence-co--ltd_deepseek__1.txt",
+     "status": 200,
+     "chars": 8300,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://itunes.apple.com/lookup?id=6737597349"
+    }
+   ]
+  },
+  "cf:app:anjal-saneen/clevertype": {
+   "file": "imported/apps-researched.json",
+   "pages": [
+    {
+     "url": "https://www.clevertype.co/",
+     "kind": "listed",
+     "file": "pages/app_anjal-saneen_clevertype__0.txt",
+     "status": 200,
+     "chars": 10172,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.clevertype.co/"
+    },
+    {
+     "url": "https://www.clevertype.co/faq",
+     "kind": "listed",
+     "file": "pages/app_anjal-saneen_clevertype__2.txt",
+     "status": 200,
+     "chars": 1978,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.clevertype.co/faq"
+    },
+    {
+     "url": "https://itunes.apple.com/lookup?id=6560110828&country=ng",
+     "kind": "listed",
+     "file": "pages/app_anjal-saneen_clevertype__4.txt",
+     "status": 200,
+     "chars": 11941,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://itunes.apple.com/lookup?id=6560110828&country=ng"
+    },
+    {
+     "url": "https://apps.apple.com/ng/app/clevertype-ai-keyboard/id6560110828",
+     "kind": "listed",
+     "file": "pages/app_anjal-saneen_clevertype__3.txt",
+     "status": 200,
+     "chars": 16720,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://apps.apple.com/ng/app/clevertype-ai-keyboard/id6560110828"
+    },
+    {
+     "url": "https://www.clevertype.co/plans",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.clevertype.co/plans"
+    },
+    {
+     "url": "https://www.clevertype.co/terms",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.clevertype.co/terms"
+    },
+    {
+     "url": "https://www.clevertype.co/premium",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.clevertype.co/premium"
+    },
+    {
+     "url": "https://www.clevertype.co/billing",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.clevertype.co/billing"
+    },
+    {
+     "url": "https://www.clevertype.co/upgrade",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.clevertype.co/upgrade"
+    },
+    {
+     "url": "https://www.clevertype.co/subscribe",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.clevertype.co/subscribe"
+    },
+    {
+     "url": "https://www.clevertype.co/help/billing",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.clevertype.co/help/billing"
+    },
+    {
+     "url": "https://www.clevertype.co/legal/terms",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.clevertype.co/legal/terms"
+    },
+    {
+     "url": "https://www.clevertype.co/tos",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.clevertype.co/tos"
+    },
+    {
+     "url": "https://www.clevertype.co/pricing",
+     "kind": "listed",
+     "file": "pages/app_anjal-saneen_clevertype__1.txt",
+     "status": 200,
+     "chars": 833,
+     "rendered": true,
+     "error": null,
+     "final_url": "https://www.clevertype.co/pricing"
+    }
+   ]
+  },
+  "cf:app:shenzhen-renrenlian-technology-co--ltd/facefun": {
+   "file": "imported/apps-researched.json",
+   "pages": [
+    {
+     "url": "https://apps.apple.com/ke/app/facefun-ai-video-generator/id1600676108",
+     "kind": "listed",
+     "file": "pages/app_shenzhen-renrenlian-technology-co--ltd_facefun__1.txt",
+     "status": 200,
+     "chars": 13568,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://apps.apple.com/ke/app/facefun-ai-video-generator/id1600676108"
+    },
+    {
+     "url": "https://itunes.apple.com/lookup?id=1600676108&country=ke",
+     "kind": "listed",
+     "file": "pages/app_shenzhen-renrenlian-technology-co--ltd_facefun__2.txt",
+     "status": 200,
+     "chars": 9334,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://itunes.apple.com/lookup?id=1600676108&country=ke"
+    },
+    {
+     "url": "https://www.facefunapp.com/pricing",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.facefunapp.com/pricing"
+    },
+    {
+     "url": "https://www.facefunapp.com/plans",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.facefunapp.com/plans"
+    },
+    {
+     "url": "https://www.facefunapp.com/faq",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.facefunapp.com/faq"
+    },
+    {
+     "url": "https://www.facefunapp.com/billing",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.facefunapp.com/billing"
+    },
+    {
+     "url": "https://www.facefunapp.com/premium",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.facefunapp.com/premium"
+    },
+    {
+     "url": "https://www.facefunapp.com",
+     "kind": "listed",
+     "file": "pages/app_shenzhen-renrenlian-technology-co--ltd_facefun__0.txt",
+     "status": 200,
+     "chars": 796,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.facefunapp.com/"
+    },
+    {
+     "url": "https://www.facefunapp.com/terms",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.facefunapp.com/terms"
+    },
+    {
+     "url": "https://www.facefunapp.com/upgrade",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.facefunapp.com/upgrade"
+    },
+    {
+     "url": "https://www.facefunapp.com/subscribe",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.facefunapp.com/subscribe"
+    },
+    {
+     "url": "https://www.facefunapp.com/legal/terms",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.facefunapp.com/legal/terms"
+    },
+    {
+     "url": "https://www.facefunapp.com/help/billing",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.facefunapp.com/help/billing"
+    },
+    {
+     "url": "https://www.facefunapp.com/tos",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.facefunapp.com/tos"
+    }
+   ]
+  },
+  "cf:app:beijing-moonshot-technology-co--ltd/kimi": {
+   "file": "imported/apps-researched.json",
+   "pages": [
+    {
+     "url": "https://apps.apple.com/us/app/kimi-your-personal-ai-agent/id6474233312",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://apps.apple.com/us/app/kimi-your-personal-ai-agent/id6474233312"
+    },
+    {
+     "url": "https://itunes.apple.com/lookup?id=6474233312",
+     "kind": "listed",
+     "file": "pages/app_beijing-moonshot-technology-co--ltd_kimi__1.txt",
+     "status": 200,
+     "chars": 34,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://itunes.apple.com/lookup?id=6474233312"
+    }
+   ]
+  },
+  "cf:app:one-hearted-network-technology-co--limited/everme": {
+   "file": "imported/apps-researched.json",
+   "pages": [
+    {
+     "url": "https://itunes.apple.com/lookup?id=6810981492&country=ng",
+     "kind": "listed",
+     "file": "pages/app_one-hearted-network-technology-co--limited_everme__2.txt",
+     "status": 200,
+     "chars": 8688,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://itunes.apple.com/lookup?id=6810981492&country=ng"
+    },
+    {
+     "url": "https://apps.apple.com/ng/app/everme-ai-photo-generator/id6810981492",
+     "kind": "listed",
+     "file": "pages/app_one-hearted-network-technology-co--limited_everme__1.txt",
+     "status": 200,
+     "chars": 8555,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://apps.apple.com/ng/app/everme-ai-photo-generator/id6810981492"
+    },
+    {
+     "url": "https://novelworldai.com/plans",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://novelworldai.com/plans"
+    },
+    {
+     "url": "https://novelworldai.com/pricing",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://novelworldai.com/pricing"
+    },
+    {
+     "url": "https://novelworldai.com/",
+     "kind": "listed",
+     "file": "pages/app_one-hearted-network-technology-co--limited_everme__0.txt",
+     "status": 200,
+     "chars": 914,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://novelworldai.com/"
+    },
+    {
+     "url": "https://novelworldai.com/faq",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://novelworldai.com/faq"
+    },
+    {
+     "url": "https://novelworldai.com/terms",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://novelworldai.com/terms"
+    },
+    {
+     "url": "https://novelworldai.com/billing",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://novelworldai.com/billing"
+    },
+    {
+     "url": "https://novelworldai.com/premium",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://novelworldai.com/premium"
+    },
+    {
+     "url": "https://novelworldai.com/subscribe",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://novelworldai.com/subscribe"
+    },
+    {
+     "url": "https://novelworldai.com/help/billing",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://novelworldai.com/help/billing"
+    },
+    {
+     "url": "https://novelworldai.com/legal/terms",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://novelworldai.com/legal/terms"
+    },
+    {
+     "url": "https://novelworldai.com/tos",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://novelworldai.com/tos"
+    },
+    {
+     "url": "https://novelworldai.com/upgrade",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://novelworldai.com/upgrade"
+    }
+   ]
+  },
+  "cf:app:shanghai-chujin-chuangyue-information-technology-co--ltd/picwiz-ai": {
+   "file": "imported/apps-researched.json",
+   "pages": [
+    {
+     "url": "https://itunes.apple.com/lookup?id=6475798979&country=ke",
+     "kind": "listed",
+     "file": "pages/app_shanghai-chujin-chuangyue-information-technology-co--ltd_picwiz-ai__2.txt",
+     "status": 200,
+     "chars": 8933,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://itunes.apple.com/lookup?id=6475798979&country=ke"
+    },
+    {
+     "url": "https://apps.apple.com/ke/app/picwiz-ai-edit-photo-video/id6475798979",
+     "kind": "listed",
+     "file": "pages/app_shanghai-chujin-chuangyue-information-technology-co--ltd_picwiz-ai__1.txt",
+     "status": 200,
+     "chars": 11127,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://apps.apple.com/ke/app/picwiz-ai-edit-photo-video/id6475798979"
+    },
+    {
+     "url": "https://picwiz.com/billing",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://picwiz.com/billing"
+    },
+    {
+     "url": "https://picwiz.com/terms",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://picwiz.com/terms"
+    },
+    {
+     "url": "https://picwiz.com/pricing",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://picwiz.com/pricing"
+    },
+    {
+     "url": "https://picwiz.com/plans",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://picwiz.com/plans"
+    },
+    {
+     "url": "https://picwiz.com/faq",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://picwiz.com/faq"
+    },
+    {
+     "url": "https://picwiz.com/subscribe",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://picwiz.com/subscribe"
+    },
+    {
+     "url": "https://picwiz.com/upgrade",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://picwiz.com/upgrade"
+    },
+    {
+     "url": "https://picwiz.com/help/billing",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://picwiz.com/help/billing"
+    },
+    {
+     "url": "https://picwiz.com/premium",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://picwiz.com/premium"
+    },
+    {
+     "url": "https://picwiz.com/legal/terms",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://picwiz.com/legal/terms"
+    },
+    {
+     "url": "https://picwiz.com/tos",
+     "kind": "listed",
+     "file": null,
+     "status": 404,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://picwiz.com/tos"
+    },
+    {
+     "url": "https://picwiz.com/",
+     "kind": "listed",
+     "file": "pages/app_shanghai-chujin-chuangyue-information-technology-co--ltd_picwiz-ai__0.txt",
+     "status": 200,
+     "chars": 763,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://picwiz.com/"
+    }
+   ]
+  },
+  "cf:host:stc-com-sa": {
+   "file": "imported/hosts-researched.json",
+   "pages": [
+    {
+     "url": "https://www.stc.com.sa/en/business/digital-portfolio/data-ai/location-based-sms-lbs.html",
+     "kind": "listed",
+     "file": null,
+     "status": 403,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.stc.com.sa/en/business/digital-portfolio/data-ai/location-based-sms-lbs.html"
+    },
+    {
+     "url": "https://www.stc.com.sa/en/wholesale/infrastructure-and-solutions/solutions/dc-colocation-and-hosting.html",
+     "kind": "listed",
+     "file": null,
+     "status": 403,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.stc.com.sa/en/wholesale/infrastructure-and-solutions/solutions/dc-colocation-and-hosting.html"
+    },
+    {
+     "url": "https://www.stc.com.sa/en/personal/lifestyle/direct-billing.html",
+     "kind": "listed",
+     "file": null,
+     "status": 403,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.stc.com.sa/en/personal/lifestyle/direct-billing.html"
+    },
+    {
+     "url": "https://www.stc.com.sa/en/business/digital-portfolio/cloud/sccc.html",
+     "kind": "listed",
+     "file": null,
+     "status": 403,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.stc.com.sa/en/business/digital-portfolio/cloud/sccc.html"
+    },
+    {
+     "url": "https://www.stc.com.sa/en/personal/home.html",
+     "kind": "listed",
+     "file": null,
+     "status": 403,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.stc.com.sa/en/personal/home.html"
+    },
+    {
+     "url": "https://www.stc.com.sa/plans",
+     "kind": "listed",
+     "file": null,
+     "status": 403,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.stc.com.sa/plans"
+    },
+    {
+     "url": "https://www.stc.com.sa/billing",
+     "kind": "listed",
+     "file": null,
+     "status": 403,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.stc.com.sa/billing"
+    },
+    {
+     "url": "https://www.stc.com.sa/premium",
+     "kind": "listed",
+     "file": null,
+     "status": 403,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.stc.com.sa/premium"
+    },
+    {
+     "url": "https://www.stc.com.sa/faq",
+     "kind": "listed",
+     "file": null,
+     "status": 403,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.stc.com.sa/faq"
+    },
+    {
+     "url": "https://www.stc.com.sa/pricing",
+     "kind": "listed",
+     "file": null,
+     "status": 403,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.stc.com.sa/pricing"
+    },
+    {
+     "url": "https://www.stc.com.sa/terms",
+     "kind": "listed",
+     "file": null,
+     "status": 403,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.stc.com.sa/terms"
+    },
+    {
+     "url": "https://www.stc.com.sa/upgrade",
+     "kind": "listed",
+     "file": null,
+     "status": 403,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.stc.com.sa/upgrade"
+    },
+    {
+     "url": "https://www.stc.com.sa/subscribe",
+     "kind": "listed",
+     "file": null,
+     "status": 403,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.stc.com.sa/subscribe"
+    },
+    {
+     "url": "https://www.stc.com.sa/help/billing",
+     "kind": "listed",
+     "file": null,
+     "status": 403,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.stc.com.sa/help/billing"
+    },
+    {
+     "url": "https://www.stc.com.sa/legal/terms",
+     "kind": "listed",
+     "file": null,
+     "status": 403,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.stc.com.sa/legal/terms"
+    },
+    {
+     "url": "https://www.stc.com.sa/tos",
+     "kind": "listed",
+     "file": null,
+     "status": 403,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.stc.com.sa/tos"
+    },
+    {
+     "url": "https://www.stc.com.sa/docs/billing",
+     "kind": "listed",
+     "file": null,
+     "status": 403,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.stc.com.sa/docs/billing"
+    },
+    {
+     "url": "https://www.stc.com.sa/help/payment",
+     "kind": "listed",
+     "file": null,
+     "status": 403,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.stc.com.sa/help/payment"
+    },
+    {
+     "url": "https://www.stc.com.sa/docs/payment-methods",
+     "kind": "listed",
+     "file": null,
+     "status": 403,
+     "chars": 0,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://www.stc.com.sa/docs/payment-methods"
+    }
+   ]
+  },
+  "cf:app:guangzhou-smartdog-ai-technology-co--ltd/ai": {
+   "file": "imported/apps-researched.json",
+   "pages": [
+    {
+     "url": "https://itunes.apple.com/lookup?id=6736891501&country=cn",
+     "kind": "listed",
+     "file": "pages/app_guangzhou-smartdog-ai-technology-co--ltd_ai__1.txt",
+     "status": 200,
+     "chars": 7382,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://itunes.apple.com/lookup?id=6736891501&country=cn"
+    },
+    {
+     "url": "https://apps.apple.com/cn/app/%E8%81%AA%E6%98%8E%E7%8B%97ai/id6736891501",
+     "kind": "listed",
+     "file": "pages/app_guangzhou-smartdog-ai-technology-co--ltd_ai__0.txt",
+     "status": 200,
+     "chars": 5169,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://apps.apple.com/cn/app/%E8%81%AA%E6%98%8E%E7%8B%97ai/id6736891501"
+    }
+   ]
+  },
+  "cf:app:openworker-com/openworker": {
+   "file": "imported/apps-researched.json",
+   "pages": [
+    {
+     "url": "https://openworker.com/plans",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://openworker.com/",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://openworker.com/faq",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://openworker.com/pricing",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://openworker.com/billing",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://openworker.com/premium",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://openworker.com/terms",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://openworker.com/upgrade",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://openworker.com/subscribe",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://openworker.com/help/billing",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://openworker.com/tos",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    },
+    {
+     "url": "https://openworker.com/legal/terms",
+     "kind": "listed",
+     "file": null,
+     "status": 0,
+     "chars": 0,
+     "rendered": false,
+     "error": "fetch failed",
+     "final_url": null
+    }
+   ]
+  },
+  "cf:app:minimaxai/minimax-h3-turbo-lora": {
+   "file": "imported/apps-researched.json",
+   "pages": [
+    {
+     "url": "https://huggingface.co/spaces/MiniMaxAI/MiniMax-H3-Turbo-Lora",
+     "kind": "listed",
+     "file": "pages/app_minimaxai_minimax-h3-turbo-lora__0.txt",
+     "status": 200,
+     "chars": 346,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://huggingface.co/spaces/MiniMaxAI/MiniMax-H3-Turbo-Lora"
+    }
+   ]
+  },
+  "cf:app:saravutw/wan2.2-i2v-lightning-4-8step-custom": {
+   "file": "imported/apps-researched.json",
+   "pages": [
+    {
+     "url": "https://huggingface.co/spaces/Saravutw/WAN2.2_I2V_LIGHTNING_4-8step_custom",
+     "kind": "listed",
+     "file": "pages/app_saravutw_wan2.2-i2v-lightning-4-8step-custom__0.txt",
+     "status": 200,
+     "chars": 324,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://huggingface.co/spaces/Saravutw/WAN2.2_I2V_LIGHTNING_4-8step_custom"
+    }
+   ]
+  },
+  "cf:app:sczhou/codeformer": {
+   "file": "imported/apps-researched.json",
+   "pages": [
+    {
+     "url": "https://huggingface.co/spaces/sczhou/CodeFormer",
+     "kind": "listed",
+     "file": "pages/app_sczhou_codeformer__0.txt",
+     "status": 200,
+     "chars": 275,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://huggingface.co/spaces/sczhou/CodeFormer"
+    }
+   ]
+  },
+  "cf:app:suno/bark": {
+   "file": "imported/apps-researched.json",
+   "pages": [
+    {
+     "url": "https://huggingface.co/spaces/suno/bark",
+     "kind": "listed",
+     "file": "pages/app_suno_bark__0.txt",
+     "status": 200,
+     "chars": 259,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://huggingface.co/spaces/suno/bark"
+    }
+   ]
+  },
+  "cf:app:tencent/hunyuan3d-2": {
+   "file": "imported/apps-researched.json",
+   "pages": [
+    {
+     "url": "https://huggingface.co/spaces/tencent/Hunyuan3D-2",
+     "kind": "listed",
+     "file": "pages/app_tencent_hunyuan3d-2__0.txt",
+     "status": 200,
+     "chars": 280,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://huggingface.co/spaces/tencent/Hunyuan3D-2"
+    }
+   ]
+  },
+  "cf:app:tencent/hunyuan3d-2.1": {
+   "file": "imported/apps-researched.json",
+   "pages": [
+    {
+     "url": "https://huggingface.co/spaces/tencent/Hunyuan3D-2.1",
+     "kind": "listed",
+     "file": "pages/app_tencent_hunyuan3d-2.1__0.txt",
+     "status": 200,
+     "chars": 282,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://huggingface.co/spaces/tencent/Hunyuan3D-2.1"
+    }
+   ]
+  },
+  "cf:app:tencentarc/instantmesh": {
+   "file": "imported/apps-researched.json",
+   "pages": [
+    {
+     "url": "https://huggingface.co/spaces/TencentARC/InstantMesh",
+     "kind": "listed",
+     "file": "pages/app_tencentarc_instantmesh__0.txt",
+     "status": 200,
+     "chars": 284,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://huggingface.co/spaces/TencentARC/InstantMesh"
+    }
+   ]
+  },
+  "cf:app:tencentarc/photomaker": {
+   "file": "imported/apps-researched.json",
+   "pages": [
+    {
+     "url": "https://huggingface.co/spaces/TencentARC/PhotoMaker",
+     "kind": "listed",
+     "file": "pages/app_tencentarc_photomaker__0.txt",
+     "status": 200,
+     "chars": 282,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://huggingface.co/spaces/TencentARC/PhotoMaker"
+    }
+   ]
+  },
+  "cf:app:timbrooks/instruct-pix2pix": {
+   "file": "imported/apps-researched.json",
+   "pages": [
+    {
+     "url": "https://huggingface.co/spaces/timbrooks/instruct-pix2pix",
+     "kind": "listed",
+     "file": "pages/app_timbrooks_instruct-pix2pix__0.txt",
+     "status": 200,
+     "chars": 291,
+     "rendered": false,
+     "error": null,
+     "final_url": "https://huggingface.co/spaces/timbrooks/instruct-pix2pix"
+    }
+   ]
+  }
+ }
+}
