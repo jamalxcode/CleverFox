@@ -873,3 +873,9 @@ See [spec section 19](SPECIFICATION.md#19-open-decisions) for open design questi
 - **Issue intake also accepts issues titled "Official pricing page:"** in case the `official-page` label doesn't exist yet in the repository (GitHub drops template labels that don't exist); the owner should create the label.
 **Why:** much of what "verified" needs is already stated in official structured data, and reading it by rules is faster and more repeatable than a review; showing which facts were checked tells people more than an all-or-nothing badge, and keeps the bar (every stated price or payment fact confirmed with a quote) where decision 117 put it.
 
+### 128. The My country column lines up with the Find area
+**Situation:** on wide screens the column beside the picks (My country, Your CleverFox) was a tinted box inside the white Find card that ended about 250 px above the left side, with its own insets; the owner found it lopsided (screenshot, 26 Dec 2026) and chose suggestions 1 and 2 of five.
+**Decision:** from 1,100 px the column runs the full height of the Find card behind a thin divider line, sits on the card itself (no tinted box or shadow), its heading has the same size and top as "Find what to use", the data budget is pinned to the bottom so the column ends level with the picks, and Your CleverFox (when shown) sits under it with a divider. Phones and narrower screens are unchanged.
+**Why:** both columns now share a top and a bottom and read as one card; the change is CSS only and keeps everything where people expect it.
+**Not done (open):** filling the empty middle before a country is chosen (a greyed preview of ways to pay), moving My country into the picks row as a fourth card, or a slim country strip above the picks.
+

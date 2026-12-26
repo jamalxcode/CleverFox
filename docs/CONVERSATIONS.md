@@ -12,6 +12,12 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-26: an even Find card
+**Where:** Claude Code session
+**Asked:** "my country box is kind of lopsided, how can we fix it? give me 5 suggestions" (with a Safari screenshot), then "do 2 and 1", then "update repo readme design ideas convo".
+**Suggestions:** (1) stretch the column to the full height; (2) line it up with the left side, same insets, a divider instead of a tinted box; (3) fill the empty space with a preview of ways to pay; (4) My country as a fourth card in the picks row; (5) a slim country strip above the picks.
+**Outcome:** 1 and 2 built (decision 128): headings level, both columns end at the same line, data budget at the bottom; 3–5 kept as open ideas in DESIGN-IDEAS.md. Page check passed.
+
 ## 2026-12-26: review all (sixth round)
 **Where:** Claude Code session
 **Asked:** "Review all".

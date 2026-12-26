@@ -1352,3 +1352,18 @@ html.returning .hero-points { flex-direction: row; }
 .fact-checks { list-style: none; padding-left: 0; margin: 6px 0; }
 .fact-checks li { margin: 3px 0; }
 .maker-ln { margin-top: 6px; }
+
+/* Decision 128: the side column lines up with the Find area. On wide screens it runs the full height
+   of the card, sits on the card itself (no tinted box) behind a thin divider, its heading matches
+   "Find what to use", and Your CleverFox sits at the bottom, level with the picks. */
+@media (min-width: 1100px) {
+  .find-grid { align-items: stretch; }
+  .find-side { gap: 0; padding-left: 22px; border-left: 1px solid var(--line); }
+  .find-side .my-country { flex: 1 1 auto; display: flex; flex-direction: column; background: transparent; box-shadow: none; border-radius: 0; padding: 0; font-size: .92rem; }
+  .find-side .mc-head { min-height: 28px; }
+  .find-side .mc-title, .start-here .find-side h2.mc-title { font-size: 1.25rem; line-height: 1.2; }
+  .find-side .mc-sub, .find-side .mc-wifi { font-size: .85rem; }
+  .find-side .mc-data { margin-top: auto; padding-top: 12px; }
+  .find-side #mc-body { margin-bottom: 14px; }
+  .find-side .you, .start-here .find-side .you[id] { margin-top: 12px; padding: 12px 0 0; background: transparent; box-shadow: none; border-radius: 0; border-top: 1px solid var(--line); }
+}

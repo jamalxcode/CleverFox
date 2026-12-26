@@ -119,7 +119,7 @@ The same search, choices and counts as decision 98 in about 40% of the height (5
 
 - **Top bar:** brand, Find AI · Free AI · My country · Browse · Saved (when there's something) · More ▾, then "🇰🇼 Kuwait ▾", "🌐 English ▾" and the look button. The country is changed only here (or with ✎ in My <country>, which focuses the same picker). Phones show the flag and ▾ only; the links scroll sideways inside the bar, never the page.
 - **Hero band:** the fox and "AI you can actually use, *wherever you live.*" (second half in the warm accent); smaller for returning visitors; on phones a headline only, hidden for returning visitors.
-- **Find area spans the page, Browse below it** (supersedes 1b2's two panes and 1b6's pin). From 1,100 px a 310 px column beside the picks holds My <country> and Your CleverFox.
+- **Find area spans the page, Browse below it** (supersedes 1b2's two panes and 1b6's pin). From 1,100 px a 310 px column beside the picks holds My <country> and Your CleverFox; it runs the full height of the Find card behind a thin divider, with no tinted box, its heading level with "Find what to use" and the data budget at the bottom, level with the picks (decision 128).
 - **The question is labelled fields:** I want to · On · Language · [Show my picks →]; two by two on phones. Changes update the picks live (1b6).
 - **Payment chips:** one selected, in the warm accent with ✓ and `aria-pressed`; "More options" is a link that opens the apps' Cost choices.
 - **Picks:** three equal cards in a row from 1,000 px (monogram or app icon, name, maker, ☆, one line of what it is, the checklist, one grey limit line, "How to start →" and "Cost & access"); only the first pick's How to start is filled. Phones: the first as a card, the others as one-line rows (1b6).
