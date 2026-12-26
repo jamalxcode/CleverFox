@@ -6339,6 +6339,15 @@
   "facts_hash": "51a31f5eea34959e",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (4 fetched, 1 quoted); 1 quoted confirmations. App Store billing shown, but the developer site describes a cloud storage product, not AI search."
  },
+ "cf:app:selfit-camera/omni-image-editor": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-26",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "aabbca4b8e9cb107",
+  "checks": {},
+  "note": "Verification review 2026-12-26: compared with the official pages fetched that day (1 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space on paid CPU hardware (not ZeroGPU); the page states no price or way to pay for visitors."
+ },
  "cf:app:sense-yazilim-limited-sirketi/roboai": {
   "verification_status": "verified",
   "verified_by": "official pages read, 2026-12-24",
@@ -6677,6 +6686,24 @@
   "set_quotes": {},
   "facts_hash": "f7c12d9b55ad793b",
   "note": "Verification review 2026-12-24: compared with the official pages fetched that day (1 fetched, 1 quoted); 1 quoted confirmations; not verified: no price or payment fact is stated to confirm. Official page; no access facts stated."
+ },
+ "cf:app:stabilityai/stable-diffusion-3-medium": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-26",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "9aceb4f5cae3f1ab",
+  "checks": {},
+  "note": "Verification review 2026-12-26: compared with the official pages fetched that day (1 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space failing to build at fetch time (the page shows a build error log); no price or way to pay stated."
+ },
+ "cf:app:stabilityai/stable-diffusion-3.5-large": {
+  "verification_status": "candidate",
+  "reviewed_at": "2026-12-26",
+  "set": {},
+  "set_quotes": {},
+  "facts_hash": "b479396f18df88e6",
+  "checks": {},
+  "note": "Verification review 2026-12-26: compared with the official pages fetched that day (1 fetched, 0 quoted); 0 quoted confirmations. Hugging Face Space failing to build at fetch time (the page shows a build error log); no price or way to pay stated."
  },
  "cf:app:starmel/opensuperwhisper": {
   "verification_status": "candidate",

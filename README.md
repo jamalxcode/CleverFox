@@ -105,7 +105,7 @@ The fox never quietly drops anything:
 
 ## 🔍 Trust, but verify
 
-- **560 of 840 apps and hosts are verified at their official sources:** by comparing their facts with quotes from their official pages, and (since decision 127) automatically from official data: App Store listings, open-source licences on code repositories and Hugging Face's own docs for free ZeroGPU Spaces. Facts checked automatically say so; each confirmed fact shows ✓ with its source even when the rest of a listing isn't checked yet. The rest wear a ⚠️ "not yet verified" badge and stay out of picks and guides.
+- **573 of 853 apps and hosts are verified at their official sources:** by comparing their facts with quotes from their official pages, and (since decision 127) automatically from official data: App Store listings, open-source licences on code repositories and Hugging Face's own docs for free ZeroGPU Spaces. Facts checked automatically say so; each confirmed fact shows ✓ with its source even when the rest of a listing isn't checked yet. The rest wear a ⚠️ "not yet verified" badge and stay out of picks and guides.
 - **Checked fact by fact:** every price or payment fact confirmed at an official source shows ✔ with where and when, even on listings that aren't fully verified yet ("✓ free plan checked · rest not yet").
 - **Makers can help:** "Is this your app?" asks only for the address of the official pricing page, and only addresses on the app's own site are read.
 - **Every fact has a source** behind ⓘ, with the date it was checked.

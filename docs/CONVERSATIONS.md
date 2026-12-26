@@ -12,6 +12,12 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-26: review all (sixth round)
+**Where:** Claude Code session
+**Asked:** "Review all".
+**Outcome:** the daily fetch of 25 Dec had 26 listings due: 17 were already verified by the official-data checks (decision 127) before the review, 2 are hidden, 4 had no readable page, and 3 Hugging Face Spaces were reviewed and stay unverified (Stable Diffusion 3 Medium and 3.5 Large were failing to build; Omni Image Editor runs on paid CPU hardware with no visitor price). 573 of 853 apps and hosts are verified (13 new apps arrived since yesterday).
+**Open:** 24 listings are due for the next daily fetch (8:17 AM Kuwait).
+
 ## 2026-12-25: getting more apps verified
 **Result (first full scan, 6:49 AM Kuwait):** 560 of 840 apps and hosts verified (was 407): official data confirmed 180 facts and verified 154 listings by rules (App Store 35 free and 36 ways to pay of 80; open-source licences 38 of 50; Hugging Face ZeroGPU Spaces 74 of 97; Google Play none linked yet; F-Droid when its source next runs).
 **Where:** Claude Code session
