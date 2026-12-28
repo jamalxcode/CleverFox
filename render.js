@@ -778,6 +778,7 @@ export function factsTable(r) {
     : dv?.source === 'bluesky' ? `on Bluesky ${esc(fmtDate(dv.created_at))} <a href="${esc(dv.url)}" rel="noopener" target="_blank">post ↗</a>`
     : dv?.source === 'app-store' ? `researched automatically from the <a href="${esc(dv.url)}" rel="noopener" target="_blank">App Store</a>`
     : dv?.source === 'product-hunt' ? `researched automatically after its <a href="${esc(dv.url)}" rel="noopener" target="_blank">Product Hunt launch</a>`
+    : dv?.source === 'lmstudio' ? `in <a href="${esc(dv.url)}" rel="noopener" target="_blank">LM Studio's model catalog</a>${dv.created_at ? ` (updated ${esc(fmtDate(dv.created_at))})` : ''}`
     : dv?.source === 'ollama-new' ? `new in the <a href="${esc(dv.url)}" rel="noopener" target="_blank">Ollama library</a>`
     : FOUND_APP[dv?.source] ? `researched automatically: ${FOUND_APP[dv.source]} <a href="${esc(dv.url)}" rel="noopener" target="_blank">source ↗</a>` : '';
   if (found) rows.push(row('Found', found));
@@ -1228,7 +1229,7 @@ export function startBlock(r) {
     const where = appStoreWhere(r.access?.app_store_countries);
     return btns.length || note ? `<div class="start"><p class="ln">🚀 <strong>Start:</strong></p><div class="share">${btns.join('')}</div>${note}${where}${warn}</div>` : '';
   }
-  if (r.type !== 'model' || !r.local_ready) return '';
+  if (r.type !== 'model' || (!r.local_ready && !r.lmstudio)) return '';
   const opts = r.hardware?.options || [];
   const ollama = (r.distributions || []).filter((d) => d.source === 'ollama' && d.native_id && !/-mlx$/.test(d.native_id));
   const hfs = (r.distributions || []).filter((d) => d.source === 'huggingface');
@@ -1257,11 +1258,16 @@ export function startBlock(r) {
     const i = best ? cmds.indexOf(best) : 0; const from = Math.max(0, Math.min(i - 1, cmds.length - 4));
     cmds.splice(0, cmds.length, ...cmds.slice(from, from + 4));
   }
+  // Decision 130: the version LM Studio's own catalog offers, with its page and the `lms get` command.
+  const lms = r.lmstudio;
+  const lmsLine = lms ? `<p class="ln">🖱️ <strong>In LM Studio</strong> (point and click): <a href="${esc(lms.url)}" rel="noopener" target="_blank">Open in LM Studio ↗</a> or <code class="cmd">${esc(`lms get ${lms.id}`)}</code> <button class="share-btn copy-btn" type="button" data-act="copy-cmd" data-text="${esc(`lms get ${lms.id}`)}">📋 Copy</button>${lms.min_memory_gb != null ? ` <span class="muted">needs at least ${esc(lms.min_memory_gb)} GB of memory</span>` : ''}</p>` : '';
   let h = '<div class="start"><p class="ln">🚀 <strong>Run it on your computer:</strong> ';
   if (cmds.length) {
     h += `install <a href="https://ollama.com/download" rel="noopener" target="_blank">Ollama</a>, then run:</p>`;
     h += cmds.map((c) => `<p class="ln cmd-ln"><code class="cmd">${esc(c.cmd)}</code> <button class="share-btn copy-btn" type="button" data-act="copy-cmd" data-text="${esc(c.cmd)}">📋 Copy</button> <span class="muted">${c.need != null ? `needs ~${c.need} GB` : 'memory needed not known'}${c.ctx ? ` · ${esc(fmtCtx(c.ctx))} context` : ''}${c === best && view.mem ? (fits(c.need) ? ` · ✓ best fit for your ${view.mem} GB` : c.need > view.mem ? ` · smallest size; more than your ${view.mem} GB` : ` · smallest size; tight on your ${view.mem} GB`) : ''}</span></p>`).join('');
-    h += `<p class="ln muted">Prefer clicking to typing? ${BEGINNER_APPS.slice(1).map(([n, u, t]) => `<a href="${esc(u)}" rel="noopener" target="_blank" title="${esc(t)}">${n}</a>`).join(' or ')}${hf ? `, then search for <code>${esc(hf.native_id)}</code>` : ''}.</p>`;
+    if (lmsLine) h += lmsLine; else h += `<p class="ln muted">Prefer clicking to typing? ${BEGINNER_APPS.slice(1).map(([n, u, t]) => `<a href="${esc(u)}" rel="noopener" target="_blank" title="${esc(t)}">${n}</a>`).join(' or ')}${hf ? `, then search for <code>${esc(hf.native_id)}</code>` : ''}.</p>`;
+  } else if (lmsLine) {
+    h += `the easiest way is LM Studio, a free app:</p>${lmsLine}`;
   } else {
     h += `use a beginner app: ${BEGINNER_APPS.map(([n, u, t]) => `<a href="${esc(u)}" rel="noopener" target="_blank" title="${esc(t)}">${n}</a>`).join(', ')}${hf ? `, and search for <code>${esc(hf.native_id)}</code>` : ''}.</p>`;
   }

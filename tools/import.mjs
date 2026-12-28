@@ -493,6 +493,13 @@ function xAnnouncements(kind) {
         const fresh = (JSON.parse(readFileSync(np, 'utf8')).candidates || []).filter((c) => c.type === type && !out.has(c.repo_id) && (!tried[c.repo_id] || (now - new Date(tried[c.repo_id])) / 86400000 > 30)).slice(0, 25);
         for (const c of fresh) { out.set(c.repo_id, { source: 'nostrface', url: c.upstream_url, created_at: c.archived_at }); tried[c.repo_id] = new Date(now).toISOString(); }
         if (fresh.length) writeFileSync(tp, JSON.stringify(tried, null, 1) + '\n'); } }
+    // LM Studio's catalog (decision 130): originals of the models LM Studio offers that CleverFox doesn't list yet,
+    // up to 25 a run, remembered in lmstudio-tried.json like OpenFace's.
+    if (kind === 'models') { const lp = join(outDir, 'lmstudio.json'); const tp = join(outDir, 'lmstudio-tried.json');
+      if (existsSync(lp)) { const tried = existsSync(tp) ? JSON.parse(readFileSync(tp, 'utf8')) : {}; const now = Date.now();
+        const fresh = (JSON.parse(readFileSync(lp, 'utf8')).candidates || []).filter((c) => !out.has(c.repo_id) && (!tried[c.repo_id] || (now - new Date(tried[c.repo_id])) / 86400000 > 30)).slice(0, 25);
+        for (const c of fresh) { out.set(c.repo_id, { source: 'lmstudio', url: c.lmstudio_url, created_at: c.updated_at }); tried[c.repo_id] = new Date(now).toISOString(); }
+        if (fresh.length) writeFileSync(tp, JSON.stringify(tried, null, 1) + '\n'); } }
     const lr = disc.llm_releases; const ids = kind === 'models' ? lr?.hf_models : lr?.hf_datasets;
     for (const id of ids || []) if (!out.has(id)) out.set(id, { source: 'llm-releases', url: lr.source_url, created_at: lr.checked_at });
     // Hugging Face links in official channels' video descriptions.

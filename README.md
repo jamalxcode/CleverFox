@@ -36,6 +36,8 @@ A panel beside the picks for wherever you are: the ways to pay that work there, 
 
 Some makers publish their own magnet links (xAI's Grok-1 is one): CleverFox shows them as **official torrents**, straight from the maker's page. It also lists **community mirrors** from [OpenFace](https://openface.co/)'s open-model archive and [NostrFace](https://nostrface.co/)'s signed index of model and dataset torrents, but only after checking every file against the maker's original on Hugging Face, and only for openly licensed, ungated models. A mirror that doesn't match exactly simply isn't shown. Old PyTorch `.bin` files, which can run code when loaded, get a warning. Torrents from strangers never appear. Both sources are re-read three times a day, and new open models and datasets they archive are added to CleverFox as they arrive.
 
+**Run it in LM Studio.** Models in [LM Studio](https://lmstudio.ai/models)'s catalog show "Open in LM Studio" and the `lms get` command, with the memory LM Studio says they need; CleverFox reads that catalog every scan for new models too.
+
 **Other places to download.** Many models are also on [ModelScope](https://www.modelscope.ai/), Alibaba's model hub, where Chinese makers like Qwen, DeepSeek and GLM often publish first: CleverFox reads it three times a day, adds the new models, and shows a ModelScope download on listings. For mainland China, where Hugging Face is blocked, each listing also gives ModelScope's China site and the hf-mirror.com community mirror. [Pirate Face](https://pirateface.co/), another torrent index, appears as a clearly labelled link where it has an openly licensed model; CleverFox can't check its copies, so it never shows them as checked.
 
 ## 🔎 Search like Spotlight
@@ -142,7 +144,7 @@ npm run serve                  # then open http://localhost:8000
 | [Business rules](docs/BUSINESS-RULES.md) | every rule and number the code applies |
 | [Interface rules](docs/INTERFACE-RULES.md) | how the pages look and behave |
 | [Workflow](docs/WORKFLOW.md) | the daily pipeline and how changes are made |
-| [Decisions](docs/DECISIONS.md) | 129 numbered decisions, each with the why |
+| [Decisions](docs/DECISIONS.md) | 130 numbered decisions, each with the why |
 | [Design ideas](docs/DESIGN-IDEAS.md) | built, planned, still open, and turned down (with reasons) |
 | [Lessons learned](docs/LESSONS.md) | what broke or surprised us, so it doesn't happen twice |
 | [Conversation log](docs/CONVERSATIONS.md) | notes from every design session |

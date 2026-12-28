@@ -1,6 +1,7 @@
 // Validates the hand-entered seed records and writes the catalog the page loads.
 // Usage: node tools/build.mjs [--check]   (--check validates without writing)
 import { matchListing as msMatch, WATCH as MS_WATCH } from './modelscope.mjs';
+import { matchVersion as lmsMatch } from './lmstudio.mjs';
 import { domainOf, siteKey } from './sitekey.mjs';
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 
@@ -457,6 +458,16 @@ let xMatched = 0;
 // Pirate Face (decision 105): a link to its page where it lists a magnet, open-licence ungated models only.
 { const pj = (() => { try { return JSON.parse(readFileSync(join(root, 'data', 'imported', 'pirateface.json'), 'utf8')); } catch { return {}; } })();
   for (const r of published) { const p = pj.models?.[r.id]; if (p?.status === 'magnet') r.pirateface = { url: p.url, size: p.size || null, seeders: p.seeders ?? null, license: p.license || null, checked_at: p.checked_at }; } }
+// LM Studio (decision 130): the version LM Studio's catalog offers for a listing (matched by the Hugging Face id of
+// its original or of its files), shown as "Open in LM Studio" and `lms get` under "Run it on your computer".
+{ const lj = (() => { try { return JSON.parse(readFileSync(join(root, 'data', 'imported', 'lmstudio.json'), 'utf8')); } catch { return {}; } })();
+  const lc = (x) => String(x || '').toLowerCase(); const byHf = new Map();
+  for (const r of published) if (r.type === 'model') for (const d of r.distributions || []) if (d.source === 'huggingface') byHf.set(lc(d.native_id), r);
+  for (const v of Object.values(lj.versions || {})) {
+    if (lj.families?.[v.family]?.in_sitemap === false) continue;
+    const r = lmsMatch(v, byHf); if (!r || r.lmstudio) continue;
+    r.lmstudio = { id: v.id, url: v.url, family: v.family, min_memory_gb: v.min_memory_gb ?? null, capabilities: v.capabilities || [], downloads: lj.families?.[v.family]?.downloads ?? null, checked_at: v.read_at || lj.checked_at };
+  } }
 // Official torrents (decision 99): magnet links from the maker's own page, attached to that listing.
 { const tj = (() => { try { return JSON.parse(readFileSync(join(root, 'data', 'imported', 'torrents.json'), 'utf8')); } catch { return {}; } })();
   for (const r of published) { const t = tj.models?.[r.id]; if (t?.length) r.torrents = t.map((x) => ({ magnet: x.magnet, btih: x.btih, name: x.name, page: x.page, maker: x.maker, first_seen: x.first_seen, checked_at: x.checked_at })); } }
@@ -984,7 +995,7 @@ async function writeNewPages(records) {
   const listedSites = new Set(records.flatMap((r) => [r.url, ...(r.official_urls || [])]).filter(Boolean).map((u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return null; } }));
   const spotted = (XDATA.announcements || []).filter((a) => a.kind === 'launch' && a.created_at >= cutoff && !a.links.sites.some((h) => listedSites.has(h)))
     .sort((a, b) => b.likes - a.likes).slice(0, 40);
-  const li = (r) => `<li><a href="../${R.listingPath(r)}"><strong>${esc(r.name)}</strong></a> <span class="muted">${esc(r.publisher_name || r.publisher)} · ${esc(R.fmtDate(r.first_seen_at))}${({ 'app-store': ' · 🆕 researched from the App Store', 'product-hunt': ' · 🆕 researched from Product Hunt', x: ' · 🆕 spotted on X', replicate: ' · 🆕 new on Replicate', openrouter: ' · 🆕 new on OpenRouter', 'maker-blog': ' · 🆕 in its maker\'s news', 'hf-papers': ' · 🆕 from a paper', nostrface: ' · 🆕 from NostrFace', hackernews: ' · 🆕 on Hacker News', 'ollama-new': ' · 🆕 new on Ollama', 'app-store-charts': ' · 🆕 from App Store charts', 'cac': " · 🆕 on China's AI register", 'model-maker': " · 🆕 its maker's own app", 'same-developer': ' · 🆕 by a listed developer', 'hf-spaces': ' · 🆕 popular on Hugging Face Spaces', 'homebrew': ' · 🆕 in Homebrew', 'fdroid': ' · 🆕 in F-Droid', 'wikidata': ' · 🆕 from Wikidata', 'awesome-list': ' · 🆕 in an awesome list' })[r.discovered_via?.source] || ''}</span><br>${esc(r.description)}</li>`;
+  const li = (r) => `<li><a href="../${R.listingPath(r)}"><strong>${esc(r.name)}</strong></a> <span class="muted">${esc(r.publisher_name || r.publisher)} · ${esc(R.fmtDate(r.first_seen_at))}${({ 'app-store': ' · 🆕 researched from the App Store', 'product-hunt': ' · 🆕 researched from Product Hunt', x: ' · 🆕 spotted on X', replicate: ' · 🆕 new on Replicate', openrouter: ' · 🆕 new on OpenRouter', 'maker-blog': ' · 🆕 in its maker\'s news', 'hf-papers': ' · 🆕 from a paper', nostrface: ' · 🆕 from NostrFace', hackernews: ' · 🆕 on Hacker News', 'ollama-new': ' · 🆕 new on Ollama', lmstudio: ' · 🆕 in LM Studio', 'app-store-charts': ' · 🆕 from App Store charts', 'cac': " · 🆕 on China's AI register", 'model-maker': " · 🆕 its maker's own app", 'same-developer': ' · 🆕 by a listed developer', 'hf-spaces': ' · 🆕 popular on Hugging Face Spaces', 'homebrew': ' · 🆕 in Homebrew', 'fdroid': ' · 🆕 in F-Droid', 'wikidata': ' · 🆕 from Wikidata', 'awesome-list': ' · 🆕 in an awesome list' })[r.discovered_via?.source] || ''}</span><br>${esc(r.description)}</li>`;
   const build = (process.env.GITHUB_SHA || 'dev').slice(0, 7);
   const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

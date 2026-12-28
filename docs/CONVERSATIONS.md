@@ -12,6 +12,11 @@ Entry format:
 **Open:** ...
 ```
 
+## 2026-12-28: follow more model sources
+**Where:** Claude Code session
+**Asked:** follow ModelScope, Pirate Face, OpenFace, NostrFace, hf-mirror, Ollama and LM Studio "to update on new AI models".
+**Outcome:** all but LM Studio were already followed every scan (hf-mirror.com only linked: its robots.txt disallows reading). Decision 130 adds LM Studio's catalog (lmstudio.ai allowed in this environment for building it): 63 families, 120 versions, 61 listings with "Open in LM Studio" and `lms get`, 86 originals queued for import (25 a scan). Page check passed.
+
 ## 2026-12-26: the mascot in 3D
 **Where:** Claude Code session
 **Asked:** "run the graphics through blender to bring the look to a more modern 3D style, almost real shapes".

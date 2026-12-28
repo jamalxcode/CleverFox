@@ -87,6 +87,7 @@ const ABOUT = {
   'Official torrents': ["Magnet links on makers' own pages", 'pages in data/official-torrents.json'],
   ModelScope: ["Most downloaded models and watched makers' newest", 'modelscope.cn OpenAPI'],
   'Pirate Face': ['Labelled links for open-licence, ungated models', 'pirateface.co sitemaps and model pages'],
+  'LM Studio': ["Models in LM Studio's catalog: Open in LM Studio, `lms get`, and new originals", 'lmstudio.ai sitemap and model pages'],
   'Verified mirrors (OpenFace)': ["Community torrents checked against the maker's files", 'openface.co catalog'],
   'Verified mirrors (NostrFace)': ["Signed torrent index, checked against the maker's files", 'nostrface.co/api/catalog.json'],
   Catalog: ['All published listings after the build', 'data/catalog.json (tools/build.mjs)'],
@@ -229,7 +230,7 @@ export const KINDS = {
   github: { label: 'GitHub', one: 'GitHub', icon: '🐙' },
   launch: { label: 'Other launches', one: 'Launch', icon: '🚀' },
 };
-const FOUND_BY = { bluesky: 'Bluesky', 'huggingface-new': 'Hugging Face new releases', 'hf-papers': 'Hugging Face Daily Papers', nostrface: 'NostrFace', openface: 'OpenFace', 'llm-releases': 'llm-releases.com', replicate: 'Replicate', openrouter: 'OpenRouter', modelscope: 'ModelScope', x: 'X', youtube: 'YouTube', 'maker-blog': "its maker's news", hackernews: 'Hacker News', 'product-hunt': 'Product Hunt', 'ollama-new': 'Ollama', 'app-store': 'App Store searches', 'app-store-charts': 'App Store charts', cac: "China's AI register", 'model-maker': "its maker's own apps", 'same-developer': 'a listed developer', 'hf-spaces': 'Hugging Face Spaces', homebrew: 'Homebrew', fdroid: 'F-Droid', wikidata: 'Wikidata', 'awesome-list': 'an awesome list', 'host-watch': 'the host watch list' };
+const FOUND_BY = { bluesky: 'Bluesky', 'huggingface-new': 'Hugging Face new releases', 'hf-papers': 'Hugging Face Daily Papers', nostrface: 'NostrFace', openface: 'OpenFace', 'llm-releases': 'llm-releases.com', replicate: 'Replicate', openrouter: 'OpenRouter', modelscope: 'ModelScope', x: 'X', youtube: 'YouTube', 'maker-blog': "its maker's news", hackernews: 'Hacker News', 'product-hunt': 'Product Hunt', 'ollama-new': 'Ollama', lmstudio: 'LM Studio', 'app-store': 'App Store searches', 'app-store-charts': 'App Store charts', cac: "China's AI register", 'model-maker': "its maker's own apps", 'same-developer': 'a listed developer', 'hf-spaces': 'Hugging Face Spaces', homebrew: 'Homebrew', fdroid: 'F-Droid', wikidata: 'Wikidata', 'awesome-list': 'an awesome list', 'host-watch': 'the host watch list' };
 const IMPORTED = { huggingface: 'Hugging Face import', ollama: 'Ollama import', modelscope: 'ModelScope', replicate: 'Replicate', openrouter: 'OpenRouter' };
 
 // Items: { kind, at: Date, dateOnly, seen, title, url, listing: {path, name}, meta: [strings], key }
