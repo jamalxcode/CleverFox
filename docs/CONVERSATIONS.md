@@ -16,6 +16,7 @@ Entry format:
 **Where:** Claude Code session
 **Asked:** follow ModelScope, Pirate Face, OpenFace, NostrFace, hf-mirror, Ollama and LM Studio "to update on new AI models".
 **Outcome:** all but LM Studio were already followed every scan (hf-mirror.com only linked: its robots.txt disallows reading). Decision 130 adds LM Studio's catalog (lmstudio.ai allowed in this environment for building it): 63 families, 120 versions, 61 listings with "Open in LM Studio" and `lms get`, 86 originals queued for import (25 a scan). Page check passed.
+**Result (full scan, 6:20 AM Kuwait):** LM Studio read on GitHub's side too; 63 listings show "In LM Studio", the first 25 of its originals went through the import, and the status and admin pages have an LM Studio row. README, CLAUDE.md counts and DESIGN-IDEAS updated afterwards ("update repo readme design ideas convo").
 
 ## 2026-12-26: the mascot in 3D
 **Where:** Claude Code session

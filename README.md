@@ -7,7 +7,7 @@
 
 Most AI directories assume you live in San Francisco, own a Visa card and a big graphics card, and speak English. CleverFox doesn't.
 
-Tell the fox what you want to do, what you're using, and where you are. It sniffs through about **4,850 AI models, datasets, apps and hosting providers** (about 3,200 models, 800 datasets, 730 apps and 110 hosts) and tells you what works for *you*:
+Tell the fox what you want to do, what you're using, and where you are. It sniffs through about **5,100 AI models, datasets, apps and hosting providers** (about 3,400 models, 840 datasets, 760 apps and 110 hosts) and tells you what works for *you*:
 
 - 🌍 Is it available in my country?
 - 💳 Can I pay without a Visa or Mastercard? (mobile money, UPI, Pix, crypto, app stores, phone bill…)
@@ -89,6 +89,7 @@ A scheduled pipeline wakes up 3 times a day and goes hunting:
   🐙 GitHub new projects and releases        ─┼─▶ check ─▶ catalog ─▶ 🦊 site
   ▶️ YouTube makers' channels and reviews    ─┤
   🔁 Replicate new models                   ─┤
+  🖱️ LM Studio · 📦 ModelScope · 🦙 Ollama    ─┤
   ☁️ OpenRouter · 📰 makers' news · 📄 papers ─┤
   🟧 Hacker News · 🐱 Product Hunt · 📱 App Store ─┤
   𝕏  one look-up per launch, new listings' reactions ─┘
