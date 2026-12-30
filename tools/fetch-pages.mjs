@@ -14,6 +14,7 @@ import { domainOf, SHARED_SITE } from './sitekey.mjs';
 import { registrableDomain } from './autoresearch.mjs';
 import { robotsAllows } from './discover.mjs';
 import { reach, junkReason } from './priority.mjs';
+import { reviewStale } from './apply-verification.mjs';
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -225,7 +226,9 @@ export function toReview({ root: dir = root, all = false, max = Infinity, offset
   // Hidden or merged by a hand correction: not listed, so not worth fetching.
   const corr = readJ(join(dir, 'data', 'corrections.json')) || {};
   const gone = new Set([...(corr.hide || []), ...(corr.merge || [])].map((c) => c.id));
-  const want = (r) => !gone.has(r.id) && (r.type === 'app' || r.type === 'host') && (all || (r.verification_status !== 'verified' && verifs[r.id]?.verification_status !== 'verified' && (!reviewedLately(r) || retryNow(r) || newSuggestion(r))));
+  // A stored review whose facts changed since (the listing was researched again and says something else) is due at once.
+  const stale = (r) => reviewStale(r, verifs[r.id]);
+  const want = (r) => !gone.has(r.id) && (r.type === 'app' || r.type === 'host') && (all || stale(r) || (r.verification_status !== 'verified' && verifs[r.id]?.verification_status !== 'verified' && (!reviewedLately(r) || retryNow(r) || newSuggestion(r))));
   const set = (r) => { const why = !all && junkReason(r, { appstore }); if (why && junk) junk.push({ id: r.id, name: r.name, reason: why }); return !why; };
   const prio = (r, isSeed) => reach(r, { appstore, xbuzz, seed: isSeed });
   const s = seed.filter(want).filter(set).map((r) => ({ ...r, _reach: prio(r, true) })).sort((a, b) => b._reach - a._reach || a.id.localeCompare(b.id));

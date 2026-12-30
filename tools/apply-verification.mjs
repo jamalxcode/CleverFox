@@ -112,6 +112,22 @@ function setStatus(rec, verified, date) {
 
 // The reviewed facts of an imported listing: a hash of its address and access block without observation dates.
 // When a later scan reads different facts, the stored review no longer applies.
+// The facts a review confirms, without their wording: the address, the free value and the ways to pay (method and where
+// it applies). Automatic research refreshes every listing every 14 days and re-quotes its pages, so a hash of the whole
+// access block (factsHash, kept for reviews stored before 30 Dec) went stale on reworded notes; this one only on changed facts.
+export function factsKey(r) {
+  const a = r.access || {};
+  const pm = Array.isArray(a.payment_methods?.value) ? a.payment_methods.value.map((m) => [m.method, !!m.business_only, [...(m.countries || [])].sort(), [...(m.except_countries || [])].sort(), m.needs_card ?? null]).map((x) => JSON.stringify(x)).sort() : a.payment_methods?.value ?? null;
+  return createHash('sha256').update(JSON.stringify({ url: r.url || null, free: a.free?.value ?? null, pay: pm })).digest('hex').slice(0, 16);
+}
+// Whether a stored review no longer fits the listing (its facts changed since, after the review's corrections).
+export function reviewStale(r, v) {
+  if (!v || (!v.facts_key && !v.facts_hash)) return false;
+  const copy = structuredClone(r);
+  for (const [p, val] of Object.entries(v.set || {})) applySet(copy, p, val, v.set_quotes?.[p], v.reviewed_at);
+  return v.facts_key ? factsKey(copy) !== v.facts_key : factsHash(copy) !== v.facts_hash;
+}
+
 export function factsHash(r) {
   const strip = (v) => Array.isArray(v) ? v.map(strip) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).filter(([k]) => k !== 'observed_at').sort(([a], [b]) => a.localeCompare(b)).map(([k, x]) => [k, strip(x)])) : v;
   return createHash('sha256').update(JSON.stringify(strip({ url: r.url || null, access: r.access || null }))).digest('hex').slice(0, 16);
@@ -123,9 +139,7 @@ export function applyVerifications(records, verifs, isImported = () => true) {
   const n = { applied: 0, stale: 0 };
   for (const r of records) {
     const v = verifs?.[r.id]; if (!v || !isImported(r)) continue;
-    const copy = structuredClone(r);
-    for (const [p, val] of Object.entries(v.set || {})) applySet(copy, p, val, v.set_quotes?.[p], v.reviewed_at);
-    if (v.facts_hash && factsHash(copy) !== v.facts_hash) { n.stale++; r.verification_status = r.verification_status === 'verified' ? 'candidate' : r.verification_status; delete r.verified_by; continue; }
+    if (reviewStale(r, v)) { n.stale++; r.verification_status = r.verification_status === 'verified' ? 'candidate' : r.verification_status; delete r.verified_by; continue; }
     for (const [p, val] of Object.entries(v.set || {})) applySet(r, p, val, v.set_quotes?.[p], v.reviewed_at);
     applyChecks(r, v.checks, v.reviewed_at);
     if (v.verification_status === 'verified') { r.verification_status = 'verified'; r.verified_by = v.verified_by; }
@@ -161,7 +175,7 @@ export function applyReviews(reviews, { pagesDir, date, findRecord, texts: texts
     } else {
       const after = structuredClone(rec);
       for (const [p, v] of Object.entries(rv.set || {})) { applySet(after, p, v, rv.set_quotes?.[p], date); report.corrections++; }
-      verifs[rv.id] = { verification_status: verified ? 'verified' : 'candidate', ...(verified ? { verified_by: `official pages read, ${date}` } : {}), reviewed_at: date, set: rv.set || {}, set_quotes: rv.set_quotes || {}, facts_hash: factsHash(after), checks: reviewChecks(rv), note: summary };
+      verifs[rv.id] = { verification_status: verified ? 'verified' : 'candidate', ...(verified ? { verified_by: `official pages read, ${date}` } : {}), reviewed_at: date, set: rv.set || {}, set_quotes: rv.set_quotes || {}, facts_hash: factsHash(after), facts_key: factsKey(after), checks: reviewChecks(rv), note: summary };
       report.imported++;
     }
     if (verified) report.verified.push(rv.id);

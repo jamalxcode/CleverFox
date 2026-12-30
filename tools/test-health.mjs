@@ -48,7 +48,7 @@ console.log('health tests passed');
   assert.match(xPaused(st, now), /^X paused: its credits are used up \(HTTP 402\) since 20 December; tried again once a day/);
   assert.match(xPaused({ paused: { reason: 'budget', until: '2027-01-01T00:00:00Z' } }, now), /^X paused until 1 January: this month's read budget is used/);
   assert.equal(xPaused({}, now), null);
-  const rows = measure({ xState: st, disc: { launch_signals: [{ at: '2026-12-23T00:00:00Z' }, { at: '2026-12-01T00:00:00Z' }], model_lists: { checked_at: now.toISOString(), pages: { A: { status: 'ok' }, B: { status: 'HTTP 403' } }, signals: [] } } });
+  const rows = measure({ xState: st, disc: { launch_signals: [{ at: new Date(Date.now() - 86400000).toISOString() }, { at: new Date(Date.now() - 23 * 86400000).toISOString() }], model_lists: { checked_at: now.toISOString(), pages: { A: { status: 'ok' }, B: { status: 'HTTP 403' } }, signals: [] } } });
   assert.deepEqual(flags(now, rows.X, [], 'X'), [`paused: ${rows.X.paused}`]);
   assert.match(rows.X.note, /launches meanwhile from free sources: 1 this week/);
   assert.equal(rows['API model lists'].count, 1); assert.match(rows['API model lists'].note, /not read: B \(HTTP 403\)/);
