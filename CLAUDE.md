@@ -14,7 +14,7 @@ Read `docs/TODO.md` (outstanding tasks), `docs/SPECIFICATION.md` (the spec, incl
 
 ## Current state
 
-The site is live with about 5,140 listings: about 3,430 models, 840 datasets, 760 apps and 110 hosts. **573 of the 853 apps and hosts are verified** (first full scan with decision 127, 25 Dec 2026): by review, their facts compared with their official pages with quotes (decisions 67, 117, 118), or by rules from official data (App Store, open-source licences, Hugging Face ZeroGPU docs; 154 listings); every checked price or payment fact shows ✔ on its own, and the rest are flagged "not yet verified" and kept out of picks and guides. It combines:
+The site is live with about 5,140 listings: about 3,430 models, 840 datasets, 760 apps and 110 hosts. **579 of the 879 apps and hosts are verified** (review round 7, 30 Dec 2026): by review, their facts compared with their official pages with quotes (decisions 67, 117, 118), or by rules from official data (App Store, open-source licences, Hugging Face ZeroGPU docs; 154 listings); every checked price or payment fact shows ✔ on its own, and the rest are flagged "not yet verified" and kept out of picks and guides. It combines:
 - researched seed records;
 - daily imports from Hugging Face and the Ollama library;
 - independent benchmarks (Epoch AI);

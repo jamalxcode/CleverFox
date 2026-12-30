@@ -5,6 +5,11 @@ Short notes from design conversations and working sessions: what was asked, what
 Entry format:
 
 ```
+## 2026-12-30: review all (round 7)
+**Where:** Claude Code session
+**Asked:** "Review all".
+**Outcome:** the verified count had slipped from 573 to 553: the 14-day re-research rewords quotes, which made 62 stored reviews (41 verified) stale, and the page fetch never took them again. Decision 131: reviews key on the facts they confirm, not the wording, and a review whose facts changed is fetched again at once. 13 newly due listings reviewed (6 verified), then a fresh fetch and 35 stale listings re-reviewed (19 verified, 8 corrections, e.g. Slop Or Not's free plan, AkashML takes cards; Lex no longer takes new customers). 579 of 879 apps and hosts verified. The other 27 stale ones are hidden or set aside as likely junk.
+
 ## YYYY-MM-DD: <topic>
 **Where:** <e.g. Claude chat, Claude Code session>
 **Asked:** ...

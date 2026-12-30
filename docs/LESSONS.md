@@ -160,3 +160,8 @@ Reading in-app purchases from Apple's listing pages first failed for 35 of 80 ap
 - Fur from geometry nodes on a mesh object comes out as plain curves that Cycles doesn't draw; put the node tree on a hair curves object that reads the body with Object Info.
 - The "AgX" view turned saturated orange salmon; Filmic kept the fox's colour. Ubuntu's Blender has no denoiser, so renders need more samples.
 
+## Fingerprint the facts, not the wording (decision 131)
+- A review stored with a hash of a whole record block goes stale whenever an automatic refresh rewords a quote; 41 verified listings quietly fell back to candidate within a week. Hash only the facts the review confirmed.
+- Anything that can fall out of "verified" must also fall back into the review queue, or it stays unreviewed for good.
+- A test that compares against "this week" needs dates relative to now.
+
