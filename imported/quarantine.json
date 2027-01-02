@@ -1,0 +1,17 @@
+{
+ "checked_at": "2027-01-02T12:08:24.105Z",
+ "records": [
+  {
+   "id": "cf:model:inclusionai/uni-merge-qwen3.5-4b-domainmix-16in1",
+   "problems": [
+    "paper_urls has a link that isn't http(s): https://arxiv.org/abs/2612.38977 - merge - model-merging - u"
+   ]
+  },
+  {
+   "id": "cf:model:inclusionai/uni-merge-qwen3.5-4b-general-10in1",
+   "problems": [
+    "paper_urls has a link that isn't http(s): https://arxiv.org/abs/2612.38977 - merge - model-merging - u"
+   ]
+  }
+ ]
+}

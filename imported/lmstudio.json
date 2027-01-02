@@ -1,0 +1,4895 @@
+{
+ "checked_at": "2027-01-02T12:05:41.918Z",
+ "source": "https://lmstudio.ai/models",
+ "counts": {
+  "families": 63,
+  "versions": 120,
+  "families_read_this_run": 0,
+  "versions_read_this_run": 0,
+  "candidates": 116
+ },
+ "errors": [],
+ "families": {
+  "muse-glimmer-1.5": {
+   "slug": "muse-glimmer-1.5",
+   "versions": [
+    "meta/muse-glimmer-1.5"
+   ],
+   "downloads": 96900,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning",
+    "vision"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": null,
+   "description": "Meta's 30B dense vision-language model for local coding agents and multi-step tool use, with adjustable reasoning and a 1M-token context window.",
+   "url": "https://lmstudio.ai/models/muse-glimmer-1.5",
+   "lastmod": "2026-12-19T02:00:38.493Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "mistral-5-nano": {
+   "slug": "mistral-5-nano",
+   "versions": [
+    "mistralai/mistral-5-nano-preview"
+   ],
+   "downloads": 11600,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning",
+    "vision"
+   ],
+   "formats": [
+    "gguf"
+   ],
+   "license_text": null,
+   "description": "Mistral AI's 95.2B mixture-of-experts vision-language model for coding and tool-using agents, with 6.7B active parameters, adjustable reasoning, and a 1M-token context window.",
+   "url": "https://lmstudio.ai/models/mistral-5-nano",
+   "lastmod": "2026-12-18T03:10:31.267Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "deepseek-v4.1-flash-1214": {
+   "slug": "deepseek-v4.1-flash-1214",
+   "versions": [],
+   "downloads": null,
+   "min_memory_gb": null,
+   "capabilities": [],
+   "formats": [],
+   "license_text": "The repository and model weights are released under the",
+   "description": "DeepSeek's multimodal reasoning model for coding and long-context agents, with a 1M-token context window and parallel tool calling to reduce end-to-end task time.",
+   "url": "https://lmstudio.ai/models/deepseek-v4.1-flash-1214",
+   "lastmod": "2026-12-15T15:00:25.026Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "qwen4": {
+   "slug": "qwen4",
+   "versions": [
+    "qwen/qwen4-35b-a3b"
+   ],
+   "downloads": 253100,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning",
+    "vision"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "Released under",
+   "description": "Qwen's hybrid mixture-of-experts model for coding, visual understanding, and long-horizon tool use, with adjustable reasoning and a native 1M-token context window.",
+   "url": "https://lmstudio.ai/models/qwen4",
+   "lastmod": "2026-12-04T16:11:05.379Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "glm-5.4": {
+   "slug": "glm-5.4",
+   "versions": [],
+   "downloads": null,
+   "min_memory_gb": null,
+   "capabilities": [],
+   "formats": [],
+   "license_text": null,
+   "description": "Z.ai's 750B-class vision-language model for software engineering and tool-driven tasks, with a looped Transformer architecture that runs a shared 28-layer block twice.",
+   "url": "https://lmstudio.ai/models/glm-5.4",
+   "lastmod": "2026-12-02T20:11:19.217Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "kimi-k3.1-pro": {
+   "slug": "kimi-k3.1-pro",
+   "versions": [],
+   "downloads": null,
+   "min_memory_gb": null,
+   "capabilities": [],
+   "formats": [],
+   "license_text": "The open weights are released under the",
+   "description": "Moonshot AI's 2.8T-parameter vision-language model for long-horizon coding, 3D creation, and financial research, with 104B active parameters and a 1M-token context window.",
+   "url": "https://lmstudio.ai/models/kimi-k3.1-pro",
+   "lastmod": "2026-11-21T15:01:02.926Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "inkling-2-mini": {
+   "slug": "inkling-2-mini",
+   "versions": [
+    "thinkingmachines/inkling-2-mini"
+   ],
+   "downloads": 130500,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning",
+    "vision"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "Released under",
+   "description": "A compact vision-language model from Thinking Machines Lab with a looped architecture, adjustable reasoning, and a 1M-token context window.",
+   "url": "https://lmstudio.ai/models/inkling-2-mini",
+   "lastmod": "2026-11-21T01:43:51.933Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "lfm3": {
+   "slug": "lfm3",
+   "versions": [
+    "liquid/lfm3-vl-2b"
+   ],
+   "downloads": 6900,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning",
+    "vision"
+   ],
+   "formats": [
+    "gguf"
+   ],
+   "license_text": "The supplied model card specifies the",
+   "description": "LFM3-VL-2B is Liquid AI’s 1.92B vision-language model for on-device image and video understanding, with reasoning, tool use, and a 128K-token context window.",
+   "url": "https://lmstudio.ai/models/lfm3",
+   "lastmod": "2026-10-27T17:07:26.430Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "recursive-flint": {
+   "slug": "recursive-flint",
+   "versions": [
+    "recursivesi/flint"
+   ],
+   "downloads": 71200,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "formats": [
+    "gguf"
+   ],
+   "license_text": "Flint is released under the",
+   "description": "Recursive Flint is a 39.8B Mixture-of-Experts model for coding agents, with approximately 2.5B active parameters per token, reasoning, multi-turn tool use, and a 262K-token context window.",
+   "url": "https://lmstudio.ai/models/recursive-flint",
+   "lastmod": "2026-10-21T16:34:26.405Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "beam": {
+   "slug": "beam",
+   "versions": [],
+   "downloads": null,
+   "min_memory_gb": null,
+   "capabilities": [],
+   "formats": [],
+   "license_text": null,
+   "description": "Reflection's text-only Mixture-of-Experts model for coding, reasoning, and agentic work, with 501B total parameters and 23B active per token. Available through LM Studio Cloud in Bionic.",
+   "url": "https://lmstudio.ai/models/beam",
+   "lastmod": "2026-10-16T14:24:09.243Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "muse-spark-open": {
+   "slug": "muse-spark-open",
+   "versions": [],
+   "downloads": null,
+   "min_memory_gb": null,
+   "capabilities": [],
+   "formats": [],
+   "license_text": null,
+   "description": "Meta's 816B Mixture-of-Experts model for coding, reasoning, and long-horizon agents, with 42B active parameters, native multimodal understanding, and a 1M-token context window.",
+   "url": "https://lmstudio.ai/models/muse-spark-open",
+   "lastmod": "2026-10-16T00:33:21.999Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "nemotron-3.5-super-vl": {
+   "slug": "nemotron-3.5-super-vl",
+   "versions": [
+    "nvidia/nemotron-3.5-super-vl"
+   ],
+   "downloads": 19100,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning",
+    "vision"
+   ],
+   "formats": [
+    "gguf"
+   ],
+   "license_text": "Use is governed by the",
+   "description": "NVIDIA's 120B vision-language MoE model (12B active) for multimodal reasoning and tool use, with up to 1M tokens of context.",
+   "url": "https://lmstudio.ai/models/nemotron-3.5-super-vl",
+   "lastmod": "2026-10-15T16:23:48.141Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "deepseek-v4.1-flash": {
+   "slug": "deepseek-v4.1-flash",
+   "versions": [],
+   "downloads": null,
+   "min_memory_gb": null,
+   "capabilities": [],
+   "formats": [],
+   "license_text": null,
+   "description": "DeepSeek V4.1 Flash is a 552B multimodal Mixture-of-Experts model for coding, reasoning, visual understanding, and long-context agents, with 8B/16B active parameters and a 1M-token context window.",
+   "url": "https://lmstudio.ai/models/deepseek-v4.1-flash",
+   "lastmod": "2026-09-11T13:54:08.609Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "glm-5.3": {
+   "slug": "glm-5.3",
+   "versions": [],
+   "downloads": null,
+   "min_memory_gb": null,
+   "capabilities": [],
+   "formats": [],
+   "license_text": null,
+   "description": "GLM-5.3 is Z.ai’s 753B Mixture-of-Experts model for complex software engineering and long-horizon agentic work, with 40B active parameters and up to 1M tokens of architectural context.",
+   "url": "https://lmstudio.ai/models/glm-5.3",
+   "lastmod": "2026-08-28T17:46:41.897Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "glm-5.3-flash": {
+   "slug": "glm-5.3-flash",
+   "versions": [],
+   "downloads": null,
+   "min_memory_gb": null,
+   "capabilities": [],
+   "formats": [],
+   "license_text": null,
+   "description": "GLM-5.3-Flash is Z.ai’s native multimodal 320B Mixture-of-Experts model for coding, agentic work, and visual tasks, with 18B active parameters and a 1M-token context window.",
+   "url": "https://lmstudio.ai/models/glm-5.3-flash",
+   "lastmod": "2026-08-26T21:44:55.200Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "qwen3.8": {
+   "slug": "qwen3.8",
+   "versions": [
+    "qwen/qwen3.8-27b"
+   ],
+   "downloads": 1800000,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning",
+    "vision"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "Qwen3.8-27B is available under the",
+   "description": "Qwen3.8-27B is a dense 27B vision-language model for coding, professional work, research, and long-horizon agentic tasks, with configurable reasoning and a native 262K-token context window.",
+   "url": "https://lmstudio.ai/models/qwen3.8",
+   "lastmod": "2026-08-14T15:54:36.446Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "muse-glimmer": {
+   "slug": "muse-glimmer",
+   "versions": [
+    "meta/muse-glimmer"
+   ],
+   "downloads": 319400,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning",
+    "vision"
+   ],
+   "formats": [
+    "gguf"
+   ],
+   "license_text": "Muse Glimmer is released under the",
+   "description": "Muse Glimmer is Meta's 30B open model for local agents, combining multimodal understanding, tool use, long-horizon reasoning, and failure recovery.",
+   "url": "https://lmstudio.ai/models/muse-glimmer",
+   "lastmod": "2026-08-10T10:22:13.585Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "deepseek-v4-flash": {
+   "slug": "deepseek-v4-flash",
+   "versions": [
+    "deepseek/deepseek-v4-flash"
+   ],
+   "downloads": 155300,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "formats": [
+    "gguf"
+   ],
+   "license_text": null,
+   "description": "DeepSeek V4 Flash 0731 is a 284B Mixture-of-Experts model built for coding, tool use, and agentic workflows, with 13B active parameters and a 1M-token context window.",
+   "url": "https://lmstudio.ai/models/deepseek-v4-flash",
+   "lastmod": "2026-08-02T14:20:03.597Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "kimi-k3": {
+   "slug": "kimi-k3",
+   "versions": [],
+   "downloads": null,
+   "min_memory_gb": null,
+   "capabilities": [],
+   "formats": [],
+   "license_text": null,
+   "description": "Kimi K3 is Moonshot AI’s 2.8T-parameter flagship model for long-horizon agentic work, with native vision, always-on reasoning, and a 1M-token context window.",
+   "url": "https://lmstudio.ai/models/kimi-k3",
+   "lastmod": "2026-08-02T13:47:10.768Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "laguna-s-2.1": {
+   "slug": "laguna-s-2.1",
+   "versions": [
+    "poolside/laguna-s-2.1"
+   ],
+   "downloads": 101900,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "formats": [
+    "gguf"
+   ],
+   "license_text": "Laguna S 2.1 is released under the",
+   "description": "Laguna S 2.1 is Poolside’s 118B Mixture-of-Experts model for agentic coding and long-horizon tool use, with 8B active parameters and a context window of up to 1M tokens.",
+   "url": "https://lmstudio.ai/models/laguna-s-2.1",
+   "lastmod": "2026-08-02T14:10:23.173Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "bonsai-27b": {
+   "slug": "bonsai-27b",
+   "versions": [
+    "prism-ml/bonsai-27b"
+   ],
+   "downloads": 858100,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning",
+    "vision"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "Bonsai 27B is available under the",
+   "description": "Bonsai 27B is PrismML’s family of 1-bit and ternary Qwen3.6 27B models, with vision, reasoning, tool use, and a 262K-token context window.",
+   "url": "https://lmstudio.ai/models/bonsai-27b",
+   "lastmod": "2026-08-02T13:55:09.157Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "glm-5.2": {
+   "slug": "glm-5.2",
+   "versions": [],
+   "downloads": null,
+   "min_memory_gb": null,
+   "capabilities": [],
+   "formats": [],
+   "license_text": null,
+   "description": "GLM-5.2 is Z.ai’s 753B Mixture-of-Experts flagship model for long-horizon coding and agentic work, with 40B active parameters and flexible reasoning effort.",
+   "url": "https://lmstudio.ai/models/glm-5.2",
+   "lastmod": "2026-08-02T13:56:00.244Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "granite-4.1": {
+   "slug": "granite-4.1",
+   "versions": [
+    "ibm/granite-4.1-8b",
+    "ibm/granite-4.1-3b",
+    "ibm/granite-4.1-30b"
+   ],
+   "downloads": 22000,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use"
+   ],
+   "formats": [
+    "gguf"
+   ],
+   "license_text": "All Granite 4.1 Language Models are distributed under Apache 2.0 license, allowing free use for both research and commercial purposes.",
+   "description": "Granite 4.1 models are new and improved granite models which have gone through an improved post-training pipeline, including supervised finetuning and reinforcement learning alignment, resulting in enhanced tool calling, instruction following, and chat capabilities.",
+   "url": "https://lmstudio.ai/models/granite-4.1",
+   "lastmod": "2026-05-20T19:28:03.565Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "nemotron-3-omni": {
+   "slug": "nemotron-3-omni",
+   "versions": [
+    "nvidia/nemotron-3-nano-omni"
+   ],
+   "downloads": 307300,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning",
+    "vision"
+   ],
+   "formats": [
+    "gguf"
+   ],
+   "license_text": null,
+   "description": "NVIDIA Nemotron 3 Nano Omni is an open multimodal model with\nhighest efficiency that powers sub-agents to complete tasks faster across vision, audio,\nand language",
+   "url": "https://lmstudio.ai/models/nemotron-3-omni",
+   "lastmod": "2026-04-28T16:51:34.242Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "qwen3.6": {
+   "slug": "qwen3.6",
+   "versions": [
+    "qwen/qwen3.6-35b-a3b",
+    "qwen/qwen3.6-27b"
+   ],
+   "downloads": 2700000,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning",
+    "vision"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "Qwen 3.6 is licensed under Apache 2.0",
+   "description": "Qwen3.6 prioritizes stability and real-world utility, offering developers a more intuitive, responsive, and genuinely productive coding experience.",
+   "url": "https://lmstudio.ai/models/qwen3.6",
+   "lastmod": "2026-04-28T16:40:42.249Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "gemma-4": {
+   "slug": "gemma-4",
+   "versions": [
+    "google/gemma-4-e2b",
+    "google/gemma-4-e4b",
+    "google/gemma-4-12b",
+    "google/gemma-4-26b-a4b",
+    "google/gemma-4-31b",
+    "google/gemma-4-12b-qat",
+    "google/gemma-4-26b-a4b-qat",
+    "google/gemma-4-31b-qat",
+    "google/gemma-4-e2b-qat",
+    "google/gemma-4-e4b-qat"
+   ],
+   "downloads": 9800000,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning",
+    "vision"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "The Gemma 4 family of models is available under the Apache 2.0 license.",
+   "description": "Gemma 4 is Google's most capable family of open models, built from Gemini 3 research. Supports vision input and available in multiple sizes for on-device deployment.",
+   "url": "https://lmstudio.ai/models/gemma-4",
+   "lastmod": "2026-06-03T17:12:56.207Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "nemotron-3-super": {
+   "slug": "nemotron-3-super",
+   "versions": [
+    "nvidia/nemotron-3-super"
+   ],
+   "downloads": 103300,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "formats": [
+    "gguf"
+   ],
+   "license_text": "This model is provided under the",
+   "description": "NVIDIA Nemotron 3 Super, a 120B open hybrid MoE model (12B active), supporting up to 1M tokens context window",
+   "url": "https://lmstudio.ai/models/nemotron-3-super",
+   "lastmod": "2026-03-11T16:05:23.330Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "qwen3.5": {
+   "slug": "qwen3.5",
+   "versions": [
+    "qwen/qwen3.5-9b",
+    "qwen/qwen3.5-35b-a3b",
+    "qwen/qwen3.5-2b",
+    "qwen/qwen3.5-4b",
+    "qwen/qwen3.5-27b"
+   ],
+   "downloads": 3000000,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning",
+    "vision"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "Qwen3.5 models are available under Apache 2.0",
+   "description": "Qwen3.5 represents a significant leap forward, integrating breakthroughs in multimodal learning, architectural efficiency, reinforcement learning scale, and global accessibility to empower developers and enterprises with unprecedented capability and efficiency",
+   "url": "https://lmstudio.ai/models/qwen3.5",
+   "lastmod": "2026-03-21T18:11:46.970Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "lfm2-24b-a2b": {
+   "slug": "lfm2-24b-a2b",
+   "versions": [
+    "liquid/lfm2-24b-a2b"
+   ],
+   "downloads": 98600,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "LFM2 is provided under the custom",
+   "description": "LFM2 is a family of hybrid models designed for on-device deployment. LFM2-24B-A2B is the largest model in the family, scaling the architecture to 24 billion parameters while keeping inference efficient.",
+   "url": "https://lmstudio.ai/models/lfm2-24b-a2b",
+   "lastmod": "2026-02-24T15:21:27.192Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "qwen3-coder-next": {
+   "slug": "qwen3-coder-next",
+   "versions": [
+    "qwen/qwen3-coder-next"
+   ],
+   "downloads": 343000,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "Qwen3-Coder-Next is licensed under Apache 2.0.",
+   "description": "Qwen3 Coder Next is an 80B MoE with 3B active parameters designed for coding agents and local development.\n\nExcels at long-horizon reasoning, complex tool usage, and recovery from execution failures.",
+   "url": "https://lmstudio.ai/models/qwen3-coder-next",
+   "lastmod": "2026-02-06T17:10:54.140Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "glm-4.7": {
+   "slug": "glm-4.7",
+   "versions": [
+    "zai-org/glm-4.7-flash"
+   ],
+   "downloads": 378600,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "GLM-4.7 models are provided under the MIT license.",
+   "description": "Open source coding models by Z.ai, based on a new base model and specializing in coding and tool calling.",
+   "url": "https://lmstudio.ai/models/glm-4.7",
+   "lastmod": "2026-01-19T20:31:53.578Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "functiongemma": {
+   "slug": "functiongemma",
+   "versions": [
+    "google/functiongemma-270m"
+   ],
+   "downloads": 3500,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "FunctionGemma is provided under the",
+   "description": "FunctionGemma is a lightweight, open model from Google, built as a foundation for creating your own specialized function calling models.",
+   "url": "https://lmstudio.ai/models/functiongemma",
+   "lastmod": "2025-12-18T19:16:00.996Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "nemotron-3": {
+   "slug": "nemotron-3",
+   "versions": [
+    "nvidia/nemotron-3-nano"
+   ],
+   "downloads": 139600,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "The Nemotron 3 model is provided under the",
+   "description": "General purpose reasoning and chat model trained from scratch by NVIDIA. Contains 30B total parameters with only 3.5B active at a time for low-latency MoE inference",
+   "url": "https://lmstudio.ai/models/nemotron-3",
+   "lastmod": "2025-12-15T14:31:49.282Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "glm-4.6v-flash": {
+   "slug": "glm-4.6v-flash",
+   "versions": [
+    "zai-org/glm-4.6v-flash"
+   ],
+   "downloads": 329500,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning",
+    "vision"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "GLM-4.6V is provided under the MIT license.",
+   "description": "GLM 4.6V Flash is a 9B vision-language model optimized for local deployment and low-latency applications.",
+   "url": "https://lmstudio.ai/models/glm-4.6v-flash",
+   "lastmod": "2025-12-13T02:27:55.647Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "devstral-2": {
+   "slug": "devstral-2",
+   "versions": [
+    "mistralai/devstral-small-2-2512",
+    "mistralai/devstral-2-2512"
+   ],
+   "downloads": 228200,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "vision"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "Devstral 2 is provided under the Apache 2.0 license.",
+   "description": "Second-generation Devstral for agentic coding. Built for tool use to explore codebases, edit multiple files, and power software engineering agents with newly added vision support.",
+   "url": "https://lmstudio.ai/models/devstral-2",
+   "lastmod": "2025-12-12T22:51:24.030Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "rnj-1": {
+   "slug": "rnj-1",
+   "versions": [
+    "essentialai/rnj-1"
+   ],
+   "downloads": 86000,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "formats": [
+    "gguf"
+   ],
+   "license_text": "The model is available under the Apache-2.0 license.",
+   "description": "Rnj-1 is a family of 8B parameter open-weight, dense models trained from scratch by Essential AI.",
+   "url": "https://lmstudio.ai/models/rnj-1",
+   "lastmod": "2025-12-10T00:46:02.572Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "ministral": {
+   "slug": "ministral",
+   "versions": [
+    "mistralai/ministral-3-3b",
+    "mistralai/ministral-3-3b-reasoning",
+    "mistralai/ministral-3-8b",
+    "mistralai/ministral-3-8b-reasoning",
+    "mistralai/ministral-3-14b",
+    "mistralai/ministral-3-14b-reasoning"
+   ],
+   "downloads": 669600,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning",
+    "vision"
+   ],
+   "formats": [
+    "gguf"
+   ],
+   "license_text": "Ministral models are available under the Apache-2.0 license.",
+   "description": "Ministral 3 series, available in three model sizes: 3B, 8B, and 14B parameters. Provides best of class cost-to-performance ratio.",
+   "url": "https://lmstudio.ai/models/ministral",
+   "lastmod": "2025-12-02T16:57:16.047Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "qwen3-next": {
+   "slug": "qwen3-next",
+   "versions": [
+    "qwen/qwen3-next-80b"
+   ],
+   "downloads": 63500,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": null,
+   "description": "Hybrid attention architecture, high-sparsity Mixture-of-Experts 80B model (active 3B).",
+   "url": "https://lmstudio.ai/models/qwen3-next",
+   "lastmod": "2025-12-02T00:14:59.970Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "olmo3": {
+   "slug": "olmo3",
+   "versions": [
+    "allenai/olmo-3-7b",
+    "allenai/olmo-3-7b-think",
+    "allenai/olmo-3-32b-think"
+   ],
+   "downloads": 42900,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "Olmo3 models are released under the Apache 2.0 license",
+   "description": "Olmo 3 is a family of Open language models designed to enable the science of language models.",
+   "url": "https://lmstudio.ai/models/olmo3",
+   "lastmod": "2025-11-21T04:40:26.708Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "olmocr2": {
+   "slug": "olmocr2",
+   "versions": [
+    "allenai/olmocr-2-7b",
+    "qwen/qwen2.5-vl-7b"
+   ],
+   "downloads": 93400,
+   "min_memory_gb": null,
+   "capabilities": [
+    "vision"
+   ],
+   "formats": [
+    "gguf"
+   ],
+   "license_text": "This model is licensed under Apache 2.0. It is intended for research and educational use in accordance with Ai2's",
+   "description": "The olmOCR 2 model is a Vision Language Model (VLM) from Allen AI.",
+   "url": "https://lmstudio.ai/models/olmocr2",
+   "lastmod": "2025-11-20T03:38:11.639Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "minimax-m2": {
+   "slug": "minimax-m2",
+   "versions": [
+    "minimax/minimax-m2"
+   ],
+   "downloads": 17700,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "MiniMax-M2 is provided under the MIT license.",
+   "description": "MiniMax M2 is a 230B MoE (10B active) model built for coding and agentic workflows",
+   "url": "https://lmstudio.ai/models/minimax-m2",
+   "lastmod": "2025-11-05T23:12:44.088Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "gpt-oss-safeguard": {
+   "slug": "gpt-oss-safeguard",
+   "versions": [
+    "openai/gpt-oss-safeguard-20b",
+    "openai/gpt-oss-safeguard-120b"
+   ],
+   "downloads": 12000,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "gpt-oss-safeguard models are provided under the Apache-2.0 license.",
+   "description": "gpt-oss-safeguard-20b and gpt-oss-safeguard-120b are open safety models from OpenAI, building on gpt-oss. Trained to help classify text content based on customizable policies.",
+   "url": "https://lmstudio.ai/models/gpt-oss-safeguard",
+   "lastmod": "2025-10-29T12:32:50.679Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "qwen3-vl": {
+   "slug": "qwen3-vl",
+   "versions": [
+    "qwen/qwen3-vl-2b",
+    "qwen/qwen3-vl-4b",
+    "qwen/qwen3-vl-8b",
+    "qwen/qwen3-vl-30b",
+    "qwen/qwen3-vl-32b"
+   ],
+   "downloads": 1000000,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "vision"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": null,
+   "description": "Qwen's latest vision-language model. Includes comprehensive upgrades to visual perception, spatial reasoning, and image understanding.",
+   "url": "https://lmstudio.ai/models/qwen3-vl",
+   "lastmod": "2025-10-28T02:27:28.355Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "granite-4": {
+   "slug": "granite-4",
+   "versions": [
+    "ibm/granite-4-h-micro",
+    "ibm/granite-4-micro",
+    "ibm/granite-4-h-tiny",
+    "ibm/granite-4-h-small"
+   ],
+   "downloads": 108200,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use"
+   ],
+   "formats": [
+    "gguf"
+   ],
+   "license_text": "All Granite 4.0 Language Models are distributed under Apache 2.0 license, allowing free use for both research and commercial purposes.",
+   "description": "Granite 4.0 language models are lightweight, state-of-the-art open models that natively support multilingual capabilities, coding tasks, RAG, tool use, and JSON output.",
+   "url": "https://lmstudio.ai/models/granite-4",
+   "lastmod": "2025-10-28T02:27:47.016Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "seed-oss": {
+   "slug": "seed-oss",
+   "versions": [
+    "bytedance/seed-oss-36b"
+   ],
+   "downloads": 61800,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "Seed-OSS is Apache-2.0 licensed.",
+   "description": "Advanced reasoning model from ByteDance with flexible \"thinking budget\" control and ability to reflect on the length of its own reasoning",
+   "url": "https://lmstudio.ai/models/seed-oss",
+   "lastmod": "2025-10-28T02:27:56.480Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "qwen3": {
+   "slug": "qwen3",
+   "versions": [
+    "qwen/qwen3-4b-2507",
+    "qwen/qwen3-4b-thinking-2507",
+    "qwen/qwen3-30b-a3b-2507",
+    "qwen/qwen3-30b-a3b-thinking-2507",
+    "qwen/qwen3-235b-a22b-2507",
+    "qwen/qwen3-235b-a22b-thinking-2507"
+   ],
+   "downloads": 646100,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": null,
+   "description": "The latest version of the Qwen3 model family, featuring 4B, 30B, and 235B dense and MoE models, both thinking and non-thinking variants.",
+   "url": "https://lmstudio.ai/models/qwen3",
+   "lastmod": "2025-10-28T02:28:01.817Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "gpt-oss": {
+   "slug": "gpt-oss",
+   "versions": [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-120b"
+   ],
+   "downloads": 2000000,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "gpt-oss models are Apache 2.0 licensed.",
+   "description": "OpenAI's first open source LLM. Comes in 2 sizes: 20B and 120B. Supports configurable reasoning effort (low, medium, high). Trained for tool use. Apache 2.0 licensed.",
+   "url": "https://lmstudio.ai/models/gpt-oss",
+   "lastmod": "2025-10-28T02:28:32.218Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "qwen3-coder": {
+   "slug": "qwen3-coder",
+   "versions": [
+    "qwen/qwen3-coder-30b",
+    "qwen/qwen3-coder-480b"
+   ],
+   "downloads": 597400,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": null,
+   "description": "State-of-the-art, Mixture-of-Experts local coding model with native support for 256K context length. Available in 30B (3B active) and 480B (35B active) sizes.",
+   "url": "https://lmstudio.ai/models/qwen3-coder",
+   "lastmod": "2025-10-28T02:28:47.492Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "ernie-4.5": {
+   "slug": "ernie-4.5",
+   "versions": [
+    "baidu/ernie-4.5-21b-a3b"
+   ],
+   "downloads": 30500,
+   "min_memory_gb": null,
+   "capabilities": [],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "ERNIE 4.5 is Apache 2.0 licensed.",
+   "description": "Medium-size Mixture-of-Experts model from Baidu's new Ernie 4.5 line of foundation models.",
+   "url": "https://lmstudio.ai/models/ernie-4.5",
+   "lastmod": "2025-10-28T02:28:53.117Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "lfm2": {
+   "slug": "lfm2",
+   "versions": [
+    "liquid/lfm2-350m",
+    "liquid/lfm2-700m",
+    "liquid/lfm2-1.2b",
+    "liquid/LFM2-350M",
+    "liquid/LFM2-700M",
+    "liquid/LFM2-1.2B"
+   ],
+   "downloads": 88700,
+   "min_memory_gb": null,
+   "capabilities": [],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "LFM2 models are released under a custom",
+   "description": "LFM2 is a new generation of hybrid models developed by Liquid AI, specifically designed for edge AI and on-device deployment. It sets a new standard in terms of quality, speed, and memory efficiency.",
+   "url": "https://lmstudio.ai/models/lfm2",
+   "lastmod": "2025-10-28T02:28:59.725Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "devstral": {
+   "slug": "devstral",
+   "versions": [
+    "mistralai/devstral-small-2507",
+    "mistralai/devstral-small-2505"
+   ],
+   "downloads": 89400,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "Devstral is available under the Apache-2.0 license.",
+   "description": "Devstral is a coding model from Mistral AI. It excels at using tools to explore codebases, editing multiple files and power software engineering agents.",
+   "url": "https://lmstudio.ai/models/devstral",
+   "lastmod": "2025-12-11T22:48:15.948Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "gemma-3n": {
+   "slug": "gemma-3n",
+   "versions": [
+    "google/gemma-3n-e2b",
+    "google/gemma-3n-e4b"
+   ],
+   "downloads": 248900,
+   "min_memory_gb": null,
+   "capabilities": [
+    "vision"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "Gemma-3n models are provided under the custom",
+   "description": "Gemma 3n is a generative AI model optimized for use in everyday devices, such as phones, laptops, and tablets.",
+   "url": "https://lmstudio.ai/models/gemma-3n",
+   "lastmod": "2025-10-28T02:29:16.038Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "mistral-small": {
+   "slug": "mistral-small",
+   "versions": [
+    "mistralai/mistral-small-3.2"
+   ],
+   "downloads": 96200,
+   "min_memory_gb": null,
+   "capabilities": [
+    "vision"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": null,
+   "description": "Mistrall Small is a 'knowledge-dense' 24B multi-modal (image input) local model that supports up to 128 token context length.",
+   "url": "https://lmstudio.ai/models/mistral-small",
+   "lastmod": "2025-10-28T02:29:20.065Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "magistral": {
+   "slug": "magistral",
+   "versions": [
+    "mistralai/magistral-small-2509",
+    "mistralai/magistral-small"
+   ],
+   "downloads": 135400,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning",
+    "vision"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": null,
+   "description": "MistralAI's open-weight reasoning model. 24B dense transformer model supporting up to 128K token context window. The model is capable of long chains of reasoning traces before providing answers.",
+   "url": "https://lmstudio.ai/models/magistral",
+   "lastmod": "2025-10-28T02:29:23.935Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "mistral-nemo": {
+   "slug": "mistral-nemo",
+   "versions": [
+    "mistralai/mistral-nemo-instruct-2407"
+   ],
+   "downloads": 78300,
+   "min_memory_gb": null,
+   "capabilities": [],
+   "formats": [
+    "gguf"
+   ],
+   "license_text": "Mistral NeMo is provided under the Apache 2.0 license.",
+   "description": "General purpose dense transformer designed for multilingual use cases. Built in collaboration between MistralAI and NVIDIA.",
+   "url": "https://lmstudio.ai/models/mistral-nemo",
+   "lastmod": "2025-10-28T02:29:27.752Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "qwen2.5-vl": {
+   "slug": "qwen2.5-vl",
+   "versions": [
+    "qwen/qwen2.5-vl-3b",
+    "qwen/qwen2.5-vl-7b",
+    "qwen/qwen2.5-vl-32b",
+    "qwen/qwen2.5-vl-72b"
+   ],
+   "downloads": 383900,
+   "min_memory_gb": null,
+   "capabilities": [
+    "vision"
+   ],
+   "formats": [
+    "gguf"
+   ],
+   "license_text": null,
+   "description": "Qwen2.5-VL is a performant vision-language model, capable of recognizing common objects and text. Supports context length of 128k tokens in a variety of human languages.",
+   "url": "https://lmstudio.ai/models/qwen2.5-vl",
+   "lastmod": "2025-10-28T02:29:31.619Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "gemma-3": {
+   "slug": "gemma-3",
+   "versions": [
+    "google/gemma-3-4b",
+    "google/gemma-3-12b",
+    "google/gemma-3-27b",
+    "google/gemma-3-270m",
+    "google/gemma-3-1b"
+   ],
+   "downloads": 1500000,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "vision"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "Gemma3 is provided under the custom Gemma license.",
+   "description": "State-of-the-art image + text input models from Google, built from the same research and tech used to create the Gemini models",
+   "url": "https://lmstudio.ai/models/gemma-3",
+   "lastmod": "2025-10-28T02:29:35.233Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "phi-4-reasoning": {
+   "slug": "phi-4-reasoning",
+   "versions": [
+    "microsoft/phi-4-mini-reasoning",
+    "microsoft/phi-4-reasoning-plus",
+    "microsoft/phi-4-reasoning"
+   ],
+   "downloads": 252500,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "Phi-4-reasoning models are provided under the MIT license.",
+   "description": "Phi-4-mini-reasoning is a lightweight open model built upon synthetic data with a focus on high-quality, reasoning dense data.",
+   "url": "https://lmstudio.ai/models/phi-4-reasoning",
+   "lastmod": "2025-10-28T02:29:39.903Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "phi-4": {
+   "slug": "phi-4",
+   "versions": [
+    "microsoft/phi-4",
+    "microsoft/phi-4-mini"
+   ],
+   "downloads": 56200,
+   "min_memory_gb": null,
+   "capabilities": [],
+   "formats": [
+    "gguf"
+   ],
+   "license_text": "Phi-4 is provided under the MIT license.",
+   "description": "phi-4 is a state-of-the-art open model built upon a blend of synthetic datasets, data from filtered public domain websites, and acquired academic books and Q&A datasets.",
+   "url": "https://lmstudio.ai/models/phi-4",
+   "lastmod": "2025-10-28T02:29:45.648Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "codestral": {
+   "slug": "codestral",
+   "versions": [
+    "mistralai/codestral-22b-v0.1"
+   ],
+   "downloads": 77200,
+   "min_memory_gb": null,
+   "capabilities": [],
+   "formats": [
+    "gguf"
+   ],
+   "license_text": "Codestral is provided under the custom",
+   "description": "Mistral AI's latest coding model, Codestral can handle both instructions and code completions with ease in over 80 programming languages.",
+   "url": "https://lmstudio.ai/models/codestral",
+   "lastmod": "2025-10-28T02:29:50.617Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "mistral": {
+   "slug": "mistral",
+   "versions": [
+    "mistralai/mistral-7b-instruct-v0.3"
+   ],
+   "downloads": 173000,
+   "min_memory_gb": null,
+   "capabilities": [],
+   "formats": [
+    "gguf"
+   ],
+   "license_text": "Mistral 7B is provided under the Apache-2.0 license",
+   "description": "One of the most popular open-source LLMs, Mistral's 7B Instruct model's balance of speed, size, and performance makes it a great general-purpose daily driver.",
+   "url": "https://lmstudio.ai/models/mistral",
+   "lastmod": "2025-10-28T02:30:00.313Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "qwen3-2504": {
+   "slug": "qwen3-2504",
+   "versions": [
+    "qwen/qwen3-4b",
+    "qwen/qwen3-8b",
+    "qwen/qwen3-14b",
+    "qwen/qwen3-30b-a3b",
+    "qwen/qwen3-32b",
+    "qwen/qwen3-235b-a22b"
+   ],
+   "downloads": 870900,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "Qwen3 models are available under the Apache 2.0 license.",
+   "description": "The first batch of Qwen3 models (Qwen3-2504), a collection of dense and MoE models ranging from 4B to 235B. These are general purpose models that score highly on benchmarks.",
+   "url": "https://lmstudio.ai/models/qwen3-2504",
+   "lastmod": "2025-10-28T02:30:05.571Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  },
+  "deepseek-r1": {
+   "slug": "deepseek-r1",
+   "versions": [
+    "deepseek/deepseek-r1-0528-qwen3-8b",
+    "deepseek/deepseek-r1-distill-qwen-7b",
+    "deepseek/deepseek-r1-distill-llama-8b",
+    "deepseek/deepseek-r1-distill-qwen-14b",
+    "deepseek/deepseek-r1-distill-qwen-32b",
+    "deepseek/deepseek-r1-distill-llama-70b"
+   ],
+   "downloads": 1200000,
+   "min_memory_gb": null,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "formats": [
+    "gguf",
+    "mlx"
+   ],
+   "license_text": "DeepSeek-R1 is provided under the MIT license.",
+   "description": "Distilled version of the DeepSeek-R1-0528 model, created by continuing the post-training process on the Qwen3 8B Base model using Chain-of-Thought (CoT) from DeepSeek-R1-0528.",
+   "url": "https://lmstudio.ai/models/deepseek-r1",
+   "lastmod": "2025-10-28T02:30:16.657Z",
+   "first_seen": "baseline",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "in_sitemap": true
+  }
+ },
+ "versions": {
+  "meta/muse-glimmer-1.5": {
+   "id": "meta/muse-glimmer-1.5",
+   "url": "https://lmstudio.ai/models/meta/muse-glimmer-1.5",
+   "model_type": "Language model",
+   "min_memory_gb": 17,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "30B",
+   "downloads": 97400,
+   "updated_at": null,
+   "sources": [
+    "meta-models/Muse-Glimmer-1.5-30B",
+    "lmstudio-community/Muse-Glimmer-1.5-30B-GGUF",
+    "lmstudio-community/Muse-Glimmer-1.5-30B-MLX-4bit",
+    "meta-models/Muse-Glimmer-1.5-30B-assistant"
+   ],
+   "family": "muse-glimmer-1.5",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "meta-models/Muse-Glimmer-1.5-30B-INT4"
+   ]
+  },
+  "mistralai/mistral-5-nano-preview": {
+   "id": "mistralai/mistral-5-nano-preview",
+   "url": "https://lmstudio.ai/models/mistralai/mistral-5-nano-preview",
+   "model_type": "Language model",
+   "min_memory_gb": 55,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "95.2B",
+   "downloads": 11600,
+   "updated_at": null,
+   "sources": [
+    "lmstudio-community/NemoChonk-Nano-95B-A7B-Preview-GGUF"
+   ],
+   "family": "mistral-5-nano",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "mistralai/NemoChonk-Nano-95B-A7B-Preview"
+   ]
+  },
+  "qwen/qwen4-35b-a3b": {
+   "id": "qwen/qwen4-35b-a3b",
+   "url": "https://lmstudio.ai/models/qwen/qwen4-35b-a3b",
+   "model_type": "Language model",
+   "min_memory_gb": 22,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "35B",
+   "downloads": 253100,
+   "updated_at": null,
+   "sources": [
+    "lmstudio-community/Qwen4-35B-A3B-GGUF",
+    "lmstudio-community/Qwen4-35B-A3B-MLX-4bit",
+    "lmstudio-community/Qwen4-35B-A3B-MLX-6bit",
+    "lmstudio-community/Qwen4-35B-A3B-MLX-8bit",
+    "RadixArk/Qwen4-35B-A3B-Dflash2"
+   ],
+   "family": "qwen4",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen4-35B-A3B"
+   ]
+  },
+  "thinkingmachines/inkling-2-mini": {
+   "id": "thinkingmachines/inkling-2-mini",
+   "url": "https://lmstudio.ai/models/thinkingmachines/inkling-2-mini",
+   "model_type": "Language model",
+   "min_memory_gb": 18,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "26.4B",
+   "downloads": 130500,
+   "updated_at": null,
+   "sources": [
+    "lmstudio-community/Inkling-2-Mini-GGUF",
+    "lmstudio-community/Inkling-2-Mini-MLX-4bit",
+    "lmstudio-community/Inkling-2-Mini-MLX-6bit",
+    "lmstudio-community/Inkling-2-Mini-MLX-8bit",
+    "incoai/Inkling-2-Mini-DFlash2"
+   ],
+   "family": "inkling-2-mini",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "thinkingmachines/Inkling-2-Mini"
+   ]
+  },
+  "liquid/lfm3-vl-2b": {
+   "id": "liquid/lfm3-vl-2b",
+   "url": "https://lmstudio.ai/models/liquid/lfm3-vl-2b",
+   "model_type": "Language model",
+   "min_memory_gb": 1,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "2B",
+   "downloads": 6900,
+   "updated_at": "2001-10-27",
+   "sources": [
+    "lmstudio-community/LFM3-VL-2B-GGUF"
+   ],
+   "family": "lfm3",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "LiquidAI/LFM3-VL-2B"
+   ]
+  },
+  "recursivesi/flint": {
+   "id": "recursivesi/flint",
+   "url": "https://lmstudio.ai/models/recursivesi/flint",
+   "model_type": "Language model",
+   "min_memory_gb": 24,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "40B",
+   "downloads": 71200,
+   "updated_at": "2001-10-21",
+   "sources": [
+    "lmstudio-community/flint-GGUF"
+   ],
+   "family": "recursive-flint",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "RecursiveSI/flint"
+   ]
+  },
+  "nvidia/nemotron-3.5-super-vl": {
+   "id": "nvidia/nemotron-3.5-super-vl",
+   "url": "https://lmstudio.ai/models/nvidia/nemotron-3.5-super-vl",
+   "model_type": "Language model",
+   "min_memory_gb": 70,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "120B",
+   "downloads": 19100,
+   "updated_at": "2001-10-15",
+   "sources": [
+    "lmstudio-community/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF"
+   ],
+   "family": "nemotron-3.5-super-vl",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": []
+  },
+  "qwen/qwen3.8-27b": {
+   "id": "qwen/qwen3.8-27b",
+   "url": "https://lmstudio.ai/models/qwen/qwen3.8-27b",
+   "model_type": "Language model",
+   "min_memory_gb": 16,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "27B",
+   "downloads": 1800000,
+   "updated_at": "2001-08-17",
+   "sources": [
+    "lmstudio-community/Qwen3.8-27B-GGUF",
+    "lmstudio-community/Qwen3.8-27B-MLX-4bit",
+    "lmstudio-community/Qwen3.8-27B-MLX-5bit",
+    "lmstudio-community/Qwen3.8-27B-MLX-6bit",
+    "lmstudio-community/Qwen3.8-27B-MLX-8bit"
+   ],
+   "family": "qwen3.8",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3.8-27B"
+   ]
+  },
+  "meta/muse-glimmer": {
+   "id": "meta/muse-glimmer",
+   "url": "https://lmstudio.ai/models/meta/muse-glimmer",
+   "model_type": "Language model",
+   "min_memory_gb": 26,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "30B",
+   "downloads": 319400,
+   "updated_at": "2001-08-10",
+   "sources": [
+    "lmstudio-community/Muse-Glimmer-30B-GGUF"
+   ],
+   "family": "muse-glimmer",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": []
+  },
+  "deepseek/deepseek-v4-flash": {
+   "id": "deepseek/deepseek-v4-flash",
+   "url": "https://lmstudio.ai/models/deepseek/deepseek-v4-flash",
+   "model_type": "Language model",
+   "min_memory_gb": 156,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "284B",
+   "downloads": 155300,
+   "updated_at": "2001-08-01",
+   "sources": [
+    "lmstudio-community/DeepSeek-V4-Flash-0731-GGUF"
+   ],
+   "family": "deepseek-v4-flash",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "deepseek-ai/DeepSeek-V4-Flash-0731"
+   ]
+  },
+  "poolside/laguna-s-2.1": {
+   "id": "poolside/laguna-s-2.1",
+   "url": "https://lmstudio.ai/models/poolside/laguna-s-2.1",
+   "model_type": "Language model",
+   "min_memory_gb": 71,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "118B",
+   "downloads": 101900,
+   "updated_at": "2001-07-29",
+   "sources": [
+    "lmstudio-community/Laguna-S-2.1-GGUF"
+   ],
+   "family": "laguna-s-2.1",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "poolside/Laguna-S-2.1"
+   ]
+  },
+  "prism-ml/bonsai-27b": {
+   "id": "prism-ml/bonsai-27b",
+   "url": "https://lmstudio.ai/models/prism-ml/bonsai-27b",
+   "model_type": "Language model",
+   "min_memory_gb": 4,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "27B",
+   "downloads": 858100,
+   "updated_at": "2001-07-31",
+   "sources": [
+    "lmstudio-community/Bonsai-27B-GGUF",
+    "prism-ml/Bonsai-27B-mlx-1bit",
+    "prism-ml/Ternary-Bonsai-27B-mlx-2bit"
+   ],
+   "family": "bonsai-27b",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "prism-ml/Bonsai-27B-unpacked",
+    "Qwen/Qwen3.6-27B"
+   ]
+  },
+  "ibm/granite-4.1-8b": {
+   "id": "ibm/granite-4.1-8b",
+   "url": "https://lmstudio.ai/models/ibm/granite-4.1-8b",
+   "model_type": "Language model",
+   "min_memory_gb": 5,
+   "capabilities": [
+    "tool_use"
+   ],
+   "size": "8B",
+   "downloads": 22000,
+   "updated_at": "2001-05-06",
+   "sources": [
+    "lmstudio-community/granite-4.1-8b-GGUF"
+   ],
+   "family": "granite-4.1",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "ibm-granite/granite-4.1-8b"
+   ]
+  },
+  "ibm/granite-4.1-3b": {
+   "id": "ibm/granite-4.1-3b",
+   "url": "https://lmstudio.ai/models/ibm/granite-4.1-3b",
+   "model_type": "Language model",
+   "min_memory_gb": 2,
+   "capabilities": [
+    "tool_use"
+   ],
+   "size": "3B",
+   "downloads": 22000,
+   "updated_at": "2001-05-06",
+   "sources": [
+    "lmstudio-community/granite-4.1-3b-GGUF"
+   ],
+   "family": "granite-4.1",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "ibm-granite/granite-4.1-3b"
+   ]
+  },
+  "ibm/granite-4.1-30b": {
+   "id": "ibm/granite-4.1-30b",
+   "url": "https://lmstudio.ai/models/ibm/granite-4.1-30b",
+   "model_type": "Language model",
+   "min_memory_gb": 18,
+   "capabilities": [
+    "tool_use"
+   ],
+   "size": "30B",
+   "downloads": 22000,
+   "updated_at": "2001-05-06",
+   "sources": [
+    "lmstudio-community/granite-4.1-30b-GGUF"
+   ],
+   "family": "granite-4.1",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "ibm-granite/granite-4.1-30b"
+   ]
+  },
+  "nvidia/nemotron-3-nano-omni": {
+   "id": "nvidia/nemotron-3-nano-omni",
+   "url": "https://lmstudio.ai/models/nvidia/nemotron-3-nano-omni",
+   "model_type": "Language model",
+   "min_memory_gb": 25,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "30B",
+   "downloads": 307300,
+   "updated_at": "2001-04-28",
+   "sources": [
+    "lmstudio-community/nemotron-3-nano-omni-30b-a3b-reasoning-gguf"
+   ],
+   "family": "nemotron-3-omni",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16"
+   ]
+  },
+  "qwen/qwen3.6-35b-a3b": {
+   "id": "qwen/qwen3.6-35b-a3b",
+   "url": "https://lmstudio.ai/models/qwen/qwen3.6-35b-a3b",
+   "model_type": "Language model",
+   "min_memory_gb": 20,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "35B",
+   "downloads": 2700000,
+   "updated_at": "2001-06-03",
+   "sources": [
+    "lmstudio-community/Qwen3.6-35B-A3B-GGUF",
+    "lmstudio-community/Qwen3.6-35B-A3B-MLX-4bit",
+    "lmstudio-community/Qwen3.6-35B-A3B-MLX-6bit",
+    "lmstudio-community/Qwen3.6-35B-A3B-MLX-8bit"
+   ],
+   "family": "qwen3.6",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3.6-35B-A3B"
+   ]
+  },
+  "qwen/qwen3.6-27b": {
+   "id": "qwen/qwen3.6-27b",
+   "url": "https://lmstudio.ai/models/qwen/qwen3.6-27b",
+   "model_type": "Language model",
+   "min_memory_gb": 16,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "27B",
+   "downloads": 2700000,
+   "updated_at": "2001-06-03",
+   "sources": [
+    "lmstudio-community/Qwen3.6-27B-GGUF",
+    "lmstudio-community/Qwen3.6-27B-MLX-4bit",
+    "lmstudio-community/Qwen3.6-27B-MLX-5bit",
+    "lmstudio-community/Qwen3.6-27B-MLX-6bit",
+    "lmstudio-community/Qwen3.6-27B-MLX-8bit"
+   ],
+   "family": "qwen3.6",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3.6-27B"
+   ]
+  },
+  "google/gemma-4-e2b": {
+   "id": "google/gemma-4-e2b",
+   "url": "https://lmstudio.ai/models/google/gemma-4-e2b",
+   "model_type": "Language model",
+   "min_memory_gb": 4,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "5.1B",
+   "downloads": 9800000,
+   "updated_at": "2001-08-04",
+   "sources": [
+    "lmstudio-community/gemma-4-E2B-it-GGUF",
+    "lmstudio-community/gemma-4-E2B-it-MLX-4bit",
+    "lmstudio-community/gemma-4-E2B-it-MLX-5bit",
+    "lmstudio-community/gemma-4-E2B-it-MLX-6bit",
+    "lmstudio-community/gemma-4-E2B-it-MLX-8bit"
+   ],
+   "family": "gemma-4",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "google/gemma-4-E2B-it"
+   ]
+  },
+  "google/gemma-4-e4b": {
+   "id": "google/gemma-4-e4b",
+   "url": "https://lmstudio.ai/models/google/gemma-4-e4b",
+   "model_type": "Language model",
+   "min_memory_gb": 6,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "7.9B",
+   "downloads": 9800000,
+   "updated_at": "2001-08-04",
+   "sources": [
+    "lmstudio-community/gemma-4-E4B-it-GGUF",
+    "lmstudio-community/gemma-4-E4B-it-MLX-4bit",
+    "lmstudio-community/gemma-4-E4B-it-MLX-5bit",
+    "lmstudio-community/gemma-4-E4B-it-MLX-6bit",
+    "lmstudio-community/gemma-4-E4B-it-MLX-8bit"
+   ],
+   "family": "gemma-4",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "google/gemma-4-E4B-it"
+   ]
+  },
+  "google/gemma-4-12b": {
+   "id": "google/gemma-4-12b",
+   "url": "https://lmstudio.ai/models/google/gemma-4-12b",
+   "model_type": "Language model",
+   "min_memory_gb": 7,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "12B",
+   "downloads": 9800000,
+   "updated_at": "2001-08-04",
+   "sources": [
+    "lmstudio-community/gemma-4-12B-it-GGUF",
+    "lmstudio-community/gemma-4-12B-it-MLX-4bit",
+    "lmstudio-community/gemma-4-12B-it-MLX-5bit",
+    "lmstudio-community/gemma-4-12B-it-MLX-6bit",
+    "lmstudio-community/gemma-4-12B-it-MLX-8bit"
+   ],
+   "family": "gemma-4",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "google/gemma-4-12B-it"
+   ]
+  },
+  "google/gemma-4-26b-a4b": {
+   "id": "google/gemma-4-26b-a4b",
+   "url": "https://lmstudio.ai/models/google/gemma-4-26b-a4b",
+   "model_type": "Language model",
+   "min_memory_gb": 16,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "26B",
+   "downloads": 9800000,
+   "updated_at": "2001-08-04",
+   "sources": [
+    "lmstudio-community/gemma-4-26B-A4B-it-GGUF",
+    "lmstudio-community/gemma-4-26B-A4B-it-MLX-4bit",
+    "lmstudio-community/gemma-4-26B-A4B-it-MLX-5bit",
+    "lmstudio-community/gemma-4-26B-A4B-it-MLX-6bit",
+    "lmstudio-community/gemma-4-26B-A4B-it-MLX-8bit"
+   ],
+   "family": "gemma-4",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "google/gemma-4-26B-A4B-it"
+   ]
+  },
+  "google/gemma-4-31b": {
+   "id": "google/gemma-4-31b",
+   "url": "https://lmstudio.ai/models/google/gemma-4-31b",
+   "model_type": "Language model",
+   "min_memory_gb": 19,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "31B",
+   "downloads": 9800000,
+   "updated_at": "2001-08-04",
+   "sources": [
+    "lmstudio-community/gemma-4-31B-it-GGUF",
+    "lmstudio-community/gemma-4-31B-it-MLX-4bit",
+    "lmstudio-community/gemma-4-31B-it-MLX-5bit",
+    "lmstudio-community/gemma-4-31B-it-MLX-6bit",
+    "lmstudio-community/gemma-4-31B-it-MLX-8bit"
+   ],
+   "family": "gemma-4",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "google/gemma-4-31B-it"
+   ]
+  },
+  "google/gemma-4-12b-qat": {
+   "id": "google/gemma-4-12b-qat",
+   "url": "https://lmstudio.ai/models/google/gemma-4-12b-qat",
+   "model_type": "Language model",
+   "min_memory_gb": 7,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "12B",
+   "downloads": 9800000,
+   "updated_at": "2001-08-04",
+   "sources": [
+    "lmstudio-community/gemma-4-12B-it-QAT-GGUF"
+   ],
+   "family": "gemma-4",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "google/gemma-4-12B-it-qat-q4_0-unquantized"
+   ]
+  },
+  "google/gemma-4-26b-a4b-qat": {
+   "id": "google/gemma-4-26b-a4b-qat",
+   "url": "https://lmstudio.ai/models/google/gemma-4-26b-a4b-qat",
+   "model_type": "Language model",
+   "min_memory_gb": 16,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "26B",
+   "downloads": 9800000,
+   "updated_at": "2001-08-04",
+   "sources": [
+    "lmstudio-community/gemma-4-26B-A4B-it-QAT-GGUF",
+    "lmstudio-community/gemma-4-26B-A4B-it-QAT-MLX-4bit"
+   ],
+   "family": "gemma-4",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "google/gemma-4-26B-A4B-it-qat-q4_0-unquantized",
+    "google/gemma-4-26B-A4B-it-QAT"
+   ]
+  },
+  "google/gemma-4-31b-qat": {
+   "id": "google/gemma-4-31b-qat",
+   "url": "https://lmstudio.ai/models/google/gemma-4-31b-qat",
+   "model_type": "Language model",
+   "min_memory_gb": 19,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "31B",
+   "downloads": 9800000,
+   "updated_at": "2001-08-04",
+   "sources": [
+    "lmstudio-community/gemma-4-31B-it-QAT-GGUF"
+   ],
+   "family": "gemma-4",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "google/gemma-4-31B-it-qat-q4_0-unquantized"
+   ]
+  },
+  "google/gemma-4-e2b-qat": {
+   "id": "google/gemma-4-e2b-qat",
+   "url": "https://lmstudio.ai/models/google/gemma-4-e2b-qat",
+   "model_type": "Language model",
+   "min_memory_gb": 4,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "5.1B",
+   "downloads": 9800000,
+   "updated_at": "2001-08-04",
+   "sources": [
+    "lmstudio-community/gemma-4-E2B-it-QAT-GGUF"
+   ],
+   "family": "gemma-4",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "google/gemma-4-E2B-it-qat-q4_0-unquantized"
+   ]
+  },
+  "google/gemma-4-e4b-qat": {
+   "id": "google/gemma-4-e4b-qat",
+   "url": "https://lmstudio.ai/models/google/gemma-4-e4b-qat",
+   "model_type": "Language model",
+   "min_memory_gb": 6,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "7.9B",
+   "downloads": 9800000,
+   "updated_at": "2001-08-04",
+   "sources": [
+    "lmstudio-community/gemma-4-E4B-it-QAT-GGUF"
+   ],
+   "family": "gemma-4",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "google/gemma-4-E4B-it-qat-q4_0-unquantized"
+   ]
+  },
+  "nvidia/nemotron-3-super": {
+   "id": "nvidia/nemotron-3-super",
+   "url": "https://lmstudio.ai/models/nvidia/nemotron-3-super",
+   "model_type": "Language model",
+   "min_memory_gb": 83,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "120B",
+   "downloads": 103300,
+   "updated_at": "2001-03-11",
+   "sources": [
+    "lmstudio-community/NVIDIA-Nemotron-3-Super-120B-A12B-GGUF"
+   ],
+   "family": "nemotron-3-super",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16"
+   ]
+  },
+  "qwen/qwen3.5-9b": {
+   "id": "qwen/qwen3.5-9b",
+   "url": "https://lmstudio.ai/models/qwen/qwen3.5-9b",
+   "model_type": "Language model",
+   "min_memory_gb": 7,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "9B",
+   "downloads": 3000000,
+   "updated_at": "2001-06-03",
+   "sources": [
+    "lmstudio-community/Qwen3.5-9B-GGUF",
+    "lmstudio-community/Qwen3.5-9B-MLX-4bit",
+    "lmstudio-community/Qwen3.5-9B-MLX-8bit"
+   ],
+   "family": "qwen3.5",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3.5-9B"
+   ]
+  },
+  "qwen/qwen3.5-35b-a3b": {
+   "id": "qwen/qwen3.5-35b-a3b",
+   "url": "https://lmstudio.ai/models/qwen/qwen3.5-35b-a3b",
+   "model_type": "Language model",
+   "min_memory_gb": 21,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "35B",
+   "downloads": 3000000,
+   "updated_at": "2001-02-24",
+   "sources": [
+    "lmstudio-community/Qwen3.5-35B-A3B-GGUF"
+   ],
+   "family": "qwen3.5",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3.5-35B-A3B"
+   ]
+  },
+  "qwen/qwen3.5-2b": {
+   "id": "qwen/qwen3.5-2b",
+   "url": "https://lmstudio.ai/models/qwen/qwen3.5-2b",
+   "model_type": "Language model",
+   "min_memory_gb": 2,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "2B",
+   "downloads": 3000000,
+   "updated_at": "2001-06-03",
+   "sources": [
+    "lmstudio-community/Qwen3.5-2B-GGUF",
+    "lmstudio-community/Qwen3.5-2B-MLX-4bit",
+    "lmstudio-community/Qwen3.5-2B-MLX-8bit"
+   ],
+   "family": "qwen3.5",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3.5-2B"
+   ]
+  },
+  "qwen/qwen3.5-4b": {
+   "id": "qwen/qwen3.5-4b",
+   "url": "https://lmstudio.ai/models/qwen/qwen3.5-4b",
+   "model_type": "Language model",
+   "min_memory_gb": 4,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "4B",
+   "downloads": 3000000,
+   "updated_at": "2001-06-03",
+   "sources": [
+    "lmstudio-community/Qwen3.5-4B-GGUF",
+    "lmstudio-community/Qwen3.5-4B-MLX-4bit",
+    "lmstudio-community/Qwen3.5-4B-MLX-8bit"
+   ],
+   "family": "qwen3.5",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3.5-4B"
+   ]
+  },
+  "qwen/qwen3.5-27b": {
+   "id": "qwen/qwen3.5-27b",
+   "url": "https://lmstudio.ai/models/qwen/qwen3.5-27b",
+   "model_type": "Language model",
+   "min_memory_gb": 17,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "27B",
+   "downloads": 3000000,
+   "updated_at": "2001-03-23",
+   "sources": [
+    "lmstudio-community/Qwen3.5-27B-GGUF"
+   ],
+   "family": "qwen3.5",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3.5-27B"
+   ]
+  },
+  "liquid/lfm2-24b-a2b": {
+   "id": "liquid/lfm2-24b-a2b",
+   "url": "https://lmstudio.ai/models/liquid/lfm2-24b-a2b",
+   "model_type": "Language model",
+   "min_memory_gb": 14,
+   "capabilities": [
+    "tool_use"
+   ],
+   "size": "24B",
+   "downloads": 98600,
+   "updated_at": "2001-02-24",
+   "sources": [
+    "lmstudio-community/LFM2-24B-A2B-GGUF",
+    "lmstudio-community/LFM2-24B-A2B-MLX-4bit",
+    "lmstudio-community/LFM2-24B-A2B-MLX-5bit",
+    "lmstudio-community/LFM2-24B-A2B-MLX-6bit",
+    "lmstudio-community/LFM2-24B-A2B-MLX-8bit"
+   ],
+   "family": "lfm2-24b-a2b",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "LiquidAI/LFM2-24B-A2B"
+   ]
+  },
+  "qwen/qwen3-coder-next": {
+   "id": "qwen/qwen3-coder-next",
+   "url": "https://lmstudio.ai/models/qwen/qwen3-coder-next",
+   "model_type": "Language model",
+   "min_memory_gb": 42,
+   "capabilities": [
+    "tool_use"
+   ],
+   "size": "80B",
+   "downloads": 343000,
+   "updated_at": "2001-02-03",
+   "sources": [
+    "lmstudio-community/Qwen3-Coder-Next-GGUF",
+    "lmstudio-community/Qwen3-Coder-Next-MLX-4bit",
+    "lmstudio-community/Qwen3-Coder-Next-MLX-6bit",
+    "lmstudio-community/Qwen3-Coder-Next-MLX-8bit"
+   ],
+   "family": "qwen3-coder-next",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3-Coder-Next"
+   ]
+  },
+  "zai-org/glm-4.7-flash": {
+   "id": "zai-org/glm-4.7-flash",
+   "url": "https://lmstudio.ai/models/zai-org/glm-4.7-flash",
+   "model_type": "Language model",
+   "min_memory_gb": 16,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "30B",
+   "downloads": 378600,
+   "updated_at": "2001-01-20",
+   "sources": [
+    "lmstudio-community/GLM-4.7-Flash-GGUF",
+    "lmstudio-community/GLM-4.7-Flash-MLX-6bit",
+    "lmstudio-community/GLM-4.7-Flash-MLX-8bit"
+   ],
+   "family": "glm-4.7",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "zai-org/GLM-4.7-Flash"
+   ]
+  },
+  "google/functiongemma-270m": {
+   "id": "google/functiongemma-270m",
+   "url": "https://lmstudio.ai/models/google/functiongemma-270m",
+   "model_type": "Language model",
+   "min_memory_gb": 786,
+   "capabilities": [
+    "tool_use"
+   ],
+   "size": "270M",
+   "downloads": 3500,
+   "updated_at": "2025-12-18",
+   "sources": [
+    "google/functiongemma-270m-it",
+    "lmstudio-community/functiongemma-270m-it-GGUF",
+    "lmstudio-community/functiongemma-270m-it-MLX-bf16"
+   ],
+   "family": "functiongemma",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": []
+  },
+  "nvidia/nemotron-3-nano": {
+   "id": "nvidia/nemotron-3-nano",
+   "url": "https://lmstudio.ai/models/nvidia/nemotron-3-nano",
+   "model_type": "Language model",
+   "min_memory_gb": 25,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "30B",
+   "downloads": 139600,
+   "updated_at": "2025-12-16",
+   "sources": [
+    "lmstudio-community/NVIDIA-Nemotron-3-Nano-30B-A3B-GGUF",
+    "lmstudio-community/NVIDIA-Nemotron-3-Nano-30B-A3B-MLX-4bit",
+    "lmstudio-community/NVIDIA-Nemotron-3-Nano-30B-A3B-MLX-5bit",
+    "lmstudio-community/NVIDIA-Nemotron-3-Nano-30B-A3B-MLX-6bit",
+    "lmstudio-community/NVIDIA-Nemotron-3-Nano-30B-A3B-MLX-8bit"
+   ],
+   "family": "nemotron-3",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16"
+   ]
+  },
+  "zai-org/glm-4.6v-flash": {
+   "id": "zai-org/glm-4.6v-flash",
+   "url": "https://lmstudio.ai/models/zai-org/glm-4.6v-flash",
+   "model_type": "Language model",
+   "min_memory_gb": 8,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "9B",
+   "downloads": 329500,
+   "updated_at": "2025-12-19",
+   "sources": [
+    "lmstudio-community/GLM-4.6V-Flash-GGUF",
+    "lmstudio-community/GLM-4.6V-Flash-MLX-4bit",
+    "lmstudio-community/GLM-4.6V-Flash-MLX-6bit",
+    "lmstudio-community/GLM-4.6V-Flash-MLX-8bit"
+   ],
+   "family": "glm-4.6v-flash",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "zai-org/GLM-4.6V-Flash"
+   ]
+  },
+  "mistralai/devstral-small-2-2512": {
+   "id": "mistralai/devstral-small-2-2512",
+   "url": "https://lmstudio.ai/models/mistralai/devstral-small-2-2512",
+   "model_type": "Language model",
+   "min_memory_gb": 16,
+   "capabilities": [
+    "vision",
+    "tool_use"
+   ],
+   "size": "24B",
+   "downloads": 228200,
+   "updated_at": "2025-12-13",
+   "sources": [
+    "mlx-community/Devstral-Small-2-24B-Instruct-2512-4bit",
+    "lmstudio-community/Devstral-Small-2-24B-Instruct-2512-GGUF"
+   ],
+   "family": "devstral-2",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "mistralai/Devstral-Small-2-24B-Instruct-2512"
+   ]
+  },
+  "mistralai/devstral-2-2512": {
+   "id": "mistralai/devstral-2-2512",
+   "url": "https://lmstudio.ai/models/mistralai/devstral-2-2512",
+   "model_type": "Language model",
+   "min_memory_gb": 71,
+   "capabilities": [
+    "tool_use"
+   ],
+   "size": "123B",
+   "downloads": 228200,
+   "updated_at": "2025-12-12",
+   "sources": [
+    "lmstudio-community/Devstral-2-123B-Instruct-2512-GGUF"
+   ],
+   "family": "devstral-2",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "mistralai/Devstral-2-123B-Instruct-2512"
+   ]
+  },
+  "essentialai/rnj-1": {
+   "id": "essentialai/rnj-1",
+   "url": "https://lmstudio.ai/models/essentialai/rnj-1",
+   "model_type": "Language model",
+   "min_memory_gb": 6,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "8B",
+   "downloads": 86000,
+   "updated_at": "2025-12-10",
+   "sources": [
+    "lmstudio-community/rnj-1-instruct-GGUF"
+   ],
+   "family": "rnj-1",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "EssentialAI/rnj-1-instruct"
+   ]
+  },
+  "mistralai/ministral-3-3b": {
+   "id": "mistralai/ministral-3-3b",
+   "url": "https://lmstudio.ai/models/mistralai/ministral-3-3b",
+   "model_type": "Language model",
+   "min_memory_gb": 2,
+   "capabilities": [
+    "vision",
+    "tool_use"
+   ],
+   "size": "3B",
+   "downloads": 669600,
+   "updated_at": "2025-12-02",
+   "sources": [
+    "lmstudio-community/Ministral-3-3B-Instruct-2512-GGUF"
+   ],
+   "family": "ministral",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "mistralai/Ministral-3-3B-Instruct-2512-BF16"
+   ]
+  },
+  "mistralai/ministral-3-3b-reasoning": {
+   "id": "mistralai/ministral-3-3b-reasoning",
+   "url": "https://lmstudio.ai/models/mistralai/ministral-3-3b-reasoning",
+   "model_type": "Language model",
+   "min_memory_gb": 2,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "3B",
+   "downloads": 669600,
+   "updated_at": "2025-12-02",
+   "sources": [
+    "lmstudio-community/Ministral-3-3B-Reasoning-2512-GGUF"
+   ],
+   "family": "ministral",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "mistralai/Ministral-3-3B-Reasoning-2512"
+   ]
+  },
+  "mistralai/ministral-3-8b": {
+   "id": "mistralai/ministral-3-8b",
+   "url": "https://lmstudio.ai/models/mistralai/ministral-3-8b",
+   "model_type": "Language model",
+   "min_memory_gb": 7,
+   "capabilities": [
+    "vision",
+    "tool_use"
+   ],
+   "size": "8B",
+   "downloads": 669600,
+   "updated_at": "2025-12-02",
+   "sources": [
+    "lmstudio-community/Ministral-3-8B-Instruct-2512-GGUF"
+   ],
+   "family": "ministral",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "mistralai/Ministral-3-8B-Instruct-2512-BF16"
+   ]
+  },
+  "mistralai/ministral-3-8b-reasoning": {
+   "id": "mistralai/ministral-3-8b-reasoning",
+   "url": "https://lmstudio.ai/models/mistralai/ministral-3-8b-reasoning",
+   "model_type": "Language model",
+   "min_memory_gb": 7,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "8B",
+   "downloads": 669600,
+   "updated_at": "2025-12-02",
+   "sources": [
+    "lmstudio-community/Ministral-3-8B-Reasoning-2512-GGUF"
+   ],
+   "family": "ministral",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "mistralai/Ministral-3-8B-Reasoning-2512"
+   ]
+  },
+  "mistralai/ministral-3-14b": {
+   "id": "mistralai/ministral-3-14b",
+   "url": "https://lmstudio.ai/models/mistralai/ministral-3-14b",
+   "model_type": "Language model",
+   "min_memory_gb": 10,
+   "capabilities": [
+    "vision",
+    "tool_use"
+   ],
+   "size": "14B",
+   "downloads": 669600,
+   "updated_at": "2025-12-02",
+   "sources": [
+    "lmstudio-community/Ministral-3-14B-Instruct-2512-GGUF"
+   ],
+   "family": "ministral",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "mistralai/Ministral-3-14B-Instruct-2512-BF16"
+   ]
+  },
+  "mistralai/ministral-3-14b-reasoning": {
+   "id": "mistralai/ministral-3-14b-reasoning",
+   "url": "https://lmstudio.ai/models/mistralai/ministral-3-14b-reasoning",
+   "model_type": "Language model",
+   "min_memory_gb": 10,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "14B",
+   "downloads": 669600,
+   "updated_at": "2025-12-02",
+   "sources": [
+    "lmstudio-community/Ministral-3-14B-Reasoning-2512-GGUF"
+   ],
+   "family": "ministral",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "mistralai/Ministral-3-14B-Reasoning-2512"
+   ]
+  },
+  "qwen/qwen3-next-80b": {
+   "id": "qwen/qwen3-next-80b",
+   "url": "https://lmstudio.ai/models/qwen/qwen3-next-80b",
+   "model_type": "Language model",
+   "min_memory_gb": 42,
+   "capabilities": [
+    "tool_use"
+   ],
+   "size": "80B",
+   "downloads": 63500,
+   "updated_at": "2025-12-02",
+   "sources": [
+    "lmstudio-community/Qwen3-Next-80B-A3B-Instruct-GGUF",
+    "lmstudio-community/Qwen3-Next-80B-A3B-Instruct-MLX-4bit",
+    "lmstudio-community/Qwen3-Next-80B-A3B-Instruct-MLX-5bit",
+    "lmstudio-community/Qwen3-Next-80B-A3B-Instruct-MLX-6bit",
+    "lmstudio-community/Qwen3-Next-80B-A3B-Instruct-MLX-8bit"
+   ],
+   "family": "qwen3-next",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3-Next-80B-A3B-Instruct"
+   ]
+  },
+  "allenai/olmo-3-7b": {
+   "id": "allenai/olmo-3-7b",
+   "url": "https://lmstudio.ai/models/allenai/olmo-3-7b",
+   "model_type": "Language model",
+   "min_memory_gb": 6,
+   "capabilities": [
+    "tool_use"
+   ],
+   "size": "7B",
+   "downloads": 42900,
+   "updated_at": "2025-12-02",
+   "sources": [
+    "lmstudio-community/Olmo-3-7B-Instruct-GGUF",
+    "lmstudio-community/Olmo-3-7B-Instruct-MLX-4bit",
+    "lmstudio-community/Olmo-3-7B-Instruct-MLX-6bit",
+    "lmstudio-community/Olmo-3-7B-Instruct-MLX-8bit"
+   ],
+   "family": "olmo3",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "allenai/Olmo-3-7B-Instruct"
+   ]
+  },
+  "allenai/olmo-3-7b-think": {
+   "id": "allenai/olmo-3-7b-think",
+   "url": "https://lmstudio.ai/models/allenai/olmo-3-7b-think",
+   "model_type": "Language model",
+   "min_memory_gb": 6,
+   "capabilities": [
+    "reasoning"
+   ],
+   "size": "7B",
+   "downloads": 42900,
+   "updated_at": "2025-12-02",
+   "sources": [
+    "lmstudio-community/Olmo-3-7B-Think-GGUF",
+    "lmstudio-community/Olmo-3-7B-Think-MLX-4bit",
+    "lmstudio-community/Olmo-3-7B-Think-MLX-6bit",
+    "lmstudio-community/Olmo-3-7B-Think-MLX-8bit"
+   ],
+   "family": "olmo3",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "allenai/Olmo-3-7B-Think"
+   ]
+  },
+  "allenai/olmo-3-32b-think": {
+   "id": "allenai/olmo-3-32b-think",
+   "url": "https://lmstudio.ai/models/allenai/olmo-3-32b-think",
+   "model_type": "Language model",
+   "min_memory_gb": 19,
+   "capabilities": [
+    "reasoning"
+   ],
+   "size": "32B",
+   "downloads": 42900,
+   "updated_at": "2025-12-02",
+   "sources": [
+    "lmstudio-community/Olmo-3-32B-Think-GGUF",
+    "lmstudio-community/Olmo-3-32B-Think-MLX-4bit",
+    "lmstudio-community/Olmo-3-32B-Think-MLX-6bit",
+    "lmstudio-community/Olmo-3-32B-Think-MLX-8bit"
+   ],
+   "family": "olmo3",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "allenai/Olmo-3-32B-Think"
+   ]
+  },
+  "allenai/olmocr-2-7b": {
+   "id": "allenai/olmocr-2-7b",
+   "url": "https://lmstudio.ai/models/allenai/olmocr-2-7b",
+   "model_type": "Language model",
+   "min_memory_gb": 5,
+   "capabilities": [
+    "vision"
+   ],
+   "size": "7B",
+   "downloads": 93400,
+   "updated_at": "2025-11-20",
+   "sources": [
+    "lmstudio-community/olmOCR-2-7B-1025-GGUF"
+   ],
+   "family": "olmocr2",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "allenai/olmOCR-2-7B-1025"
+   ]
+  },
+  "qwen/qwen2.5-vl-7b": {
+   "id": "qwen/qwen2.5-vl-7b",
+   "url": "https://lmstudio.ai/models/qwen/qwen2.5-vl-7b",
+   "model_type": "Language model",
+   "min_memory_gb": 5,
+   "capabilities": [
+    "vision"
+   ],
+   "size": "7B",
+   "downloads": 383900,
+   "updated_at": "2025-05-17",
+   "sources": [
+    "lmstudio-community/Qwen2.5-VL-7B-Instruct-GGUF"
+   ],
+   "family": "qwen2.5-vl",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen2.5-VL-7B-Instruct"
+   ]
+  },
+  "minimax/minimax-m2": {
+   "id": "minimax/minimax-m2",
+   "url": "https://lmstudio.ai/models/minimax/minimax-m2",
+   "model_type": "Language model",
+   "min_memory_gb": 121,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "230B",
+   "downloads": 17700,
+   "updated_at": "2025-11-05",
+   "sources": [
+    "lmstudio-community/MiniMax-M2-MLX-4bit",
+    "lmstudio-community/MiniMax-M2-MLX-6bit",
+    "lmstudio-community/MiniMax-M2-MLX-8bit",
+    "lmstudio-community/MiniMax-M2-GGUF"
+   ],
+   "family": "minimax-m2",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "MiniMaxAI/MiniMax-M2"
+   ]
+  },
+  "openai/gpt-oss-safeguard-20b": {
+   "id": "openai/gpt-oss-safeguard-20b",
+   "url": "https://lmstudio.ai/models/openai/gpt-oss-safeguard-20b",
+   "model_type": "Language model",
+   "min_memory_gb": 12,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "20B",
+   "downloads": 12000,
+   "updated_at": "2025-10-29",
+   "sources": [
+    "lmstudio-community/gpt-oss-safeguard-20b-GGUF",
+    "lmstudio-community/gpt-oss-safeguard-20b-MLX-MXFP4"
+   ],
+   "family": "gpt-oss-safeguard",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "openai/gpt-oss-safeguard-20b"
+   ]
+  },
+  "openai/gpt-oss-safeguard-120b": {
+   "id": "openai/gpt-oss-safeguard-120b",
+   "url": "https://lmstudio.ai/models/openai/gpt-oss-safeguard-120b",
+   "model_type": "Language model",
+   "min_memory_gb": 65,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "120B",
+   "downloads": 12000,
+   "updated_at": "2025-10-29",
+   "sources": [
+    "lmstudio-community/gpt-oss-safeguard-120b-GGUF",
+    "lmstudio-community/gpt-oss-safeguard-120b-MLX-MXFP4"
+   ],
+   "family": "gpt-oss-safeguard",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "openai/gpt-oss-safeguard-120b"
+   ]
+  },
+  "qwen/qwen3-vl-2b": {
+   "id": "qwen/qwen3-vl-2b",
+   "url": "https://lmstudio.ai/models/qwen/qwen3-vl-2b",
+   "model_type": "Language model",
+   "min_memory_gb": 3,
+   "capabilities": [
+    "vision",
+    "tool_use"
+   ],
+   "size": "2B",
+   "downloads": 1000000,
+   "updated_at": "2025-11-04",
+   "sources": [
+    "lmstudio-community/Qwen3-VL-2B-Instruct-MLX-8bit",
+    "lmstudio-community/Qwen3-VL-2B-Instruct-GGUF"
+   ],
+   "family": "qwen3-vl",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3-VL-2B-Instruct"
+   ]
+  },
+  "qwen/qwen3-vl-4b": {
+   "id": "qwen/qwen3-vl-4b",
+   "url": "https://lmstudio.ai/models/qwen/qwen3-vl-4b",
+   "model_type": "Language model",
+   "min_memory_gb": 3,
+   "capabilities": [
+    "vision",
+    "tool_use"
+   ],
+   "size": "4B",
+   "downloads": 1000000,
+   "updated_at": "2025-11-04",
+   "sources": [
+    "lmstudio-community/Qwen3-VL-4B-Instruct-MLX-4bit",
+    "lmstudio-community/Qwen3-VL-4B-Instruct-MLX-5bit",
+    "lmstudio-community/Qwen3-VL-4B-Instruct-MLX-6bit",
+    "lmstudio-community/Qwen3-VL-4B-Instruct-MLX-8bit",
+    "lmstudio-community/Qwen3-VL-4B-Instruct-GGUF"
+   ],
+   "family": "qwen3-vl",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3-VL-4B-Instruct"
+   ]
+  },
+  "qwen/qwen3-vl-8b": {
+   "id": "qwen/qwen3-vl-8b",
+   "url": "https://lmstudio.ai/models/qwen/qwen3-vl-8b",
+   "model_type": "Language model",
+   "min_memory_gb": 6,
+   "capabilities": [
+    "vision",
+    "tool_use"
+   ],
+   "size": "8B",
+   "downloads": 1000000,
+   "updated_at": "2025-11-04",
+   "sources": [
+    "lmstudio-community/Qwen3-VL-8B-Instruct-MLX-4bit",
+    "lmstudio-community/Qwen3-VL-8B-Instruct-MLX-5bit",
+    "lmstudio-community/Qwen3-VL-8B-Instruct-MLX-6bit",
+    "lmstudio-community/Qwen3-VL-8B-Instruct-MLX-8bit",
+    "lmstudio-community/Qwen3-VL-8B-Instruct-GGUF"
+   ],
+   "family": "qwen3-vl",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3-VL-8B-Instruct"
+   ]
+  },
+  "qwen/qwen3-vl-30b": {
+   "id": "qwen/qwen3-vl-30b",
+   "url": "https://lmstudio.ai/models/qwen/qwen3-vl-30b",
+   "model_type": "Language model",
+   "min_memory_gb": 18,
+   "capabilities": [
+    "vision",
+    "tool_use"
+   ],
+   "size": "30B",
+   "downloads": 1000000,
+   "updated_at": "2025-11-04",
+   "sources": [
+    "lmstudio-community/Qwen3-VL-30B-A3B-Instruct-MLX-4bit",
+    "lmstudio-community/Qwen3-VL-30B-A3B-Instruct-MLX-5bit",
+    "lmstudio-community/Qwen3-VL-30B-A3B-Instruct-MLX-6bit",
+    "lmstudio-community/Qwen3-VL-30B-A3B-Instruct-MLX-8bit",
+    "lmstudio-community/Qwen3-VL-30B-A3B-Instruct-GGUF"
+   ],
+   "family": "qwen3-vl",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3-VL-30B-A3B-Instruct"
+   ]
+  },
+  "qwen/qwen3-vl-32b": {
+   "id": "qwen/qwen3-vl-32b",
+   "url": "https://lmstudio.ai/models/qwen/qwen3-vl-32b",
+   "model_type": "Language model",
+   "min_memory_gb": 20,
+   "capabilities": [
+    "vision",
+    "tool_use"
+   ],
+   "size": "32B",
+   "downloads": 1000000,
+   "updated_at": "2025-11-04",
+   "sources": [
+    "lmstudio-community/Qwen3-VL-32B-Instruct-MLX-4bit",
+    "lmstudio-community/Qwen3-VL-32B-Instruct-MLX-5bit",
+    "lmstudio-community/Qwen3-VL-32B-Instruct-MLX-6bit",
+    "lmstudio-community/Qwen3-VL-32B-Instruct-MLX-8bit",
+    "lmstudio-community/Qwen3-VL-32B-Instruct-GGUF"
+   ],
+   "family": "qwen3-vl",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3-VL-32B-Instruct"
+   ]
+  },
+  "ibm/granite-4-h-micro": {
+   "id": "ibm/granite-4-h-micro",
+   "url": "https://lmstudio.ai/models/ibm/granite-4-h-micro",
+   "model_type": "Language model",
+   "min_memory_gb": 2,
+   "capabilities": [
+    "tool_use"
+   ],
+   "size": "3B",
+   "downloads": 108200,
+   "updated_at": "2025-11-17",
+   "sources": [
+    "lmstudio-community/granite-4.0-h-micro-GGUF"
+   ],
+   "family": "granite-4",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "ibm-granite/granite-4.0-h-micro"
+   ]
+  },
+  "ibm/granite-4-micro": {
+   "id": "ibm/granite-4-micro",
+   "url": "https://lmstudio.ai/models/ibm/granite-4-micro",
+   "model_type": "Language model",
+   "min_memory_gb": 2,
+   "capabilities": [
+    "tool_use"
+   ],
+   "size": "3B",
+   "downloads": 108200,
+   "updated_at": "2025-11-17",
+   "sources": [
+    "lmstudio-community/granite-4.0-micro-GGUF"
+   ],
+   "family": "granite-4",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "ibm-granite/granite-4.0-micro"
+   ]
+  },
+  "ibm/granite-4-h-tiny": {
+   "id": "ibm/granite-4-h-tiny",
+   "url": "https://lmstudio.ai/models/ibm/granite-4-h-tiny",
+   "model_type": "Language model",
+   "min_memory_gb": 5,
+   "capabilities": [
+    "tool_use"
+   ],
+   "size": "7B",
+   "downloads": 108200,
+   "updated_at": "2025-11-17",
+   "sources": [
+    "lmstudio-community/granite-4.0-h-tiny-GGUF"
+   ],
+   "family": "granite-4",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "ibm-granite/granite-4.0-h-tiny"
+   ]
+  },
+  "ibm/granite-4-h-small": {
+   "id": "ibm/granite-4-h-small",
+   "url": "https://lmstudio.ai/models/ibm/granite-4-h-small",
+   "model_type": "Language model",
+   "min_memory_gb": 21,
+   "capabilities": [
+    "tool_use"
+   ],
+   "size": "32B",
+   "downloads": 108200,
+   "updated_at": "2025-11-17",
+   "sources": [
+    "lmstudio-community/granite-4.0-h-small-GGUF"
+   ],
+   "family": "granite-4",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "ibm-granite/granite-4.0-h-small"
+   ]
+  },
+  "bytedance/seed-oss-36b": {
+   "id": "bytedance/seed-oss-36b",
+   "url": "https://lmstudio.ai/models/bytedance/seed-oss-36b",
+   "model_type": "Language model",
+   "min_memory_gb": 21,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "36B",
+   "downloads": 61800,
+   "updated_at": "2025-08-28",
+   "sources": [
+    "lmstudio-community/Seed-OSS-36B-Instruct-GGUF",
+    "lmstudio-community/Seed-OSS-36B-Instruct-MLX-4bit",
+    "lmstudio-community/Seed-OSS-36B-Instruct-MLX-5bit",
+    "lmstudio-community/Seed-OSS-36B-Instruct-MLX-6bit",
+    "lmstudio-community/Seed-OSS-36B-Instruct-MLX-8bit"
+   ],
+   "family": "seed-oss",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "ByteDance-Seed/Seed-OSS-36B-Instruct"
+   ]
+  },
+  "qwen/qwen3-4b-2507": {
+   "id": "qwen/qwen3-4b-2507",
+   "url": "https://lmstudio.ai/models/qwen/qwen3-4b-2507",
+   "model_type": "Language model",
+   "min_memory_gb": 2,
+   "capabilities": [
+    "tool_use"
+   ],
+   "size": "4B",
+   "downloads": 646100,
+   "updated_at": "2025-09-19",
+   "sources": [
+    "lmstudio-community/Qwen3-4B-Instruct-2507-GGUF",
+    "lmstudio-community/Qwen3-4B-Instruct-2507-MLX-4bit",
+    "lmstudio-community/Qwen3-4B-Instruct-2507-MLX-5bit",
+    "lmstudio-community/Qwen3-4B-Instruct-2507-MLX-6bit",
+    "lmstudio-community/Qwen3-4b-Instruct-2507-MLX-8bit"
+   ],
+   "family": "qwen3",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3-4B-Instruct-2507"
+   ]
+  },
+  "qwen/qwen3-4b-thinking-2507": {
+   "id": "qwen/qwen3-4b-thinking-2507",
+   "url": "https://lmstudio.ai/models/qwen/qwen3-4b-thinking-2507",
+   "model_type": "Language model",
+   "min_memory_gb": 2,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "4B",
+   "downloads": 646100,
+   "updated_at": "2025-09-19",
+   "sources": [
+    "lmstudio-community/Qwen3-4B-Thinking-2507-GGUF",
+    "lmstudio-community/Qwen3-4B-Thinking-2507-MLX-4bit",
+    "lmstudio-community/Qwen3-4B-Thinking-2507-MLX-6bit",
+    "lmstudio-community/Qwen3-4B-Thinking-2507-MLX-8bit"
+   ],
+   "family": "qwen3",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3-4B-Thinking-2507"
+   ]
+  },
+  "qwen/qwen3-30b-a3b-2507": {
+   "id": "qwen/qwen3-30b-a3b-2507",
+   "url": "https://lmstudio.ai/models/qwen/qwen3-30b-a3b-2507",
+   "model_type": "Language model",
+   "min_memory_gb": 17,
+   "capabilities": [
+    "tool_use"
+   ],
+   "size": "30B",
+   "downloads": 646100,
+   "updated_at": "2025-07-29",
+   "sources": [
+    "lmstudio-community/Qwen3-30B-A3B-Instruct-2507-GGUF",
+    "lmstudio-community/Qwen3-30B-A3B-Instruct-2507-MLX-4bit",
+    "lmstudio-community/Qwen3-30B-A3B-Instruct-2507-MLX-6bit",
+    "lmstudio-community/Qwen3-30B-A3B-Instruct-2507-MLX-8bit"
+   ],
+   "family": "qwen3",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3-30B-A3B-Instruct-2507"
+   ]
+  },
+  "qwen/qwen3-30b-a3b-thinking-2507": {
+   "id": "qwen/qwen3-30b-a3b-thinking-2507",
+   "url": "https://lmstudio.ai/models/qwen/qwen3-30b-a3b-thinking-2507",
+   "model_type": "Language model",
+   "min_memory_gb": 17,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "30B",
+   "downloads": 646100,
+   "updated_at": "2025-07-30",
+   "sources": [
+    "lmstudio-community/Qwen3-30B-A3B-Thinking-2507-GGUF",
+    "lmstudio-community/Qwen3-30B-A3B-Thinking-2507-MLX-4bit",
+    "lmstudio-community/Qwen3-30B-A3B-Thinking-2507-MLX-6bit",
+    "lmstudio-community/Qwen3-30B-A3B-Thinking-2507-MLX-8bit"
+   ],
+   "family": "qwen3",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3-30B-A3B-Thinking-2507"
+   ]
+  },
+  "qwen/qwen3-235b-a22b-2507": {
+   "id": "qwen/qwen3-235b-a22b-2507",
+   "url": "https://lmstudio.ai/models/qwen/qwen3-235b-a22b-2507",
+   "model_type": "Language model",
+   "min_memory_gb": 134,
+   "capabilities": [
+    "tool_use"
+   ],
+   "size": "235B",
+   "downloads": 646100,
+   "updated_at": "2025-07-23",
+   "sources": [
+    "lmstudio-community/Qwen3-235B-A22B-Instruct-2507-GGUF",
+    "lmstudio-community/Qwen3-235B-A22B-Instruct-2507-MLX-4bit",
+    "lmstudio-community/Qwen3-235B-A22B-Instruct-2507-MLX-6bit",
+    "lmstudio-community/Qwen3-235B-A22B-Instruct-2507-MLX-8bit"
+   ],
+   "family": "qwen3",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3-235B-A22B-Instruct-2507"
+   ]
+  },
+  "qwen/qwen3-235b-a22b-thinking-2507": {
+   "id": "qwen/qwen3-235b-a22b-thinking-2507",
+   "url": "https://lmstudio.ai/models/qwen/qwen3-235b-a22b-thinking-2507",
+   "model_type": "Language model",
+   "min_memory_gb": 134,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "235B",
+   "downloads": 646100,
+   "updated_at": "2025-07-25",
+   "sources": [
+    "lmstudio-community/Qwen3-235B-A22B-Thinking-2507-GGUF",
+    "lmstudio-community/Qwen3-235B-A22B-Thinking-2507-MLX-4bit",
+    "lmstudio-community/Qwen3-235B-A22B-Thinking-2507-MLX-6bit",
+    "lmstudio-community/Qwen3-235B-A22B-Thinking-2507-MLX-8bit"
+   ],
+   "family": "qwen3",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3-235B-A22B-Thinking-2507"
+   ]
+  },
+  "openai/gpt-oss-20b": {
+   "id": "openai/gpt-oss-20b",
+   "url": "https://lmstudio.ai/models/openai/gpt-oss-20b",
+   "model_type": "Language model",
+   "min_memory_gb": 12,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "20B",
+   "downloads": 2000000,
+   "updated_at": "2025-08-29",
+   "sources": [
+    "lmstudio-community/gpt-oss-20b-GGUF",
+    "mlx-community/gpt-oss-20b-MXFP4-Q8"
+   ],
+   "family": "gpt-oss",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "openai/gpt-oss-20b"
+   ]
+  },
+  "openai/gpt-oss-120b": {
+   "id": "openai/gpt-oss-120b",
+   "url": "https://lmstudio.ai/models/openai/gpt-oss-120b",
+   "model_type": "Language model",
+   "min_memory_gb": 65,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "120B",
+   "downloads": 2000000,
+   "updated_at": "2025-08-19",
+   "sources": [
+    "lmstudio-community/gpt-oss-120b-GGUF",
+    "lmstudio-community/gpt-oss-120b-mlx-8bit"
+   ],
+   "family": "gpt-oss",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "openai/gpt-oss-120b"
+   ]
+  },
+  "qwen/qwen3-coder-30b": {
+   "id": "qwen/qwen3-coder-30b",
+   "url": "https://lmstudio.ai/models/qwen/qwen3-coder-30b",
+   "model_type": "Language model",
+   "min_memory_gb": 15,
+   "capabilities": [
+    "tool_use"
+   ],
+   "size": "30B",
+   "downloads": 597400,
+   "updated_at": "2025-08-02",
+   "sources": [
+    "lmstudio-community/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+    "lmstudio-community/Qwen3-Coder-30B-A3B-Instruct-MLX-4bit",
+    "lmstudio-community/Qwen3-Coder-30B-A3B-Instruct-MLX-5bit",
+    "lmstudio-community/Qwen3-Coder-30B-A3B-Instruct-MLX-6bit",
+    "lmstudio-community/Qwen3-Coder-30B-A3B-Instruct-MLX-8bit"
+   ],
+   "family": "qwen3-coder",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3-Coder-30B-A3B-Instruct"
+   ]
+  },
+  "qwen/qwen3-coder-480b": {
+   "id": "qwen/qwen3-coder-480b",
+   "url": "https://lmstudio.ai/models/qwen/qwen3-coder-480b",
+   "model_type": "Language model",
+   "min_memory_gb": 250,
+   "capabilities": [
+    "tool_use"
+   ],
+   "size": "480B",
+   "downloads": 597400,
+   "updated_at": "2025-07-31",
+   "sources": [
+    "lmstudio-community/Qwen3-Coder-480B-A35B-Instruct-GGUF",
+    "lmstudio-community/Qwen3-Coder-480B-A35B-Instruct-MLX-4bit",
+    "lmstudio-community/Qwen3-Coder-480B-A35B-Instruct-MLX-6bit",
+    "lmstudio-community/Qwen3-Coder-480B-A35B-Instruct-MLX-8bit"
+   ],
+   "family": "qwen3-coder",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3-Coder-480B-A35B-Instruct"
+   ]
+  },
+  "baidu/ernie-4.5-21b-a3b": {
+   "id": "baidu/ernie-4.5-21b-a3b",
+   "url": "https://lmstudio.ai/models/baidu/ernie-4.5-21b-a3b",
+   "model_type": "Language model",
+   "min_memory_gb": 12,
+   "capabilities": [],
+   "size": "21B",
+   "downloads": 30500,
+   "updated_at": "2025-07-28",
+   "sources": [
+    "lmstudio-community/ERNIE-4.5-21B-A3B-PT-GGUF",
+    "lmstudio-community/ERNIE-4.5-21B-A3B-MLX-4bit",
+    "lmstudio-community/ERNIE-4.5-21B-A3B-MLX-6bit",
+    "lmstudio-community/ERNIE-4.5-21B-A3B-MLX-8bit"
+   ],
+   "family": "ernie-4.5",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "baidu/ERNIE-4.5-21B-A3B-PT"
+   ]
+  },
+  "liquid/lfm2-350m": {
+   "id": "liquid/lfm2-350m",
+   "url": "https://lmstudio.ai/models/liquid/lfm2-350m",
+   "model_type": "Language model",
+   "min_memory_gb": 220,
+   "capabilities": [],
+   "size": "350M",
+   "downloads": 88700,
+   "updated_at": "2025-07-16",
+   "sources": [
+    "LiquidAI/LFM2-350M-GGUF",
+    "lmstudio-community/LFM2-350M-MLX-8bit",
+    "lmstudio-community/LFM2-350M-MLX-bf16",
+    "LiquidAI/LFM2-350M"
+   ],
+   "family": "lfm2",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "LiquidAI/LFM2-350M"
+   ]
+  },
+  "liquid/lfm2-700m": {
+   "id": "liquid/lfm2-700m",
+   "url": "https://lmstudio.ai/models/liquid/lfm2-700m",
+   "model_type": "Language model",
+   "min_memory_gb": 450,
+   "capabilities": [],
+   "size": "700M",
+   "downloads": 88700,
+   "updated_at": "2025-07-16",
+   "sources": [
+    "LiquidAI/LFM2-700M-GGUF",
+    "lmstudio-community/LFM2-700M-MLX-8bit",
+    "lmstudio-community/LFM2-700M-MLX-bf16",
+    "LiquidAI/LFM2-350M"
+   ],
+   "family": "lfm2",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "LiquidAI/LFM2-700M"
+   ]
+  },
+  "liquid/lfm2-1.2b": {
+   "id": "liquid/lfm2-1.2b",
+   "url": "https://lmstudio.ai/models/liquid/lfm2-1.2b",
+   "model_type": "Language model",
+   "min_memory_gb": 700,
+   "capabilities": [],
+   "size": "1.2B",
+   "downloads": 88700,
+   "updated_at": "2025-07-16",
+   "sources": [
+    "LiquidAI/LFM2-1.2B-GGUF",
+    "lmstudio-community/LFM2-1.2B-MLX-8bit",
+    "lmstudio-community/LFM2-1.2B-MLX-bf16",
+    "LiquidAI/LFM2-350M"
+   ],
+   "family": "lfm2",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "LiquidAI/LFM2-1.2B"
+   ]
+  },
+  "liquid/LFM2-350M": {
+   "id": "liquid/LFM2-350M",
+   "url": "https://lmstudio.ai/models/liquid/LFM2-350M",
+   "model_type": "Language model",
+   "min_memory_gb": 220,
+   "capabilities": [],
+   "size": "350M",
+   "downloads": 88700,
+   "updated_at": "2025-07-16",
+   "sources": [
+    "LiquidAI/LFM2-350M-GGUF",
+    "lmstudio-community/LFM2-350M-MLX-8bit",
+    "lmstudio-community/LFM2-350M-MLX-bf16",
+    "LiquidAI/LFM2-350M"
+   ],
+   "family": "lfm2",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "LiquidAI/LFM2-350M"
+   ]
+  },
+  "liquid/LFM2-700M": {
+   "id": "liquid/LFM2-700M",
+   "url": "https://lmstudio.ai/models/liquid/LFM2-700M",
+   "model_type": "Language model",
+   "min_memory_gb": 450,
+   "capabilities": [],
+   "size": "700M",
+   "downloads": 88700,
+   "updated_at": "2025-07-16",
+   "sources": [
+    "LiquidAI/LFM2-700M-GGUF",
+    "lmstudio-community/LFM2-700M-MLX-8bit",
+    "lmstudio-community/LFM2-700M-MLX-bf16",
+    "LiquidAI/LFM2-350M"
+   ],
+   "family": "lfm2",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "LiquidAI/LFM2-700M"
+   ]
+  },
+  "liquid/LFM2-1.2B": {
+   "id": "liquid/LFM2-1.2B",
+   "url": "https://lmstudio.ai/models/liquid/LFM2-1.2B",
+   "model_type": "Language model",
+   "min_memory_gb": 700,
+   "capabilities": [],
+   "size": "1.2B",
+   "downloads": 88700,
+   "updated_at": "2025-07-16",
+   "sources": [
+    "LiquidAI/LFM2-1.2B-GGUF",
+    "lmstudio-community/LFM2-1.2B-MLX-8bit",
+    "lmstudio-community/LFM2-1.2B-MLX-bf16",
+    "LiquidAI/LFM2-350M"
+   ],
+   "family": "lfm2",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "LiquidAI/LFM2-1.2B"
+   ]
+  },
+  "mistralai/devstral-small-2507": {
+   "id": "mistralai/devstral-small-2507",
+   "url": "https://lmstudio.ai/models/mistralai/devstral-small-2507",
+   "model_type": "Language model",
+   "min_memory_gb": 15,
+   "capabilities": [
+    "tool_use"
+   ],
+   "size": "24B",
+   "downloads": 89400,
+   "updated_at": "2025-07-10",
+   "sources": [
+    "lmstudio-community/Devstral-Small-2507-MLX-4bit",
+    "lmstudio-community/Devstral-Small-2507-MLX-6bit",
+    "lmstudio-community/Devstral-Small-2507-MLX-8bit",
+    "lmstudio-community/Devstral-Small-2507-MLX-bf16",
+    "lmstudio-community/Devstral-Small-2507-GGUF"
+   ],
+   "family": "devstral",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "mistralai/Devstral-Small-2507"
+   ]
+  },
+  "mistralai/devstral-small-2505": {
+   "id": "mistralai/devstral-small-2505",
+   "url": "https://lmstudio.ai/models/mistralai/devstral-small-2505",
+   "model_type": "Language model",
+   "min_memory_gb": 19,
+   "capabilities": [],
+   "size": "23.6B",
+   "downloads": 89400,
+   "updated_at": "2025-05-21",
+   "sources": [
+    "lmstudio-community/devstral-small-2505-MLX-4bit",
+    "lmstudio-community/Devstral-Small-2505-GGUF"
+   ],
+   "family": "devstral",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "mistralai/Devstral-Small-2505"
+   ]
+  },
+  "google/gemma-3n-e2b": {
+   "id": "google/gemma-3n-e2b",
+   "url": "https://lmstudio.ai/models/google/gemma-3n-e2b",
+   "model_type": "Language model",
+   "min_memory_gb": 3,
+   "capabilities": [
+    "vision"
+   ],
+   "size": "4.5B",
+   "downloads": 249000,
+   "updated_at": "2025-07-08",
+   "sources": [
+    "lmstudio-community/gemma-3n-E2B-it-text-GGUF",
+    "lmstudio-community/gemma-3n-E2B-it-MLX-4bit",
+    "lmstudio-community/gemma-3n-E2B-it-MLX-6bit",
+    "lmstudio-community/gemma-3n-E2B-it-MLX-8bit",
+    "lmstudio-community/gemma-3n-E2B-it-MLX-bf16"
+   ],
+   "family": "gemma-3n",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "google/gemma-3n-E2B-it"
+   ]
+  },
+  "google/gemma-3n-e4b": {
+   "id": "google/gemma-3n-e4b",
+   "url": "https://lmstudio.ai/models/google/gemma-3n-e4b",
+   "model_type": "Language model",
+   "min_memory_gb": 4,
+   "capabilities": [
+    "vision"
+   ],
+   "size": "6.9B",
+   "downloads": 249000,
+   "updated_at": "2025-07-08",
+   "sources": [
+    "lmstudio-community/gemma-3n-E4B-it-text-GGUF",
+    "lmstudio-community/gemma-3n-E4B-it-MLX-4bit",
+    "lmstudio-community/gemma-3n-E4B-it-MLX-6bit",
+    "lmstudio-community/gemma-3n-E4B-it-MLX-8bit",
+    "lmstudio-community/gemma-3n-E4B-it-MLX-bf16"
+   ],
+   "family": "gemma-3n",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "google/gemma-3n-E4B-it"
+   ]
+  },
+  "mistralai/mistral-small-3.2": {
+   "id": "mistralai/mistral-small-3.2",
+   "url": "https://lmstudio.ai/models/mistralai/mistral-small-3.2",
+   "model_type": "Language model",
+   "min_memory_gb": 14,
+   "capabilities": [
+    "vision"
+   ],
+   "size": "24B",
+   "downloads": 96200,
+   "updated_at": "2025-07-16",
+   "sources": [
+    "lmstudio-community/Mistral-Small-3.2-24B-Instruct-2506-GGUF",
+    "lmstudio-community/Mistral-Small-3.2-24B-Instruct-2506-MLX-4bit",
+    "lmstudio-community/Mistral-Small-3.2-24B-Instruct-2506-MLX-6bit",
+    "lmstudio-community/Mistral-Small-3.2-24B-Instruct-2506-MLX-8bit"
+   ],
+   "family": "mistral-small",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "mistralai/Mistral-Small-3.2-24B-Instruct-2506"
+   ]
+  },
+  "mistralai/magistral-small-2509": {
+   "id": "mistralai/magistral-small-2509",
+   "url": "https://lmstudio.ai/models/mistralai/magistral-small-2509",
+   "model_type": "Language model",
+   "min_memory_gb": 15,
+   "capabilities": [
+    "vision",
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "24B",
+   "downloads": 135400,
+   "updated_at": "2025-09-18",
+   "sources": [
+    "lmstudio-community/Magistral-Small-2509-GGUF",
+    "lmstudio-community/Magistral-Small-2509-MLX-4bit",
+    "lmstudio-community/Magistral-Small-2509-MLX-5bit",
+    "lmstudio-community/Magistral-Small-2509-MLX-6bit",
+    "lmstudio-community/Magistral-Small-2509-MLX-8bit"
+   ],
+   "family": "magistral",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "mistralai/Magistral-Small-2509"
+   ]
+  },
+  "mistralai/magistral-small": {
+   "id": "mistralai/magistral-small",
+   "url": "https://lmstudio.ai/models/mistralai/magistral-small",
+   "model_type": "Language model",
+   "min_memory_gb": 19,
+   "capabilities": [
+    "reasoning"
+   ],
+   "size": "23.6B",
+   "downloads": 135400,
+   "updated_at": "2025-06-10",
+   "sources": [
+    "lmstudio-community/Magistral-Small-2506-GGUF",
+    "lmstudio-community/Magistral-Small-2506-MLX-4bit",
+    "lmstudio-community/magistral-small-2506-mlx-bf16"
+   ],
+   "family": "magistral",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "mistralai/Magistral-Small-2506"
+   ]
+  },
+  "mistralai/mistral-nemo-instruct-2407": {
+   "id": "mistralai/mistral-nemo-instruct-2407",
+   "url": "https://lmstudio.ai/models/mistralai/mistral-nemo-instruct-2407",
+   "model_type": "Language model",
+   "min_memory_gb": 7,
+   "capabilities": [],
+   "size": "12B",
+   "downloads": 78300,
+   "updated_at": "2025-05-24",
+   "sources": [
+    "lmstudio-community/Mistral-Nemo-Instruct-2407-GGUF"
+   ],
+   "family": "mistral-nemo",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "mistralai/Mistral-Nemo-Instruct-2407"
+   ]
+  },
+  "qwen/qwen2.5-vl-3b": {
+   "id": "qwen/qwen2.5-vl-3b",
+   "url": "https://lmstudio.ai/models/qwen/qwen2.5-vl-3b",
+   "model_type": "Language model",
+   "min_memory_gb": 2,
+   "capabilities": [
+    "vision"
+   ],
+   "size": "3B",
+   "downloads": 383900,
+   "updated_at": "2025-05-17",
+   "sources": [
+    "lmstudio-community/Qwen2.5-VL-3B-Instruct-GGUF"
+   ],
+   "family": "qwen2.5-vl",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen2.5-VL-3B-Instruct"
+   ]
+  },
+  "qwen/qwen2.5-vl-32b": {
+   "id": "qwen/qwen2.5-vl-32b",
+   "url": "https://lmstudio.ai/models/qwen/qwen2.5-vl-32b",
+   "model_type": "Language model",
+   "min_memory_gb": 19,
+   "capabilities": [
+    "vision"
+   ],
+   "size": "32B",
+   "downloads": 383900,
+   "updated_at": "2025-05-17",
+   "sources": [
+    "lmstudio-community/Qwen2.5-VL-32B-Instruct-GGUF"
+   ],
+   "family": "qwen2.5-vl",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen2.5-VL-32B-Instruct"
+   ]
+  },
+  "qwen/qwen2.5-vl-72b": {
+   "id": "qwen/qwen2.5-vl-72b",
+   "url": "https://lmstudio.ai/models/qwen/qwen2.5-vl-72b",
+   "model_type": "Language model",
+   "min_memory_gb": 47,
+   "capabilities": [
+    "vision"
+   ],
+   "size": "72B",
+   "downloads": 383900,
+   "updated_at": "2025-05-17",
+   "sources": [
+    "lmstudio-community/Qwen2.5-VL-72B-Instruct-GGUF"
+   ],
+   "family": "qwen2.5-vl",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen2.5-VL-72B-Instruct"
+   ]
+  },
+  "google/gemma-3-4b": {
+   "id": "google/gemma-3-4b",
+   "url": "https://lmstudio.ai/models/google/gemma-3-4b",
+   "model_type": "Language model",
+   "min_memory_gb": 2,
+   "capabilities": [
+    "vision"
+   ],
+   "size": "4B",
+   "downloads": 1500000,
+   "updated_at": "2025-05-24",
+   "sources": [
+    "lmstudio-community/gemma-3-4b-it-GGUF",
+    "lmstudio-community/gemma-3-4B-it-QAT-GGUF",
+    "mlx-community/gemma-3-4b-it-qat-4bit"
+   ],
+   "family": "gemma-3",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "google/gemma-3-4b-it"
+   ]
+  },
+  "google/gemma-3-12b": {
+   "id": "google/gemma-3-12b",
+   "url": "https://lmstudio.ai/models/google/gemma-3-12b",
+   "model_type": "Language model",
+   "min_memory_gb": 11,
+   "capabilities": [
+    "vision",
+    "tool_use"
+   ],
+   "size": "12B",
+   "downloads": 1500000,
+   "updated_at": "2025-07-03",
+   "sources": [
+    "lmstudio-community/gemma-3-12b-it-GGUF",
+    "lmstudio-community/gemma-3-12B-it-QAT-GGUF",
+    "mlx-community/gemma-3-12b-it-qat-4bit"
+   ],
+   "family": "gemma-3",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "google/gemma-3-12b-it"
+   ]
+  },
+  "google/gemma-3-27b": {
+   "id": "google/gemma-3-27b",
+   "url": "https://lmstudio.ai/models/google/gemma-3-27b",
+   "model_type": "Language model",
+   "min_memory_gb": 16,
+   "capabilities": [
+    "vision",
+    "tool_use"
+   ],
+   "size": "27B",
+   "downloads": 1500000,
+   "updated_at": "2025-05-17",
+   "sources": [
+    "lmstudio-community/gemma-3-27B-it-qat-GGUF",
+    "mlx-community/gemma-3-27b-it-qat-4bit"
+   ],
+   "family": "gemma-3",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "google/gemma-3-27b-it",
+    "OpenGVLab/InternVL3-1B-Instruct"
+   ]
+  },
+  "google/gemma-3-270m": {
+   "id": "google/gemma-3-270m",
+   "url": "https://lmstudio.ai/models/google/gemma-3-270m",
+   "model_type": "Language model",
+   "min_memory_gb": 550,
+   "capabilities": [],
+   "size": "270M",
+   "downloads": 1500000,
+   "updated_at": "2025-08-14",
+   "sources": [
+    "lmstudio-community/gemma-3-270m-it-qat-GGUF"
+   ],
+   "family": "gemma-3",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "google/gemma-3-270m-it-qat-q4_0-unquantized"
+   ]
+  },
+  "google/gemma-3-1b": {
+   "id": "google/gemma-3-1b",
+   "url": "https://lmstudio.ai/models/google/gemma-3-1b",
+   "model_type": "Language model",
+   "min_memory_gb": 755,
+   "capabilities": [],
+   "size": "1B",
+   "downloads": 1500000,
+   "updated_at": "2025-05-17",
+   "sources": [
+    "lmstudio-community/gemma-3-1B-it-QAT-GGUF",
+    "mlx-community/gemma-3-1b-it-qat-4bit"
+   ],
+   "family": "gemma-3",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "google/gemma-3-1b-it"
+   ]
+  },
+  "microsoft/phi-4-mini-reasoning": {
+   "id": "microsoft/phi-4-mini-reasoning",
+   "url": "https://lmstudio.ai/models/microsoft/phi-4-mini-reasoning",
+   "model_type": "Language model",
+   "min_memory_gb": 3,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "3.8B",
+   "downloads": 252500,
+   "updated_at": "2025-05-17",
+   "sources": [
+    "lmstudio-community/Phi-4-mini-reasoning-GGUF",
+    "lmstudio-community/Phi-4-mini-reasoning-MLX-4bit"
+   ],
+   "family": "phi-4-reasoning",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "microsoft/Phi-4-mini-reasoning"
+   ]
+  },
+  "microsoft/phi-4-reasoning-plus": {
+   "id": "microsoft/phi-4-reasoning-plus",
+   "url": "https://lmstudio.ai/models/microsoft/phi-4-reasoning-plus",
+   "model_type": "Language model",
+   "min_memory_gb": 8,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "14.7B",
+   "downloads": 252500,
+   "updated_at": "2025-05-17",
+   "sources": [
+    "lmstudio-community/Phi-4-reasoning-plus-GGUF",
+    "lmstudio-community/Phi-4-reasoning-plus-MLX-4bit"
+   ],
+   "family": "phi-4-reasoning",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "microsoft/Phi-4-reasoning-plus"
+   ]
+  },
+  "microsoft/phi-4-reasoning": {
+   "id": "microsoft/phi-4-reasoning",
+   "url": "https://lmstudio.ai/models/microsoft/phi-4-reasoning",
+   "model_type": "Language model",
+   "min_memory_gb": 8,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "14.7B",
+   "downloads": 252500,
+   "updated_at": "2025-05-17",
+   "sources": [
+    "lmstudio-community/Phi-4-reasoning-GGUF",
+    "lmstudio-community/Phi-4-reasoning-MLX-4bit"
+   ],
+   "family": "phi-4-reasoning",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "microsoft/Phi-4-reasoning"
+   ]
+  },
+  "microsoft/phi-4": {
+   "id": "microsoft/phi-4",
+   "url": "https://lmstudio.ai/models/microsoft/phi-4",
+   "model_type": "Language model",
+   "min_memory_gb": 8,
+   "capabilities": [],
+   "size": "14B",
+   "downloads": 56200,
+   "updated_at": "2025-05-24",
+   "sources": [
+    "lmstudio-community/phi-4-GGUF"
+   ],
+   "family": "phi-4",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "microsoft/phi-4"
+   ]
+  },
+  "microsoft/phi-4-mini": {
+   "id": "microsoft/phi-4-mini",
+   "url": "https://lmstudio.ai/models/microsoft/phi-4-mini",
+   "model_type": "Language model",
+   "min_memory_gb": 2,
+   "capabilities": [],
+   "size": "3B",
+   "downloads": 56200,
+   "updated_at": "2025-05-24",
+   "sources": [
+    "lmstudio-community/Phi-4-mini-instruct-GGUF"
+   ],
+   "family": "phi-4",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "microsoft/Phi-4-mini-instruct"
+   ]
+  },
+  "mistralai/codestral-22b-v0.1": {
+   "id": "mistralai/codestral-22b-v0.1",
+   "url": "https://lmstudio.ai/models/mistralai/codestral-22b-v0.1",
+   "model_type": "Language model",
+   "min_memory_gb": 13,
+   "capabilities": [],
+   "size": "22B",
+   "downloads": 77200,
+   "updated_at": "2025-05-24",
+   "sources": [
+    "lmstudio-community/Codestral-22B-v0.1-GGUF"
+   ],
+   "family": "codestral",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "mistralai/Codestral-22B-v0.1"
+   ]
+  },
+  "mistralai/mistral-7b-instruct-v0.3": {
+   "id": "mistralai/mistral-7b-instruct-v0.3",
+   "url": "https://lmstudio.ai/models/mistralai/mistral-7b-instruct-v0.3",
+   "model_type": "Language model",
+   "min_memory_gb": 4,
+   "capabilities": [],
+   "size": "7B",
+   "downloads": 173000,
+   "updated_at": "2025-05-24",
+   "sources": [
+    "lmstudio-community/Mistral-7B-Instruct-v0.3-GGUF"
+   ],
+   "family": "mistral",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "mistralai/Mistral-7B-Instruct-v0.3"
+   ]
+  },
+  "qwen/qwen3-4b": {
+   "id": "qwen/qwen3-4b",
+   "url": "https://lmstudio.ai/models/qwen/qwen3-4b",
+   "model_type": "Language model",
+   "min_memory_gb": 2,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "4B",
+   "downloads": 870900,
+   "updated_at": "2025-05-24",
+   "sources": [
+    "lmstudio-community/Qwen3-4B-GGUF",
+    "lmstudio-community/Qwen3-4B-MLX-4bit",
+    "lmstudio-community/Qwen3-4B-MLX-8bit"
+   ],
+   "family": "qwen3-2504",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3-4B"
+   ]
+  },
+  "qwen/qwen3-8b": {
+   "id": "qwen/qwen3-8b",
+   "url": "https://lmstudio.ai/models/qwen/qwen3-8b",
+   "model_type": "Language model",
+   "min_memory_gb": 5,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "8B",
+   "downloads": 870900,
+   "updated_at": "2025-05-24",
+   "sources": [
+    "lmstudio-community/Qwen3-8B-GGUF",
+    "lmstudio-community/Qwen3-8B-MLX-4bit",
+    "lmstudio-community/Qwen3-8B-MLX-8bit"
+   ],
+   "family": "qwen3-2504",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3-8B"
+   ]
+  },
+  "qwen/qwen3-14b": {
+   "id": "qwen/qwen3-14b",
+   "url": "https://lmstudio.ai/models/qwen/qwen3-14b",
+   "model_type": "Language model",
+   "min_memory_gb": 8,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "14B",
+   "downloads": 870900,
+   "updated_at": "2025-05-24",
+   "sources": [
+    "lmstudio-community/Qwen3-14B-GGUF",
+    "lmstudio-community/Qwen3-14B-MLX-4bit",
+    "lmstudio-community/Qwen3-14B-MLX-8bit"
+   ],
+   "family": "qwen3-2504",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3-14B"
+   ]
+  },
+  "qwen/qwen3-30b-a3b": {
+   "id": "qwen/qwen3-30b-a3b",
+   "url": "https://lmstudio.ai/models/qwen/qwen3-30b-a3b",
+   "model_type": "Language model",
+   "min_memory_gb": 17,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "30B",
+   "downloads": 870900,
+   "updated_at": "2025-05-24",
+   "sources": [
+    "lmstudio-community/Qwen3-30B-A3B-GGUF",
+    "lmstudio-community/Qwen3-30B-A3B-MLX-4bit",
+    "lmstudio-community/Qwen3-30B-A3B-MLX-8bit"
+   ],
+   "family": "qwen3-2504",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3-30B-A3B"
+   ]
+  },
+  "qwen/qwen3-32b": {
+   "id": "qwen/qwen3-32b",
+   "url": "https://lmstudio.ai/models/qwen/qwen3-32b",
+   "model_type": "Language model",
+   "min_memory_gb": 19,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "32B",
+   "downloads": 870900,
+   "updated_at": "2025-05-24",
+   "sources": [
+    "lmstudio-community/Qwen3-32B-GGUF",
+    "lmstudio-community/Qwen3-32B-MLX-4bit",
+    "lmstudio-community/Qwen3-32B-MLX-8bit"
+   ],
+   "family": "qwen3-2504",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3-32B"
+   ]
+  },
+  "qwen/qwen3-235b-a22b": {
+   "id": "qwen/qwen3-235b-a22b",
+   "url": "https://lmstudio.ai/models/qwen/qwen3-235b-a22b",
+   "model_type": "Language model",
+   "min_memory_gb": 134,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "235B",
+   "downloads": 870900,
+   "updated_at": "2025-05-24",
+   "sources": [
+    "lmstudio-community/Qwen3-235B-A22B-GGUF",
+    "mlx-community/Qwen3-235B-A22B-4bit",
+    "mlx-community/Qwen3-235B-A22B-8bit"
+   ],
+   "family": "qwen3-2504",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "Qwen/Qwen3-235B-A22B"
+   ]
+  },
+  "deepseek/deepseek-r1-0528-qwen3-8b": {
+   "id": "deepseek/deepseek-r1-0528-qwen3-8b",
+   "url": "https://lmstudio.ai/models/deepseek/deepseek-r1-0528-qwen3-8b",
+   "model_type": "Language model",
+   "min_memory_gb": 4,
+   "capabilities": [
+    "tool_use",
+    "reasoning"
+   ],
+   "size": "8B",
+   "downloads": 1200000,
+   "updated_at": "2025-05-29",
+   "sources": [
+    "lmstudio-community/DeepSeek-R1-0528-Qwen3-8B-GGUF",
+    "lmstudio-community/DeepSeek-R1-0528-Qwen3-8B-MLX-4bit",
+    "lmstudio-community/DeepSeek-R1-0528-Qwen3-8B-MLX-8bit"
+   ],
+   "family": "deepseek-r1",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B"
+   ]
+  },
+  "deepseek/deepseek-r1-distill-qwen-7b": {
+   "id": "deepseek/deepseek-r1-distill-qwen-7b",
+   "url": "https://lmstudio.ai/models/deepseek/deepseek-r1-distill-qwen-7b",
+   "model_type": "Language model",
+   "min_memory_gb": 4,
+   "capabilities": [],
+   "size": "7B",
+   "downloads": 1200000,
+   "updated_at": "2025-05-24",
+   "sources": [
+    "lmstudio-community/DeepSeek-R1-Distill-Qwen-7B-GGUF"
+   ],
+   "family": "deepseek-r1",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B"
+   ]
+  },
+  "deepseek/deepseek-r1-distill-llama-8b": {
+   "id": "deepseek/deepseek-r1-distill-llama-8b",
+   "url": "https://lmstudio.ai/models/deepseek/deepseek-r1-distill-llama-8b",
+   "model_type": "Language model",
+   "min_memory_gb": 5,
+   "capabilities": [],
+   "size": "8B",
+   "downloads": 1200000,
+   "updated_at": "2025-05-24",
+   "sources": [
+    "lmstudio-community/DeepSeek-R1-Distill-Llama-8B-GGUF"
+   ],
+   "family": "deepseek-r1",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "deepseek-ai/DeepSeek-R1-Distill-Llama-8B"
+   ]
+  },
+  "deepseek/deepseek-r1-distill-qwen-14b": {
+   "id": "deepseek/deepseek-r1-distill-qwen-14b",
+   "url": "https://lmstudio.ai/models/deepseek/deepseek-r1-distill-qwen-14b",
+   "model_type": "Language model",
+   "min_memory_gb": 8,
+   "capabilities": [],
+   "size": "14B",
+   "downloads": 1200000,
+   "updated_at": "2025-05-24",
+   "sources": [
+    "lmstudio-community/DeepSeek-R1-Distill-Qwen-14B-GGUF"
+   ],
+   "family": "deepseek-r1",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B"
+   ]
+  },
+  "deepseek/deepseek-r1-distill-qwen-32b": {
+   "id": "deepseek/deepseek-r1-distill-qwen-32b",
+   "url": "https://lmstudio.ai/models/deepseek/deepseek-r1-distill-qwen-32b",
+   "model_type": "Language model",
+   "min_memory_gb": 19,
+   "capabilities": [],
+   "size": "32B",
+   "downloads": 1200000,
+   "updated_at": "2025-05-24",
+   "sources": [
+    "lmstudio-community/DeepSeek-R1-Distill-Qwen-32B-GGUF"
+   ],
+   "family": "deepseek-r1",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B"
+   ]
+  },
+  "deepseek/deepseek-r1-distill-llama-70b": {
+   "id": "deepseek/deepseek-r1-distill-llama-70b",
+   "url": "https://lmstudio.ai/models/deepseek/deepseek-r1-distill-llama-70b",
+   "model_type": "Language model",
+   "min_memory_gb": 40,
+   "capabilities": [],
+   "size": "70B",
+   "downloads": 1200000,
+   "updated_at": "2025-05-24",
+   "sources": [
+    "lmstudio-community/DeepSeek-R1-Distill-Llama-70B-GGUF"
+   ],
+   "family": "deepseek-r1",
+   "read_at": "2026-12-28T02:57:12.760Z",
+   "base_models": [
+    "deepseek-ai/DeepSeek-R1-Distill-Llama-70B"
+   ]
+  }
+ },
+ "candidates": [
+  {
+   "repo_id": "zai-org/GLM-4.6V-Flash",
+   "upstream_url": "https://huggingface.co/zai-org/GLM-4.6V-Flash",
+   "lmstudio_url": "https://lmstudio.ai/models/zai-org/glm-4.6v-flash",
+   "lmstudio_id": "zai-org/glm-4.6v-flash",
+   "updated_at": "2025-12-19"
+  },
+  {
+   "repo_id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+   "upstream_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
+   "lmstudio_url": "https://lmstudio.ai/models/nvidia/nemotron-3-nano",
+   "lmstudio_id": "nvidia/nemotron-3-nano",
+   "updated_at": "2025-12-16"
+  },
+  {
+   "repo_id": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+   "upstream_url": "https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512",
+   "lmstudio_url": "https://lmstudio.ai/models/mistralai/devstral-small-2-2512",
+   "lmstudio_id": "mistralai/devstral-small-2-2512",
+   "updated_at": "2025-12-13"
+  },
+  {
+   "repo_id": "mistralai/Devstral-2-123B-Instruct-2512",
+   "upstream_url": "https://huggingface.co/mistralai/Devstral-2-123B-Instruct-2512",
+   "lmstudio_url": "https://lmstudio.ai/models/mistralai/devstral-2-2512",
+   "lmstudio_id": "mistralai/devstral-2-2512",
+   "updated_at": "2025-12-12"
+  },
+  {
+   "repo_id": "EssentialAI/rnj-1-instruct",
+   "upstream_url": "https://huggingface.co/EssentialAI/rnj-1-instruct",
+   "lmstudio_url": "https://lmstudio.ai/models/essentialai/rnj-1",
+   "lmstudio_id": "essentialai/rnj-1",
+   "updated_at": "2025-12-10"
+  },
+  {
+   "repo_id": "mistralai/Ministral-3-3B-Instruct-2512-BF16",
+   "upstream_url": "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-BF16",
+   "lmstudio_url": "https://lmstudio.ai/models/mistralai/ministral-3-3b",
+   "lmstudio_id": "mistralai/ministral-3-3b",
+   "updated_at": "2025-12-02"
+  },
+  {
+   "repo_id": "mistralai/Ministral-3-3B-Reasoning-2512",
+   "upstream_url": "https://huggingface.co/mistralai/Ministral-3-3B-Reasoning-2512",
+   "lmstudio_url": "https://lmstudio.ai/models/mistralai/ministral-3-3b-reasoning",
+   "lmstudio_id": "mistralai/ministral-3-3b-reasoning",
+   "updated_at": "2025-12-02"
+  },
+  {
+   "repo_id": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+   "upstream_url": "https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-BF16",
+   "lmstudio_url": "https://lmstudio.ai/models/mistralai/ministral-3-8b",
+   "lmstudio_id": "mistralai/ministral-3-8b",
+   "updated_at": "2025-12-02"
+  },
+  {
+   "repo_id": "mistralai/Ministral-3-8B-Reasoning-2512",
+   "upstream_url": "https://huggingface.co/mistralai/Ministral-3-8B-Reasoning-2512",
+   "lmstudio_url": "https://lmstudio.ai/models/mistralai/ministral-3-8b-reasoning",
+   "lmstudio_id": "mistralai/ministral-3-8b-reasoning",
+   "updated_at": "2025-12-02"
+  },
+  {
+   "repo_id": "mistralai/Ministral-3-14B-Instruct-2512-BF16",
+   "upstream_url": "https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512-BF16",
+   "lmstudio_url": "https://lmstudio.ai/models/mistralai/ministral-3-14b",
+   "lmstudio_id": "mistralai/ministral-3-14b",
+   "updated_at": "2025-12-02"
+  },
+  {
+   "repo_id": "mistralai/Ministral-3-14B-Reasoning-2512",
+   "upstream_url": "https://huggingface.co/mistralai/Ministral-3-14B-Reasoning-2512",
+   "lmstudio_url": "https://lmstudio.ai/models/mistralai/ministral-3-14b-reasoning",
+   "lmstudio_id": "mistralai/ministral-3-14b-reasoning",
+   "updated_at": "2025-12-02"
+  },
+  {
+   "repo_id": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3-next-80b",
+   "lmstudio_id": "qwen/qwen3-next-80b",
+   "updated_at": "2025-12-02"
+  },
+  {
+   "repo_id": "allenai/Olmo-3-7B-Instruct",
+   "upstream_url": "https://huggingface.co/allenai/Olmo-3-7B-Instruct",
+   "lmstudio_url": "https://lmstudio.ai/models/allenai/olmo-3-7b",
+   "lmstudio_id": "allenai/olmo-3-7b",
+   "updated_at": "2025-12-02"
+  },
+  {
+   "repo_id": "allenai/Olmo-3-7B-Think",
+   "upstream_url": "https://huggingface.co/allenai/Olmo-3-7B-Think",
+   "lmstudio_url": "https://lmstudio.ai/models/allenai/olmo-3-7b-think",
+   "lmstudio_id": "allenai/olmo-3-7b-think",
+   "updated_at": "2025-12-02"
+  },
+  {
+   "repo_id": "allenai/Olmo-3-32B-Think",
+   "upstream_url": "https://huggingface.co/allenai/Olmo-3-32B-Think",
+   "lmstudio_url": "https://lmstudio.ai/models/allenai/olmo-3-32b-think",
+   "lmstudio_id": "allenai/olmo-3-32b-think",
+   "updated_at": "2025-12-02"
+  },
+  {
+   "repo_id": "allenai/olmOCR-2-7B-1025",
+   "upstream_url": "https://huggingface.co/allenai/olmOCR-2-7B-1025",
+   "lmstudio_url": "https://lmstudio.ai/models/allenai/olmocr-2-7b",
+   "lmstudio_id": "allenai/olmocr-2-7b",
+   "updated_at": "2025-11-20"
+  },
+  {
+   "repo_id": "ibm-granite/granite-4.0-h-micro",
+   "upstream_url": "https://huggingface.co/ibm-granite/granite-4.0-h-micro",
+   "lmstudio_url": "https://lmstudio.ai/models/ibm/granite-4-h-micro",
+   "lmstudio_id": "ibm/granite-4-h-micro",
+   "updated_at": "2025-11-17"
+  },
+  {
+   "repo_id": "ibm-granite/granite-4.0-micro",
+   "upstream_url": "https://huggingface.co/ibm-granite/granite-4.0-micro",
+   "lmstudio_url": "https://lmstudio.ai/models/ibm/granite-4-micro",
+   "lmstudio_id": "ibm/granite-4-micro",
+   "updated_at": "2025-11-17"
+  },
+  {
+   "repo_id": "ibm-granite/granite-4.0-h-tiny",
+   "upstream_url": "https://huggingface.co/ibm-granite/granite-4.0-h-tiny",
+   "lmstudio_url": "https://lmstudio.ai/models/ibm/granite-4-h-tiny",
+   "lmstudio_id": "ibm/granite-4-h-tiny",
+   "updated_at": "2025-11-17"
+  },
+  {
+   "repo_id": "ibm-granite/granite-4.0-h-small",
+   "upstream_url": "https://huggingface.co/ibm-granite/granite-4.0-h-small",
+   "lmstudio_url": "https://lmstudio.ai/models/ibm/granite-4-h-small",
+   "lmstudio_id": "ibm/granite-4-h-small",
+   "updated_at": "2025-11-17"
+  },
+  {
+   "repo_id": "MiniMaxAI/MiniMax-M2",
+   "upstream_url": "https://huggingface.co/MiniMaxAI/MiniMax-M2",
+   "lmstudio_url": "https://lmstudio.ai/models/minimax/minimax-m2",
+   "lmstudio_id": "minimax/minimax-m2",
+   "updated_at": "2025-11-05"
+  },
+  {
+   "repo_id": "Qwen/Qwen3-VL-2B-Instruct",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3-vl-2b",
+   "lmstudio_id": "qwen/qwen3-vl-2b",
+   "updated_at": "2025-11-04"
+  },
+  {
+   "repo_id": "Qwen/Qwen3-VL-4B-Instruct",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3-vl-4b",
+   "lmstudio_id": "qwen/qwen3-vl-4b",
+   "updated_at": "2025-11-04"
+  },
+  {
+   "repo_id": "Qwen/Qwen3-VL-8B-Instruct",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3-vl-8b",
+   "lmstudio_id": "qwen/qwen3-vl-8b",
+   "updated_at": "2025-11-04"
+  },
+  {
+   "repo_id": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3-VL-30B-A3B-Instruct",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3-vl-30b",
+   "lmstudio_id": "qwen/qwen3-vl-30b",
+   "updated_at": "2025-11-04"
+  },
+  {
+   "repo_id": "Qwen/Qwen3-VL-32B-Instruct",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3-vl-32b",
+   "lmstudio_id": "qwen/qwen3-vl-32b",
+   "updated_at": "2025-11-04"
+  },
+  {
+   "repo_id": "openai/gpt-oss-safeguard-20b",
+   "upstream_url": "https://huggingface.co/openai/gpt-oss-safeguard-20b",
+   "lmstudio_url": "https://lmstudio.ai/models/openai/gpt-oss-safeguard-20b",
+   "lmstudio_id": "openai/gpt-oss-safeguard-20b",
+   "updated_at": "2025-10-29"
+  },
+  {
+   "repo_id": "openai/gpt-oss-safeguard-120b",
+   "upstream_url": "https://huggingface.co/openai/gpt-oss-safeguard-120b",
+   "lmstudio_url": "https://lmstudio.ai/models/openai/gpt-oss-safeguard-120b",
+   "lmstudio_id": "openai/gpt-oss-safeguard-120b",
+   "updated_at": "2025-10-29"
+  },
+  {
+   "repo_id": "Qwen/Qwen3-4B-Instruct-2507",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3-4b-2507",
+   "lmstudio_id": "qwen/qwen3-4b-2507",
+   "updated_at": "2025-09-19"
+  },
+  {
+   "repo_id": "Qwen/Qwen3-4B-Thinking-2507",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3-4b-thinking-2507",
+   "lmstudio_id": "qwen/qwen3-4b-thinking-2507",
+   "updated_at": "2025-09-19"
+  },
+  {
+   "repo_id": "mistralai/Magistral-Small-2509",
+   "upstream_url": "https://huggingface.co/mistralai/Magistral-Small-2509",
+   "lmstudio_url": "https://lmstudio.ai/models/mistralai/magistral-small-2509",
+   "lmstudio_id": "mistralai/magistral-small-2509",
+   "updated_at": "2025-09-18"
+  },
+  {
+   "repo_id": "openai/gpt-oss-20b",
+   "upstream_url": "https://huggingface.co/openai/gpt-oss-20b",
+   "lmstudio_url": "https://lmstudio.ai/models/openai/gpt-oss-20b",
+   "lmstudio_id": "openai/gpt-oss-20b",
+   "updated_at": "2025-08-29"
+  },
+  {
+   "repo_id": "ByteDance-Seed/Seed-OSS-36B-Instruct",
+   "upstream_url": "https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct",
+   "lmstudio_url": "https://lmstudio.ai/models/bytedance/seed-oss-36b",
+   "lmstudio_id": "bytedance/seed-oss-36b",
+   "updated_at": "2025-08-28"
+  },
+  {
+   "repo_id": "openai/gpt-oss-120b",
+   "upstream_url": "https://huggingface.co/openai/gpt-oss-120b",
+   "lmstudio_url": "https://lmstudio.ai/models/openai/gpt-oss-120b",
+   "lmstudio_id": "openai/gpt-oss-120b",
+   "updated_at": "2025-08-19"
+  },
+  {
+   "repo_id": "google/gemma-3-270m-it-qat-q4_0-unquantized",
+   "upstream_url": "https://huggingface.co/google/gemma-3-270m-it-qat-q4_0-unquantized",
+   "lmstudio_url": "https://lmstudio.ai/models/google/gemma-3-270m",
+   "lmstudio_id": "google/gemma-3-270m",
+   "updated_at": "2025-08-14"
+  },
+  {
+   "repo_id": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3-coder-30b",
+   "lmstudio_id": "qwen/qwen3-coder-30b",
+   "updated_at": "2025-08-02"
+  },
+  {
+   "repo_id": "Qwen/Qwen3-Coder-480B-A35B-Instruct",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3-Coder-480B-A35B-Instruct",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3-coder-480b",
+   "lmstudio_id": "qwen/qwen3-coder-480b",
+   "updated_at": "2025-07-31"
+  },
+  {
+   "repo_id": "Qwen/Qwen3-30B-A3B-Thinking-2507",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B-Thinking-2507",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3-30b-a3b-thinking-2507",
+   "lmstudio_id": "qwen/qwen3-30b-a3b-thinking-2507",
+   "updated_at": "2025-07-30"
+  },
+  {
+   "repo_id": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3-30b-a3b-2507",
+   "lmstudio_id": "qwen/qwen3-30b-a3b-2507",
+   "updated_at": "2025-07-29"
+  },
+  {
+   "repo_id": "baidu/ERNIE-4.5-21B-A3B-PT",
+   "upstream_url": "https://huggingface.co/baidu/ERNIE-4.5-21B-A3B-PT",
+   "lmstudio_url": "https://lmstudio.ai/models/baidu/ernie-4.5-21b-a3b",
+   "lmstudio_id": "baidu/ernie-4.5-21b-a3b",
+   "updated_at": "2025-07-28"
+  },
+  {
+   "repo_id": "Qwen/Qwen3-235B-A22B-Thinking-2507",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Thinking-2507",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3-235b-a22b-thinking-2507",
+   "lmstudio_id": "qwen/qwen3-235b-a22b-thinking-2507",
+   "updated_at": "2025-07-25"
+  },
+  {
+   "repo_id": "Qwen/Qwen3-235B-A22B-Instruct-2507",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3-235b-a22b-2507",
+   "lmstudio_id": "qwen/qwen3-235b-a22b-2507",
+   "updated_at": "2025-07-23"
+  },
+  {
+   "repo_id": "LiquidAI/LFM2-350M",
+   "upstream_url": "https://huggingface.co/LiquidAI/LFM2-350M",
+   "lmstudio_url": "https://lmstudio.ai/models/liquid/lfm2-350m",
+   "lmstudio_id": "liquid/lfm2-350m",
+   "updated_at": "2025-07-16"
+  },
+  {
+   "repo_id": "LiquidAI/LFM2-700M",
+   "upstream_url": "https://huggingface.co/LiquidAI/LFM2-700M",
+   "lmstudio_url": "https://lmstudio.ai/models/liquid/lfm2-700m",
+   "lmstudio_id": "liquid/lfm2-700m",
+   "updated_at": "2025-07-16"
+  },
+  {
+   "repo_id": "LiquidAI/LFM2-1.2B",
+   "upstream_url": "https://huggingface.co/LiquidAI/LFM2-1.2B",
+   "lmstudio_url": "https://lmstudio.ai/models/liquid/lfm2-1.2b",
+   "lmstudio_id": "liquid/lfm2-1.2b",
+   "updated_at": "2025-07-16"
+  },
+  {
+   "repo_id": "mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+   "upstream_url": "https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506",
+   "lmstudio_url": "https://lmstudio.ai/models/mistralai/mistral-small-3.2",
+   "lmstudio_id": "mistralai/mistral-small-3.2",
+   "updated_at": "2025-07-16"
+  },
+  {
+   "repo_id": "mistralai/Devstral-Small-2507",
+   "upstream_url": "https://huggingface.co/mistralai/Devstral-Small-2507",
+   "lmstudio_url": "https://lmstudio.ai/models/mistralai/devstral-small-2507",
+   "lmstudio_id": "mistralai/devstral-small-2507",
+   "updated_at": "2025-07-10"
+  },
+  {
+   "repo_id": "google/gemma-3n-E2B-it",
+   "upstream_url": "https://huggingface.co/google/gemma-3n-E2B-it",
+   "lmstudio_url": "https://lmstudio.ai/models/google/gemma-3n-e2b",
+   "lmstudio_id": "google/gemma-3n-e2b",
+   "updated_at": "2025-07-08"
+  },
+  {
+   "repo_id": "google/gemma-3n-E4B-it",
+   "upstream_url": "https://huggingface.co/google/gemma-3n-E4B-it",
+   "lmstudio_url": "https://lmstudio.ai/models/google/gemma-3n-e4b",
+   "lmstudio_id": "google/gemma-3n-e4b",
+   "updated_at": "2025-07-08"
+  },
+  {
+   "repo_id": "google/gemma-3-12b-it",
+   "upstream_url": "https://huggingface.co/google/gemma-3-12b-it",
+   "lmstudio_url": "https://lmstudio.ai/models/google/gemma-3-12b",
+   "lmstudio_id": "google/gemma-3-12b",
+   "updated_at": "2025-07-03"
+  },
+  {
+   "repo_id": "mistralai/Magistral-Small-2506",
+   "upstream_url": "https://huggingface.co/mistralai/Magistral-Small-2506",
+   "lmstudio_url": "https://lmstudio.ai/models/mistralai/magistral-small",
+   "lmstudio_id": "mistralai/magistral-small",
+   "updated_at": "2025-06-10"
+  },
+  {
+   "repo_id": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+   "upstream_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+   "lmstudio_url": "https://lmstudio.ai/models/deepseek/deepseek-r1-0528-qwen3-8b",
+   "lmstudio_id": "deepseek/deepseek-r1-0528-qwen3-8b",
+   "updated_at": "2025-05-29"
+  },
+  {
+   "repo_id": "mistralai/Mistral-Nemo-Instruct-2407",
+   "upstream_url": "https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407",
+   "lmstudio_url": "https://lmstudio.ai/models/mistralai/mistral-nemo-instruct-2407",
+   "lmstudio_id": "mistralai/mistral-nemo-instruct-2407",
+   "updated_at": "2025-05-24"
+  },
+  {
+   "repo_id": "google/gemma-3-4b-it",
+   "upstream_url": "https://huggingface.co/google/gemma-3-4b-it",
+   "lmstudio_url": "https://lmstudio.ai/models/google/gemma-3-4b",
+   "lmstudio_id": "google/gemma-3-4b",
+   "updated_at": "2025-05-24"
+  },
+  {
+   "repo_id": "microsoft/phi-4",
+   "upstream_url": "https://huggingface.co/microsoft/phi-4",
+   "lmstudio_url": "https://lmstudio.ai/models/microsoft/phi-4",
+   "lmstudio_id": "microsoft/phi-4",
+   "updated_at": "2025-05-24"
+  },
+  {
+   "repo_id": "microsoft/Phi-4-mini-instruct",
+   "upstream_url": "https://huggingface.co/microsoft/Phi-4-mini-instruct",
+   "lmstudio_url": "https://lmstudio.ai/models/microsoft/phi-4-mini",
+   "lmstudio_id": "microsoft/phi-4-mini",
+   "updated_at": "2025-05-24"
+  },
+  {
+   "repo_id": "mistralai/Codestral-22B-v0.1",
+   "upstream_url": "https://huggingface.co/mistralai/Codestral-22B-v0.1",
+   "lmstudio_url": "https://lmstudio.ai/models/mistralai/codestral-22b-v0.1",
+   "lmstudio_id": "mistralai/codestral-22b-v0.1",
+   "updated_at": "2025-05-24"
+  },
+  {
+   "repo_id": "mistralai/Mistral-7B-Instruct-v0.3",
+   "upstream_url": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3",
+   "lmstudio_url": "https://lmstudio.ai/models/mistralai/mistral-7b-instruct-v0.3",
+   "lmstudio_id": "mistralai/mistral-7b-instruct-v0.3",
+   "updated_at": "2025-05-24"
+  },
+  {
+   "repo_id": "Qwen/Qwen3-4B",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3-4B",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3-4b",
+   "lmstudio_id": "qwen/qwen3-4b",
+   "updated_at": "2025-05-24"
+  },
+  {
+   "repo_id": "Qwen/Qwen3-8B",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3-8B",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3-8b",
+   "lmstudio_id": "qwen/qwen3-8b",
+   "updated_at": "2025-05-24"
+  },
+  {
+   "repo_id": "Qwen/Qwen3-14B",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3-14B",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3-14b",
+   "lmstudio_id": "qwen/qwen3-14b",
+   "updated_at": "2025-05-24"
+  },
+  {
+   "repo_id": "Qwen/Qwen3-30B-A3B",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3-30b-a3b",
+   "lmstudio_id": "qwen/qwen3-30b-a3b",
+   "updated_at": "2025-05-24"
+  },
+  {
+   "repo_id": "Qwen/Qwen3-32B",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3-32B",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3-32b",
+   "lmstudio_id": "qwen/qwen3-32b",
+   "updated_at": "2025-05-24"
+  },
+  {
+   "repo_id": "Qwen/Qwen3-235B-A22B",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3-235B-A22B",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3-235b-a22b",
+   "lmstudio_id": "qwen/qwen3-235b-a22b",
+   "updated_at": "2025-05-24"
+  },
+  {
+   "repo_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+   "upstream_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+   "lmstudio_url": "https://lmstudio.ai/models/deepseek/deepseek-r1-distill-qwen-7b",
+   "lmstudio_id": "deepseek/deepseek-r1-distill-qwen-7b",
+   "updated_at": "2025-05-24"
+  },
+  {
+   "repo_id": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+   "upstream_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+   "lmstudio_url": "https://lmstudio.ai/models/deepseek/deepseek-r1-distill-llama-8b",
+   "lmstudio_id": "deepseek/deepseek-r1-distill-llama-8b",
+   "updated_at": "2025-05-24"
+  },
+  {
+   "repo_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+   "upstream_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+   "lmstudio_url": "https://lmstudio.ai/models/deepseek/deepseek-r1-distill-qwen-14b",
+   "lmstudio_id": "deepseek/deepseek-r1-distill-qwen-14b",
+   "updated_at": "2025-05-24"
+  },
+  {
+   "repo_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+   "upstream_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+   "lmstudio_url": "https://lmstudio.ai/models/deepseek/deepseek-r1-distill-qwen-32b",
+   "lmstudio_id": "deepseek/deepseek-r1-distill-qwen-32b",
+   "updated_at": "2025-05-24"
+  },
+  {
+   "repo_id": "deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
+   "upstream_url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
+   "lmstudio_url": "https://lmstudio.ai/models/deepseek/deepseek-r1-distill-llama-70b",
+   "lmstudio_id": "deepseek/deepseek-r1-distill-llama-70b",
+   "updated_at": "2025-05-24"
+  },
+  {
+   "repo_id": "mistralai/Devstral-Small-2505",
+   "upstream_url": "https://huggingface.co/mistralai/Devstral-Small-2505",
+   "lmstudio_url": "https://lmstudio.ai/models/mistralai/devstral-small-2505",
+   "lmstudio_id": "mistralai/devstral-small-2505",
+   "updated_at": "2025-05-21"
+  },
+  {
+   "repo_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen2.5-vl-7b",
+   "lmstudio_id": "qwen/qwen2.5-vl-7b",
+   "updated_at": "2025-05-17"
+  },
+  {
+   "repo_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen2.5-vl-3b",
+   "lmstudio_id": "qwen/qwen2.5-vl-3b",
+   "updated_at": "2025-05-17"
+  },
+  {
+   "repo_id": "Qwen/Qwen2.5-VL-32B-Instruct",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen2.5-VL-32B-Instruct",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen2.5-vl-32b",
+   "lmstudio_id": "qwen/qwen2.5-vl-32b",
+   "updated_at": "2025-05-17"
+  },
+  {
+   "repo_id": "Qwen/Qwen2.5-VL-72B-Instruct",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen2.5-VL-72B-Instruct",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen2.5-vl-72b",
+   "lmstudio_id": "qwen/qwen2.5-vl-72b",
+   "updated_at": "2025-05-17"
+  },
+  {
+   "repo_id": "google/gemma-3-27b-it",
+   "upstream_url": "https://huggingface.co/google/gemma-3-27b-it",
+   "lmstudio_url": "https://lmstudio.ai/models/google/gemma-3-27b",
+   "lmstudio_id": "google/gemma-3-27b",
+   "updated_at": "2025-05-17"
+  },
+  {
+   "repo_id": "OpenGVLab/InternVL3-1B-Instruct",
+   "upstream_url": "https://huggingface.co/OpenGVLab/InternVL3-1B-Instruct",
+   "lmstudio_url": "https://lmstudio.ai/models/google/gemma-3-27b",
+   "lmstudio_id": "google/gemma-3-27b",
+   "updated_at": "2025-05-17"
+  },
+  {
+   "repo_id": "google/gemma-3-1b-it",
+   "upstream_url": "https://huggingface.co/google/gemma-3-1b-it",
+   "lmstudio_url": "https://lmstudio.ai/models/google/gemma-3-1b",
+   "lmstudio_id": "google/gemma-3-1b",
+   "updated_at": "2025-05-17"
+  },
+  {
+   "repo_id": "microsoft/Phi-4-mini-reasoning",
+   "upstream_url": "https://huggingface.co/microsoft/Phi-4-mini-reasoning",
+   "lmstudio_url": "https://lmstudio.ai/models/microsoft/phi-4-mini-reasoning",
+   "lmstudio_id": "microsoft/phi-4-mini-reasoning",
+   "updated_at": "2025-05-17"
+  },
+  {
+   "repo_id": "microsoft/Phi-4-reasoning-plus",
+   "upstream_url": "https://huggingface.co/microsoft/Phi-4-reasoning-plus",
+   "lmstudio_url": "https://lmstudio.ai/models/microsoft/phi-4-reasoning-plus",
+   "lmstudio_id": "microsoft/phi-4-reasoning-plus",
+   "updated_at": "2025-05-17"
+  },
+  {
+   "repo_id": "microsoft/Phi-4-reasoning",
+   "upstream_url": "https://huggingface.co/microsoft/Phi-4-reasoning",
+   "lmstudio_url": "https://lmstudio.ai/models/microsoft/phi-4-reasoning",
+   "lmstudio_id": "microsoft/phi-4-reasoning",
+   "updated_at": "2025-05-17"
+  },
+  {
+   "repo_id": "LiquidAI/LFM3-VL-2B",
+   "upstream_url": "https://huggingface.co/LiquidAI/LFM3-VL-2B",
+   "lmstudio_url": "https://lmstudio.ai/models/liquid/lfm3-vl-2b",
+   "lmstudio_id": "liquid/lfm3-vl-2b",
+   "updated_at": "2001-10-27"
+  },
+  {
+   "repo_id": "RecursiveSI/flint",
+   "upstream_url": "https://huggingface.co/RecursiveSI/flint",
+   "lmstudio_url": "https://lmstudio.ai/models/recursivesi/flint",
+   "lmstudio_id": "recursivesi/flint",
+   "updated_at": "2001-10-21"
+  },
+  {
+   "repo_id": "Qwen/Qwen3.8-27B",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3.8-27b",
+   "lmstudio_id": "qwen/qwen3.8-27b",
+   "updated_at": "2001-08-17"
+  },
+  {
+   "repo_id": "google/gemma-4-E2B-it",
+   "upstream_url": "https://huggingface.co/google/gemma-4-E2B-it",
+   "lmstudio_url": "https://lmstudio.ai/models/google/gemma-4-e2b",
+   "lmstudio_id": "google/gemma-4-e2b",
+   "updated_at": "2001-08-04"
+  },
+  {
+   "repo_id": "google/gemma-4-E4B-it",
+   "upstream_url": "https://huggingface.co/google/gemma-4-E4B-it",
+   "lmstudio_url": "https://lmstudio.ai/models/google/gemma-4-e4b",
+   "lmstudio_id": "google/gemma-4-e4b",
+   "updated_at": "2001-08-04"
+  },
+  {
+   "repo_id": "google/gemma-4-12B-it",
+   "upstream_url": "https://huggingface.co/google/gemma-4-12B-it",
+   "lmstudio_url": "https://lmstudio.ai/models/google/gemma-4-12b",
+   "lmstudio_id": "google/gemma-4-12b",
+   "updated_at": "2001-08-04"
+  },
+  {
+   "repo_id": "google/gemma-4-26B-A4B-it",
+   "upstream_url": "https://huggingface.co/google/gemma-4-26B-A4B-it",
+   "lmstudio_url": "https://lmstudio.ai/models/google/gemma-4-26b-a4b",
+   "lmstudio_id": "google/gemma-4-26b-a4b",
+   "updated_at": "2001-08-04"
+  },
+  {
+   "repo_id": "google/gemma-4-31B-it",
+   "upstream_url": "https://huggingface.co/google/gemma-4-31B-it",
+   "lmstudio_url": "https://lmstudio.ai/models/google/gemma-4-31b",
+   "lmstudio_id": "google/gemma-4-31b",
+   "updated_at": "2001-08-04"
+  },
+  {
+   "repo_id": "google/gemma-4-12B-it-qat-q4_0-unquantized",
+   "upstream_url": "https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-unquantized",
+   "lmstudio_url": "https://lmstudio.ai/models/google/gemma-4-12b-qat",
+   "lmstudio_id": "google/gemma-4-12b-qat",
+   "updated_at": "2001-08-04"
+  },
+  {
+   "repo_id": "google/gemma-4-26B-A4B-it-qat-q4_0-unquantized",
+   "upstream_url": "https://huggingface.co/google/gemma-4-26B-A4B-it-qat-q4_0-unquantized",
+   "lmstudio_url": "https://lmstudio.ai/models/google/gemma-4-26b-a4b-qat",
+   "lmstudio_id": "google/gemma-4-26b-a4b-qat",
+   "updated_at": "2001-08-04"
+  },
+  {
+   "repo_id": "google/gemma-4-26B-A4B-it-QAT",
+   "upstream_url": "https://huggingface.co/google/gemma-4-26B-A4B-it-QAT",
+   "lmstudio_url": "https://lmstudio.ai/models/google/gemma-4-26b-a4b-qat",
+   "lmstudio_id": "google/gemma-4-26b-a4b-qat",
+   "updated_at": "2001-08-04"
+  },
+  {
+   "repo_id": "google/gemma-4-31B-it-qat-q4_0-unquantized",
+   "upstream_url": "https://huggingface.co/google/gemma-4-31B-it-qat-q4_0-unquantized",
+   "lmstudio_url": "https://lmstudio.ai/models/google/gemma-4-31b-qat",
+   "lmstudio_id": "google/gemma-4-31b-qat",
+   "updated_at": "2001-08-04"
+  },
+  {
+   "repo_id": "google/gemma-4-E2B-it-qat-q4_0-unquantized",
+   "upstream_url": "https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-unquantized",
+   "lmstudio_url": "https://lmstudio.ai/models/google/gemma-4-e2b-qat",
+   "lmstudio_id": "google/gemma-4-e2b-qat",
+   "updated_at": "2001-08-04"
+  },
+  {
+   "repo_id": "google/gemma-4-E4B-it-qat-q4_0-unquantized",
+   "upstream_url": "https://huggingface.co/google/gemma-4-E4B-it-qat-q4_0-unquantized",
+   "lmstudio_url": "https://lmstudio.ai/models/google/gemma-4-e4b-qat",
+   "lmstudio_id": "google/gemma-4-e4b-qat",
+   "updated_at": "2001-08-04"
+  },
+  {
+   "repo_id": "deepseek-ai/DeepSeek-V4-Flash-0731",
+   "upstream_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731",
+   "lmstudio_url": "https://lmstudio.ai/models/deepseek/deepseek-v4-flash",
+   "lmstudio_id": "deepseek/deepseek-v4-flash",
+   "updated_at": "2001-08-01"
+  },
+  {
+   "repo_id": "prism-ml/Bonsai-27B-unpacked",
+   "upstream_url": "https://huggingface.co/prism-ml/Bonsai-27B-unpacked",
+   "lmstudio_url": "https://lmstudio.ai/models/prism-ml/bonsai-27b",
+   "lmstudio_id": "prism-ml/bonsai-27b",
+   "updated_at": "2001-07-31"
+  },
+  {
+   "repo_id": "Qwen/Qwen3.6-27B",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3.6-27B",
+   "lmstudio_url": "https://lmstudio.ai/models/prism-ml/bonsai-27b",
+   "lmstudio_id": "prism-ml/bonsai-27b",
+   "updated_at": "2001-07-31"
+  },
+  {
+   "repo_id": "poolside/Laguna-S-2.1",
+   "upstream_url": "https://huggingface.co/poolside/Laguna-S-2.1",
+   "lmstudio_url": "https://lmstudio.ai/models/poolside/laguna-s-2.1",
+   "lmstudio_id": "poolside/laguna-s-2.1",
+   "updated_at": "2001-07-29"
+  },
+  {
+   "repo_id": "Qwen/Qwen3.6-35B-A3B",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3.6-35B-A3B",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3.6-35b-a3b",
+   "lmstudio_id": "qwen/qwen3.6-35b-a3b",
+   "updated_at": "2001-06-03"
+  },
+  {
+   "repo_id": "Qwen/Qwen3.5-9B",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3.5-9B",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3.5-9b",
+   "lmstudio_id": "qwen/qwen3.5-9b",
+   "updated_at": "2001-06-03"
+  },
+  {
+   "repo_id": "Qwen/Qwen3.5-2B",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3.5-2B",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3.5-2b",
+   "lmstudio_id": "qwen/qwen3.5-2b",
+   "updated_at": "2001-06-03"
+  },
+  {
+   "repo_id": "Qwen/Qwen3.5-4B",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3.5-4B",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3.5-4b",
+   "lmstudio_id": "qwen/qwen3.5-4b",
+   "updated_at": "2001-06-03"
+  },
+  {
+   "repo_id": "ibm-granite/granite-4.1-8b",
+   "upstream_url": "https://huggingface.co/ibm-granite/granite-4.1-8b",
+   "lmstudio_url": "https://lmstudio.ai/models/ibm/granite-4.1-8b",
+   "lmstudio_id": "ibm/granite-4.1-8b",
+   "updated_at": "2001-05-06"
+  },
+  {
+   "repo_id": "ibm-granite/granite-4.1-3b",
+   "upstream_url": "https://huggingface.co/ibm-granite/granite-4.1-3b",
+   "lmstudio_url": "https://lmstudio.ai/models/ibm/granite-4.1-3b",
+   "lmstudio_id": "ibm/granite-4.1-3b",
+   "updated_at": "2001-05-06"
+  },
+  {
+   "repo_id": "ibm-granite/granite-4.1-30b",
+   "upstream_url": "https://huggingface.co/ibm-granite/granite-4.1-30b",
+   "lmstudio_url": "https://lmstudio.ai/models/ibm/granite-4.1-30b",
+   "lmstudio_id": "ibm/granite-4.1-30b",
+   "updated_at": "2001-05-06"
+  },
+  {
+   "repo_id": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+   "upstream_url": "https://huggingface.co/nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+   "lmstudio_url": "https://lmstudio.ai/models/nvidia/nemotron-3-nano-omni",
+   "lmstudio_id": "nvidia/nemotron-3-nano-omni",
+   "updated_at": "2001-04-28"
+  },
+  {
+   "repo_id": "Qwen/Qwen3.5-27B",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3.5-27B",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3.5-27b",
+   "lmstudio_id": "qwen/qwen3.5-27b",
+   "updated_at": "2001-03-23"
+  },
+  {
+   "repo_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+   "upstream_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+   "lmstudio_url": "https://lmstudio.ai/models/nvidia/nemotron-3-super",
+   "lmstudio_id": "nvidia/nemotron-3-super",
+   "updated_at": "2001-03-11"
+  },
+  {
+   "repo_id": "Qwen/Qwen3.5-35B-A3B",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3.5-35B-A3B",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3.5-35b-a3b",
+   "lmstudio_id": "qwen/qwen3.5-35b-a3b",
+   "updated_at": "2001-02-24"
+  },
+  {
+   "repo_id": "LiquidAI/LFM2-24B-A2B",
+   "upstream_url": "https://huggingface.co/LiquidAI/LFM2-24B-A2B",
+   "lmstudio_url": "https://lmstudio.ai/models/liquid/lfm2-24b-a2b",
+   "lmstudio_id": "liquid/lfm2-24b-a2b",
+   "updated_at": "2001-02-24"
+  },
+  {
+   "repo_id": "Qwen/Qwen3-Coder-Next",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen3-Coder-Next",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen3-coder-next",
+   "lmstudio_id": "qwen/qwen3-coder-next",
+   "updated_at": "2001-02-03"
+  },
+  {
+   "repo_id": "zai-org/GLM-4.7-Flash",
+   "upstream_url": "https://huggingface.co/zai-org/GLM-4.7-Flash",
+   "lmstudio_url": "https://lmstudio.ai/models/zai-org/glm-4.7-flash",
+   "lmstudio_id": "zai-org/glm-4.7-flash",
+   "updated_at": "2001-01-20"
+  },
+  {
+   "repo_id": "meta-models/Muse-Glimmer-1.5-30B-INT4",
+   "upstream_url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-INT4",
+   "lmstudio_url": "https://lmstudio.ai/models/meta/muse-glimmer-1.5",
+   "lmstudio_id": "meta/muse-glimmer-1.5",
+   "updated_at": null
+  },
+  {
+   "repo_id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "upstream_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+   "lmstudio_url": "https://lmstudio.ai/models/mistralai/mistral-5-nano-preview",
+   "lmstudio_id": "mistralai/mistral-5-nano-preview",
+   "updated_at": null
+  },
+  {
+   "repo_id": "Qwen/Qwen4-35B-A3B",
+   "upstream_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+   "lmstudio_url": "https://lmstudio.ai/models/qwen/qwen4-35b-a3b",
+   "lmstudio_id": "qwen/qwen4-35b-a3b",
+   "updated_at": null
+  },
+  {
+   "repo_id": "thinkingmachines/Inkling-2-Mini",
+   "upstream_url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+   "lmstudio_url": "https://lmstudio.ai/models/thinkingmachines/inkling-2-mini",
+   "lmstudio_id": "thinkingmachines/inkling-2-mini",
+   "updated_at": null
+  }
+ ]
+}
