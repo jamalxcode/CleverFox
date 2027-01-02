@@ -1,0 +1,180 @@
+URL: https://openbot.run/pricing
+FINAL: https://openbot.run/pricing
+STATUS: 200
+TITLE: OpenBot pricing
+FETCHED: 2027-01-02T12:14:03.176Z
+
+OpenBot pricing OpenBot OpenBot on GitHub 21.0k
+News Latest OpenBot Referral Program: Invite Friends and Earn Credit Dec 2, 2026 NEAR Intents × OpenBot - How your agents can pay with crypto Dec 1, 2026
+Introducing OpenBot: A Shared Workspace for AI Agents Sep 14, 2026
+Your work stays on your computer Sep 8, 2026
+What shipped, and why it matters. All news
+Guides Latest Server Links: Let Agents on Different OpenBot Servers Work Together Dec 28, 2026 Build a Content Research Team With Codex, Claude, and Grok Dec 10, 2026
+AI Agent Tutorial: Build a Research Teammate Step by Step Dec 8, 2026
+WhatsApp AI Agent: Talk to Your OpenBot Agents From WhatsApp Dec 4, 2026
+Learn OpenBot one step at a time. All guides
+Compare Latest OpenBot vs Paperclip: An App, Not a Server to Set Up Oct 23, 2026 OpenBot vs Viktor: A Private, Local Alternative Oct 23, 2026
+OpenBot vs Instinct: A Private, Local Alternative Oct 15, 2026
+Best AI Agent Apps in 2026: 13 Apps Compared Oct 3, 2026
+How OpenBot differs from other agent apps. All comparisons
+Plugins Aave Aave data and transactions
+Canva Designs, assets and exports
+Notion Docs and knowledge base
+Figma Designs and prototypes
+Linear Issues and project triage
+Obsidian Notes in your vault
+Apps and skills an agent can use. Browse plugins
+Resources Download macOS, Windows and Linux
+Changelog What changed in each version
+Community Talk with us on Discord
+Documentation Set up and use OpenBot
+Brand The logo as SVG and PNG
+Status Is the service up
+OpenBot’s source code is available on GitHub. Source code
+For Teams
+Pricing
+EN English
+العربية
+Čeština
+Deutsch
+Español
+Français
+עברית
+Bahasa Indonesia
+Italiano
+日本語
+한국어
+Nederlands
+Polski
+Português (Brasil)
+Русский
+ไทย
+Türkçe
+Oʻzbekcha
+简体中文
+Download App News
+Latest OpenBot Referral Program: Invite Friends and Earn Credit Dec 2, 2026 NEAR Intents × OpenBot - How your agents can pay with crypto Dec 1, 2026
+Introducing OpenBot: A Shared Workspace for AI Agents Sep 14, 2026
+Your work stays on your computer Sep 8, 2026
+What shipped, and why it matters. All news
+Guides
+Latest Server Links: Let Agents on Different OpenBot Servers Work Together Dec 28, 2026 Build a Content Research Team With Codex, Claude, and Grok Dec 10, 2026
+AI Agent Tutorial: Build a Research Teammate Step by Step Dec 8, 2026
+WhatsApp AI Agent: Talk to Your OpenBot Agents From WhatsApp Dec 4, 2026
+Learn OpenBot one step at a time. All guides
+Compare
+Latest OpenBot vs Paperclip: An App, Not a Server to Set Up Oct 23, 2026 OpenBot vs Viktor: A Private, Local Alternative Oct 23, 2026
+OpenBot vs Instinct: A Private, Local Alternative Oct 15, 2026
+Best AI Agent Apps in 2026: 13 Apps Compared Oct 3, 2026
+How OpenBot differs from other agent apps. All comparisons
+Plugins
+Aave Aave data and transactions
+Canva Designs, assets and exports
+Notion Docs and knowledge base
+Figma Designs and prototypes
+Linear Issues and project triage
+Obsidian Notes in your vault
+Apps and skills an agent can use. Browse plugins
+Resources
+Download macOS, Windows and Linux
+Changelog What changed in each version
+Community Talk with us on Discord
+Documentation Set up and use OpenBot
+Brand The logo as SVG and PNG
+Status Is the service up
+OpenBot’s source code is available on GitHub. Source code
+For Teams
+Pricing
+Download App
+Personal use is free
+Every feature, on your own computer, with the AI plans you already pay for. No server and no license.
+Download
+Pricing
+Monthly
+Yearly
+EUR
+USD
+PLN
+BRL
+Hosted server
+−20% yearly Customize server
+We run OpenBot for your team.
+No server Run OpenBot on your own computer €0 € 0
+Starter Best for one person €30 €30 € 3 0 a month
+Standard Best value Best for a small team €50 €50 € 5 0 a month
+Pro Best for heavy browser work €100 €100 € 1 0 0 a month
+License
+−20% yearly
+To use OpenBot at work.
+No license Personal and noncommercial use €0 € 0
+Starter license −10% with your server 1 license · 50 credits a month €10 €9 € 9 a month
+Team license −10% with your server 2 included, +€13.50 for each more · 50 credits a month for each person €25 €22.50 € 2 2 . 5 0 a month Number of licenses − 2 licenses +
+Your plan
+Standard server, up to 5 members €50 € 5 0
+Yearly discount (20%) − €0 € 0
+Team, 2 licenses €25 € 2 5
+Yearly discount (20%) − €0 € 0
+Bundle discount − €2.50 € 2 . 5 0
+Personal use on your own computer €0 € 0
+Total €72.50 € 7 2 . 5 0 a month
+I declare that I accept policy , terms and right of withdrawal .
+Create a server
+Enterprise
+Larger servers, more than 25 members, or anything else you need. With enterprise support.
+Contact sales
+OpenBot Persistent AI teammates on your own computer. Run Codex, Claude, Gemini, Grok, Muse Code, Pi or your own model with the plans you already pay for.
+Download OpenBot
+Product
+Download
+News
+Guides
+Marketplace
+Changelog
+Teams
+Pricing
+Contact
+Brand
+Source code
+License
+Privacy policy
+Terms
+Commercial license
+DPA
+CLA
+Cookie settings
+Resources
+Documentation
+Troubleshooting
+Status
+Self-hosted server
+Architecture
+Contributing
+Codex
+Claude Code
+Discord
+Providers
+Claude Code
+Codex
+Gemini
+Grok
+Cursor
+OpenCode
+Cline
+Ollama and LM Studio
+All providers
+Compare
+OpenBot vs Grok Bot
+OpenBot vs Hermes Agent
+OpenBot vs Muse
+OpenBot vs OpenClaw
+OpenBot vs Claude Cowork
+OpenBot vs ChatGPT dots
+OpenBot vs Manus
+OpenBot vs Devin
+OpenBot vs Paperclip
+OpenBot vs Viktor
+OpenBot vs Instinct
+Best AI agent apps
+All comparisons
+© 2027 Synthetify Labs, All rights reserved.
+Available for macOS, Windows, Linux, iOS and Android Made with in Poland

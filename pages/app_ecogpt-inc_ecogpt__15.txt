@@ -1,0 +1,73 @@
+URL: https://eco.ai/help
+FINAL: https://eco.ai/help
+STATUS: 200
+TITLE: Help Center · Eco
+FETCHED: 2027-01-02T12:15:41.070Z
+
+Help Center · Eco Skip to content About Apply Trees
+Chat Menu How can we help ?
+Search help articles
+Something not working?
+A reply didn’t arrive
+The app is slow or crashing
+Problems signing in
+Pro isn’t showing after I paid
+Cancel where you paid.
+On the web
+Cancel Refund
+On iPhone
+Cancel Refund
+On Android
+Cancel Refund
+Browse by topic
+First steps 4 4 articles Getting started with Eco
+Free and Pro: what each plan includes
+Share feedback and ideas
+What support can help with
+Account 11 11 articles Problems signing in
+Change the email on your account
+The confirmation email didn’t arrive
+Delete your account
+Export your data
+Find archived chats
+Delete a chat
+Manage your published websites
+Manage scheduled tasks
+Manage memory
+Switch between Personal and a work space
+Billing 10 10 articles Cancel a subscription bought on the web
+Cancel a subscription on iPhone
+Cancel a subscription on Android
+Get a refund from Apple
+Get a refund from Google Play
+Free trials
+Pro isn’t showing after I paid
+My subscription belongs to another account
+I was charged and don’t know why
+Pro isn’t available in my region
+Chat 10 10 articles Replies in the wrong language
+A reply didn’t arrive
+The app says “Update required”
+The app is slow or crashing
+Voice
+Creating and editing images
+Uploads and storage
+Getting better answers
+Ads
+Service status and outages
+Privacy and safety 10 10 articles Shared links
+Privacy basics
+How Eco uses your location
+Use Eco in your browser (Chrome and Edge)
+Get help now
+Report abuse
+Information for parents and guardians
+How to inspect AI media metadata
+Copyright
+Accessibility
+Trees 2 2 articles How trees work
+Our environmental claims
+Policies 1 1 article Usage limits
+Still need help?
+Contact support Or email support@ecogpt.com .
+© 2026 EcoGPT · a Delaware Public Benefit Corporation Download Advertise Blog Help Apply Creators Media kit Bug bounty Contact Terms Privacy

@@ -1,0 +1,366 @@
+URL: https://proton.me/lumo
+FINAL: https://proton.me/lumo
+STATUS: 200
+TITLE: About Lumo, the privacy-first AI assistant | Proton
+FETCHED: 2027-01-02T12:14:04.310Z
+
+About Lumo, the privacy-first AI assistant | Proton Close
+Private AI chat app
+Get
+Features
+Download
+Pricing
+Business
+API
+Discover Proton
+Features
+Lumo AI Security Personalization Image generation Productivity Lumo Code
+Switch from
+ChatGPT Gemini Copilot DeepSeek
+Resources
+Lumo AI news What everyone should know about AI What does AI know about you?
+Pricing
+Compare plans
+Support
+Product support
+Lumo AI
+AI that respects your privacy
+Start a chat (new window)
+Mobile apps
+iOS (new window) Android (new window)
+Desktop apps
+macOS Windows Linux
+Web app
+Open web app (new window)
+All Lumo AI apps
+Scan with your phone to get the app
+Encrypted email Proton Mail VP N Proton VPN (new window) Cloud storage Proton Drive Password manager Proton Pass AI assistant Lumo AI
+Video conferencing Proton Meet Private translation Proton Translate (new window) Private scheduling Proton Calendar Collaborative documents Proton Docs Collaborative spreadsheets Proton Sheets
+Two-factor authenticator Proton Authenticator Bitcoin wallet Proton Wallet Encrypted notes Standard Notes (new window) Hide-my-email aliases SimpleLogin (new window)
+Business
+Proton for Business
+Company
+About us Impact Social media Open source Team Careers We’re hiring Proton Foundation Proton blog Proton homepage
+Change language EN
+Start a chat (new window)
+Sign in
+Open menu
+The confidential AI chat assistant
+AI should empower you, not exploit you for your data
+Ask anything to Lumo
+Warning: Max 1,800 characters. Shorten your input or start a chat (new window) .
+Chat with Lumo
+Private business AI
+Trusted by over 100 million users and organizations
+Built and based in Europe
+Best Inventions of 2025
+AI where every conversation is private
+Millions rely on popular AI chat tools to simplify their lives — often unaware that every message, idea, and piece of sensitive information can be harvested, stored, and sold. Lumo gives you the power of AI with one key difference: All conversations with Lumo are stored with zero-access encryption, so no one (not even Proton) can access them.
+Lumo is created by the scientists behind Proton Mail , Proton VPN (new window) , and the nonprofit Proton Foundation .
+Chat with Lumo
+*:last-child]:mb-0 flex w-full flex-col items-stretch text-start"> Your chats are yours and yours alone
+The questions you ask Lumo — about your work, your health, or your ideas — aren’t accessible to us. So they can never be used to target ads, shape what you see online, or build a personal profile that third parties could exploit.
+Chat with Lumo
+Safeguarded by advanced security
+Your conversations are saved with zero-access encryption so that you’re the only one who can read them. Proton can never see them, and neither can anyone else.
+See Lumo’s security model
+With transparent code you can trust
+Unlike with other AI assistants, Lumo’s code is fully open source, so anyone can verify that it’s private and secure — and that we never use your data to train AI models.
+Explore Lumo’s code
+And the confidence that you’re in control
+We don’t (and can’t) share your information with anyone, including advertisers and governments. And Lumo is a European service that complies with GDPR, so you can delete your account at any time.
+See how we protect your data
+What makes Lumo different
+Our approach proves AI can benefit society without compromising your data. See how Lumo compares with other AI chat assistants.
+Compare Lumo with:
+Gemini Copilot OpenAI Claude
+Comparison table between Lumo AI, Gemini, Copilot, Open AI and Deepseek
+Lumo AI
+Gemini
+Copilot
+OpenAI
+Claude
+Never uses your data to train AI
+Yes
+No
+No
+No
+No
+Does not log your chats
+Yes
+No
+No
+No
+No
+Can’t share your data with anyone
+Yes
+No
+No
+No
+No
+Has an ad-free business model
+Yes
+No
+No
+No
+Yes
+Based in a high-privacy jurisdiction
+Yes
+No
+No
+No
+No
+Opens source code to the public
+Yes
+No
+No
+No
+No
+Start a chat
+Get even more from Lumo
+Upgrade to Lumo Plus to get unlimited chats and the fastest responses — and to support our mission to build an internet that empowers digital freedom.
+Personal Business
+Monthly Yearly
+Free
+Try Lumo
+$0.00
+Get Lumo Free
+No credit card required
+Includes:
+Limited messages and chat history
+Limited skills, projects, and scheduled tasks
+Limited image generation
+Lumo Code
+23% off
+Lumo Basic
+For everyday chats
+$12.99
+$9.99 /month
+Get Lumo Basic
+30-day money-back guarantee
+Everything in Free, and:
+More usage
+More image generation
+More skills, projects, and scheduled tasks
+Billed at $119.88 every 12 months.
+Recommended
+20% off
+Lumo Plus
+For getting more done
+$24.99
+$19.99 /month
+Get Lumo Plus
+30-day money-back guarantee
+Everything in Basic, and:
+2x Basic usage
+Extended image generation
+Maximum skills and projects
+Billed at $239.88 every 12 months.
+20% off
+Lumo Ultra
+For coding and building
+$49.99
+$39.99 /month
+Get Lumo Ultra
+30-day money-back guarantee
+Everything in Plus, and:
+5x Plus usage
+Maximum image generation
+API access with $50 a month credit
+Billed at $479.88 every 12 months.
+20% off
+Lumo Professional
+Private AI for your team
+$14.99
+$11.99 /user per month
+Buy now
+Add on Lumo Professional to any Proton Business plan
+Flexible usage across Lumo
+Maximum skills, projects, and scheduled tasks
+Image generation
+Lumo Code
+API access
+Administrative tools and SSO
+Billed at $143.88 every 12 months.
+Taxes may apply.
+20% off
+Workspace Premium
+Private AI and a complete workspace for your business
+$24.99
+$19.99 /user per month
+Buy now
+Get Lumo Professional with all Proton for Business apps and premium features
+3 TB storage per user
+20 custom email domains
+Secure mail and calendar
+Appointment scheduling
+Cloud storage and file sharing
+Document & spreadsheet editor
+Video meetings, 250 participants
+VPN with ad-blocker and malware protection
+Password manager with team vaults
+Data retention policies
+Billed at $239.88 every 12 months.
+Taxes may apply.
+What Lumo can help you do
+Reclaim hours lost to time-consuming tasks and give them back to what truly matters: your loved ones, your passions, your peace of mind. Lumo empowers you with AI, while keeping your data strictly yours.
+Create visuals Dive deeper Scheduled Get organized Analyze data Work smarter Visualize instantly
+Create images
+Turn descriptions into images in seconds. Refine and iterate until every detail matches your vision. Your ideas will never be reused by Lumo’s model to inspire someone else’s design.
+Dive deeper
+Get clear, personalized answers to complex questions in seconds. Gain new insights, explore ideas, and get real-time information with built-in web search knowing your queries are never used for targeted ads.
+Stay on schedule
+Set up a morning inbox summary, a weekly news recap, or a monthly breakdown of your expenditures. Lumo takes care of it on time, every time. Your data stays protected the whole way with you in control of every action.
+Get organized
+Turn a chaotic workload into a clear, prioritized plan with one prompt. Get support for visa renewals, tax filing, or school applications without putting sensitive documents and information at risk.
+Analyze data
+Make sense of confidential reports and research findings in seconds. Extract key insights, uncover trends, and summarize data with the confidence that your information won’t appear in future AI outputs.
+Work smarter
+Review code, manage projects, and explore big ideas with full context. Link files and folders from Proton Drive to work efficiently, securely, and without compromising sensitive data.
+Visualize instantly
+Transform spreadsheets and reports into presentation-ready visuals with a single prompt. Spot trends and outliers, compare results, and share what matters while keeping your data private.
+For Business
+Power your business with a confidential AI assistant
+Whether you’re drafting contracts, analyzing data, or exploring new ideas, Lumo for Business keeps your team’s conversations encrypted and under your control.
+Get Lumo for Business
+Built and based in Europe
+Thanks to our legal home, Lumo benefits from robust privacy protections, free from Big Tech surveillance and outside of US jurisdiction.
+Connect with Lumo on social
+It’s the only place anyone will see your conversations.
+@recant731
+on X
+Just got Lumo to help plan out a road trip, with detailed routes and budgets for stays and my car on fuel. @ProtonPrivacy already had me stoked and now @asklumo has too.
+@markruffalo
+via Instagram comment
+There are other chat apps you can use that are actually just as good, cheaper or more private that don’t fund evil in the world. Lumo from ProtonMail comes to mind
+@banasnap.bsky.social‬
+on Bluesky
+Promising premise: a privacy-first AI is exactly what the current landscape was missing. With most services dominated by US and Chinese companies, having a European-based option, from a team already well-versed in online privacy, fills a much-needed gap. Looking forward to trying Lumo.
+tintreack
+on Reddit
+This is pretty awesome, and the mascot is kind of adorable. I really love the branding of this. Also, as a visionary user who has to use ChatGPT for his workflow, thank you. I can finally get rid of that. I&#x27;ve been testing it out, it&#x27;s pretty great! Nice job team.
+Previous slide
+Next slide
+Explore our guide to AI to understand how AI works, what it knows about you, and how to use it privately.
+Learn about AI See what AI knows about you
+Frequently asked questions
+What is the best AI chat assistant for privacy?
+View details
+Lumo stands out as the best AI chat assistant for privacy because it uses zero-access encryption to keep your conversation history secure. Unlike other AI chat assistants, Lumo doesn’t log your data, so it’s only accessible on your devices. No one else can read it, not even Proton. Lumo’s private AI chat approach ensures your data stays private.
+Can I use Lumo as an AI chat without logging in or signing up?
+View details
+Yes, you can connect to Lumo through Tor and use guest access for anonymous AI chat — with no need to log in or create a Proton account — allowing for quick, easy access. However, if you want unlimited chats and faster responses, you can upgrade to Lumo Plus.
+How does Lumo compare with other AI tools like ChatGPT?
+View details
+Lumo is a privacy-first ChatGPT alternative that offers the power of AI without compromising your data security. It’s a private AI chat assistant that doesn’t store your chats or use them to train the language models. Since Lumo doesn’t keep any logs of your conversation history, it can’t share your data with third parties like ChatGPT and other AI tools do.
+Is Lumo a safe and secure AI chat assistant?
+View details
+Yes, Lumo is one of the safest AI chat assistants available, thanks to zero-access encryption and Proton’s strict no-logs policy. Your conversations aren’t used for training, and your history can only be decrypted on your device, so your chats stay totally private and for your eyes only.
+Privacy by default
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+Proton AG Route de la Galaise 32
+1228 Plan-les-Ouates
+Geneva, Switzerland
+Products Proton Mail
+Proton Calendar
+Proton Drive
+Proton VPN (new window)
+Proton Pass
+Proton Wallet
+Proton Docs
+Proton Sheets New
+Proton Authenticator
+Proton Meet New
+Proton Translate (new window) New
+Lumo AI
+Standard Notes (new window)
+Simple Login (new window)
+Proton for Business
+Pricing
+Switch to Proton
+Products
+Proton Mail
+Proton Calendar
+Proton Drive
+Proton VPN (new window)
+Proton Pass
+Proton Wallet
+Proton Docs
+Proton Sheets New
+Proton Authenticator
+Proton Meet New
+Proton Translate (new window) New
+Lumo AI
+Standard Notes (new window)
+Simple Login (new window)
+Proton for Business
+Pricing
+Switch to Proton
+Privacy Password generator
+Username generator
+Tor
+Open source
+Student discount
+Special reports
+Proton vs. competitors
+Privacy
+Password generator
+Username generator
+Tor
+Open source
+Student discount
+Special reports
+Proton vs. competitors
+Company About us
+Team
+Impact
+Proton Foundation
+Careers We’re hiring
+Shop (new window)
+Donate
+Blog
+Company
+About us
+Team
+Impact
+Proton Foundation
+Careers We’re hiring
+Shop (new window)
+Donate
+Blog
+Connect Social media
+Help and support
+Partners and affiliates
+Referral program
+Press and media
+Contact us
+Connect
+Social media
+Help and support
+Partners and affiliates
+Referral program
+Press and media
+Contact us
+English
+System status (new window)
+Report abuse
+Report a problem
+Report a security issue
+Request a feature (new window)
+English
+Privacy Policy
+Terms & conditions
+Transparency report
+© 2026 Proton AG. All rights reserved.

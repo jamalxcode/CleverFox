@@ -1,0 +1,192 @@
+URL: https://bearly.ai/docs/platform/billing/
+FINAL: https://bearly.ai/docs/platform/billing/
+STATUS: 200
+TITLE: Buy and assign Bearly seats for your organization | Bearly Documentation
+FETCHED: 2027-01-02T12:15:41.508Z
+
+Buy and assign Bearly seats for your organization | Bearly Documentation Skip to content Docs Search Ctrl K Cancel
+Courses Guides Manual Select theme Dark Light Auto Open Bearly
+Courses All courses Getting started 0/6
+Research with sources 0/4
+Work with documents 0/4
+Create and automate 0/4
+How AI works
+Getting Started 6 Welcome
+First Conversation
+Files in a Chat
+Share a Chat or File
+Organize Chats
+Manage Chats with Bearly
+Bearly Platform 18 Get started
+Roll out an approved AI tool
+Create an organization
+Add and manage members
+Manage groups
+Set policies
+Turn the API and CLI on or off
+Create an API key
+Add a service account
+Add API credit
+Review usage
+Set spending limits
+Buy and assign seats
+Review the audit log
+Change organization settings
+Set an access banner
+Connect Microsoft Entra
+Share skills with your organization
+API Access 15 Quickstart
+Overview
+API Keys
+Models
+Generate Text
+Tool Calling
+Structured Output
+Images & PDFs
+Text Embeddings
+Document OCR
+Ask Jev
+Errors & Limits
+Connect Claude Code
+Connect Codex
+Connect OpenCode
+Research & Context 17 Web, Image & Deep Research
+Scholar
+YouTube
+People Search
+Best Pick
+Document Research
+Deep Summary
+Memory & Search
+Work Locally
+Computer Use
+Browser
+Browser Extension
+Control Chrome
+Domain Research
+SEO Data
+Maps
+Weather
+Create & Transform 13 Pages
+Canvas
+Code Interpreter
+Charts
+Document Editor
+Grammar Correction
+Image Generation
+Image Editing
+Image Combining
+Video Generation
+Download Video
+Text to Speech
+Transcripts
+Workflows 9 Routines
+Meetings
+Dictation
+Voice Conversations
+Skills
+Prompt Templates
+Council of Experts
+Send email or text
+Connectors
+Projects 5 Overview
+Docs & Data
+Settings
+Collaboration
+Password Protection
+Settings & Account 5 Chat Settings
+Agent Permissions
+Billing & Usage
+Cancel a Subscription
+Delete Your Account
+Privacy & Security 3 Overview
+Zero Data Retention
+Unitemized Billing
+Changelog
+Legal 2 Privacy Policy
+Terms of Service
+Bearly Manual
+GitHub
+Select theme Dark Light Auto
+On this page Overview
+Start organization billing
+Assign a seat
+Add more seats
+Move or unassign a seat
+Change a seat’s plan
+End or reinstate a seat
+Manage payment and invoices
+If a seat action is unavailable
+On this page
+Overview
+Start organization billing
+Assign a seat
+Add more seats
+Move or unassign a seat
+Change a seat’s plan
+End or reinstate a seat
+Manage payment and invoices
+If a seat action is unavailable
+Guides Buy and assign Bearly seats for your organization
+How to pay for your team's Bearly plans in Bearly Platform. Start organization billing, buy and assign seats, change a seat's plan, and fix payment issues.
+Copy as Markdown ⋯ View as markdown Copy Markdown Link
+Organization billing lets an administrator buy Bearly seats for organization members. Each seat has its own Business, Analyst, Research, or Max plan, while the organization uses one payment method, invoice history, billing interval, and renewal date.
+Only organization administrators can open Billing or change seats. If the tab is not present, either you are an organization member or the organization’s plan is provided through another arrangement. Ask an organization administrator or Bearly Support before starting a separate subscription.
+Start organization billing
+Section titled “Start organization billing”
+The first purchase creates a billing account for the organization. It does not use, change, or cancel an administrator’s personal subscription.
+Open Bearly Platform (account menu → Bearly Platform ) and select Billing .
+Choose Monthly or Yearly · 2 months free . The first completed purchase fixes that interval for later seats on the organization account.
+Select Business , Analyst , Research , or Max , then set the number of seats. Business includes everything in Pro for $25 a seat a month or $240 a year, for up to 25 seats. For more than 25, ask for a quote . All seat prices are in Plans, credits, and limits .
+Select Start checkout and complete the organization purchase in the billing page that opens.
+Return to the organization’s Billing tab. Under Subscription , a summary shows Ready to assign , Ending at renewal , Seats , Renews , and Next invoice ; a status badge appears only when the account needs attention. New seats appear under Seats as ready to assign.
+If you leave checkout before finishing, reopen Billing and retry the purchase. Bearly identifies an incomplete first checkout instead of treating it as an active subscription.
+Assign a seat
+Section titled “Assign a seat”
+One teammate can hold one active organization seat.
+Under Seats , find an open seat and select Assign .
+Choose a teammate. Use Search teammates… to find someone by name or email when they are not already listed.
+Select the teammate to assign the seat.
+The seat row shows the teammate’s email and plan after the assignment finishes. Someone who already holds a seat is marked Already has a seat and cannot be selected again.
+Add more seats
+Section titled “Add more seats”
+Select Add seats at the top of Seats , choose the plan and quantity, then select Add seats again. All new seats use the billing interval fixed by the organization’s first purchase. Bearly may open checkout or payment setup before the seats appear.
+Open seats with the same plan are grouped together. Organizations with more than 20 active seats also get Search seats… for finding a holder, plan, or ending seat.
+Move or unassign a seat
+Section titled “Move or unassign a seat”
+Open the Seat actions menu beside an assigned seat:
+Move seat transfers the seat to another teammate. Confirming the move removes the previous holder’s access from that organization seat immediately. The plan and organization billing date do not change.
+Unassign removes the current holder immediately and keeps the paid seat open for another teammate.
+Moving or unassigning a seat does not change either person’s personal Bearly subscription.
+Change a seat’s plan
+Section titled “Change a seat’s plan”
+Open Seat actions and select Change plan . The confirmation explains when the change takes effect:
+An upgrade takes effect immediately. The holder receives the additional credits, and the organization is charged the prorated difference.
+A move to a lower plan is scheduled for the next renewal. The seat row shows the next plan until then.
+Selecting the current plan cancels a scheduled plan change.
+Changing one seat does not change the other seats on the organization account.
+End or reinstate a seat
+Section titled “End or reinstate a seat”
+Select End at renewal from Seat actions to stop a seat from renewing. The holder keeps the seat through the current billing period, and the row shows its end date.
+Before that date, open Seat actions and select Reinstate to keep the seat active and renewing.
+Manage payment and invoices
+Section titled “Manage payment and invoices”
+Subscription has Payment method and Invoices . If the account becomes past due, select Fix payment in the Payment is past due notice. Organization-seat access is blocked until the open invoice is paid, although a holder may still have access from a separate personal plan.
+Personal plans remain separate
+Bearly uses the higher of a person’s active personal plan and organization seat; their allowances are not added together. Nothing is canceled automatically. When an organization seat makes an eligible web-purchased personal plan redundant, the holder can open Settings → Billing and select End personal plan to schedule that subscription to end at its own period boundary. App Store subscriptions remain managed through the iOS app.
+If a seat action is unavailable
+Section titled “If a seat action is unavailable”
+What you see
+What to do
+No Billing tab
+Confirm that you are an organization administrator. If the organization already receives a plan through another arrangement, contact Bearly Support instead of starting self-serve billing.
+A teammate does not appear
+Confirm that they are listed under Members and do not already hold an active organization seat.
+A different monthly or yearly interval is unavailable
+The organization’s first completed seat purchase fixed the interval for the account.
+Payment is past due
+Select Fix payment . Seat access returns after the open invoice is paid.
+Unable to load organization billing
+Check your connection and reopen Billing . If the message continues, contact support@bearly.ai before retrying a purchase.
+For personal subscriptions and usage, see Manage billing and review usage .
+Previous Set spending limits Next Review the audit log

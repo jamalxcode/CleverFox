@@ -1,0 +1,898 @@
+URL: https://proton.me/pricing
+FINAL: https://proton.me/pricing
+STATUS: 200
+TITLE: Proton Pricing Plans - Free &amp; Paid Plans | Proton
+FETCHED: 2027-01-02T12:14:04.859Z
+
+Proton Pricing Plans - Free & Paid Plans | Proton
+Products
+Business
+Download
+Resources
+Pricing
+About
+Encrypted email Proton Mail VP N Proton VPN (new window) Cloud storage Proton Drive Password manager Proton Pass AI assistant Lumo AI
+Video conferencing Proton Meet Private translation Proton Translate (new window) Private scheduling Proton Calendar Collaborative documents Proton Docs Collaborative spreadsheets Proton Sheets
+Two-factor authenticator Proton Authenticator Bitcoin wallet Proton Wallet Encrypted notes Standard Notes (new window) Hide-my-email aliases SimpleLogin (new window)
+Compare plans
+Proton
+Choose an internet where your privacy comes first
+Create a free account
+All-in-one business suite Proton Workspace Business email Proton Mail Business VPN Proton VPN Business AI assistant Lumo AI Business video conferencing Proton Meet Business calendar Proton Calendar Business password manager Proton Pass
+Business cloud storage Proton Drive Business documents Proton Docs Business spreadsheets Proton Sheets
+Industries
+Tech Healthcare Nonprofits News and media
+Business resources
+Trust center HIPAA GDPR Data Breach Observatory ISO 27001 Case studies Business blog
+Switch from
+Microsoft 365 Google Workspace
+Discover Proton for Business
+Compare business plans
+Proton Workspace
+Your whole team, one encrypted workspace
+Explore Workspace
+Proton Mail
+Proton VPN
+Proton Drive
+Proton Pass
+Lumo AI
+Proton Meet
+Proton Calendar
+Proton Authenticator
+Proton Wallet
+Mobile apps
+iOS (new window) Android (new window)
+Desktop apps
+macOS Windows Linux
+Web app
+Open web app (new window)
+Desktop client add-on
+Proton Mail Bridge
+Scan with your phone to get the app
+Devices
+Windows (new window) macOS (new window) Linux (new window) Chromebook (new window) Android (new window) iOS (new window)
+Extensions
+Chrome (new window) Firefox (new window)
+Smart TV
+Android TV (new window) Apple TV (new window) Firestick (new window)
+Scan with your phone to get the app
+Mobile apps
+iOS (new window) Android (new window)
+Desktop apps
+Windows macOS
+Web app
+Open web app (new window)
+Command line
+Command line interface
+Scan with your phone to get the app
+Devices
+Windows macOS Linux Android (new window) iOS (new window) Command line interface (new window)
+Extensions
+Chrome Safari Firefox Edge Brave
+Web app
+Open web app (new window)
+Scan with your phone to get the app
+Mobile apps
+iOS (new window) Android (new window)
+Desktop apps
+macOS Windows Linux
+Web app
+Open web app (new window)
+Scan with your phone to get the app
+Mobile apps
+iOS (new window) Android (new window)
+Desktop apps
+macOS Windows Linux
+Web app
+Open web app (new window)
+Scan with your phone to get the app
+Mobile apps
+iOS (new window) Android (new window)
+Desktop apps
+macOS Windows Linux
+Web app
+Open web app (new window)
+Scan with your phone to get the app
+Mobile apps
+iOS (new window) Android (new window)
+Desktop apps
+macOS Windows Linux
+Scan with your phone to get the app
+Mobile apps
+iOS (new window) Android (new window)
+Web app
+Open web app (new window)
+Scan with your phone to get the app
+Get started with Proton
+Beginner video guides (new window) Learn about encryption Business resources
+News
+Proton blog Product updates
+Reports and insights
+Investigative reports Proton VPN observatory (new window) Data breach observatory Tech fines tracker Europe’s tech sovereignty watch European alternatives Age verification explained Proton’s guide to AI
+Videos about privacy
+Mass surveillance explained (new window) How employers spy on you (new window) The data you leak in 24 hours (new window) How to disappear online (new window) See all videos (new window)
+Tools
+What is my IP address? (new window) Password generator Passphrase generator Username generator Password strength tester QR code generator PDF watermark Image watermark Metadata remover Flock camera map
+Support
+Help center Contact us
+Company
+About us Impact Team Careers We’re hiring Proton Foundation
+Privacy
+Open source Zero-access encryption Big Tech alternatives
+Connect
+Partners and affiliates Social media Media contact
+Proton
+We believe a better world starts with privacy and digital freedom
+Create a free account
+Change language EN
+Create a free account
+Sign in
+Open menu
+Our plans for your privacy
+Mail VPN Pass Drive Lumo AI Bundles
+Monthly Yearly
+Free
+Start taking charge of your online privacy for free
+$0.00 /month
+Get Free
+1 GB storage
+1 encrypted email address
+VPN with 2000+ servers in 10 countries
+recommended
+23% off
+Unlimited
+Experience the best of Proton with one subscription
+$12.99
+$9.99 /month
+Buy Unlimited
+500 GB storage
+15 extra email addresses for you
+Support for 3 custom email domains
+Unlimited hide-my-email aliases
+Share your calendar and availability
+Dedicated customer support
+Ultra fast and private VPN
+Encrypted password manager
+Encrypted cloud storage for photos and documents
+Advanced account protection
+Billed at $119.88 for the first 12 months, then renews at $119.88 every 12 months.
+25% off
+Duo
+Keep your loved one secure with powerful protection for two
+$19.99
+$14.99 /month
+Buy Duo
+2 TB storage
+2 users
+30 extra email addresses for you
+Support for 3 custom email domains
+Unlimited folders and labels
+Unlimited hide-my-email aliases
+Dedicated customer support
+Ultra fast and private VPN
+Encrypted password manager
+Encrypted cloud storage for photos and documents
+Advanced account protection
+Billed at $179.88 every 12 months.
+Free
+Start taking charge of your online privacy for free
+$0.00 /month
+Get Free
+1 GB storage
+1 user
+1 encrypted email address
+recommended
+20% off
+Mail Plus
+Advanced features for your everyday communications
+$4.99
+$3.99 /month
+Buy Plus
+15 GB storage
+10 encrypted email addresses
+Support for 1 custom email domain
+10 hide-my-email aliases
+Share your calendar and availability
+Priority customer support
+Billed at $47.88 for the first 12 months, then renews at $47.88 every 12 months.
+23% off
+Unlimited
+Experience the best of Proton with one subscription
+$12.99
+$9.99 /month
+Buy Unlimited
+500 GB storage
+15 encrypted email addresses
+Support for 3 custom email domains
+Unlimited hide-my-email aliases
+Share your calendar and availability
+Ultra fast and private VPN
+Encrypted password manager
+Encrypted cloud storage for photos and documents
+Advanced account protection
+Billed at $119.88 for the first 12 months, then renews at $119.88 every 12 months.
+Free
+Security and privacy for everyone
+$0.00 /month
+Get Free
+Secure 1 device at a time
+Medium VPN speed
+Connect to servers in 10 countries (randomly selected)
+recommended
+55% off
+VPN Plus
+Advanced features and fastest speeds
+$9.99
+$4.49 /month
+Buy Plus
+Secure 10 devices at a time
+Highest VPN speed
+Choose from 20,000+ servers in 140+ countries
+Stream your favorite TV shows and movies
+Block ads, trackers, and malware
+Priority support and live chat
+Billed at $53.88 for the first 12 months, then renews at $83.88 every 12 months.
+23% off
+Unlimited
+Experience the best of Proton with one subscription
+$12.99
+$9.99 /month
+Buy Unlimited
+Ultra fast and private VPN
+500 GB cloud storage
+15 encrypted email addresses
+Support for 3 custom email domains
+Unlimited hide-my-email aliases
+Share your calendar and availability
+Dedicated customer support
+Encrypted password manager
+Encrypted cloud storage for photos and documents
+Advanced account protection
+Billed at $119.88 for the first 12 months, then renews at $119.88 every 12 months.
+Free
+Start taking charge of your online privacy for free
+$0.00 /month
+Get Free
+Unlimited logins, notes and credit cards
+Unlimited devices
+10 hide-my-email aliases
+Passkeys supported
+recommended
+40% off
+Pass Plus
+Protect your passwords and defend your accounts
+$4.99
+$2.99 /month
+Buy Plus
+Unlimited devices and aliases
+Integrated 2FA authenticator
+Secure vault, link, and item sharing
+Unlimited logins, notes and credit cards
+Advanced alias features (powered by SimpleLogin)
+Passkeys supported
+Dark Web Monitoring and Proton Sentinel
+Billed at $35.88 for the first 12 months, then renews at $35.88 every 12 months.
+23% off
+Unlimited
+Experience the best of Proton with one subscription
+$12.99
+$9.99 /month
+Buy Unlimited
+500 GB cloud storage
+15 extra email addresses for you
+Support for 3 custom email domains
+Unlimited hide-my-email aliases
+Share your calendar and availability
+Dedicated customer support
+Ultra fast and private VPN
+Encrypted password manager
+Encrypted cloud storage for photos and documents
+Advanced account protection
+Billed at $119.88 for the first 12 months, then renews at $119.88 every 12 months.
+Free
+Start taking charge of your online privacy for free
+5 GB
+$0.00 /month
+Get Free
+5 GB of encrypted cloud storage for files, photos and documents
+Online document and spreadsheet editor
+recommended
+20% off
+Drive Plus
+Enjoy more storage and advanced file management
+200 GB
+$4.99
+$3.99 /month
+Buy Plus
+200 GB of encrypted cloud storage for files, photos and documents
+Online document and spreadsheet editor
+Recover previous file versions
+Billed at $47.88 for the first 12 months, then renews at $47.88 every 12 months.
+23% off
+Unlimited
+Experience the best of Proton with one subscription
+500 GB
+$12.99
+$9.99 /month
+Buy Unlimited
+500 GB of encrypted cloud storage for files, photos and documents
+Online document and spreadsheet editor
+Recover previous file versions
+Encrypted email with custom domains
+Ultra fast and private VPN
+Encrypted password manager
+Advanced account protection
+Billed at $119.88 for the first 12 months, then renews at $119.88 every 12 months.
+Free
+Your private AI assistant. Always secure
+$0.00 /month
+Get Free
+Limited Max model usage
+Limited messages & chat history
+Limited image generations
+1 Project
+23% off
+Lumo Basic
+For everyday chats
+$12.99
+$9.99 /month
+Get Lumo Basic
+30-day money-back guarantee
+Everything in Free, and:
+More usage
+More image generation
+More skills, projects, and scheduled tasks
+Billed at $119.88 every 12 months.
+Recommended
+20% off
+Lumo Plus
+For getting more done
+$24.99
+$19.99 /month
+Get Lumo Plus
+30-day money-back guarantee
+Everything in Basic, and:
+2x Basic usage
+Extended image generation
+Maximum skills and projects
+Billed at $239.88 every 12 months.
+20% off
+Lumo Ultra
+For coding and building
+$49.99
+$39.99 /month
+Get Lumo Ultra
+30-day money-back guarantee
+Everything in Plus, and:
+5x Plus usage
+Maximum image generation
+API access with $50 a month credit
+Billed at $479.88 every 12 months.
+All features
+. . . CHF EUR USD
+For Families
+Advanced online privacy for you and your loved ones
+Explore plans
+For Business
+Encrypted collaboration and communication for teams
+Explore plans
+Compare our plans
+Maandelijks Jaarlijks
+Jaarlijks
+Compare our plans
+Proton Free
+Mail Plus
+$0.00 /month
+Ontvang gratis
+$3.99 /month
+Koop Plus
+Show only differences
+Highlights
+Collapse Highlights features
+Proton Free
+Mail Plus
+Storage
+Up to 1 GB
+15 GB
+Users
+1
+1
+Priority customer support
+Not included
+Included
+Easy Switch import assistant
+Included
+Included
+Proton Sentinel program
+Not included
+Not included
+Emergency Access
+Not included
+Included
+Dark Web Monitoring
+Not included
+Included
+Proton Mail
+Expand Proton Mail features
+Proton Calendar
+Expand Proton Calendar features
+Proton Drive
+Expand Proton Drive features
+Proton VPN
+Expand Proton VPN features
+Proton Pass
+Expand Proton Pass features
+Proton Wallet
+Expand Proton Wallet features
+Proton Meet
+Expand Proton Meet features
+Lumo AI
+Expand Lumo AI features
+Show only differences
+Compare our plans Features
+Free
+$0.00 /month
+Ontvang gratis
+Mail Plus
+$3.99 /month
+Koop Plus
+Onbeperkt
+$9.99 /month
+Koop Unlimited
+Highlights
+Collapse Highlights features
+Storage
+Up to 1 GB
+15 GB
+500 GB
+Users
+1
+1
+1
+Priority customer support
+Not included
+Included
+Included
+Easy Switch import assistant
+Included
+Included
+Included
+Proton Sentinel program
+Not included
+Not included
+Included
+Emergency Access
+Not included
+Included
+Included
+Dark Web Monitoring
+Not included
+Included
+Included
+Proton Mail
+Expand Proton Mail features
+Email addresses
+1
+10
+15
+Custom email domains supported
+Not included
+1
+3
+Messages per day
+150
+Unlimited
+Unlimited
+Folders
+3
+Unlimited
+Unlimited
+Labels
+3
+Unlimited
+Unlimited
+Custom filters
+1
+Unlimited
+Unlimited
+Attachments size
+25 MB
+25 MB
+25 MB
+Desktop app
+14-day free trial
+Included
+Included
+HTML signatures
+Included
+Included
+Included
+End-to-end encryption
+Included
+Included
+Included
+Password-protected emails
+Included
+Included
+Included
+Encrypted contact details
+Included
+Included
+Included
+Hide-my-email aliases
+10
+10
+Unlimited
+Short @pm.me address
+Not included
+Included
+Included
+Contact groups
+Not included
+Included
+Included
+Email client support (via IMAP/SMTP)
+Not included
+Included
+Included
+Auto-reply
+Not included
+Included
+Included
+Catch-all email
+Not included
+Included
+Included
+Automatic forwarding
+Not included
+Included
+Included
+Auto-delete spam and trash
+Not included
+Included
+Included
+Schedule and snooze emails for any time
+Not included
+Included
+Included
+Proton Scribe writing assistant
+Not included
+Add-on with free trial
+Add-on with free trial
+Proton Calendar
+Expand Proton Calendar features
+Personal calendars
+3
+25
+25
+End-to-end encryption
+Included
+Included
+Included
+Calendar sharing
+Not included
+Included
+Included
+Send and receive invitations
+Included
+Included
+Included
+Appointment scheduling
+Not included
+1 booking page
+1 booking page
+Proton Drive
+Expand Proton Drive features
+Drive storage
+Up to 5 GB
+15 GB
+500 GB
+Online document editor
+Included
+Included
+Included
+Online spreadsheets
+Included
+Included
+Included
+End-to-end encryption
+Included
+Included
+Included
+Share files and folders via link
+Included
+Included
+Included
+Advanced sharing security
+Included
+Included
+Included
+Version history
+Not included
+Not included
+Included
+Proton VPN
+Expand Proton VPN features
+Devices
+1
+1
+10
+Countries
+10 countries
+10 countries
+20000+ servers in 140+ countries
+VPN speed
+Medium
+Medium
+Highest
+Worldwide streaming services
+Not included
+Not included
+Included
+P2P/BitTorrent
+Not included
+Not included
+Included
+NetShield malware and ad-blocker
+Not included
+Not included
+Included
+Secure Core servers
+Not included
+Not included
+Included
+Tor over VPN
+Not included
+Not included
+Included
+VPN Accelerator
+Not included
+Not included
+Included
+Custom DNS
+Not included
+Not included
+Included
+LAN connections
+Not included
+Not included
+Included
+Strict no-logs policy
+Included
+Included
+Included
+No ads
+Included
+Included
+Included
+Unlimited volume/bandwidth
+Included
+Included
+Included
+DNS leak prevention
+Included
+Included
+Included
+Kill switch/always-on VPN
+Included
+Included
+Included
+Encrypted VPN servers
+Included
+Included
+Included
+Router support
+Included
+Included
+Included
+Split tunneling (Android and Windows)
+Not included
+Not included
+Included
+Proton Pass
+Expand Proton Pass features
+Vaults
+2
+2
+50
+Built-in 2FA authenticator
+Not included
+Not included
+Included
+Unlimited logins and notes
+Included
+Included
+Included
+Unlimited credit cards
+Included
+Included
+Included
+Unlimited devices
+Included
+Included
+Included
+Share with up to
+2 others
+2 others
+10 others
+Proton Wallet
+Expand Proton Wallet features
+Encrypted wallet
+3
+3
+10
+Accounts per wallet
+3
+3
+10
+Bitcoin via email
+Included
+Included
+Included
+Proton Meet
+Expand Proton Meet features
+Meeting duration
+1 hour
+1 hour
+1 hour
+Participant capacity
+50
+50
+50
+Simultaneous active meetings
+1
+1
+1
+Screen sharing
+Included
+Included
+Included
+Lumo AI
+Expand Lumo AI features
+Max model usage
+Limited
+Limited
+Limited
+Messages and chat history
+Limited
+Limited
+Limited
+Image generations
+Limited
+Limited
+Limited
+Simple, encrypted solutions, to protect your business
+Get Proton for Business
+Frequently asked questions
+Can I try Proton for free?
+View details
+Absolutely. We believe privacy should be accessible to everyone, which means you can create a free Proton account and enjoy the essential features of Proton Mail, Proton Calendar, Proton Drive, and Proton VPN — all while securing your data.
+What payment methods can I use?
+View details
+You can pay for your subscription using Visa, Mastercard, American Express, and PayPal. You can also use Proton gift cards and credits. Once you’ve created your account, you can purchase credits with cash, bank transfers, or Bitcoin.
+Can I subscribe to Proton on my mobile device?
+View details
+Yes. However, we highly recommend subscribing through proton.me instead. If you’re an iOS user, we may apply a surcharge to cover Apple’s in-app fees. Your subscription’s terms and conditions may also differ when purchasing a plan through the App Store or Play Store.
+Can I switch to a new plan at any time?
+View details
+Yes, you can switch to a new plan at any time. If you’re upgrading, we will apply prorated credit toward your new plan. If you’re downgrading, your account needs to match what’s included in the new plan. This may mean deactivating some email addresses and calendars or reducing your storage usage.
+What happens if I reach my plan’s storage limit?
+View details
+You won&#x27;t be able to send or receive emails, add events, upload files, or perform actions that require storage space. You can free up space by deleting unwanted files, attachments, and emails. Alternatively, you can upgrade to a plan that offers more storage.
+Does my subscription renew automatically?
+View details
+Yes, your subscription renews automatically if it was purchased through proton.me. You can see your subscription’s renewal date in your account dashboard.
+How do I cancel my subscription?
+View details
+Canceling your subscription is easy. Simply go to your account dashboard and select Downgrade. If you are downgrading to the Free plan, your account must match what’s included in the Free plan. This may mean deactivating some email addresses and calendars or reducing your storage usage.
+What happens to my data if I cancel or downgrade my subscription?
+View details
+When you downgrade your subscription, you won’t lose access to data stored in your Proton account. However, before you can downgrade, you will be asked to remove data that exceeds the storage limits of your chosen plan. You can do this by sorting your emails and files by size and removing large files you no longer need.
+Privacy by default
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+Proton AG Route de la Galaise 32
+1228 Plan-les-Ouates
+Geneva, Switzerland
+Products Proton Mail
+Proton Calendar
+Proton Drive
+Proton VPN (new window)
+Proton Pass
+Proton Wallet
+Proton Docs
+Proton Sheets New
+Proton Authenticator
+Proton Meet New
+Proton Translate (new window) New
+Lumo AI
+Standard Notes (new window)
+Simple Login (new window)
+Proton for Business
+Pricing
+Switch to Proton
+Products
+Proton Mail
+Proton Calendar
+Proton Drive
+Proton VPN (new window)
+Proton Pass
+Proton Wallet
+Proton Docs
+Proton Sheets New
+Proton Authenticator
+Proton Meet New
+Proton Translate (new window) New
+Lumo AI
+Standard Notes (new window)
+Simple Login (new window)
+Proton for Business
+Pricing
+Switch to Proton
+Privacy Password generator
+Username generator
+Tor
+Open source
+Student discount
+Special reports
+Proton vs. competitors
+Privacy
+Password generator
+Username generator
+Tor
+Open source
+Student discount
+Special reports
+Proton vs. competitors
+Company About us
+Team
+Impact
+Proton Foundation
+Careers We’re hiring
+Shop (new window)
+Donate
+Blog
+Company
+About us
+Team
+Impact
+Proton Foundation
+Careers We’re hiring
+Shop (new window)
+Donate
+Blog
+Connect Social media
+Help and support
+Partners and affiliates
+Referral program
+Press and media
+Contact us
+Connect
+Social media
+Help and support
+Partners and affiliates
+Referral program
+Press and media
+Contact us
+English
+System status (new window)
+Report abuse
+Report a problem
+Report a security issue
+Request a feature (new window)
+English
+Privacy Policy
+Terms & conditions
+Transparency report
+© 2026 Proton AG. All rights reserved.

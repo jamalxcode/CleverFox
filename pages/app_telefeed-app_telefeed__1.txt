@@ -1,0 +1,326 @@
+URL: https://telefeed.app/pricing
+FINAL: https://telefeed.app/pricing
+STATUS: 200
+TITLE: TeleFeed Pricing: Telegram Auto Forward Bot Plans, Free to Pro
+FETCHED: 2027-01-02T12:14:08.812Z
+
+TeleFeed Pricing: Telegram Auto Forward Bot Plans, Free to Pro
+Skip to main content
+TeleFeed
+Plans
+Compare
+FAQ
+EN
+All languages
+EN
+English
+PT
+Português
+Portuguese (Brazil)
+RU
+Русский
+Russian
+简中
+简体中文
+Chinese (Simplified)
+繁中
+繁體中文
+Chinese (Traditional)
+Open
+Pricing
+Home
+Open
+Blog
+Plans
+Compare
+FAQ
+English
+Português
+Русский
+简体中文
+繁體中文
+Simple, honest pricing
+TeleFeed pricing.
+Start free, upgrade anytime .
+TeleFeed has four plans: Free forever, then Basic at $7, Plus at $12 and Pro at $15 a month. Every plan, Free included, forwards an unlimited number of messages. Pay for 1 to 12 months at a time, with 10% off 6 months and 15% off a year, or pay once for lifetime access ($300, $450 or $750). Every new account starts with a 5-day Pro trial, no card needed. Plans are prepaid and never auto-renew.
+Monthly
+2 Months
+3 Months
+6 Months −10%
+1 Year −15%
+Lifetime
+5-day free trial
+No auto-renewal
+EU-hosted
+Free
+Simple forwarding, private chats included.
+Free
+forever
+Ad-supported · no card · no time limit
+What's included
+5 setups
+Up to 5 sources & 5 destinations each
+Private channels & groups
+Not included: Edit, delete & reply
+Not included: Filters & rewriting
+Not included: Support
+SAVE $12.60
+Basic
+More setups, no ads, Clone.
+$
+5.95
+/mo billed yearly
+$71.40
+for 1 year
+Everything in Free, plus
+15 setups
+Up to 15 sources & 15 destinations each
+No ads
+Dedicated server
+Edit, delete & reply
+Duplicate filter
+Clone
+Forward to bots
+SAVE $21.60
+Plus
+No limits, plus filters, rewriting and timing.
+$
+10.20
+/mo billed yearly
+$122.40
+for 1 year
+Everything in Basic, plus
+Unlimited setups
+Unlimited sources & destinations
+Filter by post type
+Transform & Cleaner
+Schedule & Delay
+Comments as posts
+SAVE $27.00
+Pro
+Advanced tools for total control.
+$
+12.75
+/mo billed yearly
+$153
+for 1 year
+Everything in Plus, plus
+Translation (100+ languages)
+Keyword keep & block lists
+Filter by sender
+Link rewriting
+Watermark
+Action (press buttons in the source)
+Business · Custom builds
+Pro covers most teams. Need something it doesn’t do?
+Propose a build
+On the Business plan we build it for you. Three we’ve made: trading logic, outside data sources, and webhook delivery.
+Build · 01
+Trading desk
+Signal parser with per-account risk sizing
+Read raw entry signals from a VIP channel, sized each position against the live account balance, and posted a clean trade card to a private group, with no spreadsheet or manual math.
+<3 s
+from raw signal to formatted card
+Build · 02
+Data ingestion
+Price feeds and news APIs merged into one Telegram digest
+Pulled four outside sources (price feeds, news APIs and a custom webhook) into one format and posted a combined briefing every 5 minutes, without any Telegram channel as a source.
+4 ×
+outside sources in one briefing
+Build · 03
+CRM integration
+Sales leads from Telegram sent straight to a CRM
+Watched a sales group for qualifying messages, pulled out the contact details, and sent them to the CRM’s webhook as structured data. It replaced a full manual monitoring shift.
+0
+manual steps from message to CRM
+Compare plans
+Every plan, side by side .
+The limits and the tools each plan adds, in one table.
+Feature
+Free forever
+Basic $5.95/mo billed yearly
+Plus $10.20/mo billed yearly
+Pro $12.75/mo billed yearly
+Forwarding
+Setups
+5
+15
+Unlimited
+Unlimited
+Sources per setup
+5
+15
+Unlimited
+Unlimited
+Destinations per setup
+5
+15
+Unlimited
+Unlimited
+Messages forwarded
+Unlimited
+Unlimited
+Unlimited
+Unlimited
+No ads
+—
+Yes
+Yes
+Yes
+Dedicated server
+—
+Yes
+Yes
+Yes
+Edit, delete and reply
+—
+Yes
+Yes
+Yes
+Forward to bots
+—
+Yes
+Yes
+Yes
+Clone
+—
+Yes
+Yes
+Yes
+Schedule
+—
+—
+Yes
+Yes
+Delay
+—
+—
+Yes
+Yes
+Comments as posts
+—
+—
+Yes
+Yes
+Translation
+—
+—
+—
+100+ languages
+Watermark
+—
+—
+—
+Yes
+Action
+—
+—
+—
+Yes
+Support
+—
+Yes
+Yes
+Yes
+Filtering
+Post types
+—
+—
+Yes
+Yes
+Keyword keep and block lists
+—
+—
+—
+Yes
+Sender filter
+—
+—
+—
+Yes
+Duplicate filter
+—
+Yes
+Yes
+Yes
+Rewriting
+Format
+—
+—
+Yes
+Yes
+Remove lines
+—
+—
+Yes
+Yes
+Search & replace
+—
+—
+Yes
+Yes
+Link rewriting
+—
+—
+—
+Yes
+Cleaner
+—
+—
+Yes
+Yes
+Frequently asked
+Questions, answered .
+For anything else, email support@telefeed.app . A human replies.
+Is TeleFeed free?
+Yes. The Free plan has no time limit and needs no card. It runs 5 setups, each with up to 5 sources and 5 destinations, from public or private channels and groups your account can read. The Free plan is ad-supported; every paid plan removes the ads.
+What counts as a setup?
+A setup, called a redirection in TeleFeed, links one or more sources to one or more destinations, with its own filters, rewriting and timing. Plans set how many setups you run and how many sources and destinations each one has: 5 on Free, 15 on Basic, and no limit on Plus and Pro.
+Which plan do I need?
+Basic removes the ads and adds Clone, edit and delete sync, forwarding to bots, and the duplicate filter. Plus removes every limit and adds post-type filters, Transform, Cleaner, Schedule and Delay. Pro adds translation, keyword and sender filters, link rewriting, Watermark and Action.
+How does the 5-day trial work?
+Every new TeleFeed account starts on a 5-day trial with everything in Pro. No card, no form. When it ends, the account moves to Free unless you choose a plan, and setups that need more than Free covers stop until you upgrade or change them.
+Do I need a paid plan for private channels?
+No. Every plan, Free included, copies from private channels, groups and chats your Telegram account can read. Mirror explains how private sources work.
+Can I switch plans or cancel at any time?
+Yes. You can upgrade at any time and remaining days on your current plan are credited toward the new one. Plans are prepaid with no auto-renewal, so there's nothing to cancel. Your plan expires at the end of the period and you choose whether to renew.
+How can I pay?
+With PayPal, a credit card, crypto, or Pix.
+What happens when I reach my plan limits?
+You can't run more than your plan covers. If your setups need more setups, sources, destinations or tools than the plan includes, TeleFeed won't start them until you upgrade or trim them.
+Where is my data stored?
+Servers are EU-hosted (Frankfurt). Message bodies are processed in memory and not stored after delivery. Only your account and setup settings are kept. More on account security .
+Do you offer discounts?
+Yes. Besides the 6-month and yearly prices, running more than 5 paid accounts takes 20% off terms of up to 3 months, 30% above 10 accounts and 40% above 15. We also offer discounts and free plans to non-profits, students, and users who can show us how they use TeleFeed in their workflow. Email support@telefeed.app with a short description of your use case.
+Ready when you are
+Start forwarding in the next 60 seconds .
+Pick a source, pick a destination, and messages start forwarding. Your 5-day trial starts right away, no card needed.
+Open @tg_feedbot
+Free forever · upgrade anytime
+TeleFeed
+TeleFeed is a Telegram forwarding bot, in production since 2019, that works on every chat your account can see, including channels, groups, DMs, and bot conversations.
+Open in Telegram
+Product
+Mirror
+Clone
+Filter
+Rewrite
+Translate
+Schedule & Delay
+Pricing
+Guides
+Telegram Translator
+Telegram Stars
+How to Schedule a Message on Telegram
+Telegram Welcome Message
+Telegram AI
+How to Make Money on Telegram
+All posts
+Company
+Status
+Security
+Documentation
+Terms of Service
+Privacy Policy
+support@telefeed.app
+© 2026 TeleFeed. All rights reserved. Updated Dec 24, 2026 .

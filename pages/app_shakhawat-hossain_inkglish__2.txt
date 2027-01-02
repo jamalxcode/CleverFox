@@ -1,0 +1,447 @@
+URL: https://apps.apple.com/eg/app/inkglish-ai-english-tutor/id6831965538
+FINAL: https://apps.apple.com/eg/app/inkglish-ai-english-tutor/id6831965538
+STATUS: 200
+TITLE: ‎Inkglish: AI English Tutor App - App Store
+FETCHED: 2027-01-02T12:14:05.862Z
+
+‎Inkglish: AI English Tutor App - App Store
+Search
+Today
+Games
+Apps
+Arcade
+Platform
+iPhone
+iPad
+Mac
+Watch
+TV
+Inkglish: AI English Tutor
+Speaking Practice & Feedback
+Free · In-App Purchases
+Share
+Age Rating
+16+ Years
+Category
+Education
+Developer
+Shakhawat Hossain
+Language
+EN English
+Size
+59.3 MB
+iPhone, iPad
+Inkglish is an AI English tutor for speaking. Each day it gives you a short plan: answer a real question out loud, learn a few new words, and fix the mistakes you made before. Then it shows you whether you are getting better.
+SPEAK
+Answer a real question out loud, about work, job interviews, exams or everyday life, at your level from A2 to C1. Ink, your AI English teacher, scores your answer for the task, vocabulary, grammar and fluency, and shows the parts your score comes from. Your answer comes back written down, with each mistake underlined and its fix. With Pro, you also get a better version and a pronunciation score.
+ROLE PLAY
+Have a real conversation with a goal, at work or in everyday life. Type or say each turn, hear your partner's replies read aloud, get ideas when you are stuck, and get a report with your score and mistakes at the end.
+WRITE
+Write a short text on a task at your level. You get a score, and each mistake in your text comes with its fix.
+LISTEN
+Listen to a short clip at your own speed, answer three questions, and type out what you hear. You get a score and see what you missed.
+PRONUNCIATION
+Short lessons on one English sound at a time, starting with the one you find hardest. Hear each word and sentence, say it, and see your score for the sound and how clearly you said each word.
+GRAMMAR
+Short grammar lessons from A1 to C1, unit by unit. Each one explains the rule in plain words, with examples, the common mistake and a short story, then 8 practice questions, most with the reason why. A grammar mistake in your results links to its lesson.
+DRILLS
+Short sets of one phrase or pattern, picked by your level and your mistakes. Type each answer and check it right away. With Pro, you can say it too.
+WORDS
+Learn new words every day. Hear each word, pick its meaning, type it, and use it in your own sentence.
+REVIEW
+Fix your own past mistakes, one at a time. Get one right and it comes back less often; the others come back tomorrow.
+PLAY
+Word games in levels from A2 to C1, with three surprise games a level. Pass a level to open the next one.
+TUTORIALS
+Short video lessons from Ink, each with its key points and a quick quiz, then something to practice.
+CHEAT SHEETS
+Ready-to-say sentences for everyday situations, work and exams, at your level, with a PDF you can print.
+PROGRESS
+See your scores over time and your latest answers in each skill, so you know what to work on.
+RANKS
+Everything you practice earns points. See your place on this week's board, climb the mountain with every point you earn, and see last week's top 3. Other learners see only your first name, the first letter of your last name, your character (an animal picture) and your points.
+REMINDERS AND NEWS
+One quiet daily reminder, only on days you haven't practiced. Change the time or turn it off any time in Profile. News from Inkglish, a short note when we add new lessons or features, at most once a week, comes only if you turn it on. News and reminder emails come only if you say yes.
+AI AND YOUR DATA
+Your answers are checked by AI services. The app asks before your first answer is sent, and you can turn this off in Profile. Recordings are private and deleted after 180 days. No ads and no tracking.
+PLANS
+Inkglish is free to start, and Pro is the one plan you can buy. Without Pro you can try each part of Inkglish once, except Pronunciation lessons, and learn 5 new words, then get a few more free tries every week. Review of your own mistakes stays free every day. Pro opens every part of Inkglish every day: speaking, writing, listening, role plays, Pronunciation lessons and more new words. Very heavy use can pause a skill until the next day, or until the 1st of the month. Pro is a monthly or yearly subscription. Payment is charged to your Apple Account. It renews every month or every year until you cancel in your App Store subscriptions.
+Terms of Use: https://inkglish.com/app/terms
+Privacy Policy: https://inkglish.com/app/privacy
+more
+Ratings & Reviews
+This app has not received enough ratings or reviews to display an overview.
+What’s New
+Version History
+New in this version:
+- A new look. Every screen is calmer and clearer, and your own animal character climbs the hills with you. Choose it in Profile.
+- Today shows one clear step at a time.
+- Your Speak result has three parts: your score, your answer with each mistake marked, and a better version with Pro.
+- Words: the word comes first, with its example under it, and you hear it when it opens.
+- Grammar lessons have moving pictures.
+- Ranks has a mountain. Every point you earn takes you higher.
+- Without Pro, you get a few more free tries every week.
+- Many small fixes, also for small screens and large text.
+1.5.0 6 hr ago
+New in this version:
+- A new start. Ink says hello, then asks five short questions: your goals, the hardest part for you, your level, your work and the topics you want. Nothing is picked for you, and you can skip any of them.
+- Your answers make your plan before you sign in. Your plan screen shows the level you start at and your first week.
+- Your first answer comes right after, on the real Speak screen, and you see your score before anything else.
+- Ink reads each question out loud. Turn the voice off any time with the button at the top right.
+- Pro is shown once, after your score, with what it opens and the price. Where a free trial is offered to you, it says how long it runs and what you pay after.
+- A free trial now tells you two days before it ends, so nothing is a surprise.
+- Progress: a trend starts on your first day, and a longer range is offered only when it shows you more than the shorter one. Past answers says how many you have.
+- Many small fixes for small screens and large text.
+1.4.0 15/12/2026
+New in this version:
+- A new look, made for iPhone and iPad, with a sky at the top of each tab that follows the time of day where you are.
+- Ranks: everything you practice earns points. See your place on this week's board and on the all-time board, and last week's top 3.
+- Today shows your next step as one card, with your streak beside the greeting.
+- Progress: each skill shows your latest answers, and you can open all of them.
+- Results: tap a marked mistake to see its fix again.
+- Review says why a fix wasn't checked.
+- Role play replies come faster.
+- You is now called Profile.
+- Many small fixes.
+1.3.0 08/12/2026
+New in this version:
+- News from Inkglish: a short note when we add new lessons or features, at most once a week. It stays off until you turn it on, on Today or in You.
+- Grammar: short lessons from A1 to C1, with practice. A grammar mistake in your results links to its lesson.
+- Role play reads your partner's replies aloud.
+- A new look for Today, Practice, Progress and You. Progress shows your last 7 or 30 days.
+- Your first answer comes right after the welcome, on one screen.
+- One plan, Pro, on a simpler plan screen. From Jan 1, 2027, without Pro you can try each part of Inkglish once and learn 5 new words, and Review of your own mistakes stays free every day.
+- Many small fixes.
+1.2.0 01/12/2026
+New in this version:
+- Role play: have a real conversation with a goal. Type or say each turn, and get a report at the end.
+- Drills: short sets of phrases and patterns, said or typed, checked as you go.
+- Tutorials: short video lessons with key points and a quick quiz.
+- Cheat sheets: ready-to-say sentences for everyday situations, work and exams, with a PDF to print.
+- Progress shows your last 30 days as a calendar and opens with what to work on next.
+- A daily reminder at 9 PM, only on days you haven't practiced. Change the time or turn it off in You.
+- A clearer Plans page, light touches when you tap, and many small fixes.
+1.1.0 15/11/2026
+1.0.0 10/11/2026
+New in this version:
+- A new look. Every screen is calmer and clearer, and your own animal character climbs the hills with you. Choose it in Profile.
+- Today shows one clear step at a time.
+- Your Speak result has three parts: your score, your answer with each mistake marked, and a better version with Pro.
+- Words: the word comes first, with its example under it, and you hear it when it opens.
+- Grammar lessons have moving pictures.
+- Ranks has a mountain. Every point you earn takes you higher.
+- Without Pro, you get a few more free tries every week.
+- Many small fixes, also for small screens and large text.
+more
+Version 1.5.0 6 hr ago
+App Privacy
+App Privacy
+The developer, Shakhawat Hossain , indicated that the app’s privacy practices may include handling of data as described below. This information has not been verified by Apple. For more information, see the developer’s privacy policy .
+To help you better understand the developer’s responses, see Privacy Definitions and Examples .
+Privacy practices may vary based, for example, on the features you use or your age. Learn More
+Data Linked to You
+The following data, which may be collected and linked to your identity, may be used for the following purposes:
+Developer’s Advertising or Marketing
+Contact Info Email Address
+Name
+Identifiers Device ID
+Other Data Other Data Types
+Analytics
+Purchases Purchase History
+Location Coarse Location
+Usage Data Product Interaction
+Other Data Other Data Types
+Product Personalisation
+User Content Other User Content
+App Functionality
+Purchases Purchase History
+Contact Info Email Address
+Name
+User Content Audio Data
+Other User Content
+Identifiers User ID
+Device ID
+Usage Data Product Interaction
+Other Usage Data
+Diagnostics Crash Data
+Other Diagnostic Data
+Other Data Other Data Types
+The developer, Shakhawat Hossain , indicated that the app’s privacy practices may include handling of data as described below. For more information, see the developer’s privacy policy .
+Data Linked to You
+The following data may be collected and linked to your identity:
+Purchases
+Location
+Contact Info
+User Content
+Identifiers
+Usage Data
+Diagnostics
+Other Data
+Privacy practices may vary based, for example, on the features you use or your age. Learn More
+Accessibility
+The developer has not yet indicated which accessibility features this app supports. Learn More
+Information
+Provider
+Shakhawat Hossain
+Size
+59.3 MB
+Category
+Education
+Compatibility
+Requires iOS 16.4 or later. iPhone
+Requires iOS 16.4 or later.
+iPad
+Requires iPadOS 16.4 or later.
+Languages
+English
+Age Rating
+16+ 16+
+Learn More
+In-App Purchases
+Yes Pro EGP 499.99
+Pro EGP 2,999.99
+Learn More
+Copyright
+© 2026 Shakhawat Hossain
+Developer Website
+Privacy Policy
+More by Shakhawat Hossain
+View
+Inkglish Vocab
+English Vocabulary Builder
+You Might Also Like
+View
+lebewa: English with TV Shows
+Learn words before you watch
+View
+Waddly: Vocabulary Trainer
+My Words, Flashcards & Vocab
+View
+FluentHub: Language Learning
+Videos, Stories & AI Tutor
+View
+English Stories With Levels
+Read, listen & learn English
+View
+Vocab - Workplace English
+Words, phrases and emails
+View
+English Collocation In Use
+Education
+View
+PassoLearn: Learn English
+Vocabulary & word games A1-C2
+View
+Vocab Studio
+Learn English with pictures
+View
+TryShadowing: English Speaking
+Speak with word-by-word scores
+View
+Vocabulary Sailingo
+Clickable vocabulary, synonyms
+Egypt Français (France)
+العربية
+Select a country or region
+Africa, Middle East, and India
+See All
+Algeria
+Angola
+Armenia
+Azerbaijan
+Bahrain
+Benin
+Botswana
+Burkina Faso
+Cameroun
+Cape Verde
+Chad
+Côte d’Ivoire
+Congo, The Democratic Republic Of The
+Egypt
+Eswatini
+Gabon
+Gambia
+Ghana
+Guinea-Bissau
+India
+Iraq
+Israel
+Jordan
+Kenya
+Kuwait
+Lebanon
+Liberia
+Libya
+Madagascar
+Malawi
+Mali
+Mauritania
+Mauritius
+Morocco
+Mozambique
+Namibia
+Niger (English)
+Nigeria
+Oman
+Qatar
+Congo, Republic of
+Rwanda
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Seychelles
+Sierra Leone
+South Africa
+Sri Lanka
+Tajikistan
+Tanzania, United Republic Of
+Tunisia
+Turkmenistan
+United Arab Emirates
+Uganda
+Yemen
+Zambia
+Zimbabwe
+Asia Pacific
+See All
+Afghanistan
+Australia
+Bhutan
+Brunei Darussalam
+Cambodia
+中国大陆
+Fiji
+香港
+Indonesia (English)
+日本
+Kazakhstan
+대한민국
+Kyrgyzstan
+Lao People's Democratic Republic
+澳門
+Malaysia (English)
+Maldives
+Micronesia, Federated States of
+Mongolia
+Myanmar
+Nauru
+Nepal
+New Zealand
+Pakistan
+Palau
+Papua New Guinea
+Philippines
+Singapore
+Solomon Islands
+台灣
+Thailand
+Tonga
+Turkmenistan
+Uzbekistan
+Vanuatu
+Vietnam
+Europe
+See All
+Albania
+Armenia
+Österreich
+Belarus
+Belgium
+Bosnia and Herzegovina
+Bulgaria
+Croatia
+Cyprus
+Czechia
+Denmark
+Estonia
+Finland
+France (Français)
+Georgia
+Deutschland
+Greece
+Hungary
+Iceland
+Ireland
+Italia
+Kosovo
+Latvia
+Lithuania
+Luxembourg (English)
+Malta
+Moldova, Republic Of
+Montenegro
+Nederland
+North Macedonia
+Norway
+Poland
+Portugal (Português)
+Romania
+Россия
+Serbia
+Slovakia
+Slovenia
+España
+Sverige
+Schweiz
+Türkiye (English)
+Ukraine
+United Kingdom
+Latin America and the Caribbean
+See All
+Anguilla
+Antigua and Barbuda
+Argentina (Español)
+Bahamas
+Barbados
+Belize
+Bermuda
+Bolivia (Español)
+Brasil
+Virgin Islands, British
+Cayman Islands
+Chile (Español)
+Colombia (Español)
+Costa Rica (Español)
+Dominica
+República Dominicana
+Ecuador (Español)
+El Salvador (Español)
+Grenada
+Guatemala (Español)
+Guyana
+Honduras (Español)
+Jamaica
+México
+Montserrat
+Nicaragua (Español)
+Panamá
+Paraguay (Español)
+Perú
+St. Kitts and Nevis
+Saint Lucia
+St. Vincent and The Grenadines
+Suriname
+Trinidad and Tobago
+Turks and Caicos
+Uruguay (English)
+Venezuela (Español)
+The United States and Canada
+See All
+Canada (English)
+Canada (Français)
+United States
+Estados Unidos (Español México)
+الولايات المتحدة
+США
+美国 (简体中文)
+États-Unis (Français France)
+미국
+Estados Unidos (Português Brasil)
+Hoa Kỳ
+美國 (繁體中文台灣)
+Copyright © 2027 Apple Inc. All rights reserved.
+Internet Service Terms
+App Store & Privacy
+Cookie Warning
+Support

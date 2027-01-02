@@ -1,0 +1,617 @@
+URL: https://n8n.io/integrations/subscriby/
+FINAL: https://n8n.io/integrations/subscriby/
+STATUS: 200
+TITLE: Subscriby integrations | Workflow automation with n8n
+FETCHED: 2027-01-02T12:15:49.002Z
+
+Subscriby integrations | Workflow automation with n8n
+n8n.io
+Product
+Use cases
+Community
+Enterprise
+Pricing
+216k
+Sign in Get started
+Product
+Use cases
+Community
+Enterprise
+Pricing
+See llms.txt for all machine-readable content.
+Back to integrations Integrate Subscriby with 2,000+ apps and services
+Unlock the full potential of Subscriby and n8n’s automation platform by connecting Subscriby’s capabilities with over 2,000 apps, data sources, services, and n8n’s built-in AI features.
+Need something that’s not covered yet?
+Use n8n’s pre-authenticated HTTP Request node to create new connections, giving you the flexibility to build powerful automations on any stack.
+Get Started Build a node and get it verified
+Created by
+Subscriby
+Version
+4.9.0
+Subscriby integration
+is built and maintained by our partners at Subscriby and verified by n8n. That means it’s solid, safe, and ready to help you tap into some great capabilities.
+Get to know more about Subscriby
+About Subscriby
+Subscriby is a membership-as-a-service platform built by Envigo Innovations, LLC. It turns private Telegram channels, groups, and supergroups into subscription businesses — no code, no servers, no manual member management. Subscribers pay, the bot invites them, and if they stop paying it removes them.
+Related categories
+Productivity
+Sales
+Finance & Accounting
+See all integrations
+What can you do with Subscriby?
+Access Code
+Account
+Activity
+Analytics
+Broadcast
+Canned Reply
+Connector
+Copilot Credit
+Coupon
+Creator Task
+Distribution
+Group
+Knowledge
+Member
+Notification
+Partner Program
+Pass Window
+Payment Method
+Plan
+Portal Design
+Project
+Recovery
+Referral Program
+Resource
+Revenue Recovery
+Role
+Sequence
+Smart Link
+Subscriber
+Subscription
+Support Conversation
+Support Inbox
+Team
+Team Member
+Token
+Webhook Delivery
+Webhook Endpoint
+Bulk Generate
+Generate a batch of single-use access codes for a plan
+List
+List all access codes under a plan
+Delete
+Revoke a single access code
+Preview
+Dry-run generation to preview the codes that would be issued
+Get Me
+Fetch the creator the API token belongs to: the team it is scoped to, every team held, plan capabilities, connected accounts and alert destinations
+List
+List activity log entries for a subject
+Get Connector Analytics
+Fetch members, access and revenue per connector
+Get Dashboard
+Fetch aggregated dashboard metrics
+Get Earnings
+Fetch earnings time-series data
+Get Plan Performance
+Fetch per-plan performance analytics for a project
+Get Revenue Composition
+Fetch fees by provider, transactions by plan kind, revenue by currency, payment outcomes and MRR by plan
+Get Subscribers
+Fetch subscriber growth analytics
+Get Transaction Breakdown
+Fetch a transaction breakdown by dimension
+List Transactions
+List raw transactions for a project
+Get
+Fetch one broadcast by UUID, with its tallies, the failures by reason and the line the creator reads
+List
+List the project's broadcast history, newest first, optionally one face or one exact status
+List Audiences
+List every audience segment with its current recipient count
+List Failures
+List the members one broadcast could not reach, each with the reason and the platform's own words
+Preview
+Size an audience without sending anything
+Retry
+Send a finished broadcast again to the members it could not reach and nobody else, as a new broadcast under the old one
+Send
+Queue a Telegram message to a segment of the project members; answers the broadcast_id the send reports into
+Create
+Save a reply snippet to the project's support picker
+Delete
+Remove a saved reply. Replies already sent with it are untouched.
+Get
+Fetch one saved reply by UUID
+List
+List the saved replies in a project's support picker
+Update
+Change a saved reply. Fields you leave out keep their stored values.
+Disconnect
+Disconnect a project's installation: the connector withdraws it, the credentials are wiped, the row stays and members keep their access
+Get
+Fetch one Connectors Marketplace card by key: its lane, badges, manifest and the form that connects it
+Get Installation
+Fetch a project's live installation of one connector, with its state and health
+Get Uninstall Preview
+Show what uninstalling would touch, changing nothing: resources, live grants, emptied plans, the subscriptions on them
+Install
+Install a connector on a project as a pending installation the creator then connects from the dashboard
+List
+List the Connectors Marketplace: every connector Subscriby knows, lane by lane, with its badges, manifest and connect form
+List Actions
+List what the project's installation can do for the creator right now, beyond gating: each action with its key, label, description, the fields it asks for and whether it asks for confirmation
+List Installations
+List every connector installation a project holds, live and standby, with its state and health
+List Spaces
+List the places of one kind the project's installation could gate, as the platform lists them right now; only a connector that lists its places answers
+Restore Access
+Bring the places an uninstall detached back once the connector is connected again, and hand every live purchase of a plan granting them fresh access
+Run Action
+Have the project's installation do one of the things it offers on its platform, with the answers checked against the fields the action declares; run one that asks for confirmation only when the creator agreed
+Run Doctor
+Verify the installation and ask the connector about every resource it gates; one report with a finding per check
+Uninstall
+Revoke the grants, detach the resources and keep the row; the two opt-ins act on the plans left with nothing to grant
+Update Settings
+Change an installation's declared settings; keys are the field names the connector declares
+Verify
+Ask the connector whether the installation still answers and record the verdict
+Get Balance
+Read the creator's Copilot Credits in one object: the balance, this month's allowance and usage, the prices, the packs on sale and the settings
+List Statement
+List the last twelve months of packs, grants, refunds, lapses and usage, newest first
+Update Settings
+Change the auto top-up and the monthly cap. Fields you leave out keep their stored values.
+Activate
+Switch a code back on so subscribers can redeem it
+Create
+Issue a discount code any number of subscribers can redeem for money off their first payment
+Deactivate
+Retire a code safely: new redemptions stop, recorded ones are kept
+Delete
+Remove a code and its redemption history. Refused while a checkout still holds it.
+Get
+Fetch a coupon by UUID
+List
+List a project's coupons, optionally narrowed by switch state or exact code
+Update
+Change a coupon. Fields you leave out keep their stored values.
+Complete
+Mark a hand-arranged perk as handed over: the grant is issued and creator_task.completed then member.resource_added fire
+List
+List the hand-arranged perks a creator still has to hand over in a project (one task per subscriber and manual resource, oldest first), or the ones already done
+Get Portal URL
+Fetch the public portal URL for a project
+Get Deep Link
+Generate a deep link into the project's installation targeting an access code, plan, or custom payload
+Create
+Create a permission group in a team. Growth tier only.
+Delete
+Delete a group. Members stay in the team.
+Get
+Fetch a group by UUID
+List
+List all groups for the current team
+Sync Members
+Replace the membership wholesale. Anyone left out is removed.
+Update
+Rename a group and replace its permissions
+Create
+Teach Subscriby Copilot a question with its answer, or a document sent as text
+Delete
+Remove an entry with its passages. The Copilot stops answering from it at once.
+Get
+Fetch one entry by UUID, with its text
+List
+List what the project has taught the Copilot, newest first, without the text
+Update
+Change an entry. Fields you leave out keep their stored values.
+Ban
+Ban a member from the project community
+Get
+Fetch a member by UUID
+Kick
+Remove a member without a permanent ban
+List
+List members of a project
+List Identities
+List the platform accounts a member has connected, with the preferred one marked
+Unban
+Lift a previous ban
+Unlink Identity
+Disconnect one of a member's platform accounts; refused when it is their last way to sign in
+List
+List the entries of the notification centre, newest first: every alert Subscriby sent the creator, with its class, title, body, where it points and whether it was read
+Mark All Read
+Mark every unread entry of the notification centre read in one call and learn how many were marked
+Mark Read
+Mark one entry of the notification centre read, so the dashboard bell stops counting it
+Accept Terms
+Record that you accept the Partner Program Terms as they stand today, which every payout rail requires
+Get
+Fetch where the token's creator stands in the Partner Program: the application's state, the code and links once approved, the commission ladder, the referral tallies, the balances, the payout rail and whether it is complete (never the destination itself), the tax declaration, the terms and the commitments
+Get Referral
+Fetch one creator you referred by the referral UUID: how they arrived, whether their first paid invoice converted them and until when you earn on them
+List Payouts
+List the cash payouts Subscriby made to you as a partner, newest first
+List Referrals
+List the creators you brought to Subscriby as a partner, each named by display name alone, optionally by status
+List Rewards
+List your Partner Program commission ledger, one row per paid invoice of a creator you referred plus the clawbacks, optionally by status
+Update Payout Details
+Write how you are paid as a partner: the rail, what it pays to and the tax declaration; nothing ever returns the destination
+Cancel
+Cancel a window; holders are moved to the next window, dropped from their season or marked for refund, with every amount reported
+Create
+Add one dated window to a pass plan's schedule
+Get
+Fetch one window by UUID, with its holder count and whether it is still on sale
+List
+List the dated access windows a project's pass plans generate, with their IDs
+Remind Queue
+Nudge every holder of the window who has not joined yet
+Roster
+Read the project's Pass Roster: one row per member against the dates its pass plans sell, with their standing on each date and the cancelled dates they were moved off, plus the columns and the folded moves under meta
+Activate
+Offer the gateway at checkout again. A Stripe method whose Connect onboarding never finished is refused.
+Deactivate
+Stop offering the gateway at checkout; existing subscriptions keep billing
+Delete
+Remove the gateway from the project
+Get
+Fetch a payment method by UUID
+List
+List all payment methods for a project
+Sync Plans
+Queue a re-sync of the project's plans to the gateway. Answers 202 once the job is queued.
+Arrange Storefront Order
+Pin the order the portal and the bot list the plans in; an empty list restores the built-in order
+Create
+Create a subscription plan under a project
+Delete
+Permanently delete a plan
+Find by Name
+Return the first plan whose name matches
+Get
+Fetch a plan by UUID
+List
+List all plans under a project
+Publish
+Make a plan publicly purchasable
+Start Next Season
+Create the successor of a pass series plan, carrying its rules onto the next run of windows
+Unpublish
+Hide a plan from purchase
+Update
+Update plan attributes
+Discard Draft
+Throw the draft away and keep what members see
+Get
+Fetch the published design, the draft and a ten-minute preview address
+Publish
+Make the draft the design members see
+Update
+Change keys in the draft. Keys you leave out keep their drafted values.
+Archive
+Soft-delete a project
+Create
+Create a new project
+Delete
+Permanently delete a project
+Find by Handle
+Return the first project whose handle matches
+Get
+Fetch a project by UUID
+List
+List all projects visible to the current team
+Restore
+Restore an archived project
+Update
+Update an existing project
+Get Allowances
+How many self-service Disaster Recoveries of each kind the creator may still run, what support has released on top, and when the allowance returns
+Get Incident
+Fetch one Disaster Recovery incident by UUID
+Get Operation
+Fetch one Disaster Recovery operation by UUID, with whether it can still be undone
+Get Readiness
+The Disaster Recovery readiness checklist for the creator: every line with its state, and the totals
+Get Roll Call
+Where the re-admission after one channel recovery stands: members re-admitted, joined, still outside, and whether a reminder may go out now
+Get Settings
+One project's Disaster Recovery settings: automatic failover and its fee consent, how members are told after a swap, whether a standby installation is kept
+Get Standby
+The standby kept for one resource: health, mirror switch, when it was last probed and written to
+List Incidents
+What the health probes found broken (open by default), with the reason in the connector's words
+List Operations
+Every recovery ever run, by the creator, the platform or on demand, with its state and undo window
+Notify Members
+Email every member the project can reach that its bot changed after a bot replacement, at the per-email fee; sent once per recovery
+Nudge Pending Readmissions
+Remind, with a fresh link, every member a channel recovery re-admitted who has not joined yet
+Remove Standby
+Stop keeping a standby for one resource; the chat itself is untouched
+Remove Standby Installation
+Stop keeping the standby installation (the spare bot) registered for a project
+Request Replacement
+Ask the creator, through the connector, to pick the chat that replaces a resource's; the swap runs when they choose
+Request Standby
+Ask the creator, through the connector, to pick the chat that becomes the standby for one resource
+Revert
+Undo a completed recovery inside its window: a swapped channel put back (name the resource), or the previous sign-in account restored
+Set Standby Mirror
+Switch the live mirror into a resource's standby on or off
+Update Settings
+Change automatic failover (with the fee consent) and how members are told after a swap; fields left out keep their value
+Use Standby
+Swap a resource onto its standby now: old links revoked, every active member re-admitted, the standby consumed
+Withdraw Replacement Request
+Take back the replacement request the creator has open on the connector
+Withdraw Standby Request
+Take back the standby request the creator has open on the connector
+Activate Program
+Switch the programme on: links and codes attribute again, settled payments earn again, and every affiliate is told the terms as they now stand
+Add Affiliate
+Enrol a member by hand, approved whatever the programme's switches say, and hand them their code, links and the terms
+Approve Affiliate
+Approve a pending or suspended affiliate so their code counts from now on
+Deactivate Program
+Switch the programme off: links stop attributing and payments stop earning at once; what affiliates already earned stays
+Delete Program
+Remove the programme. Refused while any affiliate is still owed a commission.
+Get Affiliate
+Fetch one affiliate with their code, status and balances per currency; never their payout details
+Get Program
+Fetch the project's programme: what referrers earn, what friends get, who may join and which plans count
+Get Referral
+Fetch one referral by UUID: how the friend arrived, whether they paid and until when the affiliate earns on them
+List Affiliates
+List the members enrolled in the programme, optionally by status or member
+List Payouts
+List the payouts recorded against affiliates, optionally for one affiliate
+List Referrals
+List the friends affiliates brought in, optionally by status, affiliate or since an instant
+List Rewards
+List the ledger of what each settled payment earned, optionally by affiliate, status or beneficiary
+Record Payout
+File money already paid to an affiliate outside Subscriby, capped at their payable balance in that currency
+Suspend Affiliate
+Stop an affiliate earning: their code no longer counts new friends; what they earned stays
+Update Program
+Set up or change the programme. The first call creates it; later calls change only the fields given.
+Activate
+Switch a resource back on so it is delivered to members
+Create
+Create a manual perk (a PDF, a token, a URL) the creator hands over by hand; a place a connector gates is linked with Request Link or picked with Create From Space
+Create From Space
+Sell a place picked from the list the connector offers (a server's role or channel): the resource is created and bound to it; the installation is asked again first, so a place it does not list is refused
+Deactivate
+Switch a resource off without deleting it; new members stop receiving it
+Delete
+Permanently delete a resource
+Get
+Fetch a resource by UUID
+List
+List the resources attached to a project, or only those of one kind or on one connector
+Request Link
+Ask the creator, through the connector, to pick the place a new resource will be (a kind its connector gates, such as telegram:channel); it appears when they choose
+Unlink
+Detach a resource from delivery without deleting it
+Update
+Change the title, description or switch. Fields you leave out keep their stored values.
+Get Settings
+Fetch the project's grace window with the notice ladder in words, the daily digest, the cancellation question, the three offers the cancellation screen can make, the checkout window after which a checkout counts as stalled and the trial reminder before a cardless trial ends. The row is created with the defaults on the first read.
+Get Stats
+What the programme did over a period: failed renewals, reminders, pauses, recoveries with their US dollars, win-back messages and members won back, the cancellation screens with their offers, why members cancelled, and the leads, checkouts and trials the sequences nurtured
+List Activity
+The ledger behind every figure: one row per notice, offer, feedback and sequence message, newest first, optionally one kind
+List Cancellations
+The cancellation screens members reached, newest first, with the reason, their words, the offer shown and taken, optionally by reason or surface
+List Checkouts
+Every checkout a member started on the portal or in the project bot, newest first, with the member, the plan, the rail, where they started, when it stalled and what became of it, optionally the stalled or the recovered ones, one plan or one member
+Update Settings
+Change the grace window, the digest, the cancellation question, the offers, the checkout window or the trial reminder. Fields you leave out keep their stored values.
+Create
+Create a permission role in a team. Growth tier only.
+Delete
+Delete a role. Creator only, unless you own the team.
+Get
+Fetch a role by UUID
+List
+List all roles defined for the current team
+Update
+Rename a role and replace its permissions
+Create
+Build a sequence with its steps in one call: the ordered messages a member receives on the days you choose after they leave, arrive as a lead, stall a checkout or near the end of a trial, each with the way to the plan as a button
+Delete
+Put a sequence out of use. Every member part-way through leaves it; the row and its history stay for the figures.
+Get
+Fetch a sequence by UUID, with its steps in order and how it has done
+List
+List a project's sequences, newest first, each with its steps and counts, optionally by running state or trigger
+List Enrollments
+The passages members made through one sequence, newest first, optionally by the way out
+Update
+Change a sequence. Fields you leave out keep their stored values; Steps replaces the whole list in order.
+Archive
+Put a link out of use. It stops counting and crediting; the members, purchases and revenue it brought keep their figures.
+Create
+Mint a tracked address for one channel, answering the stable code and the three addresses to share
+Funnel
+One link's lifetime funnel, or every link with the Direct row and totals that add up to the project's figures
+Get
+Fetch a Smart Link by UUID, with its three addresses
+List
+List a project's Smart Links, newest first, optionally by archived state or a name or address search
+Update
+Change a link. Fields you leave out keep their stored values; the code never changes.
+Find by Connector Account
+Return the subscriber holding a given account on a connector
+Cancel
+Cancel a subscription immediately or at period end
+Get
+Fetch a subscription by UUID
+List
+List subscriptions filtered by status or plan
+List Grants
+List the access grants a subscription holds: one per resource and pass window, with the connector, how access was given, its state and why it failed if it did
+List Pass Moves
+List every hop a purchase's passes made, oldest first, from the project's pass move log: both dates by ID and as a person reads them, the reason, who made it and when
+Pause Access
+Suspend the member resource access. Billing is unaffected and continues on schedule.
+Reactivate
+Call off a scheduled cancellation. Stripe only; other providers end the agreement outright.
+Reissue Grants
+Revoke the access grants a member holds (every resource, or one) and issue fresh ones. The member is sent the new links by the bot.
+Remind Pass Holder
+Nudge a pass holder who has not joined their window yet. Returns whether anything was sent.
+Remind to Connect
+Remind a member that a place of their purchase still waits for an account they have not connected, with the door that connects it. Returns whether anything was sent.
+Unpause Access
+Restore suspended access and issue fresh invite links
+Assign
+Hand the conversation to a team member, or clear the assignment
+Block Contact
+Stop the member from reaching the inbox; their messages are dropped until unblocked
+Get
+Fetch one conversation by UUID
+List
+List conversations, newest activity first
+List Messages
+Fetch the messages in a conversation, oldest first
+Reopen
+Put a resolved conversation back in the open queue
+Reply
+Send a reply the member receives on Telegram
+Resolve
+Clear the conversation from the open queue
+Unblock Contact
+Let a blocked member reach the inbox again
+Get Settings
+Read a project's support inbox settings
+Update Settings
+Change a project's support inbox settings. Fields you leave out keep their stored values.
+Create
+Create a team. Growth tier only.
+Delete
+Permanently delete a team and everything scoped to it. Owner only.
+Get
+Fetch a team by UUID
+Get Current
+Fetch the team that owns the API token
+List
+List all teams the caller belongs to
+Update
+Rename a team. Owner only.
+Cancel Invitation
+Withdraw an invitation nobody has accepted yet
+Get
+Fetch a single team member
+Invite
+Invite someone by email to an existing role on the team
+List
+List all members of a team
+Remove
+Remove a collaborator from the team. The owner cannot be removed.
+Update Role
+Move a collaborator onto a different role. The owner cannot be re-roled.
+List
+List all API tokens for the current team
+Get
+Fetch an API token by UUID
+Revoke
+Revoke an API token immediately
+Get
+Fetch one delivery by UUID, with the payload the endpoint received and the last response
+List
+List the team's delivery log, newest first, optionally narrowed by status
+Retry
+Queue a failed or dead-lettered delivery again. Pending and delivered rows are refused.
+Retry Dead
+Queue every dead-lettered delivery since a point in time again
+Create
+Register a new webhook endpoint
+Delete
+Remove a webhook endpoint
+Get
+Fetch one webhook endpoint by UUID
+List
+List all webhook endpoints for the current team
+Pause
+Stop deliveries to the endpoint without deleting it
+Resume
+Restart deliveries to a paused endpoint
+Rotate Secret
+Rotate the HMAC signing secret for a webhook endpoint
+Test
+Trigger a test delivery from Subscriby to the endpoint
+Start using How to install Subscriby and use it in your n8n workflows
+Verified nodes need a quick setup by an instance owner first, but after that, everyone on the instance can start using them in their workflows. Learn more here .
+Step 1
+Sign in to n8n , open the editor, and click + in the top right to open the Nodes panel
+Step 2
+Search for Subscriby using the search bar. Look for the version marked by a badge . Then, select install.
+Step 3
+Once Subscriby is installed, just drag, drop, and connect it like any other node in a workflow.
+Resources for Subscriby
+Subscriby on GitHub
+Using verified nodes in n8n
+Supercharge your CRM
+Need a more powerful integration with your CRM? n8n lets you go beyond standard integrations offered by popular CRMs!
+Learn more
+Trusted by teams building smarter workflows.
+Connect Subscriby with your company’s tech stack and create automation workflows
+Contact Sales
+n8n makes complex workflows easy to build, and versatile enough for me to add my own 'secret sauce.'
+Danny Melamed
+I have found the holy grail of automation.
+Luisa Vidal
+n8n’s integration with third-party services is absolutely mind-blowing. It’s like a Swiss army knife for automation.
+Felix Leber
+n8n is the tool that turns 'I have an idea' into 'it's running in production' faster than anything else.
+Ric Neves
+Anything is possible with n8n. I think the cloud version is great, they are doing amazing stuff.
+Robyn Tindall
+n8n’s integration with third-party services is absolutely mind-blowing. It’s like a Swiss army knife for automation.
+Nanbing
+Thank you to the n8n community. I did the beginners course and promptly took an automation WAY beyond my skill level.
+Charley Mann
+I love the flexibility of n8n and how it lets different applications work together in a single workflow.
+Ray Fourie
+n8n is the glue that holds many of our systems together.
+Paul Cook
+I can move fast, go deep when things get complex, and never feel boxed in.
+Ali Mazloum
+Simple enough to
+understand + sophisticated
+enough to ship
+Start building
+n8n.io
+Careers Hiring
+Contact
+Press
+Brand guidelines
+Merch
+Docs
+Changelog
+Status
+Education
+AI agent report
+Events
+Partners
+n8n on SAP
+n8n alternatives
+Imprint
+Security
+Privacy
+Legal
+Report a vulnerability
+Twitter/X
+GitHub
+Discord
+Linkedin
+youtube
+© 2026 n8n All rights reserved.

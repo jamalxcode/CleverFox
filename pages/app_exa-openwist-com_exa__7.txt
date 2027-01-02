@@ -1,0 +1,228 @@
+URL: https://exa.openwist.com/upgrade
+FINAL: https://exa.openwist.com/upgrade
+STATUS: 200
+TITLE: Exa AI Assistant Plans and Pricing | Exa by Openwist
+FETCHED: 2027-01-02T12:15:01.891Z
+
+Exa AI Assistant Plans and Pricing | Exa by Openwist
+Skip to content
+Exa by Openwist Downloads
+Pricing
+Developers Build
+Openwist Platform
+Quickstart
+API reference
+Platform pricing
+Open source
+Openwist SDK
+Modelfile Lint
+owistscribe
+Nia
+Models and data
+Open models
+Chelone
+Datasets
+Safety Our approach
+Safety
+Constitution
+Charter
+Accountability terms
+Policies and reports
+Usage policy
+Transparency
+Security
+Openwist Company
+About
+Leadership
+Research
+News
+Contact
+Products
+Exa
+Playground
+Openwist Platform
+Back to chat
+Exa plans and pricing
+Exa by Openwist is the AI assistant that gets things done. Start free, and pay for more usage only when you need it.
+Pay by M-Pesa or card. One payment buys 30 days, and it never renews on its own.
+Free
+For getting started
+KES 0
+Free for everyone
+Start free
+Swift for brisk everyday answers and Sage for most work, with a few Apex messages a day for the hardest problems
+Web search, image generation, files and documents
+Background tasks and voice notes
+AI picture editing: 3 a day
+Deep research: 1 a day
+Browser agent on Exa for Windows: 40 steps a day
+Pro
+For everyday use
+KES 350 per month
+Paid once for 30 days
+Get Pro
+Everything in Free, plus:
+3 times the usage of Free
+5 GB of Library storage
+AI picture editing: 40 a day
+AI cut-out: 30 a day
+Erase and replace objects: 20 a day
+Picture upscaling: 10 a day
+Video generation: 2 a day
+Apex mode: 25 a day
+Deep research: 8 a day
+Browser agent steps: 600 a day
+Page screenshots and live pages: 100 a day
+Run code and commands: 300 a day
+Connected apps (GitHub, Notion, Linear, Google, Microsoft): 300 a day
+Your own MCP servers: 500 a day
+Pictures up to 2 megapixels, 4 per batch
+Plus
+For heavy users
+KES 550 per month
+Paid once for 30 days
+Get Plus
+Everything in Pro, plus:
+6 times the usage of Free
+20 GB of Library storage
+AI picture editing: 150 a day
+AI cut-out: 120 a day
+Erase and replace objects: 80 a day
+Picture upscaling: 40 a day
+Video generation: 8 a day
+Apex mode: 120 a day
+Deep research: 30 a day
+Browser agent steps: 4,000 a day
+Browser agent at Apex level
+Browser agent can take you to the final payment step (it always stops and asks you first)
+Page screenshots and live pages: 500 a day
+Run code and commands: 1,500 a day
+Connected apps (GitHub, Notion, Linear, Google, Microsoft): 2,000 a day
+Your own MCP servers: 5,000 a day
+Pictures up to 4 megapixels, 12 per batch
+Prices are in Kenyan shillings (KES). Daily allowances count over any 24 hours. Usage limits apply to every plan, and Apex uses twice the allowance.
+What each plan includes
+Features and daily allowances by plan Feature
+Free
+Pro
+Plus
+Pictures
+AI picture editing
+3 a day
+40 a day
+150 a day
+AI cut-out
+Not included
+30 a day
+120 a day
+Erase and replace objects
+Not included
+20 a day
+80 a day
+Picture upscaling
+Not included
+10 a day
+40 a day
+Create
+Video generation
+Not included
+2 a day
+8 a day
+Thinking
+Apex mode
+3 a day
+25 a day
+120 a day
+Deep research
+1 a day
+8 a day
+30 a day
+Browser agent
+Browser agent steps
+40 a day
+600 a day
+4,000 a day
+Browser agent, Apex level
+Not included
+Not included
+4,000 a day
+Browser agent: checkout and forms with money
+Not included
+Not included
+No daily cap
+Page screenshots and live pages
+10 a day
+100 a day
+500 a day
+Work
+Run code and commands
+30 a day
+300 a day
+1,500 a day
+Connected apps (GitHub, Notion, Linear, Google, Microsoft)
+10 a day
+300 a day
+2,000 a day
+Your own MCP servers
+Not included
+500 a day
+5,000 a day
+Largest picture Exa will edit
+1 megapixels
+2 megapixels
+4 megapixels
+Pictures in one batch job
+1 pictures
+4 pictures
+12 pictures
+AI picture editing model
+Fast economy model
+Stronger model
+Premium model
+How paying works
+Prepaid You pay once for 30 days of Pro or Plus. Nothing is charged later.
+No automatic renewal We email you before your plan ends, so you decide whether to pay again.
+M-Pesa or card Approve an M-Pesa prompt on your phone, or pay with Visa or Mastercard on Paystack’s secure page.
+Same Exa on every plan Pro and Plus include everything in Free. What changes is how much you can use, and the high-end tools: better picture editing, longer research, video and the full browser agent.
+Exa is built by Openwist, an AI research and products company working to build open, safe and accountable AI systems.
+How we approach safety &middot; Usage policy &middot; Contact us
+Exa by Openwist &copy; 2026 Openwist Limited
+Exa Open Exa
+Sign in
+Downloads
+Plans and pricing
+Developers Openwist Platform
+API reference
+Open models
+Openwist SDK
+Hugging Face
+Ollama
+GitHub
+Pathways Apps
+Platform
+Science
+Physical AI
+Company About
+Leadership
+Research
+News
+Contact
+Safety and trust Safety framework
+Constitution
+Charter
+Accountability
+Transparency
+Help and security Support
+Security and disclosure
+Terms and policies Privacy policy
+Terms of service
+Cookie policy
+Usage policy
+Our mission
+Openwist is an AI research and products company working to build open, safe and accountable AI systems.
+Try our products
+Exa
+Playground
+Openwist Platform
+Exa by Openwist and the Exa API are products of Openwist and are not affiliated with Exa Labs (exa.ai).
+Card payments are handled by Paystack. Openwist never sees your card number or M-Pesa PIN.

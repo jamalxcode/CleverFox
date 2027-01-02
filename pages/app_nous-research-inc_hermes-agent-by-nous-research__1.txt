@@ -1,0 +1,411 @@
+URL: https://apps.apple.com/us/app/hermes-agent-by-nous-research/id6807440627
+FINAL: https://apps.apple.com/us/app/hermes-agent-by-nous-research/id6807440627
+STATUS: 200
+TITLE: ‎Hermes Agent by Nous Research App - App Store
+FETCHED: 2027-01-02T12:13:40.071Z
+
+‎Hermes Agent by Nous Research App - App Store
+Search
+Today
+Games
+Apps
+Arcade
+Platform
+iPhone
+iPad
+Mac
+Vision
+Watch
+TV
+Hermes Agent by Nous Research
+Open Source AI Agent & Chat
+Free · In‑App Purchases · Designed for iPad. Not verified for macOS.
+Share
+282 Ratings
+4.7
+Age Rating
+9+ Years
+Chart
+#100 Productivity
+Developer
+Nous Research
+Language
+EN English
+Size
+132.5 MB
+iPhone, iPad
+The official Hermes Agent app from Nous Research. Send your agent a task from your phone and get a notification when it's done or needs you.
+Hermes Agent is the official iPhone and iPad app for the open source AI agent from Nous Research. Give your agent a task from your phone, and it'll get to work.
+Your agent can search the web, write and run code, edit files, make images and use connected apps. It also remembers what you tell it. You'll get a notification when a task is done or your agent needs approval; you can reply or approve right from the notification.
+To get started, sign in with Apple or your Nous account and choose a paid subscription or pay-as-you-go credits through an in-app purchase. Your agent starts on Hermes Cloud automatically. Give it a name and start chatting.
+• Talk to your agent hands-free with live voice, or send a voice message.
+• Share links, photos, videos and files from other apps to any agent.
+• Connect apps like Notion, Slack, Asana and Canva for your agent to use.
+• Schedule routines, such as a morning briefing.
+• Create more agents with their own names, pictures, skills and memory, and bring them together in a group chat.
+• See which agents are working from a Live Activity on your Lock Screen or in the Dynamic Island.
+• Start a chat or live voice with Siri, Shortcuts, Control Center or the Action button.
+• Lock the app with Face ID to keep your agents and conversations private.
+You can also run Hermes Agent on your own computer or server at no additional charge. If you already do, connect the app over home Wi-Fi, Tailscale, HTTPS or SSH to access your agents, chats, skills and memory. Add Hermes Cloud machines and your own servers side by side, with all your agents in one list. Chats sync with Hermes Desktop, so you can start a conversation on your computer and pick it up on your phone.
+Choose a different model for each chat or connect a model provider account you already have. You can manage skills, plugins, MCP servers, API keys and the config file from your phone. Notification previews are encrypted on your Hermes and decrypted on your phone.
+Subscriptions & In-App Purchases
+Hermes Agent is free to download and connect to your own self-hosted Hermes servers. Running hosted Hermes Cloud agents and using Nous Portal AI usage requires a paid in-app purchase:
+• Hermes Agent Plans (auto-renewing monthly subscriptions: Plus, Super, or Ultra): include a Hermes Cloud machine and recurring AI usage limits.
+• Pay-As-You-Go Credit Packs ($10, $25, $50, or $100 consumable in-app purchases): add pay-as-you-go balance for Hermes Cloud and Nous Portal AI usage.
+Payment is charged to your Apple Account at confirmation of purchase. Subscriptions renew automatically unless canceled at least 24 hours before the end of the current period. You can manage or cancel your subscription anytime in your Apple Account settings.
+Website: https://hermesagent.com/mobile
+Terms of Service: https://portal.nousresearch.com/terms
+Privacy Policy: https://portal.nousresearch.com/privacy
+more
+Ratings & Reviews
+4.7
+out of 5
+282 Ratings
+My whole life runs through Hermes, and now it's in my pocket
+12/16/2026 Absbensidokrvwhakn anti
+I've been running Hermes Agent at home for months, and it has become the assistant I actually rely on every day. It manages my email and calendar, keeps my budget on track, plans my marathon training and workouts, runs my smart home, and handles research and side projects while I'm busy with everything else.Until now, most of that meant waiting until I was back at my desk or sending a message and hoping I remembered to follow up. Having the official app on my phone changes that. I can check in on my agent, approve what it's doing and pick up any conversation exactly where I left off, all from the same setup I already use at home. Everything stays connected to my own machine, which matters to me.For power users, this app is extremely useful. If you run multiple agents and profiles, scheduled routines, connected tools and your own models, you get full control from your phone instead of a stripped-down companion app. It keeps up with a serious setup.Now that Hermes is on mobile, my productivity has gone up an extreme amount. Things that used to wait hours now get handled in the moment, wherever I am. Setup over Tailscale took a few minutes.If you already run Hermes Agent, get this app. If you don't, this is a great reason to start. Five stars.
+My whole life runs through Hermes, and now it's in my pocket
+12/16/2026 Absbensidokrvwhakn anti
+I've been running Hermes Agent at home for months, and it has become the assistant I actually rely on every day. It manages my email and calendar, keeps my budget on track, plans my marathon training and workouts, runs my smart home, and handles research and side projects while I'm busy with everything else.Until now, most of that meant waiting until I was back at my desk or sending a message and hoping I remembered to follow up. Having the official app on my phone changes that. I can check in on my agent, approve what it's doing and pick up any conversation exactly where I left off, all from the same setup I already use at home. Everything stays connected to my own machine, which matters to me.For power users, this app is extremely useful. If you run multiple agents and profiles, scheduled routines, connected tools and your own models, you get full control from your phone instead of a stripped-down companion app. It keeps up with a serious setup.Now that Hermes is on mobile, my productivity has gone up an extreme amount. Things that used to wait hours now get handled in the moment, wherever I am. Setup over Tailscale took a few minutes.If you already run Hermes Agent, get this app. If you don't, this is a great reason to start. Five stars.
+This is fantastic
+2d ago JacobFlowers
+Nous Research does excellent work and I am impressed with the first iteration of this APP. It is a little clunky to set up at first for remote controlling your devices, and I really wish there was a seamless option for that (maybe there is and I didn’t find it) but having to go through tailscale or cloudflare is a little annoying. Claude, ChatGPT, Kimi, and Work Buddy’s remove systems are all easier. In general though, the design is great, much of the desktop app functionality is present, and I like how reasoning is presented inside the conversations. I’m sure this will only get better, but as a first launch, I am happy to give it 5-stars. Really great APP.
+This is fantastic
+2d ago JacobFlowers
+Nous Research does excellent work and I am impressed with the first iteration of this APP. It is a little clunky to set up at first for remote controlling your devices, and I really wish there was a seamless option for that (maybe there is and I didn’t find it) but having to go through tailscale or cloudflare is a little annoying. Claude, ChatGPT, Kimi, and Work Buddy’s remove systems are all easier. In general though, the design is great, much of the desktop app functionality is present, and I like how reasoning is presented inside the conversations. I’m sure this will only get better, but as a first launch, I am happy to give it 5-stars. Really great APP.
+Hermes is not good
+4d ago Tokyoshero
+I returned to Hermes after taking a break, reworked my setup, established a local installation on a Mac Mini, and reconnected my accounts through the Nous Portal. At roughly $200 a month, I expected Hermes to use the corpus, doctrine, and operating handbook I provided to take work off my plate. This complaint is about basic chief-of-staff work, not unrealistic expectations. I asked Hermes to understand my responsibilities and organizational goals from those sources, identify recurring work and open loops, and carry work forward without asking me to direct every step. I expected it to investigate, verify, and prepare concrete deliverables, not send messages or make commitments without authority.Hermes checked its hosted filesystem instead of the Portal connector inventory and confidently said my services weren't connected. It also described a check as being on the Mini when it ran on the hosted instance. After I challenged it, it found the connections and retrieved work email and calendar data. It recited my schedule and treated some unread notices as unresolved work without verifying the full context. It then created one narrow scheduled watcher explicitly told not to draft or act, but to put more work back in my inbox. The test ran and delivered; the watcher was later paused. It didn't produce an organizational assessment, prepare replies, or close a work item during this exchange.My review is negative. The access was there. I still had to correct the access claims, restate the goal, and supervise the response. A working scheduled job did not reduce my workload, and I would not recommend this setup as a chief-of-staff replacement based on this experience
+Hermes is not good
+4d ago Tokyoshero
+I returned to Hermes after taking a break, reworked my setup, established a local installation on a Mac Mini, and reconnected my accounts through the Nous Portal. At roughly $200 a month, I expected Hermes to use the corpus, doctrine, and operating handbook I provided to take work off my plate. This complaint is about basic chief-of-staff work, not unrealistic expectations. I asked Hermes to understand my responsibilities and organizational goals from those sources, identify recurring work and open loops, and carry work forward without asking me to direct every step. I expected it to investigate, verify, and prepare concrete deliverables, not send messages or make commitments without authority.Hermes checked its hosted filesystem instead of the Portal connector inventory and confidently said my services weren't connected. It also described a check as being on the Mini when it ran on the hosted instance. After I challenged it, it found the connections and retrieved work email and calendar data. It recited my schedule and treated some unread notices as unresolved work without verifying the full context. It then created one narrow scheduled watcher explicitly told not to draft or act, but to put more work back in my inbox. The test ran and delivered; the watcher was later paused. It didn't produce an organizational assessment, prepare replies, or close a work item during this exchange.My review is negative. The access was there. I still had to correct the access claims, restate the goal, and supervise the response. A working scheduled job did not reduce my workload, and I would not recommend this setup as a chief-of-staff replacement based on this experience
+🙌🙌🙌
+12/17/2026 Demario A
+This app is definitely the best platform for agentic interaction especially if you selfhost. So much customization and ability is within here. So seamless and intuitive for workflow and being able to see what your agent is doing and being able to customize what notifications you get along with everything else that would be too much to talk about. They did a wonderful job w this first version but I hope in the future, they modify it so that my agent is able to generate movable SVG content within the chat in the same way that Anthropic does in their Claude app. But otherwise tremendous job at Nous Research. KEEP IT UP!
+🙌🙌🙌
+12/17/2026 Demario A
+This app is definitely the best platform for agentic interaction especially if you selfhost. So much customization and ability is within here. So seamless and intuitive for workflow and being able to see what your agent is doing and being able to customize what notifications you get along with everything else that would be too much to talk about. They did a wonderful job w this first version but I hope in the future, they modify it so that my agent is able to generate movable SVG content within the chat in the same way that Anthropic does in their Claude app. But otherwise tremendous job at Nous Research. KEEP IT UP!
+What’s New
+Version History
+This update includes bug fixes, performance improvements, and refinements throughout the app for a smoother, more reliable experience.
+1.0.1 5d ago
+1.0 12/16/2026
+This update includes bug fixes, performance improvements, and refinements throughout the app for a smoother, more reliable experience.
+more
+Version 1.0.1 5d ago
+App Privacy
+App Privacy
+The developer, Nous Research , indicated that the app’s privacy practices may include handling of data as described below. This information has not been verified by Apple. For more information, see the developer’s privacy policy .
+To help you better understand the developer’s responses, see Privacy Definitions and Examples .
+Privacy practices may vary, for example, based on the features you use or your age. Learn More
+Data Used to Track You
+The following data may be used to track you across apps and websites owned by other companies:
+Identifiers
+Usage Data
+Data Linked to You
+The following data, which may be collected and linked to your identity, may be used for the following purposes:
+Analytics
+Identifiers Device ID
+Usage Data Product Interaction
+Data Not Linked to You
+The following data, which may be collected but is not linked to your identity, may be used for the following purposes:
+Analytics
+Identifiers User ID
+Diagnostics Performance Data
+App Functionality
+Diagnostics Crash Data
+The developer, Nous Research , indicated that the app’s privacy practices may include handling of data as described below. For more information, see the developer’s privacy policy .
+Data Used to Track You
+The following data may be used to track you across apps and websites owned by other companies:
+Identifiers
+Usage Data
+Data Linked to You
+The following data may be collected and linked to your identity:
+Identifiers
+Usage Data
+Data Not Linked to You
+The following data may be collected but it is not linked to your identity:
+Identifiers
+Diagnostics
+Privacy practices may vary, for example, based on the features you use or your age. Learn More
+Accessibility
+The developer has not yet indicated which accessibility features this app supports. Learn More
+Information
+Seller
+Nous Research Inc
+Size
+132.5 MB
+Category
+Productivity
+Compatibility
+Requires iOS 26.0 or later. iPhone
+Requires iOS 26.0 or later.
+iPad
+Requires iPadOS 26.0 or later.
+Mac
+Requires macOS 26.0 or later and a Mac with Apple M1 chip or later.
+Apple Vision
+Requires visionOS 26.0 or later.
+Languages
+English
+Age Rating
+9+ 9+
+Learn More
+Infrequent
+Profanity or Crude Humor
+In-App Purchases
+Yes Hermes Plus $29.99
+$10 Hermes Credits $14.99
+$25 Hermes Credits $39.99
+$100 Hermes Credits $149.99
+Hermes Super $149.99
+$50 Hermes Credits $74.99
+Hermes Ultra $299.99
+Learn More
+Copyright
+© Nous Research
+Developer Website
+Privacy Policy
+You Might Also Like
+View
+OpenClaw
+Personal AI on your devices
+View
+Buzz - chat with your hive
+Where humans and agents build
+View
+Google Antigravity
+Build with agents anywhere
+View
+OpenBot.run
+Productivity
+View
+Locally AI by LM Studio
+Local & Private AI Assistant
+View
+MausBot: Private AI Agents
+Run bots on your own computer
+View
+Google AI Edge Gallery
+Private, Fast, Offline AI
+View
+Paseo - Remote Coding Agents
+Codex, OpenCode, Pi, Claude
+View
+Google AI Edge Eloquent
+Unlimited, no cost dictation
+View
+Cue: Your Personal AI Agent
+Assistant made by Manus Team
+United States Español (México)
+العربية
+Русский
+简体中文
+Français (France)
+한국어
+Português (Brazil)
+Tiếng Việt
+繁體中文 (台灣)
+Select a country or region
+Africa, Middle East, and India
+See All
+Algeria
+Angola
+Armenia
+Azerbaijan
+Bahrain
+Benin
+Botswana
+Burkina Faso
+Cameroun
+Cape Verde
+Chad
+Côte d’Ivoire
+Congo, The Democratic Republic Of The
+Egypt
+Eswatini
+Gabon
+Gambia
+Ghana
+Guinea-Bissau
+India
+Iraq
+Israel
+Jordan
+Kenya
+Kuwait
+Lebanon
+Liberia
+Libya
+Madagascar
+Malawi
+Mali
+Mauritania
+Mauritius
+Morocco
+Mozambique
+Namibia
+Niger (English)
+Nigeria
+Oman
+Qatar
+Congo, Republic of
+Rwanda
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Seychelles
+Sierra Leone
+South Africa
+Sri Lanka
+Tajikistan
+Tanzania, United Republic Of
+Tunisia
+Turkmenistan
+United Arab Emirates
+Uganda
+Yemen
+Zambia
+Zimbabwe
+Asia Pacific
+See All
+Afghanistan
+Australia
+Bhutan
+Brunei Darussalam
+Cambodia
+中国大陆
+Fiji
+香港
+Indonesia (English)
+日本
+Kazakhstan
+대한민국
+Kyrgyzstan
+Lao People's Democratic Republic
+澳門
+Malaysia (English)
+Maldives
+Micronesia, Federated States of
+Mongolia
+Myanmar
+Nauru
+Nepal
+New Zealand
+Pakistan
+Palau
+Papua New Guinea
+Philippines
+Singapore
+Solomon Islands
+台灣
+Thailand
+Tonga
+Turkmenistan
+Uzbekistan
+Vanuatu
+Vietnam
+Europe
+See All
+Albania
+Armenia
+Österreich
+Belarus
+Belgium
+Bosnia and Herzegovina
+Bulgaria
+Croatia
+Cyprus
+Czechia
+Denmark
+Estonia
+Finland
+France (Français)
+Georgia
+Deutschland
+Greece
+Hungary
+Iceland
+Ireland
+Italia
+Kosovo
+Latvia
+Lithuania
+Luxembourg (English)
+Malta
+Moldova, Republic Of
+Montenegro
+Nederland
+North Macedonia
+Norway
+Poland
+Portugal (Português)
+Romania
+Россия
+Serbia
+Slovakia
+Slovenia
+España
+Sverige
+Schweiz
+Türkiye (English)
+Ukraine
+United Kingdom
+Latin America and the Caribbean
+See All
+Anguilla
+Antigua and Barbuda
+Argentina (Español)
+Bahamas
+Barbados
+Belize
+Bermuda
+Bolivia (Español)
+Brasil
+Virgin Islands, British
+Cayman Islands
+Chile (Español)
+Colombia (Español)
+Costa Rica (Español)
+Dominica
+República Dominicana
+Ecuador (Español)
+El Salvador (Español)
+Grenada
+Guatemala (Español)
+Guyana
+Honduras (Español)
+Jamaica
+México
+Montserrat
+Nicaragua (Español)
+Panamá
+Paraguay (Español)
+Perú
+St. Kitts and Nevis
+Saint Lucia
+St. Vincent and The Grenadines
+Suriname
+Trinidad and Tobago
+Turks and Caicos
+Uruguay (English)
+Venezuela (Español)
+The United States and Canada
+See All
+Canada (English)
+Canada (Français)
+United States
+Estados Unidos (Español México)
+الولايات المتحدة
+США
+美国 (简体中文)
+États-Unis (Français France)
+미국
+Estados Unidos (Português Brasil)
+Hoa Kỳ
+美國 (繁體中文台灣)
+Copyright © 2027 Apple Inc. All rights reserved.
+Internet Service Terms
+App Store & Privacy
+Cookie Warning
+Support

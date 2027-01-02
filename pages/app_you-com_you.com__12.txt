@@ -1,0 +1,11 @@
+URL: https://you.com/tos
+FINAL: https://you.com/signin?redirectUrl=%2Ftos
+STATUS: 200
+TITLE: You.com | Search and inference for AI
+FETCHED: 2027-01-02T12:14:34.731Z
+
+This website utilizes technologies such as cookies to enable essential site functionality, as well as for analytics and personalization. To learn more, view the following link:
+Privacy Policy
+Terms and Conditions
+Sign in
+By using you.com, you agree to our Terms & Privacy Policy

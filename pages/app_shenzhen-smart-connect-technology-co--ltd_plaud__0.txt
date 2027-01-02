@@ -1,0 +1,497 @@
+URL: https://apps.apple.com/cn/app/plaud/id6748500037
+FINAL: https://apps.apple.com/cn/app/plaud/id6748500037
+STATUS: 200
+TITLE: ‎Plaud App - App Store
+FETCHED: 2027-01-02T12:14:54.121Z
+
+‎Plaud App - App Store
+搜索
+Today
+游戏
+App
+平台
+iPhone
+iPad
+Mac
+Vision
+Watch
+Plaud
+效率
+仅适用于 iPhone
+免费 · App 内购买
+分享
+62个评分
+3.9
+年龄分级
+4+ 岁
+类别
+效率
+开发者
+Shenzhen Smart Connect Technology Co., LTD
+语言
+ZH + 9 种语言
+大小
+217.1 MB
+iPhone
+Plaud致力于成为全球专业人士最值得信赖的AI工作伙伴，通过AI纪要解决方案帮助用户全面提升生产力并创造更多价值。自2023年产品上市以来，已获得全球超过100万用户的选择与信赖。
+以“放大你的智能”的使命，Plaud致力于构建下一代智能基础设施与交互界面，旨在帮助用户从所听、所说、所见、所想中捕捉、提取和运用智能。
+为满足不同的工作与生活场景需求，Plaud目前提供三款AI纪要产品，每款均针对不同需求与偏好量身定制。
+- Plaud Note Pro：实现人与AI实时协同 让对话秒变成生产力
+- Plaud NotePin S：可穿戴的AI纪要产品 解放双手随时随地随心记
+- Plaud Note：全球畅销的AI纪要产品
+Plaud Intelligence
+从在Plaud设备上捕捉想法到在Plaud应用程序、网络上检索和应用智能，Plaud Intelligence是Plaud生态系统中的人工智能引擎。
+-多模态输入
+-一键录音 音频上传
+-重点信息 一键标记
+-灵感闪现 一键记录
+-重点内容 一键拍摄
+-精准转写 高效总结
+-112种语言的AI转写，智能区分说话人和行业专业术语库
+-通过全球3,000+专业模板，从一个对话中自动生成多维总结
+-基于最佳LLMs开发：DeepSeek R1、千问、豆包
+-在整个工作流程中捕捉、提取、运用智能
+-Ask Plaud：获得可信赖的高价值答案
+-AutoFlow：结合使用习惯，完成转写、总结、分享的全流程自动化
+-跨平台同步，无限云存储。
+-导出、共享到您的工作流中
+隐私与合规
+Plaud采用企业级安全和全球合规标准构建，因此您的数据保持安全、私密和可控。
+-符合GDPR：符合欧洲最严格的隐私法规
+-符合HIPAA标准：保护医疗和个人健康数据
+-符合SOC 2标准：经过独立审核的安全和保密系统
+-符合EN 18031标准：符合欧洲安全无线通信标准
+会员方案
+标准会员
+购买任何Plaud AI纪要设备即可拥有。每月可享受300分钟的免费转写服务。包含所有Plaud Intelligence功能——多模态输入、多维总结、Ask Plaud等功能。
+专业会员与卓越会员
+专为高需求或专业用途的用户设计。专业会员每月提供1,200分钟转写时长，而卓越会员套餐则取消所有时间限制。
+隐私协议 https://app.plaud.cn/terms-service/privacy-cn.html
+用户协议 https://app.plaud.cn/terms-service/user-agreement-cn.html
+购买须知与自动续费服务协议 https://app.plaud.cn/terms-service/purchase-instructions.html
+更多
+评分及评论
+3.9
+满分 5 分
+62 个评分
+MCP功能方便很多
+2026/11/10 乌拉小猪咪
+功能更新之后方便很多
+开发者回复 感谢您的高度评价。升级后能为您带来更佳体验，我们深感荣幸。Plaud重视每一位用户的体验，我们将持续优化功能，以期给每一位用户提供更好的服务。
+MCP功能方便很多
+2026/11/10 乌拉小猪咪
+功能更新之后方便很多 开发者回复 2026/01/14
+感谢您的高度评价。升级后能为您带来更佳体验，我们深感荣幸。Plaud重视每一位用户的体验，我们将持续优化功能，以期给每一位用户提供更好的服务。
+好用质的飞跃
+2025/11/26 蛋炒饭吗肉炒粉
+方便带，像手机壳的一部分，很轻薄。录音清晰，总结好用，不同模板给到很多亮点，比自己总结好太多。日常沟通，工作中用多了，感觉自己的表达都变厉害了，蛮有帮助的👍🏻
+开发者回复 非常感谢您的高度评价，Plaud重视每一位用户的体验，始终坚持客户为先的原则，一直处于成长和进步中，致力于给每一位用户提供更好的服务。
+好用质的飞跃
+2025/11/26 蛋炒饭吗肉炒粉
+方便带，像手机壳的一部分，很轻薄。录音清晰，总结好用，不同模板给到很多亮点，比自己总结好太多。日常沟通，工作中用多了，感觉自己的表达都变厉害了，蛮有帮助的👍🏻 开发者回复 2025/12/03
+非常感谢您的高度评价，Plaud重视每一位用户的体验，始终坚持客户为先的原则，一直处于成长和进步中，致力于给每一位用户提供更好的服务。
+AI功能可以接受，收音一塌糊涂
+2025/10/14 jiantgc123
+确实小巧精致，AI功能健全，很多没有注意的点能被记录统计。但有以下缺点：1.收费较高，送的普通会员完全不够用，开通订阅费用很高；2.收音很差，只适合面对面交谈，稍微大一点的会议室会议桌就抓瞎；3.所谓的通话录音基本不可用，骨传导录音非常差，对面声音模糊，即便手机声音开到最大也无济于事。总结，适用场景有限，收音作为基本功能表现非常一般，现阶段不建议购买。
+开发者回复 很抱歉没给您带来更好的消费体验，为了更好地为您解决，我们希望了解更多问题细节，请您在“APP”——“右上角人形图标”——“帮助与支持”，获得售后服务支持二维码，我们的专人将可第一时间为您提供帮助。
+AI功能可以接受，收音一塌糊涂
+2025/10/14 jiantgc123
+确实小巧精致，AI功能健全，很多没有注意的点能被记录统计。但有以下缺点：1.收费较高，送的普通会员完全不够用，开通订阅费用很高；2.收音很差，只适合面对面交谈，稍微大一点的会议室会议桌就抓瞎；3.所谓的通话录音基本不可用，骨传导录音非常差，对面声音模糊，即便手机声音开到最大也无济于事。总结，适用场景有限，收音作为基本功能表现非常一般，现阶段不建议购买。 开发者回复 2025/10/22
+很抱歉没给您带来更好的消费体验，为了更好地为您解决，我们希望了解更多问题细节，请您在“APP”——“右上角人形图标”——“帮助与支持”，获得售后服务支持二维码，我们的专人将可第一时间为您提供帮助。
+隐私风险，连接不上，音质差
+2026/01/06 liangyan1
+1 星差评！这款 App 的体验堪称灾难，三个关键问题完全无法忍受。隐私方面，App 会收集身份相关数据却未明确告知使用边界，让人不安；连接上频繁断连，即使按要求开启蓝牙 5.0 和稳定网络，仍经常搜索不到设备或中途断开；音质更是糟糕，录音满是杂音，通话录制时几乎无法听清原音，AI 转写也因此误差极大。完全不推荐入手！
+开发者回复 非常抱歉没能给您带来愉快的使用体验。为了更好地为您服务，我们希望了解更多细节，请您在“APP”选择——“右上角人形图标”——“帮助与支持”，获得售后服务支持企微二维码，我们的专人将在第一时间为您提供帮助。
+隐私风险，连接不上，音质差
+2026/01/06 liangyan1
+1 星差评！这款 App 的体验堪称灾难，三个关键问题完全无法忍受。隐私方面，App 会收集身份相关数据却未明确告知使用边界，让人不安；连接上频繁断连，即使按要求开启蓝牙 5.0 和稳定网络，仍经常搜索不到设备或中途断开；音质更是糟糕，录音满是杂音，通话录制时几乎无法听清原音，AI 转写也因此误差极大。完全不推荐入手！ 开发者回复 2026/01/08
+非常抱歉没能给您带来愉快的使用体验。为了更好地为您服务，我们希望了解更多细节，请您在“APP”选择——“右上角人形图标”——“帮助与支持”，获得售后服务支持企微二维码，我们的专人将在第一时间为您提供帮助。
+新功能
+版本历史记录
+修复了已知问题
+3.31.0 2026/11/11
+1、Ask WorkBuddy 功能上线，可直接在 Plaud App 内以自然语言调用 Workbuddy 能力。
+2、其他功能修复。
+3.30.3 2026/11/03
+1、Ask WorkBuddy 功能上线，可直接在 Plaud App 内以自然语言调用 Workbuddy 能力。
+2、其他功能修复。
+3.30.1 2026/10/26
+1、Ask WorkBuddy 功能上线，可直接在 Plaud App 内以自然语言调用 Workbuddy 能力。
+2、其他功能修复。
+3.29.3 2026/09/29
+1、Ask WorkBuddy 功能上线，可直接在 Plaud App 内以自然语言调用 Workbuddy 能力。
+2、其他功能修复。
+3.29.0 2026/09/14
+1、Ask WorkBuddy 功能上线，可直接在 Plaud App 内以自然语言调用 Workbuddy 能力。
+2、其他功能修复。
+3.28.1 2026/09/10
+1. Plaud Note Pro 录音传输体验优化：支持录音自动同步至 App，无需手动连接设备后再传输，文件同步更高效。
+2. 固件升级更加流畅：固件包可提前静默传输至设备，点击升级后可更快进入升级流程，减少等待时间。
+3. 设备提醒能力增强：新增低电量提醒、携带提醒、长时间未连接设备提醒，帮助你更好地管理设备状态。
+4. 本次更新：需 App 3.23 及以上、Plaud Note Pro 固件 1.6 及以上
+3.28.0 2026/08/26
+1. Plaud Note Pro 录音传输体验优化：支持录音自动同步至 App，无需手动连接设备后再传输，文件同步更高效。
+2. 固件升级更加流畅：固件包可提前静默传输至设备，点击升级后可更快进入升级流程，减少等待时间。
+3. 设备提醒能力增强：新增低电量提醒、携带提醒、长时间未连接设备提醒，帮助你更好地管理设备状态。
+4. 本次更新：需 App 3.23 及以上、Plaud Note Pro 固件 1.6 及以上
+3.27.0 2026/08/10
+1. Plaud Note Pro 录音传输体验优化：支持录音自动同步至 App，无需手动连接设备后再传输，文件同步更高效。
+2. 固件升级更加流畅：固件包可提前静默传输至设备，点击升级后可更快进入升级流程，减少等待时间。
+3. 设备提醒能力增强：新增低电量提醒、携带提醒、长时间未连接设备提醒，帮助你更好地管理设备状态。
+4. 本次更新：需 App 3.23 及以上、Plaud Note Pro 固件 1.6 及以上
+3.26.1 2026/08/03
+1. Plaud Note Pro 录音传输体验优化：支持录音自动同步至 App，无需手动连接设备后再传输，文件同步更高效。
+2. 固件升级更加流畅：固件包可提前静默传输至设备，点击升级后可更快进入升级流程，减少等待时间。
+3. 设备提醒能力增强：新增低电量提醒、携带提醒、长时间未连接设备提醒，帮助你更好地管理设备状态。
+4. 本次更新：需 App 3.23 及以上、Plaud Note Pro 固件 1.6 及以上。
+3.25.0 2026/07/16
+Plaud Note Pro 录音传输体验优化：支持录音自动同步至 App，无需手动连接设备后再传输，文件同步更高效。
+固件升级更加流畅：固件包可提前静默传输至设备，点击升级后可更快进入升级流程，减少等待时间。
+设备提醒能力增强：新增低电量提醒、携带提醒、长时间未连接设备提醒，帮助你更好地管理设备状态。
+本次更新：需 App 3.23 及以上、Plaud Note Pro 固件 1.6 及以上。
+3.24.0 2026/07/08
+1. 新注册用户默认创建自动转写流程，如若不需要该功能，可在自动工作流界面手动关闭。
+2. 其他问题修复
+3.23.0 2026/07/07
+1. 新注册用户默认创建自动转写流程，如若不需要该功能，可在自动工作流界面手动关闭。
+2. 其他问题修复
+3.22.1 2026/06/26
+1. 新注册用户默认创建自动转写流程，如若不需要该功能，可在自动工作流界面手动关闭。
+2. 其他问题修复
+3.22.0 2026/06/24
+1. 新注册用户默认创建自动转写流程，如若不需要该功能，可在自动工作流界面手动关闭。
+2. 其他问题修复
+3.21.1 2026/06/13
+1. 新注册用户默认创建自动转写流程，如若不需要该功能，可在自动工作流界面手动关闭。
+2. 其他问题修复
+3.20.0 2026/06/09
+1. 新注册用户默认创建自动转写流程，如若不需要该功能，可在自动工作流界面手动关闭。
+2. 其他问题修复
+3.19.0 2026/05/28
+新增功能：Plaud Note Pro 现已支持Apple查找功能（固件版本：V1.5）
+其他更新：修复已知问题
+3.18.0 2026/05/15
+新增功能：Plaud Note Pro 现已支持通过 Apple 查找应用定位设备。（固件版本：V1.5）
+其他更新：修复已知问题
+3.17.0 2026/05/09
+修复部分已知问题，提升用户体验。
+3.16.0 2026/04/27
+修复部分已知问题，提升用户体验。
+3.15.1 2026/04/16
+修复部分已知问题，提升用户体验。
+3.14.0 2026/03/26
+修复部分已知问题，提升用户体验。
+3.13.0 2026/03/16
+修复部分已知问题，提升用户体验。
+3.12.0 2026/03/13
+修复部分已知问题，提升用户体验。
+3.11.0 2026/03/03
+修复了已知问题
+更多
+版本 3.31.0 2026/11/11
+App 隐私
+App 隐私
+开发者“ Shenzhen Smart Connect Technology Co., LTD ”已表明该 App 的隐私规范可能包括下述数据处理方式。此信息未经 Apple 验证。更多相关信息，请参阅 开发者隐私政策 。
+为帮助你进一步理解开发者的回应，请参阅 隐私定义和示例 。
+隐私规范可能因你使用的功能或你的年龄等因素而异。 进一步了解
+与你关联的数据
+开发者可能会收集以下与你的身份关联的数据，并用于以下目的：
+开发者广告或营销内容
+购买项目 购买历史记录
+联系信息 电话号码
+标识符 用户 ID
+设备 ID
+App 功能
+联系信息 电话号码
+用户内容 照片或视频
+未与你关联的数据
+开发者可能会收集以下不会与你的身份关联的数据，并用于以下目的：
+开发者广告或营销内容
+位置 精确位置
+使用数据 产品交互
+分析
+诊断 崩溃数据
+性能数据
+其他诊断数据
+开发者“ Shenzhen Smart Connect Technology Co., LTD ”已表明该 App 的隐私规范可能包括下述数据处理方式。更多相关信息，请参阅 开发者隐私政策 。
+与你关联的数据
+开发者可能会收集以下数据，且数据与你的身份关联：
+购买项目
+联系信息
+用户内容
+标识符
+未与你关联的数据
+开发者可能会收集以下数据，但数据不会关联你的身份：
+位置
+使用数据
+诊断
+隐私规范可能因你使用的功能或你的年龄等因素而异。 进一步了解
+辅助功能
+开发者尚未表明此 App 支持哪些辅助功能。 进一步了解
+信息
+大小
+217.1 MB
+类别
+效率
+兼容性
+设备需装有 iOS 15.0 或更高版本。 iPhone
+设备需装有 iOS 15.0 或更高版本。
+iPod touch
+设备需装有 iOS 15.0 或更高版本。
+位置
+此App即使未打开时也可能会使用你的位置信息，可能会影响电池续航能力。
+语言
+简体中文和另外9种 简体中文、德文、意大利文、日文、法语、繁体中文、英语、葡萄牙文、西班牙文、韩文
+年龄分级
+4+ 4+
+了解更多
+包含
+广告
+App内购买
+是 卓越会员（每年订阅） ¥1,099.00
+卓越会员（每月订阅） ¥109.00
+专业会员（每月订阅） ¥33.80
+专业会员（每年订阅） ¥339.00
+进一步了解
+提供者
+深圳机智连接科技有限公司 名称或姓名
+深圳机智连接科技有限公司
+统一社会信用代码
+91440300MA5H5HGB7R
+版权
+© 2025 深圳机智连接科技有限公司
+隐私政策
+你可能还喜欢
+查看
+TicNote：你的 AI 思考伙伴
+精准录音 & 智能总结 & Shadow AI
+查看
+语鲸 - 订阅、聚合、总结你关心的信息
+可信赖的个性化信息助手
+查看
+讯飞录音笔
+智能录音笔AI助手
+查看
+viaim 讯飞版
+iFLYBUDS 讯飞会议耳机
+查看
+YoooClaw
+效率
+查看
+小豆 - 豆包旗下 AI 个人助理
+一个懂你，还能帮你办事的豆包
+查看
+得到大脑 - AI记录与内容创作
+记录自己，成为作品。语音笔记 AI助手 知识管理 会议纪要
+查看
+JVS Claw - 阿里云“养虾”神器
+一键接入OpenClaw，云上安全“养虾”，智在进化。
+查看
+XREAL
+效率
+查看
+Cubox - AI 稍后阅读助手
+让你的收藏读得懂、记得住、用得上
+选择国家或地区
+非洲、中东和印度
+查看全部
+Algeria
+Angola
+Armenia
+Azerbaijan
+Bahrain
+Benin
+Botswana
+Burkina Faso
+Cameroun
+Cape Verde
+Chad
+Côte d’Ivoire
+Congo, The Democratic Republic Of The
+Egypt
+Eswatini
+Gabon
+Gambia
+Ghana
+Guinea-Bissau
+India
+Iraq
+Israel
+Jordan
+Kenya
+Kuwait
+Lebanon
+Liberia
+Libya
+Madagascar
+Malawi
+Mali
+Mauritania
+Mauritius
+Morocco
+Mozambique
+Namibia
+Niger (English)
+Nigeria
+Oman
+Qatar
+Congo, Republic of
+Rwanda
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Seychelles
+Sierra Leone
+South Africa
+Sri Lanka
+Tajikistan
+Tanzania, United Republic Of
+Tunisia
+Turkmenistan
+United Arab Emirates
+Uganda
+Yemen
+Zambia
+Zimbabwe
+亚太地区
+查看全部
+Afghanistan
+Australia
+Bhutan
+Brunei Darussalam
+Cambodia
+中国大陆
+Fiji
+香港
+Indonesia (English)
+日本
+Kazakhstan
+대한민국
+Kyrgyzstan
+Lao People's Democratic Republic
+澳門
+Malaysia (English)
+Maldives
+Micronesia, Federated States of
+Mongolia
+Myanmar
+Nauru
+Nepal
+New Zealand
+Pakistan
+Palau
+Papua New Guinea
+Philippines
+Singapore
+Solomon Islands
+台灣
+Thailand
+Tonga
+Turkmenistan
+Uzbekistan
+Vanuatu
+Vietnam
+欧洲
+查看全部
+Albania
+Armenia
+Österreich
+Belarus
+Belgium
+Bosnia and Herzegovina
+Bulgaria
+Croatia
+Cyprus
+Czechia
+Denmark
+Estonia
+Finland
+France (Français)
+Georgia
+Deutschland
+Greece
+Hungary
+Iceland
+Ireland
+Italia
+Kosovo
+Latvia
+Lithuania
+Luxembourg (English)
+Malta
+Moldova, Republic Of
+Montenegro
+Nederland
+North Macedonia
+Norway
+Poland
+Portugal (Português)
+Romania
+Россия
+Serbia
+Slovakia
+Slovenia
+España
+Sverige
+Schweiz
+Türkiye (English)
+Ukraine
+United Kingdom
+拉丁美洲和加勒比海地区
+查看全部
+Anguilla
+Antigua and Barbuda
+Argentina (Español)
+Bahamas
+Barbados
+Belize
+Bermuda
+Bolivia (Español)
+Brasil
+Virgin Islands, British
+Cayman Islands
+Chile (Español)
+Colombia (Español)
+Costa Rica (Español)
+Dominica
+República Dominicana
+Ecuador (Español)
+El Salvador (Español)
+Grenada
+Guatemala (Español)
+Guyana
+Honduras (Español)
+Jamaica
+México
+Montserrat
+Nicaragua (Español)
+Panamá
+Paraguay (Español)
+Perú
+St. Kitts and Nevis
+Saint Lucia
+St. Vincent and The Grenadines
+Suriname
+Trinidad and Tobago
+Turks and Caicos
+Uruguay (English)
+Venezuela (Español)
+美国和加拿大
+查看全部
+Canada (English)
+Canada (Français)
+United States
+Estados Unidos (Español México)
+الولايات المتحدة
+США
+美国 (简体中文)
+États-Unis (Français France)
+미국
+Estados Unidos (Português Brasil)
+Hoa Kỳ
+美國 (繁體中文台灣)
+Copyright © 2027 Apple Inc. 保留所有权利。
+互联网服务条款
+App Store 与隐私
+Cookie 警告
+支持

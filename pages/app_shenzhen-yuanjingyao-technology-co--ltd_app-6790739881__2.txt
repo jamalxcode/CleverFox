@@ -1,0 +1,399 @@
+URL: https://apps.apple.com/cn/app/%E6%B7%B1%E7%A0%94/id6790739881
+FINAL: https://apps.apple.com/cn/app/%E6%B7%B1%E7%A0%94/id6790739881
+STATUS: 200
+TITLE: ‎深研 App - App Store
+FETCHED: 2027-01-02T12:14:56.169Z
+
+‎深研 App - App Store
+搜索
+Today
+游戏
+App
+平台
+iPhone
+iPad
+Mac
+Vision
+Watch
+深研
+全球前沿科研成果|13个AI智能体对辩股票财报
+免费 · App 内购买 · 专为 iPad 设计
+分享
+4个评分
+5.0
+年龄分级
+4+ 岁
+类别
+财务
+开发者
+Shenzhen Yuanjingyao Technology Co., Ltd.
+语言
+ZH + 1 种语言
+大小
+13.5 MB
+iPhone、iPad
+13个AI研究员替你读财报：看多看空先吵一架，再给你带四维评分的裁决报告。新增研报速读版，重点结论一屏直达。A股/港股/美股深度分析。
+看懂一只股票，需要一支团队。
+深研把 13 个 AI 研究员装进你的口袋：输入代码，他们分头研究技术面、基本面、情绪面、新闻面，看多派和看空派当面辩论，最后由首席研究员裁决，给你一份带四维评分的深度报告。
+【13 个智能体，一支研究团队】
+像真实投研机构一样分工协作：行情分析师、财务分析师、情绪研究员、新闻编辑、多头研究员、空头研究员、风控官、首席研究员……各司其职，交叉验证，不被单一视角带偏。
+【多空对辩，结论不是一家之言】
+看多和看空两派 AI 先吵一架：多头摆证据，空头找漏洞，多轮交锋后由首席研究员裁决。你看到的结论，是被挑战过的结论。
+【四维评分，10 秒看清一只票】
+技术面、基本面、情绪面、风险面各自打分，加权出综合评分。不用读 100 页财报，先看评分卡，再决定要不要深究。
+【多股对比，谁更值一目了然】
+支持 2-3 只股票并行深度分析，AI 从成长性、估值、风险等角度裁决排名。纠结二选一的时候，让数据说话。
+【三大市场，一站直达】
+A 股、港股、美股全覆盖，实时行情、K 线图、技术指标随手可查。
+【怎么用】
+输入股票代码 → AI 团队自动开工 → 看辩论过程 → 读裁决报告。免费注册即送体验券。
+关于订阅：深研提供标准版/专业版订阅与积分包（App 内购买），用于生成 AI 深度分析报告。订阅通过 App Store 账户扣款，到期前 24 小时内自动续订，可随时在系统设置中取消管理。
+免责声明：本应用内容由 AI 生成，仅供研究参考，不构成任何投资建议。投资有风险，决策需谨慎。
+使用条款（EULA）：
+https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+更多
+评分及评论
+5.0
+满分 5 分
+4 个评分
+背后技术有点东西
+2026/09/22 ……啊！？！
+朋友推荐的，本来没抱啥期待。用了几次发现报告是真的细，好几个ai分工查的，看多看空两边的理由都列出来，还得辩一轮才给结论。后来查了下，这技术国外刚火没多久，同类app里没见第二家用上。就是出报告慢，十几分钟一份，不过时间都花在查资料上了，比套模版秒出的强。反正买卖自己定，我就当个省事的研报工具。
+背后技术有点东西
+2026/09/22 ……啊！？！
+朋友推荐的，本来没抱啥期待。用了几次发现报告是真的细，好几个ai分工查的，看多看空两边的理由都列出来，还得辩一轮才给结论。后来查了下，这技术国外刚火没多久，同类app里没见第二家用上。就是出报告慢，十几分钟一份，不过时间都花在查资料上了，比套模版秒出的强。反正买卖自己定，我就当个省事的研报工具。
+比我一篇篇翻研报省太多时间
+2026/09/22 0欣欣0
+平时没时间研究股票，这个app还挺好用的～输入代码等一会就出报告，里面好几个AI分工，各管一摊，查财报的查财报，盯新闻的盯新闻，最后汇总成一份。看多看空两边还要辩一轮才下结论，不是一家之言。反正买卖主意自己拿，省了前期功课。用了段时间，挺省心的。
+比我一篇篇翻研报省太多时间
+2026/09/22 0欣欣0
+平时没时间研究股票，这个app还挺好用的～输入代码等一会就出报告，里面好几个AI分工，各管一摊，查财报的查财报，盯新闻的盯新闻，最后汇总成一份。看多看空两边还要辩一轮才下结论，不是一家之言。反正买卖主意自己拿，省了前期功课。用了段时间，挺省心的。
+分析的很透彻清晰
+2026/09/09 猫先生杂货铺
+分析的很透彻清晰
+分析的很透彻清晰
+2026/09/09 猫先生杂货铺
+分析的很透彻清晰
+新功能
+版本历史记录
+优化功能，提升用户体验。
+· 研报速读版：新增精简研报，重点结论一屏直达，支持微信分享
+· 机构观点升级：新增券商评级汇总与散户情绪指标，多空证据更全面
+· 研报质量提升：结论页新增三情景推演与观察点日历，投资逻辑更清晰
+· 术语更易懂：研报措辞全面平实化，去技术黑话，人人读得懂
+· 稳定性优化：修复多处研报渲染与分享问题，体验更流畅
+1.1.1 2026/09/24
+优化功能，提升用户体验
+· 前沿多智能体研究架构，率先完成移动端落地
+· 全新研究流程：13 个 AI 研究员分头调研、多空对辩，过程实时可见
+· 报告改版：结论先行，概览页一屏看懂立场与关键价位
+· 新增验证信号：每条结论附带可验证的触发条件
+· 新增多空核心分歧：数据事实、多空解读对照呈现
+· 新增微信分享：深度报告一键生成海报
+· A 股财报数据升级，修复多处稳定性问题
+1.1.0 2026/09/08
+优化用户体验
+1.0.2 2026/09/02
+优化用户体验
+1.0.1 2026/08/29
+1.0 2026/08/26
+优化功能，提升用户体验。
+· 研报速读版：新增精简研报，重点结论一屏直达，支持微信分享
+· 机构观点升级：新增券商评级汇总与散户情绪指标，多空证据更全面
+· 研报质量提升：结论页新增三情景推演与观察点日历，投资逻辑更清晰
+· 术语更易懂：研报措辞全面平实化，去技术黑话，人人读得懂
+· 稳定性优化：修复多处研报渲染与分享问题，体验更流畅
+更多
+版本 1.1.1 2026/09/24
+App 隐私
+App 隐私
+开发者“ Shenzhen Yuanjingyao Technology Co., Ltd. ”已表明该 App 的隐私规范可能包括下述数据处理方式。此信息未经 Apple 验证。更多相关信息，请参阅 开发者隐私政策 。
+为帮助你进一步理解开发者的回应，请参阅 隐私定义和示例 。
+隐私规范可能因你使用的功能或你的年龄等因素而异。 进一步了解
+与你关联的数据
+开发者可能会收集以下与你的身份关联的数据，并用于以下目的：
+App 功能
+联系信息 电话号码
+标识符 设备 ID
+使用数据 产品交互
+开发者“ Shenzhen Yuanjingyao Technology Co., Ltd. ”已表明该 App 的隐私规范可能包括下述数据处理方式。更多相关信息，请参阅 开发者隐私政策 。
+与你关联的数据
+开发者可能会收集以下数据，且数据与你的身份关联：
+联系信息
+标识符
+使用数据
+隐私规范可能因你使用的功能或你的年龄等因素而异。 进一步了解
+辅助功能
+开发者尚未表明此 App 支持哪些辅助功能。 进一步了解
+信息
+大小
+13.5 MB
+类别
+财务
+兼容性
+设备需装有 iOS 17.0 或更高版本。 iPhone
+设备需装有 iOS 17.0 或更高版本。
+iPad
+设备需装有 iPadOS 17.0 或更高版本。
+Mac
+需要 macOS 14.0 或更高版本以及装有 Apple M1 或更高版本芯片的 Mac。
+Apple Vision
+设备需装有 visionOS 1.0 或更高版本。
+语言
+简体中文和英语
+年龄分级
+4+ 4+
+了解更多
+App内购买
+是 尝鲜积分包 ¥18.00
+热门积分包 ¥68.00
+大额积分包 ¥398.00
+推荐积分包 ¥118.00
+专业版年付 ¥1,398.00
+专业版月付 ¥198.00
+标准版年付 ¥698.00
+标准版月付 ¥98.00
+进一步了解
+提供者
+深圳市元竞耀科技有限公司 名称或姓名
+深圳市元竞耀科技有限公司
+统一社会信用代码
+91440300MA5GWLBF5G
+版权
+© 2026 深圳市元竞耀科技有限公司
+开发者网站
+隐私政策
+你可能还喜欢
+查看
+TradeSniper - 包含股票,期货,转债行情K线工具
+A股，可转债，期货行情图表与分析，做T，回测工具
+查看
+Valuefocus - AI投资研究
+借大师方法研究，记录每次判断
+查看
+LuLu Trade
+自选行情与分时指标
+查看
+DY量化工具
+贵金属与能源市场分析助手
+查看
+智囊团-AI多智能体量化分析助手
+AI股票研究智能炒股分析
+查看
+MCINT PRO
+财务
+查看
+起落 FLUX
+K线训练模拟炒股，A股股票交易短线技术分析AI复盘工具
+查看
+Atlas Quant
+A股港股美股 · 基金贵金属外汇
+查看
+SnapPulse: AI K线分析
+拍照识图 5 秒生成交易方案
+查看
+A股量化雷达
+做你身边的本地股票量化分析助手
+选择国家或地区
+非洲、中东和印度
+查看全部
+Algeria
+Angola
+Armenia
+Azerbaijan
+Bahrain
+Benin
+Botswana
+Burkina Faso
+Cameroun
+Cape Verde
+Chad
+Côte d’Ivoire
+Congo, The Democratic Republic Of The
+Egypt
+Eswatini
+Gabon
+Gambia
+Ghana
+Guinea-Bissau
+India
+Iraq
+Israel
+Jordan
+Kenya
+Kuwait
+Lebanon
+Liberia
+Libya
+Madagascar
+Malawi
+Mali
+Mauritania
+Mauritius
+Morocco
+Mozambique
+Namibia
+Niger (English)
+Nigeria
+Oman
+Qatar
+Congo, Republic of
+Rwanda
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Seychelles
+Sierra Leone
+South Africa
+Sri Lanka
+Tajikistan
+Tanzania, United Republic Of
+Tunisia
+Turkmenistan
+United Arab Emirates
+Uganda
+Yemen
+Zambia
+Zimbabwe
+亚太地区
+查看全部
+Afghanistan
+Australia
+Bhutan
+Brunei Darussalam
+Cambodia
+中国大陆
+Fiji
+香港
+Indonesia (English)
+日本
+Kazakhstan
+대한민국
+Kyrgyzstan
+Lao People's Democratic Republic
+澳門
+Malaysia (English)
+Maldives
+Micronesia, Federated States of
+Mongolia
+Myanmar
+Nauru
+Nepal
+New Zealand
+Pakistan
+Palau
+Papua New Guinea
+Philippines
+Singapore
+Solomon Islands
+台灣
+Thailand
+Tonga
+Turkmenistan
+Uzbekistan
+Vanuatu
+Vietnam
+欧洲
+查看全部
+Albania
+Armenia
+Österreich
+Belarus
+Belgium
+Bosnia and Herzegovina
+Bulgaria
+Croatia
+Cyprus
+Czechia
+Denmark
+Estonia
+Finland
+France (Français)
+Georgia
+Deutschland
+Greece
+Hungary
+Iceland
+Ireland
+Italia
+Kosovo
+Latvia
+Lithuania
+Luxembourg (English)
+Malta
+Moldova, Republic Of
+Montenegro
+Nederland
+North Macedonia
+Norway
+Poland
+Portugal (Português)
+Romania
+Россия
+Serbia
+Slovakia
+Slovenia
+España
+Sverige
+Schweiz
+Türkiye (English)
+Ukraine
+United Kingdom
+拉丁美洲和加勒比海地区
+查看全部
+Anguilla
+Antigua and Barbuda
+Argentina (Español)
+Bahamas
+Barbados
+Belize
+Bermuda
+Bolivia (Español)
+Brasil
+Virgin Islands, British
+Cayman Islands
+Chile (Español)
+Colombia (Español)
+Costa Rica (Español)
+Dominica
+República Dominicana
+Ecuador (Español)
+El Salvador (Español)
+Grenada
+Guatemala (Español)
+Guyana
+Honduras (Español)
+Jamaica
+México
+Montserrat
+Nicaragua (Español)
+Panamá
+Paraguay (Español)
+Perú
+St. Kitts and Nevis
+Saint Lucia
+St. Vincent and The Grenadines
+Suriname
+Trinidad and Tobago
+Turks and Caicos
+Uruguay (English)
+Venezuela (Español)
+美国和加拿大
+查看全部
+Canada (English)
+Canada (Français)
+United States
+Estados Unidos (Español México)
+الولايات المتحدة
+США
+美国 (简体中文)
+États-Unis (Français France)
+미국
+Estados Unidos (Português Brasil)
+Hoa Kỳ
+美國 (繁體中文台灣)
+Copyright © 2027 Apple Inc. 保留所有权利。
+互联网服务条款
+App Store 与隐私
+Cookie 警告
+支持

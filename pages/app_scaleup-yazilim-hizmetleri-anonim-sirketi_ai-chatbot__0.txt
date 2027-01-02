@@ -1,0 +1,214 @@
+URL: https://chatnova.com/
+FINAL: https://chatnova.com/?model=auto
+STATUS: 200
+TITLE: Nova - AI Chatbot
+FETCHED: 2027-01-02T12:13:13.814Z
+
+Platform
+Models
+AI Store
+Pricing
+Download
+Blog
+Log in
+Sign up
+One AI. Many minds
+Auto
+Auto
+Gemini 3.6 Flash
+Claude Sonnet 5
+BUILT ON THE LEADING AI COMPANIES
+All your AI models.
+One powerful workspace.
+Stop paying for multiple AI tools separately. Access GPT, Claude, Gemini, and Grok under a single account with shared context
+The Right Model for Every Task
+Switch between GPT, Claude, Gemini, and Grok. Compare and choose the best.
+One subscription to rule them all.
+No more paying $20/mo for ChatGPT, $20 for Claude, and $20 for Gemini separately. One flat fee for everything.
+Bring Your Past Chats with You
+Import your existing conversations from ChatGPT, Claude, and Gemini so you never lose your context or ideas.
+Switch Models. Keep Your Context.
+Swap models mid-conversation. The new model picks up right where you left off.
+15+
+Leading AI Models
+<2s
+Average Response Time
+99.9%
+Always On Uptime
+200K
+Token Context Window
+Built for every AI task
+Everything You Need in One Place
+Chat
+Ask anything. Compare answers from GPT-5, Claude, Gemini, and Grok. Switch models anytime. Your context stays intact.
+Creative
+Create images, music, and video in one place. Powered by the latest AI models. Your creative context stays with you
+Work
+Build slides. Analyze data. Work with documents. All from one workspace.
+Swiftly Updated with the Latest Models
+As new models launch, Nova adapts quickly and brings the newest features straight to your chat.
+See All Models
+View Leaderboard
+Nova
+Nova’s intelligent router connects you with the best model from leading AI providers for every task.
+Auto Routing
+All Models
+GPT 5.6
+OpenAI’s advanced general-purpose model for reasoning, coding, analysis, and multimodal work.
+Reasoning
+Coding
+Vision
+Claude Opus 5
+Anthropic’s most capable model for thoughtful writing, deep analysis, research, and complex knowledge work.
+Writing
+Analysis
+Gemini 3.6
+Google’s multimodal AI model for long-context reasoning across text, images, files, and data.
+Multimodal
+Long context
+Grok 4.5
+xAI’s advanced model for real-time research, technical problem-solving, mathematics, and coding.
+Research
+Math
+Coding
+Kimi K3
+Moonshot AI’s long-context model for complex documents, detailed research, and advanced reasoning.
+Reasoning
+Long context
+DeepSeek V4
+DeepSeek’s high-performance model for coding, mathematics, logic, and structured problem-solving.
+Coding
+Math
+Mistral Large
+Mistral AI’s versatile general-purpose model for writing, analysis, translation, and everyday tasks.
+General
+Single Provider vs. All-in-One
+Why Switch to Nova?
+Features
+Nova
+ChatGPT
+Claude
+Chat Models
+50+
+~6
+~6
+Image Models
+10+
+3
+0
+Video Models
+5+
+1 (Sora 2)
+0
+Switch models mid-conversation
+Yes
+Shared memory between models
+Yes
+Fact check to eliminate hallucinations
+Yes
+Data used for training
+Never
+By default
+By default
+End-to-end encryption
+Yes
+Team workspaces
+Yes
+Limited
+Limited
+AI Slides, Docs, and productivity tools
+Yes
+Start Free. No Commitment.
+Transparent pricing with no surprises. Upgrade whenever you're ready.
+Individual
+Team & Enterprise
+Free
+Get started with Nova
+$0
+Free for everyone
+Get Started
+Limited access to GPT-5.6 Luna
+Limited messages
+Basic web search
+File Upload
+Image Generation
+Chat with images, PDFs & Excel files
+Deep Research
+Voice Mode
+Projects
+Canvas Mode
+Memory & Context
+Advanced AI tools
+Premium AI models
+Pro
+Get started with Nova
+$29.99
+1 week trial for $1.99, then $29.99 billed monthly
+Get Pro
+Everything in Free, plus:
+Access to all premium AI models, including OpenAI GPT-6.3 Astra, Anthropic Claude Opus 5.5, Google Gemini 4 Carbon, and more
+Higher message and file upload limits
+Image creation with 10+ AI image models
+Chat with images, PDFs & Excel files
+Advanced web search
+Deep Research & Agent Mode
+Memory & Context
+Create Docs, Slides & Sheets
+Early access to new features
+Limits apply
+Max
+Get the most out of Nova
+From $69.99
+Per person billed monthly
+Coming Soon
+Everything in Pro, plus:
+Up to 10× higher usage limits than Pro
+Access to the most capable reasoning models
+Unlimited basic model usage*
+Unlimited file uploads*
+Faster and higher-volume image generation
+Maximum Deep Research & Agent Mode limits
+Maximum Memory & Context
+Highest output limits for all tasks
+Priority access during peak usage
+Early access to advanced capabilities
+Unlimited subject to abuse guardrails. Learn more
+Prices shown don't include applicable tax. Usage limits apply.
+Frequently asked questions
+What should I use Nova for?
+How much does it cost to use?
+Is my data private and secure?
+Can I switch models mid-conversation?
+Ready to simplify your AI workflow?
+Join thousands who switched to a single AI workspace. Start chatting with any model.
+Start Chatting Now
+The World's Leading AI Models. In One Place.
+English
+Features
+Model Library
+Fact-check
+Unified Memory
+Learn
+Model Catalog
+Leaderboard
+Contact
+Solutions
+For Individuals
+For Businesses
+Models
+All models
+GPT
+Claude
+Gemini
+Grok
+Deepseek
+Compare
+ChatGPT Alternative
+Claude Alternative
+Gemini Alternative
+Grok Alternative
+Terms of Service
+Privacy Policy
+Refund Policy
+Privacy Choices
+Nova provides access to third-party AI models via APIs. We are not affiliated with, endorsed by, or the owners of these models.

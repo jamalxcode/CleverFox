@@ -1,0 +1,794 @@
+URL: https://you.com/pricing/inference-router
+FINAL: https://you.com/pricing/inference-router
+STATUS: 200
+TITLE: Inference Router Pricing | You.com
+FETCHED: 2027-01-02T12:15:47.606Z
+
+Inference Router Pricing | You.com
+Skip to main content APIs
+Docs
+Pricing
+Benchmarks
+Company
+Blog
+Contact Sales C
+Sign in
+Inference router pricing
+Ship production AI workloads without losing control of cost, accuracy, or reliability
+Web Search APIs Inference Router Jump to
+Per model rates
+How we compare
+Best for production workloads
+Pay as you go
+Get started Starter credits with a valid business email and credit card
+0% platform fee
+All models, one API key
+Spend limits apply
+Best for shipping at scale
+Custom
+Talk to our humans 99.9% uptime SLA
+Zero data retention
+Volume pricing
+Higher spend limits
+Engineering-led onboarding
+Per model rates
+Token pricing ($ per 1M tokens). Pay for input, cached input, and output tokens.
+Get an API key
+How we compare
+Feature
+OpenRouter
+Typical dedicated provider
+Enterprise reliability and security
+Uptime SLA with credits
+Yes At least 99.9%
+Partial No published SLA
+Partial With commitment
+Zero data retention across model and web search
+Yes Learn more about ZDR
+Partial Model only; web search via third parties
+Partial Model only
+100% US-hosted infrastructure
+Yes
+Partial Varies by provider
+Yes
+Own inference capacity, with multi-provider failover
+Yes You.com Inference Direct first
+Partial Routes across third-party providers
+Partial Own capacity, single provider
+Dedicated models and custom deployment options
+Yes
+No
+Yes
+SOC 2, DPA
+Yes
+Partial Varies
+Yes
+Pricing
+Flexible pricing: pay-as-you-go or volume discounts
+Yes Both, with the SLA on either
+Partial SLA in enterprise agreements only
+Partial Commitment required for SLAs and support
+No platform fee
+Yes 0%
+No 5.5%
+Yes None; only tokens used, no markups
+Web search
+Models optimized with web search, through direct lab partnerships
+Yes
+No
+No
+Web search on the same server as the model
+Yes
+Partial Via a third-party provider
+Partial Varies
+Onboarding
+Guided onboarding with engineers
+Yes Roadmap
+Partial Engineering contact with enterprise agreement
+Partial With commitment
+Enterprise-ready
+Zero data retention
+Prompts and responses are never stored, and nothing you send is used for training, across models and web search. Learn more.
+US-hosted
+Every model runs on U.S.-based infrastructure.
+Cost visibility
+Know exactly how much you’re spending on each model.
+Easy to manage
+One API for all models, with provider management and built-in failover.
+Ready for Production?
+99.9% uptime SLA / Contractual ZDR / Volume pricing
+Talk to sales ↗
+Frequent questions about inference routing
+Are open-weight models good enough for production?
+For many workloads, yes. Leading open-weight models now handle classification, extraction, summarization, routine agent steps and much of coding at a fraction of the cost of frontier models, and with You.com web search, they match frontier accuracy on questions that need current information. Start by moving one high-volume workload, compare the results, and expand from there.
+Where do the models come from, and where does my data go?
+The models come from leading labs, including DeepSeek, Moonshot AI, Alibaba, Z.ai, MiniMax, OpenAI, Meta and Inception. We serve them on US-hosted infrastructure by default, and you can lock requests to specific regions. With an enterprise agreement, zero data retention covers every model call and web search request, so your prompts and outputs are never stored or used for training.
+What happens if a provider goes down?
+Requests go first to You.com Inference Direct, our own capacity. If it’s unavailable, your request fails over automatically to a vetted partner provider, so an outage doesn’t reach your app, and you don’t have to build failover yourself. That’s what backs our at least 99.9% uptime SLA.
+Do I have to use web search?
+No. Web search stays off until you add the you:web_search tool to a request. Even then, the model calls it only when a question needs current information.
+How does pricing work?
+Each model has one published price per token, with no platform fee. Failover never changes your price. Inference and web search come on one bill, and using both gets you a discount on web search. Volume discounts are available as you scale.
+How do I get started?
+Self-service accounts for enterprise customers can start with no upfront purchase. For accounts with the at least 99.9%+ uptime SLA, zero data retention and a DPA upon request, customers can sign our standard enterprise terms also with no minimum spend. Committed spend may unlock volume discounts.
+Can I set spending limits?
+Yes. Give each team or workload its own API key and set a monthly cap on each one. When a key hits its cap, it stops spending, so one runaway agent can’t drain your budget. You can also see daily usage by model, cost and provider.
+How much code do I have to change?
+Usually three lines: the base URL, the API key and the model name. Inference Router uses the OpenAI Chat Completions format, so it works with the OpenAI SDK and most Chat Completions clients, including Factory and OpenCode.
+Will someone help me set it up?
+Yes. When you sign a simple pay-as-you-go agreement, we start with an onboarding call to review your workloads and recommend a model for each. For larger deployments, our engineers work with you hands-on to test performance and plan the migration.
+Why You.com?
+We’ve run AI and web search together in production since December 2022, for enterprises and hundreds of thousands of users. We work directly with the labs behind our models, run our own inference capacity, and can optimize models and web search together, which a router alone can’t do.
+The core AI infrastructure you need to maximize accuracy while reducing latency and costs.
+APIs
+Web Search API
+Inference Router API
+Extract API
+Answer API
+Research API
+Finance Research API
+MCP server
+Agent skills
+Company
+About
+Careers
+Partnerships
+Events
+Grant program
+Resources
+Developer docs
+Benchmarks
+MCP server
+Trust center
+Blog
+Compare
+Terms & policies
+Privacy policy
+Cookie notice
+Do not sell or share my personal information
+Privacy requests
+Terms & conditions
+Master service agreement
+Data processing addendum
+© 2026 You.com / All rights reserved
+llms.txt
+Limited time Save 60% on the latest DeepSeek V4.1 Flash 1214 with the You.com Inference Router.
+Save 60% on the latest DeepSeek V4.1 Flash 1214.
+Lab Capabilities Context length Data handling
+Date added
+Inference Router models. Prices in USD per 1M tokens. Model
+Context
+Input ($/1M tokens)
+Cached ($/1M tokens)
+Output ($/1M tokens)
+Providers
+ZDR
+No training
+Regions
+Capabilities
+DeepSeek V4.1 Flash 1214 60% off
+DeepSeek
+1M
+Was $0.3000 , now $0.1200
+Was $0.0060 , now $0.0024
+Was $1.2000 , now $0.4800
+SkyPilot
+Wafer
+Yes
+Yes
+US
+Muse Ember 1.1
+Meta
+1M
+$0.0700
+$0.0020
+$0.3500
+Meta
+Yes
+Yes
+US
+GLM 5.4
+Z.ai
+1M
+$1.2600
+$0.2340
+$3.9600
+Z.ai
+Yes
+Yes
+Amazon Ergo 1.0
+Amazon
+1M
+$1.0000
+$0.0300
+$3.0000
+Wafer
+Yes
+Yes
+US
+Qwen4 Max
+Alibaba
+1M
+$1.3500
+$0.0680
+$4.0500
+Alibaba Singapore
+Alibaba US
+Yes
+Yes
+US
+Muse Ember
+Meta
+1M
+$0.1000
+$0.0040
+$0.5000
+Meta
+Yes
+Yes
+US
+Kimi K3.1 Pro 40% off
+Moonshot AI
+1M
+Was $1.9000 , now $1.1400
+Was $0.1900 , now $0.1140
+Was $9.5000 , now $5.7000
+Parasail
+SkyPilot
+Wafer
+Yes
+Yes
+US
+DeepSeek V4.1 Flash 1017
+DeepSeek
+1M
+$0.3000
+$0.0060
+$1.2000
+You Inference
+Parasail
+Wafer
+Yes
+Yes
+US
+Muse Wonder
+Meta
+1M
+$4.0000
+$0.2000
+$20.0000
+Meta
+Yes
+Yes
+US
+Beam 501B-A23B
+Reflection AI
+1M
+$0.1250
+$0.0150
+$0.4000
+Reflection AI
+Yes
+Yes
+US
+DeepSeek V4.1 Flash
+DeepSeek
+1M
+$0.3000
+$0.0060
+$1.2000
+You Inference
+Alibaba Singapore
+Parasail
+Wafer
+Yes
+Yes
+US
+Muse Spark 1.3
+Meta
+1M
+$1.2500
+$0.1500
+$4.2500
+Meta
+Yes
+Yes
+US
+GLM 5.3 Flash 40% off
+Z.ai
+1M
+Was $0.1450 , now $0.0870
+Was $0.0290 , now $0.0174
+Was $0.4840 , now $0.2904
+You Inference
+Parasail
+SkyPilot
+Yes
+Yes
+US
+Qwen3.8 Flash
+Alibaba
+1M
+$0.1390
+$0.0150
+$0.4350
+Alibaba Singapore
+Alibaba US
+Yes
+Yes
+US
+GLM 5.3
+Z.ai
+1M
+$1.3500
+$0.2600
+$4.2500
+You Inference
+Alibaba Singapore
+Parasail
+Wafer
+Yes
+Yes
+US
+Qwen3.8 Max
+Alibaba
+1M
+$1.8500
+$0.2310
+$5.5500
+Alibaba Singapore
+Alibaba US
+Yes
+Yes
+US
+Kimi K3
+Moonshot AI
+1M
+$2.8500
+$0.2850
+$14.2500
+You Inference
+Alibaba Singapore
+Parasail
+Wafer
+Yes
+Yes
+US
+MiniMax M3
+MiniMax
+512K
+$0.2910
+$0.0580
+$1.1630
+You Inference
+Parasail
+Yes
+Yes
+US
+DeepSeek V4 Pro
+DeepSeek
+1M
+$1.6500
+$0.1000
+$3.6500
+You Inference
+Alibaba Singapore
+Wafer
+Yes
+Yes
+US
+GPT-OSS 120B
+OpenAI
+125K
+$0.0970
+$0.0530
+$0.7270
+You Inference
+Parasail
+Yes
+Yes
+US
+DeepSeek V4.1 Flash 1214
+60% off
+DeepSeek · deepseek-v4.1-flash-1214
+Input ($/1M tokens)
+Was $0.3000 , now $0.1200
+Cached ($/1M tokens)
+Was $0.0060 , now $0.0024
+Output ($/1M tokens)
+Was $1.2000 , now $0.4800
+Context
+1M tokens
+Regions
+US
+ZDR
+No training
+Capabilities
+Reasoning
+Structured output
+Tool use
+Web search
+Implicit caching
+Muse Ember 1.1
+Meta · muse-ember-1.1
+Input ($/1M tokens)
+$0.0700
+Cached ($/1M tokens)
+$0.0020
+Output ($/1M tokens)
+$0.3500
+Context
+1M tokens
+Regions
+US
+ZDR
+No training
+Capabilities
+Reasoning
+Structured output
+Tool use
+Web search
+Implicit caching
+GLM 5.4
+Z.ai · glm-5.4
+Input ($/1M tokens)
+$1.2600
+Cached ($/1M tokens)
+$0.2340
+Output ($/1M tokens)
+$3.9600
+Context
+1M tokens
+Regions
+ZDR
+No training
+Capabilities
+Reasoning
+Structured output
+Tool use
+Web search
+Implicit caching
+Amazon Ergo 1.0
+Amazon · ergo-1.0
+Input ($/1M tokens)
+$1.0000
+Cached ($/1M tokens)
+$0.0300
+Output ($/1M tokens)
+$3.0000
+Context
+1M tokens
+Regions
+US
+ZDR
+No training
+Capabilities
+Reasoning
+Structured output
+Tool use
+Web search
+Explicit caching
+Implicit caching
+Qwen4 Max
+Alibaba · qwen4-max
+Input ($/1M tokens)
+$1.3500
+Cached ($/1M tokens)
+$0.0680
+Output ($/1M tokens)
+$4.0500
+Context
+1M tokens
+Regions
+US
+ZDR
+No training
+Capabilities
+Reasoning
+Structured output
+Tool use
+Web search
+Explicit caching
+Implicit caching
+Muse Ember
+Meta · muse-ember-1.0
+Input ($/1M tokens)
+$0.1000
+Cached ($/1M tokens)
+$0.0040
+Output ($/1M tokens)
+$0.5000
+Context
+1M tokens
+Regions
+US
+ZDR
+No training
+Capabilities
+Reasoning
+Structured output
+Tool use
+Web search
+Implicit caching
+Kimi K3.1 Pro
+40% off
+Moonshot AI · kimi-k3.1-pro
+Input ($/1M tokens)
+Was $1.9000 , now $1.1400
+Cached ($/1M tokens)
+Was $0.1900 , now $0.1140
+Output ($/1M tokens)
+Was $9.5000 , now $5.7000
+Context
+1M tokens
+Regions
+US
+ZDR
+No training
+Capabilities
+Reasoning
+Structured output
+Tool use
+Web search
+Implicit caching
+DeepSeek V4.1 Flash 1017
+DeepSeek · deepseek-v4.1-flash-1017
+Input ($/1M tokens)
+$0.3000
+Cached ($/1M tokens)
+$0.0060
+Output ($/1M tokens)
+$1.2000
+Context
+1M tokens
+Regions
+US
+ZDR
+No training
+Capabilities
+Reasoning
+Structured output
+Tool use
+Web search
+Implicit caching
+Muse Wonder
+Meta · muse-wonder-1.0
+Input ($/1M tokens)
+$4.0000
+Cached ($/1M tokens)
+$0.2000
+Output ($/1M tokens)
+$20.0000
+Context
+1M tokens
+Regions
+US
+ZDR
+No training
+Capabilities
+Reasoning
+Structured output
+Tool use
+Web search
+Implicit caching
+Beam 501B-A23B
+Reflection AI · beam-501b-a23b
+Input ($/1M tokens)
+$0.1250
+Cached ($/1M tokens)
+$0.0150
+Output ($/1M tokens)
+$0.4000
+Context
+1M tokens
+Regions
+US
+ZDR
+No training
+Capabilities
+Reasoning
+Structured output
+Tool use
+Web search
+Implicit caching
+DeepSeek V4.1 Flash
+DeepSeek · deepseek-v4.1-flash
+Input ($/1M tokens)
+$0.3000
+Cached ($/1M tokens)
+$0.0060
+Output ($/1M tokens)
+$1.2000
+Context
+1M tokens
+Regions
+US
+ZDR
+No training
+Capabilities
+Reasoning
+Structured output
+Tool use
+Web search
+Implicit caching
+Muse Spark 1.3
+Meta · muse-spark-1.3
+Input ($/1M tokens)
+$1.2500
+Cached ($/1M tokens)
+$0.1500
+Output ($/1M tokens)
+$4.2500
+Context
+1M tokens
+Regions
+US
+ZDR
+No training
+Capabilities
+Reasoning
+Structured output
+Tool use
+Web search
+Implicit caching
+GLM 5.3 Flash
+40% off
+Z.ai · glm-5.3-flash
+Input ($/1M tokens)
+Was $0.1450 , now $0.0870
+Cached ($/1M tokens)
+Was $0.0290 , now $0.0174
+Output ($/1M tokens)
+Was $0.4840 , now $0.2904
+Context
+1M tokens
+Regions
+US
+ZDR
+No training
+Capabilities
+Reasoning
+Structured output
+Tool use
+Web search
+Implicit caching
+Qwen3.8 Flash
+Alibaba · qwen3.8-flash
+Input ($/1M tokens)
+$0.1390
+Cached ($/1M tokens)
+$0.0150
+Output ($/1M tokens)
+$0.4350
+Context
+1M tokens
+Regions
+US
+ZDR
+No training
+Capabilities
+Reasoning
+Structured output
+Tool use
+Web search
+Explicit caching
+Implicit caching
+GLM 5.3
+Z.ai · glm-5.3
+Input ($/1M tokens)
+$1.3500
+Cached ($/1M tokens)
+$0.2600
+Output ($/1M tokens)
+$4.2500
+Context
+1M tokens
+Regions
+US
+ZDR
+No training
+Capabilities
+Reasoning
+Structured output
+Tool use
+Web search
+Implicit caching
+Qwen3.8 Max
+Alibaba · qwen3.8-max
+Input ($/1M tokens)
+$1.8500
+Cached ($/1M tokens)
+$0.2310
+Output ($/1M tokens)
+$5.5500
+Context
+1M tokens
+Regions
+US
+ZDR
+No training
+Capabilities
+Reasoning
+Structured output
+Tool use
+Web search
+Explicit caching
+Implicit caching
+Kimi K3
+Moonshot AI · kimi-k3
+Input ($/1M tokens)
+$2.8500
+Cached ($/1M tokens)
+$0.2850
+Output ($/1M tokens)
+$14.2500
+Context
+1M tokens
+Regions
+US
+ZDR
+No training
+Capabilities
+Reasoning
+Structured output
+Tool use
+Web search
+Implicit caching
+MiniMax M3
+MiniMax · minimax-m3
+Input ($/1M tokens)
+$0.2910
+Cached ($/1M tokens)
+$0.0580
+Output ($/1M tokens)
+$1.1630
+Context
+512K tokens
+Regions
+US
+ZDR
+No training
+Capabilities
+Reasoning
+Tool use
+Web search
+Implicit caching
+DeepSeek V4 Pro
+DeepSeek · deepseek-v4-pro
+Input ($/1M tokens)
+$1.6500
+Cached ($/1M tokens)
+$0.1000
+Output ($/1M tokens)
+$3.6500
+Context
+1M tokens
+Regions
+US
+ZDR
+No training
+Capabilities
+Reasoning
+Structured output
+Tool use
+Web search
+Implicit caching
+GPT-OSS 120B
+OpenAI · gpt-oss-120b
+Input ($/1M tokens)
+$0.0970
+Cached ($/1M tokens)
+$0.0530
+Output ($/1M tokens)
+$0.7270
+Context
+125K tokens
+Regions
+US
+ZDR
+No training
+Capabilities
+Reasoning
+Structured output
+Tool use
+Web search

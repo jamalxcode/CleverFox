@@ -1,0 +1,93 @@
+URL: https://ai.meta.com/subscribe
+FINAL: https://ai.meta.com/
+STATUS: 200
+TITLE: AI at Meta: Meta AI Products, Models and Research
+FETCHED: 2027-01-02T12:13:38.986Z
+
+AI at Meta: Meta AI Products, Models and Research
+Muse Your personal AI agent
+Download
+Products
+AI Research
+Resources
+About
+AI Developers
+Try Muse
+Products
+AI Research
+Resources
+About
+AI Developers
+Try Muse
+LATEST RELEASE
+Create with our latest image and video models
+Try Muse
+Learn more
+LATEST MODEL
+Introducing Muse Video 2 and Muse Image 2
+Our latest video and image models let anyone create detailed images, edit their videos, turn 3D renders into films, extend scenes, and more. Available now in Muse, Meta Model API, and our other apps.
+Learn more
+WHAT&#x27;S NEW
+Tell Your Story With New Muse Image and Video Features
+DEC 16, 2026
+Introducing Muse: The World’s First Personal AI Agent Built for Everyone
+SEP 8, 2026
+How We Built Safety Into Muse
+SEP 8, 2026
+How We Designed Muse
+SEP 8, 2026
+MUSE
+Ways you can use Muse
+Explore features
+Get more things done with Muse
+Learn more
+How We Designed Muse
+SEP 8, 2026
+Download Muse on mobile and desktop
+Download now
+META AI
+More from Meta AI
+Explore features
+Meta AI app
+A more conversational Meta AI means you can ask anything, anytime, and get helpful answers wherever you are.
+Ask Meta AI
+Learn more
+Create and edit images
+Create something new or edit your photos exactly how you want. Change the background, lighting or outfit just by asking, and keep everything else just right.
+Create with Meta AI
+Extraordinary glasses for ordinary life
+Learn more
+We’re Partnering With EssilorLuxottica to Launch Meta Glasses
+June 23, 2026
+HOW WE INNOVATE
+We innovate in the open for everyone
+Research
+MUSE MODELS
+MODEL
+Muse Video 2
+and Muse Image 2
+Our latest video and image models let anyone create detailed images, edit their videos, turn 3D renders into films, extend scenes, and more.
+MODEL
+Muse Video 2
+and Muse Image 2
+Our latest video and image models let anyone create detailed images, edit their videos, turn 3D renders into films, extend scenes, and more.
+MODEL
+Muse Wonder
+A frontier model that leads on personal and professional agents.
+MODEL
+Muse Wonder
+A frontier model that leads on personal and professional agents.
+MODEL
+Muse Spark 1.3
+Muse Spark 1.3 delivers improved performance across agentic and coding tasks.
+MODEL
+Muse Spark 1.3
+Muse Spark 1.3 delivers improved performance across agentic and coding tasks.
+OUR VISION
+The future is for everyone
+About
+Putting the power of AI in people’s hands
+Meta has always believed in giving people the power to share, connect, and shape your world in the ways you want. As we enter this next wave with AI, we continue to believe the future is for everyone. We&#x27;re focused on giving every person the tools to reach your full potential and making sure the benefits of technology are distributed to everyone.
+Read the statement
+The future is for everyone
+Learn more

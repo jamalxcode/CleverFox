@@ -1,0 +1,119 @@
+URL: https://eco.ai/terms
+FINAL: https://eco.ai/legal/terms
+STATUS: 200
+TITLE: Terms of service · EcoGPT
+FETCHED: 2027-01-02T12:13:43.862Z
+
+Terms of service · EcoGPT Skip to content About Apply Trees Business Students
+Chat Menu Legal Terms of service.
+The rules and expectations for using EcoGPT. Written to be clear, kept in plain language where we can, and honest where the law asks for specificity.
+Last updated December 31, 2026
+On this page Acceptance of Terms EcoGPT Business Description of Service User Accounts Acceptable Use Subscription and Payments Intellectual Property Copyright and DMCA Third-Party AI Processing AI-Generated Content Advertising Shopping links Trees and Impact Counts Creators Program Disclaimer of Warranties Limitation of Liability Indemnification Termination Governing Law Changes to Terms Severability Contact Us On this page
+Acceptance of Terms EcoGPT Business Description of Service User Accounts Acceptable Use Subscription and Payments Intellectual Property Copyright and DMCA Third-Party AI Processing AI-Generated Content Advertising Shopping links Trees and Impact Counts Creators Program Disclaimer of Warranties Limitation of Liability Indemnification Termination Governing Law Changes to Terms Severability Contact Us Welcome to EcoGPT. These Terms of Service (“Terms”) govern your access to and use of the EcoGPT application, website, and related services (collectively, the “Service”). By accessing or using the Service, you agree to be bound by these Terms. If you do not agree to these Terms, you may not use the Service.
+Acceptance of Terms
+By creating an account or using EcoGPT, you confirm that you are at least 13 years of age and have the legal capacity to enter into these Terms. The Creators app and program require you to be at least 18, as described under Creators Program below. If you are using the Service on behalf of an organization, you represent that you have authority to bind that organization to these Terms.
+EcoGPT Business
+The Business Terms govern buying or managing an EcoGPT Business workspace, its console, and everything in its work spaces.
+The Data Terms govern the personal data in those work spaces, which EcoGPT processes for the organization.
+The Member Terms govern a member’s use of a work space. Members must be 18 or older.
+Two parts of these Terms don’t apply to a workspace, its console or its work spaces: the sentence in Acceptance of Terms about binding an organization, and the licence in Intellectual Property to use content for improving the Service. Where anything else in these Terms differs from the Business Terms, Data Terms or Member Terms, those win for a workspace, its console and its work spaces, including on suspension, termination and refunds. These Terms still govern your own login and your Personal space.
+Description of Service
+EcoGPT is an AI-powered assistant designed to help users with various tasks while promoting environmental awareness. The Service includes:
+AI-powered chat and conversation features
+Image analysis and generation capabilities
+Environmental impact tracking
+Web and mobile applications
+User Accounts
+To access certain features of the Service, you must create an account. You agree to:
+Provide accurate and complete information when creating your account
+Maintain the security of your account credentials
+Promptly notify us of any unauthorized use of your account
+Accept responsibility for all activities that occur under your account
+We reserve the right to suspend or terminate accounts that violate these Terms or for any other reason at our sole discretion.
+Acceptable Use
+You agree not to use the Service to:
+Violate any applicable laws or regulations
+Infringe on the intellectual property rights of others
+Generate, upload, or share illegal content, including child sexual abuse material and non-consensual intimate images
+Attempt to gain unauthorized access to the Service or its related systems
+Interfere with or disrupt the Service or servers connected to the Service
+Use the Service for any form of automated data collection without our consent
+Impersonate any person or entity or misrepresent your affiliation
+Attempt to reverse engineer, decompile, or extract the source code of the Service
+Subscription and Payments
+EcoGPT offers both free and paid subscription tiers. For paid subscriptions:
+Payment is processed through our third-party payment processors (Stripe for web, Apple for iOS, and Google Play for Android)
+Subscriptions automatically renew unless cancelled before the renewal date
+You may cancel your subscription at any time through your account settings or the respective app store
+Refunds are handled according to the policies of the respective payment processor
+We reserve the right to change subscription prices with reasonable notice
+Deleting your account does not cancel an active subscription. You must cancel through the app store or billing portal where you purchased the subscription.
+Intellectual Property
+The Service and its original content, features, and functionality are owned by EcoGPT and are protected by international copyright, trademark, patent, trade secret, and other intellectual property laws.
+You retain ownership of any content you create or upload to the Service. By using the Service, you grant us a non-exclusive, worldwide, royalty-free license to use, store, and process your content solely for the purpose of providing and improving the Service. We do not train foundation models on your data.
+Copyright and DMCA
+EcoGPT responds to notices of alleged copyright infringement under the Digital Millennium Copyright Act (DMCA) and terminates the accounts of repeat infringers in appropriate circumstances.
+See our Copyright & DMCA guide for what to include in a takedown notice or counter-notice.
+Send DMCA notices and counter-notices to our copyright contact at support@ecogpt.com .
+Third-Party AI Processing
+To generate responses, we transmit your content—including messages, relevant conversation history, uploaded images and files, voice audio, and saved memories and personalization when enabled—for processing by models running on dedicated GPU servers that EcoGPT operates at CenterSquare’s SEA3-A data center in Lynnwood, Washington, United States, and with Ornn in the Boston, Massachusetts area, United States. Other features transmit the content they need to the specialist providers named in our subprocessor list.
+We require AI providers that process your conversations not to retain your content or train models on it. The additional restrictions on Google user data in our Privacy Policy apply to that data and content derived from it.
+AI-Generated Content
+The Service uses artificial intelligence to generate responses and content. You acknowledge that:
+AI-generated content may not always be accurate, complete, or up-to-date
+You should not rely on AI-generated content for medical, legal, financial, or other professional advice
+You are responsible for reviewing and verifying any AI-generated content before use
+We do not guarantee the accuracy or reliability of any AI-generated content
+You own the responses generated for you, to the extent permitted by law. Responses may be similar to responses generated for other users, and no exclusivity is granted over similar responses.
+Advertising
+The free tier is supported by advertising. Sponsored suggestions are clearly labeled. As described in the Data Sharing section of our Privacy Policy, conversation context may be used and shared with advertising partners to select relevant sponsored content.
+Shopping links
+When EcoGPT shows you products in a chat, EcoGPT may earn a commission from the store if you buy through one of those links.
+Trees and Impact Counts
+Your use of the Service can earn trees, which we plant with our tree-planting partners. Only genuine, qualifying use counts. We may, at our discretion, exclude chats and other activity from counting toward trees, your forest, or any impact figure, and adjust those counts, where we reasonably believe the activity is spam; is automated, scripted, or generated by bots; is intended to inflate counts; or involves sexually explicit content or otherwise violates these Terms (including Acceptable Use) or our usage policies. Tree and impact counts shown in the Service reflect qualifying activity and may be updated as we review it.
+Creators Program
+The Creators app and the EcoGPT Creators program are only for people 18 and older, whatever the minimum age for the rest of the Service. You confirm your date of birth before you can use Creators.
+You take part as an independent contractor, not as an employee, partner or agent of EcoGPT. You decide when, where and how you create, within the guidelines of any campaign you join.
+The Master Creator Agreement and any campaign terms you sign in the app govern the program, including the licence you give EcoGPT for your posts, the sponsorship disclosures you must include, pay, taxes and payouts. You can read them at any time in the app under Profile → Agreements. Where they differ from these Terms, they govern the program.
+Our team reviews every post before other creators can see it, and we may remove posts that break these Terms or the Master Creator Agreement. You can report a post or block a creator from Trending.
+When paid campaigns are offered, payouts are made through Stripe Connect Express as the Master Creator Agreement describes. You are responsible for the taxes on what you earn.
+If you connect a YouTube channel or use YouTube features in Creators, the app uses YouTube API Services, and by using those features you agree to be bound by the YouTube Terms of Service . YouTube API Services are used only for optional creator-initiated channel verification, post analytics, and — where upload permission is granted and explicitly confirmed by you — publishing an approved video or Short to your channel.
+Disclaimer of Warranties
+THE SERVICE IS PROVIDED “AS IS” AND “AS AVAILABLE” WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, OR COURSE OF PERFORMANCE.
+We do not warrant that the Service will be uninterrupted, secure, or error-free, that defects will be corrected, or that the Service is free of viruses or other harmful components.
+Limitation of Liability
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO EVENT SHALL ECOGPT, ITS DIRECTORS, EMPLOYEES, PARTNERS, AGENTS, SUPPLIERS, OR AFFILIATES BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, INCLUDING WITHOUT LIMITATION, LOSS OF PROFITS, DATA, USE, GOODWILL, OR OTHER INTANGIBLE LOSSES, RESULTING FROM:
+Your access to or use of or inability to access or use the Service
+Any conduct or content of any third party on the Service
+Any content obtained from the Service
+Unauthorized access, use, or alteration of your transmissions or content
+Our total liability to you for any claims arising from or related to the Service shall not exceed the amount you paid us, if any, during the twelve (12) months preceding the claim.
+Indemnification
+You agree to defend, indemnify, and hold harmless EcoGPT and its officers, directors, employees, and agents from and against any claims, liabilities, damages, losses, and expenses, including reasonable attorneys&#x27; fees, arising out of or in any way connected with your access to or use of the Service or your violation of these Terms.
+Termination
+We may terminate or suspend your access to the Service immediately, without prior notice or liability, for any reason, including if you breach these Terms. Upon termination, your right to use the Service will immediately cease.
+You may terminate your account at any time by contacting us or using the account deletion feature in the Service. All provisions of these Terms which by their nature should survive termination shall survive, including ownership provisions, warranty disclaimers, indemnity, and limitations of liability.
+Governing Law
+These Terms shall be governed by and construed in accordance with the laws of the State of Delaware, United States, without regard to its conflict of law provisions. Any disputes arising from these Terms or the Service shall be resolved exclusively in the state or federal courts located in Delaware.
+Changes to Terms
+We reserve the right to modify or replace these Terms at any time. If a revision is material, we will provide at least 30 days’ notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.
+By continuing to access or use the Service after any revisions become effective, you agree to be bound by the revised terms.
+Severability
+If any provision of these Terms is held to be invalid or unenforceable, the remaining provisions will remain in full force and effect. The invalid or unenforceable provision will be modified to the minimum extent necessary to make it valid and enforceable.
+Contact Us
+If you have any questions about these Terms, please reach out — we read every message.
+Email support@ecogpt.com .
+Policies
+Help Center
+Terms
+Privacy policy
+Cookie policy
+Subprocessors
+Business Terms
+Data Terms
+Member Terms
+Attributions
+Bug bounty
+Usage limits
+Status
+© 2026 EcoGPT · a Delaware Public Benefit Corporation Download Plans Advertise Blog Help Apply Creators Media kit Bug bounty Contact Terms Privacy

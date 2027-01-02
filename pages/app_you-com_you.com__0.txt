@@ -1,0 +1,249 @@
+URL: https://you.com/
+FINAL: https://you.com/
+STATUS: 200
+TITLE: You.com | Search and inference for AI
+FETCHED: 2027-01-02T12:14:19.992Z
+
+You.com | Search and inference for AI
+Skip to main content APIs
+Docs
+Pricing
+Benchmarks
+Company
+Blog
+Contact Sales C
+Sign in
+AI Search and Inference
+The core AI infrastructure you need to maximize accuracy while reducing latency and costs.
+Get API key Y Copy onboarding prompt
+What did NVIDIA report in its latest earnings?
+Agent response
+NVIDIA reported $115.8B in third-quarter revenue, up 103% from a year earlier. 1 Data center revenue reached $107.6B, 2 and it guided fourth-quarter revenue to about $130B. 3
+finance.yahoo.com
+forbes.com
+kiplinger.com
++5
+Give real-time web data to your agents Live web and news results built for AI, with control over every search. Explore Web Search APIs ↓
+Choose the right model for the job Leading open-weight models behind one API, with built-in failover and web search. Explore Inference Router ↓
+Get better answers, faster, for less Frontier-level accuracy for up to 75% less, measured on LiveNewsBench. See results ↓
+What did NVIDIA report in its latest earnings?
+Agent response
+NVIDIA reported $115.8B in third-quarter revenue, up 103% from a year earlier. 1 Data center revenue reached $107.6B, 2 and it guided fourth-quarter revenue to about $130B. 3
+finance.yahoo.com
+forbes.com
+kiplinger.com
++5
+Give real-time web data to your agents
+Live web and news results built for AI, with control over every search.
+Explore Web Search APIs ↓
+" openai/gpt-6-astra ", " nvidia/nemotron-5 ", " meta/llama-5-405b ", " deepseek/v4-pro ", " qwen/qwen3.8-max ", " anthropic/claude-opus-5-5 ", " openai/gpt-6-sol ", " zai/glm-5.3 ", " deepseek/v4.1-flash ", " qwen/qwen3.8-flash ", " minimax/minimax-m3 ", " inception/mercury-3 ", " meta/muse-spark-1.3 ", " nvidia/nemotron-5-mini ", " openai/gpt-6-mini ", " zai/glm-5.2 ", " qwen/qwen3.8-coder ", " meta/llama-5-70b ", " minimax/minimax-m2.5 ", " moonshotai/kimi-k3 ", " openai/gpt-6-terra ", " deepseek/v4-flash ", " inception/mercury-2 ", " qwen/qwen3.8-plus ", " zai/glm-5.1 ", " meta/llama-5-8b ", " nvidia/nemotron-4 ", " openai/gpt-oss-2 ", " moonshotai/kimi-k2 ", " minimax/minimax-m2 ",
+" openai/gpt-6-astra ", " nvidia/nemotron-5 ", " meta/llama-5-405b ", " deepseek/v4-pro ", " qwen/qwen3.8-max ", " anthropic/claude-opus-5-5 ", " openai/gpt-6-sol ", " zai/glm-5.3 ", " deepseek/v4.1-flash ", " qwen/qwen3.8-flash ", " minimax/minimax-m3 ", " inception/mercury-3 ", " meta/muse-spark-1.3 ", " nvidia/nemotron-5-mini ", " openai/gpt-6-mini ", " zai/glm-5.2 ", " qwen/qwen3.8-coder ", " meta/llama-5-70b ", " minimax/minimax-m2.5 ", " moonshotai/kimi-k3 ", " openai/gpt-6-terra ", " deepseek/v4-flash ", " inception/mercury-2 ", " qwen/qwen3.8-plus ", " zai/glm-5.1 ", " meta/llama-5-8b ", " nvidia/nemotron-4 ", " openai/gpt-oss-2 ", " moonshotai/kimi-k2 ", " minimax/minimax-m2 ",
+" openai/gpt-6-astra ", " nvidia/nemotron-5 ", " meta/llama-5-405b ", " deepseek/v4-pro ", " qwen/qwen3.8-max ", " anthropic/claude-opus-5-5 ", " openai/gpt-6-sol ", " zai/glm-5.3 ", " deepseek/v4.1-flash ", " qwen/qwen3.8-flash ", " minimax/minimax-m3 ", " inception/mercury-3 ", " meta/muse-spark-1.3 ", " nvidia/nemotron-5-mini ", " openai/gpt-6-mini ", " zai/glm-5.2 ", " qwen/qwen3.8-coder ", " meta/llama-5-70b ", " minimax/minimax-m2.5 ", " moonshotai/kimi-k3 ", " openai/gpt-6-terra ", " deepseek/v4-flash ", " inception/mercury-2 ", " qwen/qwen3.8-plus ", " zai/glm-5.1 ", " meta/llama-5-8b ", " nvidia/nemotron-4 ", " openai/gpt-oss-2 ", " moonshotai/kimi-k2 ", " minimax/minimax-m2 ",
+" anthropic/claude-opus-5-5 ",
+" moonshotai/kimi-k3 ",
+model:
+Choose the right model for the job
+Leading open-weight models behind one API, with built-in failover and web search.
+Explore Inference Router ↓
+Monthly inference spend with DeepSeek V4.1 Flash
+75 % In savings
+Claude Sonnet 5.5 $12,000
+DeepSeek V4.1 Flash on You.com $2,932
+Get better answers, faster, for less
+Frontier-level accuracy for up to 75% less, measured on LiveNewsBench.
+See results ↓
+Powering web search for leading enterprises
+Web search APIs
+The real-time web data layer for AI
+Live web and news results purpose-built for AI—from our own crawler and index, with control over every search.
+Get free API Key
+Web Search API
+Web Search API Extract API Answer API Research API
+Web Search API
+Get structured, LLM-optimized search results from web and news sources.
+Run
+Visual
+JSON
+digital-strategy.ec.europa.eu · 5 months ago
+AI Act | Shaping Europe&#x27;s digital future - European Union
+The AI Act is the first-ever legal framework on AI, which addresses the risks of AI and positions Europe to play a leading role globally. The AI Act (Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence) is the first-ever comprehensive legal framework on AI worldwide.
+artificialintelligenceact.eu
+EU Artificial Intelligence Act | Up-to-date developments and analyses ...
+We have produced many of the resources on our website in direct response to user feedback, sometimes within just 1-2 weeks. This site exists with the aim of providing helpful, objective information about developments related to the EU AI Act. It is used by more than 150k users every month. Thank you in advance for your time and effort – hopefully we can pay it back in tailored, high-quality information addressing your needs. ... The AI Act is a European regulation ...
+bakermckenzie.com
+EU Regulation on AI | Insight | Baker McKenzie
+As long as the AI Act is not yet fully applicable, the European Commission is encouraging companies to sign voluntary pledges in connection with the AI Act (see some brief comments on the AI Pact below). The AI Act will lead to significant changes to the way in which companies develop, market and use smart digital technologies that include AI. Given AI’s reliance on data, the proposed regulation ...
+digital-strategy.ec.europa.eu · 5 months ago
+Commission starts enforcing AI Act rules and new transparency ...
+From 2 August 2026, the European Commission’s AI Office, together with national authorities, will begin enforcing the Artificial Intelligence (AI) Act.
+euronews.com · 5 months ago
+EU rules on AI models become enforceable. What&#x27;s going to change?
+EU AI Act rules on AI models become enforceable today, making Brussels the world&#x27;s top AI regulator. Euronews breaks down what this all means for Europe and beyond.
+en.wikipedia.org · 5 months ago
+Artificial Intelligence Act - Wikipedia
+Scientific Panel of Independent ... to the latest scientific findings. While the establishment of new bodies is planned at the EU level, Member States will have to designate "national competent authorities". These authorities will be responsible for ensuring the application and implementation of the AI Act, and for conducting "market surveillance". They will verify that AI systems comply with the regulations, notably by ...
+eur-lex.europa.eu
+Regulation - EU - 2024/1689 - EN - EUR-Lex
+This Regulation shall not affect ... or (EU) 2016/680, without prejudice to Article 10(5) and Article 59 of this Regulation. 8. This Regulation does not apply to any research, testing or development activity regarding AI systems or AI models prior to their being placed on the market ...
+europarl.europa.eu
+EU AI Act: first regulation on artificial intelligence | Topics ...
+The use of artificial intelligence in the EU is regulated by the AI Act, the world’s first comprehensive AI law. Find out how it protects you.
+enterprise.gov.ie
+EU Artificial Intelligence (AI) Act
+By not accepting cookies some elements of the site, such as video, will not work. Please visit our Cookie Policy page for more information on how we use cookies. ... The EU Artificial Intelligence (AI) Act is an EU regulation which entered into force on 2 August 2024 and is directly applicable ...
+lawandmore.eu · 5 months ago
+EU Artificial Intelligence Act (AI Act): Full Guide - Law & More
+The EU AI Act is Regulation (EU) 2024/1689. It entered into force on 1 August 2024 and applies in stages. It is the world’s first comprehensive, horizontal law for artificial intelligence, and — like the GDPR — it reaches well beyond the EU’s borders.
+Time
+Cost
+Get free API Key
+Inference router
+Run production AI workloads through one API
+Access leading open-weight models, route requests across providers, and connect to real-time web data—all through one OpenAI-compatible API.
+Learn more
+POST /v1/chat/completions
+Request Inference router
+You.com Serving
+Provider B Standby
+Provider C Standby
+Production-ready infrastructure
+Zero data retention
+US-hosted models
+Per-model cost visibility
+Usage and spend controls
+What error do I get installing psycopg2 on Python 3.13?
+Qwen 3.8 Max + You.com Web Search
+psycopg2 on Python 3.13
+Short answer:
+psycopg2 installs fine today. 2.9.10 added 3.13 support in Oct 2024. 1 2
+The error you hit is almost certainly missing build step:
+pg_config executable not found
+Fix:
+pip install -U psycopg2-binary
+Qwen 3.8 Max (LLM only)
+When trying to install psycopg2 on Python 3.13, you will most likely hit one of these errors:
+1. No pre-built wheel available
+pip cannot find a binary wheel because the psycopg2 project hasn’t yet published wheels for Python 3.13.
+What you should do
+Downgrade Python — use Python 3.12 or earlier until psycopg2 officially supports 3.13.
+POST /v1/chat/completions
+Access to leading models
+Run Kimi K3, GLM 5.3, DeepSeek V4.1 Flash, Qwen3.8 Flash, Muse Spark 1.3, Inception Mercury 3 and more through one production-grade API.
+Explore models
+Request Inference router
+You.com Serving
+Provider B Standby
+Provider C Standby
+At least 99.9% uptime, guaranteed
+Requests run first on our own infrastructure, with backup providers ready to take over. If one has trouble, your request reroutes automatically.
+Production-ready infrastructure
+Zero data retention
+US-hosted models
+Per-model cost visibility
+Usage and spend controls
+Built for production and security review
+100% US-hosted, with zero data retention across models and web search, daily usage visibility and spend caps on every API key.
+What error do I get installing psycopg2 on Python 3.13?
+Qwen 3.8 Max + You.com Web Search
+psycopg2 on Python 3.13
+Short answer:
+psycopg2 installs fine today. 2.9.10 added 3.13 support in Oct 2024. 1 2
+The error you hit is almost certainly missing build step:
+pg_config executable not found
+Fix:
+pip install -U psycopg2-binary
+Qwen 3.8 Max (LLM only)
+When trying to install psycopg2 on Python 3.13, you will most likely hit one of these errors:
+1. No pre-built wheel available
+pip cannot find a binary wheel because the psycopg2 project hasn’t yet published wheels for Python 3.13.
+What you should do
+Downgrade Python — use Python 3.12 or earlier until psycopg2 officially supports 3.13.
+Built-in web search
+Tuned, server-side web search enabling faster, more accurate answers, without a separate search integration.
+Reduce cost per question
+Frontier-level accuracy for up to 75% less
+Using Braintrust&#x27;s open-source search eval on the public LiveNewsBench benchmark, open-weight models with You.com Web Search delivered accuracy comparable to frontier models with built-in search, at a fraction of the cost.
+See the eval methodology ↗
+Mean total cost per question
+LiveNewsBench Accuracy
+Claude Sonnet 5.5 with Built-in Search : Mean total cost per question $0.0888 , Accuracy 82.32%
+GPT-6.1 Sol with Built-in Search : Mean total cost per question $0.0583 , Accuracy 85.25%
+GLM-5.3 with You.com Web Search : Mean total cost per question $0.0489 , Accuracy 82.32%
+DeepSeek V4.1 Flash with You.com Web Search : Mean total cost per question $0.0217 , Accuracy 82.99%
+$0.0888
+$0.0583
+$0.0489
+$0.0217
+Claude Sonnet 5.5 Built-in Search 82.32%
+GPT-6.1 Sol Built-in Search 85.25%
+GLM-5.3 You.com Web Search 82.32%
+DeepSeek V4.1 Flash You.com Web Search 82.99%
+You.com, Oct 2026, using Braintrust&#x27;s open-source search eval on LiveNewsBench. 1,329 questions, list prices. Models shown are in our current lineup.
+Proven in testing
+Accurate, fresh, fast Web Search APIs for the agentic era
+Proven accuracy, freshness and latency tailored for next-generation AI agents — setting the standard for the industry.
+Get a Free Eval
+Search SimpleQA FRAMES VerticalRTK
+Research DeepSearchQA
+Finance Research FinSearchComp (T2) FinSearchComp (T3)
+SimpleQA
+Show Pareto only
+6 of 6 providers 6 providers
+Cost Latency
+Most attractive quadrant
+Pareto line
+Enterprise-ready
+Get custom pricing, higher rate limits, enterprise security, and dedicated support.
+Talk to a human
+ZDR available
+All queries and data can be automatically purged—giving you complete control over what&#x27;s stored and for how long.
+SOC 2 certified
+Our infrastructure is independently audited to ensure best-in-class data security, privacy, and availability.
+DPA-ready
+Designed to seamlessly accommodate Data Processing Agreements.
+CCPA
+Compliant with California Consumer Privacy Act requirements for data handling and consumer rights.
+Custom QPS limits
+Enterprise-grade concurrency with performance optimization for high-volume usage available on request.
+Dedicated support
+Direct access to our engineering team for onboarding, optimization, and priority issue resolution.
+“ The reliability and latency improvements when using You.com were decisive factors. We cut P50 web search latency from over five seconds to sub-one second and pushed our success rate to three 9s or higher. ” Jonathan Lucuix-Andre
+Technical Staff, Factory
+Build with Search and Inference APIs
+It&#x27;s never been easier to innovate with AI. Start building or grab time with sales to chat more.
+Get API key Explore API docs
+The core AI infrastructure you need to maximize accuracy while reducing latency and costs.
+APIs
+Web Search API
+Inference Router API
+Extract API
+Answer API
+Research API
+Finance Research API
+MCP server
+Agent skills
+Company
+About
+Careers
+Partnerships
+Events
+Grant program
+Resources
+Developer docs
+Benchmarks
+MCP server
+Trust center
+Blog
+Compare
+Terms & policies
+Privacy policy
+Cookie notice
+Do not sell or share my personal information
+Privacy requests
+Terms & conditions
+Master service agreement
+Data processing addendum
+© 2026 You.com / All rights reserved
+llms.txt
+Limited time Save 60% on the latest DeepSeek V4.1 Flash 1214 with the You.com Inference Router.
+Save 60% on the latest DeepSeek V4.1 Flash 1214.

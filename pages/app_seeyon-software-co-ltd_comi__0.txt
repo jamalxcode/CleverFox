@@ -1,0 +1,440 @@
+URL: https://apps.apple.com/cn/app/comi/id6745251551
+FINAL: https://apps.apple.com/cn/app/comi/id6745251551
+STATUS: 200
+TITLE: ‎CoMi App - App Store
+FETCHED: 2027-01-02T12:14:55.555Z
+
+‎CoMi App - App Store
+搜索
+Today
+游戏
+App
+平台
+iPhone
+iPad
+Mac
+Vision
+Watch
+CoMi
+懂你的专属超级秘书
+免费 · 专为 iPad 设计。未针对 macOS 验证。
+分享
+8个评分
+4.5
+年龄分级
+4+ 岁
+类别
+效率
+开发者
+Seeyon Co.,Ltd.
+语言
+ZH + 2 种语言
+大小
+224 MB
+iPhone、iPad
+CoMi APP作为统一智能入口，提供移动端数字人对话办公、丰富的智能体广场、智能体对话历及历史查询、超级助理及智能决策支持，赋能组织效能指数级提升。用途：作为超级终端，承载致远互联内置丰富的协同办公智能体应用，为企业员工提供新一代的AI协同智能体服务入口。实现构建智能门户、数字员工、多角色话智脑、多智能体协作及灵活定制的能力，达到重塑企业智能办公新范式。
+超级助理能力：支持自然语言交互，可实现多模态业务发起、全数据智能搜索及跨系统任务执行（如合同风险预警、周报自动生成）；
+组织进化驱动：通过企业数据/知识/流程三套件，动态优化运营策略，具备合规穿透、流程基因重组等自我进化能力；
+场景化智能体：预置行业咨询抓取、营销线索挖掘等20+垂直场景智能体，并开放CoMi Builder平台，支持与ERP/CRM等系统快速定制融合；
+信创全栈适配：集成国产化大模型与工具链，保障企业数据安全，适配组织权限模型，实现自主可控。
+更多
+评分及评论
+4.5
+满分 5 分
+8 个评分
+what？
+2026/05/19 TravelerEdison
+这个玩意儿意义是啥
+what？
+2026/05/19 TravelerEdison
+这个玩意儿意义是啥
+新功能
+版本历史记录
+1.优化用户体验
+2.修复已知问题
+2.0.1 2026/12/09
+适配CoMi3.0
+1、任务模式接入
+1.1 任务模式/对话模式切换、思考过程
+1.2 历史对话适配
+1.3 对话气泡操作点赞点踩等适配
+2、输入框接入（@与附件上传）
+2.1@功能适配
+2.2附件上传适配
+3、低版本CoMi兼容
+2.0.0 2026/12/04
+1.优化用户体验
+2.修复已知问题
+1.2.5 2026/10/24
+1. 升级 APP 登录加密协议，提升登录安全性。
+2. 升级语音配置解密协议，增强数据安全保障。
+3. 新增自有流式语音 SDK，支持更多语音服务方案。
+4. 优化意见与反馈功能，支持内网环境使用。
+1.2.4 2026/09/07
+1.优化用户体验
+2.修复已知问题
+1.2.3 2026/07/14
+1.优化用户体验
+2.修复已知问题
+1.2.2 2026/07/03
+工作台
+1、头号要事：为用户提供以人为中心时间维度的重要事项提醒，可通过卡片完成重要事项的关键信息查看，一键采纳处理建议或忽略，需要用户补充必填字段的会提示，用户可点击卡片进入详情处理
+2、运营报告：管理员创建的问数定时任务推送数据分析报告可通过APP运营报告进行查阅，点击更多进入列表，底部对话支持快捷查询，可点击预览报告详情。
+3、工作台配置推荐：首次进入CoMi APP会提供工作台配置推荐，用户可根据个人需求选择工作台展示的内容；保存后进入工作台首页。后续修改可通过个人中心找到工作台配置推荐入口。
+定时任务
+1、对话创建定时任务：可通过与主CoMi对话（工作台）创建定时任务，问答查询后针对CoMi的回答输入创建定时任务，进入对话创建定时任务流程，可通过对话修改推送频率与推送时间，创建成功后可通过展开左上角菜单按钮查看定时任务管理
+2、定时任务管理：左上角菜单展开查看定时任务管理，支持手动创建定时任务，可指定智能体回答；可对创建的定时任务进行编辑、暂停、测试、删除操作。
+3、定时任务执行：定时任务触发执行后，左上角菜单会标红，可进入历史对话查看定制任务执行成果；管理员通过Builder创建的定时任务可以接收/拒收。
+1.2.1 2026/06/18
+本次更新：
+1. 新增智能推荐引导，基于用户身份与关注内容提供更贴心的使用指引。
+2. 支持中文简体、中文繁体、英文切换，使用体验更完善。
+3. 优化云端身份认证能力，支持更便捷的登录与管理体验。
+4. 新增录音卡相关能力，进一步完善录音、连接与使用体验。
+5. 持续优化多项产品细节，提升消息浏览与整体使用流畅度。
+1.2.0 2026/05/09
+1.优化用户体验
+2.修复已知问题
+1.1.4 2026/02/05
+【待办处理】
+1、筛选查询，筛选条件实时生效，协同中心列表数据自动刷新；
+2、列表分类，角色化智能优先排序。支持横向滚动浏览 + 下拉菜单选择双模式；
+3、智能表单，角色化智能字段提取及关键审批意见识别并按组织层级自动排序；
+4、待办处理，支持「手动填写」与「智能对话」双模式，可自由编辑处理态度、意见内容，并一键提交处理；
+【云端身份认证】
+1、OA系统管理员开启云端同步，自动同步组织成员手机号（全程加密存储）到云网关；
+2、同步至云网关的CoMi APP、M3用户，无需绑定企业务服务，可通过OA绑定的手机号一键登录
+1.1.3 2026/01/27
+1、新增模板分类；
+2、新增智能排序；
+3、新增要点提炼；
+4、新增明细表总结；
+5、新增关键审批意见；
+6、新增手动及对话处理卡片；
+7、新增批量处理；
+1.1.2 2025/12/16
+1.优化用户体验
+2.修复已知问题
+1.1.1 2025/11/19
+CoMi V1.1 上架核心亮点功能
+1）智能体容器：工作台每个卡片都对应智能体应用，智能体容器驱动的全新移动办公APP；
+2）AI Search：提供全局查询能力，具备业务感知与智能操作推荐，智能协同新范式；
+3）全程语音交互：全程语音交互连续对话完成业务办理，自动感知业务内容智能语音播报；
+4）实时转录：随时随地开启会议转录，一键生成会议纪要同步参会人生成待办任务；
+1.1.0 2025/11/07
+1.0.0 2025/07/29
+1.优化用户体验
+2.修复已知问题
+更多
+版本 2.0.1 2026/12/09
+App 隐私
+App 隐私
+开发者“ Seeyon Co.,Ltd. ”已表明该 App 的隐私规范可能包括下述数据处理方式。此信息未经 Apple 验证。更多相关信息，请参阅 开发者隐私政策 。
+为帮助你进一步理解开发者的回应，请参阅 隐私定义和示例 。
+隐私规范可能因你使用的功能或你的年龄等因素而异。 进一步了解
+未与你关联的数据
+开发者可能会收集以下不会与你的身份关联的数据，并用于以下目的：
+分析
+标识符 用户 ID
+使用数据 产品交互
+其他使用数据
+诊断 崩溃数据
+性能数据
+其他诊断数据
+App 功能
+用户内容 照片或视频
+音频数据
+标识符 用户 ID
+设备 ID
+使用数据 产品交互
+其他使用数据
+诊断 崩溃数据
+性能数据
+其他诊断数据
+开发者“ Seeyon Co.,Ltd. ”已表明该 App 的隐私规范可能包括下述数据处理方式。更多相关信息，请参阅 开发者隐私政策 。
+未与你关联的数据
+开发者可能会收集以下数据，但数据不会关联你的身份：
+用户内容
+标识符
+使用数据
+诊断
+隐私规范可能因你使用的功能或你的年龄等因素而异。 进一步了解
+辅助功能
+开发者尚未表明此 App 支持哪些辅助功能。 进一步了解
+信息
+大小
+224 MB
+类别
+效率
+兼容性
+设备需装有 iOS 13.0 或更高版本。 iPhone
+设备需装有 iOS 13.0 或更高版本。
+iPad
+设备需装有 iPadOS 13.0 或更高版本。
+iPod touch
+设备需装有 iOS 13.0 或更高版本。
+Mac
+需要 macOS 11.0 或更高版本以及装有 Apple M1 或更高版本芯片的 Mac。
+Apple Vision
+设备需装有 visionOS 1.0 或更高版本。
+语言
+简体中文和另外2种 简体中文、繁体中文、英语
+年龄分级
+4+ 4+
+了解更多
+提供者
+Seeyon Software Co.Ltd. 名称或姓名
+Seeyon Software Co.Ltd.
+版权
+Copyright © 2025-2025 BeiJing Seeyon Internet Software Corp.
+隐私政策
+更多来自"Seeyon Co.,Ltd."的 App
+查看
+移动办公M3
+商务
+查看
+移动协同
+商务
+查看
+致政通
+商务
+查看
+致远移动政务
+商务
+查看
+M5
+M5-移动协同
+你可能还喜欢
+查看
+数智德银
+效率
+查看
+AWS智能助理
+效率
+查看
+友盟统计分析客户端
+效率
+查看
+兰亭-AI关系运营&人脉管理
+人脉关系管理有据 亲密情感关怀有方
+查看
+出差宝·发票管家
+电子发票收集整理与按月导出
+查看
+资金云
+效率
+查看
+移动监理
+一款优秀的监理办公软件
+查看
+鲸智百应
+一呼百应的超级智能体
+查看
+jnpf-java
+JNPF快速开发平台，助力企业数字化转型
+查看
+海岳ManoWork
+效率
+选择国家或地区
+非洲、中东和印度
+查看全部
+Algeria
+Angola
+Armenia
+Azerbaijan
+Bahrain
+Benin
+Botswana
+Burkina Faso
+Cameroun
+Cape Verde
+Chad
+Côte d’Ivoire
+Congo, The Democratic Republic Of The
+Egypt
+Eswatini
+Gabon
+Gambia
+Ghana
+Guinea-Bissau
+India
+Iraq
+Israel
+Jordan
+Kenya
+Kuwait
+Lebanon
+Liberia
+Libya
+Madagascar
+Malawi
+Mali
+Mauritania
+Mauritius
+Morocco
+Mozambique
+Namibia
+Niger (English)
+Nigeria
+Oman
+Qatar
+Congo, Republic of
+Rwanda
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Seychelles
+Sierra Leone
+South Africa
+Sri Lanka
+Tajikistan
+Tanzania, United Republic Of
+Tunisia
+Turkmenistan
+United Arab Emirates
+Uganda
+Yemen
+Zambia
+Zimbabwe
+亚太地区
+查看全部
+Afghanistan
+Australia
+Bhutan
+Brunei Darussalam
+Cambodia
+中国大陆
+Fiji
+香港
+Indonesia (English)
+日本
+Kazakhstan
+대한민국
+Kyrgyzstan
+Lao People's Democratic Republic
+澳門
+Malaysia (English)
+Maldives
+Micronesia, Federated States of
+Mongolia
+Myanmar
+Nauru
+Nepal
+New Zealand
+Pakistan
+Palau
+Papua New Guinea
+Philippines
+Singapore
+Solomon Islands
+台灣
+Thailand
+Tonga
+Turkmenistan
+Uzbekistan
+Vanuatu
+Vietnam
+欧洲
+查看全部
+Albania
+Armenia
+Österreich
+Belarus
+Belgium
+Bosnia and Herzegovina
+Bulgaria
+Croatia
+Cyprus
+Czechia
+Denmark
+Estonia
+Finland
+France (Français)
+Georgia
+Deutschland
+Greece
+Hungary
+Iceland
+Ireland
+Italia
+Kosovo
+Latvia
+Lithuania
+Luxembourg (English)
+Malta
+Moldova, Republic Of
+Montenegro
+Nederland
+North Macedonia
+Norway
+Poland
+Portugal (Português)
+Romania
+Россия
+Serbia
+Slovakia
+Slovenia
+España
+Sverige
+Schweiz
+Türkiye (English)
+Ukraine
+United Kingdom
+拉丁美洲和加勒比海地区
+查看全部
+Anguilla
+Antigua and Barbuda
+Argentina (Español)
+Bahamas
+Barbados
+Belize
+Bermuda
+Bolivia (Español)
+Brasil
+Virgin Islands, British
+Cayman Islands
+Chile (Español)
+Colombia (Español)
+Costa Rica (Español)
+Dominica
+República Dominicana
+Ecuador (Español)
+El Salvador (Español)
+Grenada
+Guatemala (Español)
+Guyana
+Honduras (Español)
+Jamaica
+México
+Montserrat
+Nicaragua (Español)
+Panamá
+Paraguay (Español)
+Perú
+St. Kitts and Nevis
+Saint Lucia
+St. Vincent and The Grenadines
+Suriname
+Trinidad and Tobago
+Turks and Caicos
+Uruguay (English)
+Venezuela (Español)
+美国和加拿大
+查看全部
+Canada (English)
+Canada (Français)
+United States
+Estados Unidos (Español México)
+الولايات المتحدة
+США
+美国 (简体中文)
+États-Unis (Français France)
+미국
+Estados Unidos (Português Brasil)
+Hoa Kỳ
+美國 (繁體中文台灣)
+Copyright © 2027 Apple Inc. 保留所有权利。
+互联网服务条款
+App Store 与隐私
+Cookie 警告
+支持

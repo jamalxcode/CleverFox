@@ -1,0 +1,493 @@
+URL: https://apps.apple.com/cn/app/aippt-%E8%B6%85-3000-%E4%B8%87%E7%94%A8%E6%88%B7%E7%9A%84%E9%80%89%E6%8B%A9/id6504657264
+FINAL: https://apps.apple.com/cn/app/aippt-%E8%B6%85-3000-%E4%B8%87%E7%94%A8%E6%88%B7%E7%9A%84%E9%80%89%E6%8B%A9/id6504657264
+STATUS: 200
+TITLE: ‎AiPPT-超 3000 万用户的选择 App - App Store
+FETCHED: 2027-01-02T12:13:45.294Z
+
+‎AiPPT-超 3000 万用户的选择 App - App Store
+搜索
+Today
+游戏
+App
+平台
+iPhone
+iPad
+Mac
+Vision
+Watch
+AiPPT-超 3000 万用户的选择
+一句话，一分钟，一键生成PPT
+仅适用于 iPhone
+免费 · App 内购买 · 专为 iPhone 设计
+分享
+5467个评分
+4.7
+年龄分级
+13+ 岁
+类别
+工具
+开发者
+深圳像素绽放科技有限公司
+语言
+EN 英语
+大小
+55.2 MB
+iPhone
+AiPPT是一款AI人工智能驱动的PPT在线生成工具，无需复杂操作，只需要输入主题，即可一键生成高质量PPT。任选多种生成方式，配置10w+定制级PPT模板及素材，更有丰富的在线PPT编辑能力，助力快速产出优质PPT。
+【全流程智能，真正的一键生成】
+AI一键智能生成。基于人工智能大模型和自然语言处理技术，分析用户输入的主题，并快速生成符合主题要求的PPT内容。只需输入需求主题或文档资料，我们的全流程AI技术就能自动为你生成高质量PPT作品。
+【多种生成方式，满足更多场景】
+支持多种生成方式：输入主题生成、导入doc、docx、pdf、txt、markdown、freemind、xmind、mm格式文件生成、自由粘贴输入段落文本生成；一键上传，AI智能排版配色、快速生成PPT。
+【10万+模板素材，一键换装】
+AiPPT产品储备10万+高质量模板素材，更有专业设计团队，不间断更新高质量模板。更精细的场景分类、更丰富的设计风格、更优的模板质量，无需复杂操作，AI为您一键使用生成完整PPT作品。
+【在线PPT编辑器，一站式操作】
+在线编辑器，自由编辑调整。支持编辑修改文字内容及样式、上传手机里的图片进行替换裁剪等操作；只需拖拉拽即可快速修改。内置上千套定制级PPT模板及超10w+素材，一键更换整套模板。
+【云端存储，多端互联互通】
+AiPPT已上线电脑网页版、电脑客户端、手机APP、手机小程序、手机H5全端口产品；只需一个账号、跨设备资源同步。PPT云端制作在线保存，无需下载，打开产品即随时随地开启创作和演示，跨设备不再是障碍。
+【适用场景及用户群体】
+适用于商务演讲、工作报告、会议演示、规划总结、方案策划、公关文件、总结汇报、全学龄阶段课件制作等丰富的应用场景。日常办公、学习、生活中，你都可以通过AiPPT，高效产出PPT幻灯片。
+教育工作者：智能分析各学龄段教育知识风格，理解用户主题内容，匹配合适风格模板及图片，快速产出适用于中小学、大学、职业教育等各类实用课件。
+学生群体：不仅满足学生群体在社团活动中的介绍、招募PPT，更能根据课题研究及小组讨论成果进行分析，产出符合大学生研究课题的汇报PPT、毕业设计PPT等。
+公务人员：深刻理解正式及严肃性风格，把控内容输出安全性，产出适用于工作汇报、政策宣讲、会议报告、答辩申请等多场景的PPT作品。
+职场人士：能够根据不同职业需求，定向产出适用于各种工作岗位的内容，能够产出商务会议中的产品介绍PPT、项目汇报PPT、培训探讨PPT以及个人简历PPT等。
+【自动订阅服务说明】
+1、订阅服务：AiPPT会员连续包月（1个月）、AiPPT会员连续包年（12个月）
+2、订阅价格：连续包月产品为39元/月、连续包年产品为99元/年
+3、付款：订阅可由用户管理，用户确认购买并付款后计入iTunes账户
+4、续订：苹果iTunes账户会在到期前24小时内扣费，扣费成功后订阅周期顺延一个订阅周期
+5、取消续订：如需取消订阅，请打开苹果手机“设置” --> 进入“iTunes Store 与 App Store” --> 点击 “Apple ID”，选择“查看 Apple ID”， 进入“账户设置”页面，点击“订阅”，选择AiPPT VIP取消订阅即可。如未在订阅期结束的至少24小时前关闭订阅，此订阅将会自动续订
+6、用户协议：https://aippt-domestic.aippt.com/web-view/contract/index.html?contractType=2
+7、隐私协议：https://aippt-domestic.aippt.com/web-view/contract/index.html?contractType=1
+8、会员协议：https://aippt-domestic.aippt.com/web-view/contract/index.html?contractType=3
+9、自动续费协议：https://aippt-domestic.aippt.com/web-view/contract/index.html?contractType=4
+更多
+活动
+…
+重磅更新 拍照传图，一键做同款
+支持拍照上传一键生成PPT，拍白板做同款，更便捷的操作体验！支持AI生成创意互动演示PPT，更有趣的内容，更精彩的演示互动！
+评分及评论
+4.7
+满分 5 分
+5467 个评分
+开了
+2025/02/17 Asdggxcvbn
+之前每次做 PPT 都要绞尽脑汁想布局、找素材，耗费大量时间和精力。但自从用了这款软件，做 PPT 变得轻松又高效。它的 AI 功能超强大，只要输入主题和要点，就能快速生成逻辑清晰、设计精美的 PPT 框架，还能根据内容智能推荐合适的配图和图表，简直是 PPT 小白的救星。
+开了
+2025/02/17 Asdggxcvbn
+之前每次做 PPT 都要绞尽脑汁想布局、找素材，耗费大量时间和精力。但自从用了这款软件，做 PPT 变得轻松又高效。它的 AI 功能超强大，只要输入主题和要点，就能快速生成逻辑清晰、设计精美的 PPT 框架，还能根据内容智能推荐合适的配图和图表，简直是 PPT 小白的救星。
+纯坑钱
+2026/10/11 jaredyyyy
+买了vip，生成的ppt还没别的免费的ai软件做的好，不管做什么主题都是套模版，数字人限额5分钟，用完就再也没了，下载模版还要积分，纯坑钱，好评都是刷的
+纯坑钱
+2026/10/11 jaredyyyy
+买了vip，生成的ppt还没别的免费的ai软件做的好，不管做什么主题都是套模版，数字人限额5分钟，用完就再也没了，下载模版还要积分，纯坑钱，好评都是刷的
+坑人
+2026/09/18 武道精英
+买了终身会员还要积分，那终身会员的意义在哪？
+坑人
+2026/09/18 武道精英
+买了终身会员还要积分，那终身会员的意义在哪？
+垃圾
+2025/05/22 ，，，，。，。。？
+垃圾
+垃圾
+2025/05/22 ，，，，。，。。？
+垃圾
+新功能
+版本历史记录
+支持拍白板做同款、多张图片生成PPT，更便捷的操作体验！
+支持生成创意互动演示PPT，答题、诵读、公式实验、小游戏等，制作更有趣的演示课件！
+支持PPT生成视频播客，让自己的数字人形象替你讲！
+快来试试吧～
+4.2.0 2026/12/23
+专业模式全新上线 Apex 巅峰档，
+突破创作上限，打造大师级演示文稿！
+4.1.0 2026/11/16
+产品体验优化
+4.0.1 2026/11/03
+全新4.0，产品体验升级！
+1.语义理解、智能布局，生成结果更贴合需求
+2.专业Agent模式，支持多轮对话
+3.结构更清晰，逻辑更加完整
+立即更新，拥有你的专属PPT生成专家！
+4.0.0 2026/10/10
+产品功能体验优化
+2.9.2 2026/09/09
+线上产品体验优化
+2.9.1 2026/05/13
+新增绘图生成PPT功能，生成更精美的PPT！
+增加专业会员积分商品体系，更多权益畅享AI智能！
+2.9.0 2026/04/25
+用户体验优化。
+2.8.0 2026/04/02
+首页新增模板推荐功能
+模板生成PPT新增高级设置
+修复已知bug，优化用户体验
+2.7.0 2026/03/05
+用户体验优化。
+2.6.1 2026/01/30
+1.支持导入微信文件生成PPT，导入文档生成效果优化；
+2.产品体验优化；
+2.6.0 2026/01/06
+用户体验优化。
+2.5.5 2025/11/24
+产品体验优化。
+2.5.4 2025/11/14
+产品体验优化。
+2.5.3 2025/11/03
+优化用户体验，修复已知问题
+2.5.2 2025/10/24
+优化用户体验，修复已知问题
+2.5.1 2025/09/26
+1、模板新增搜索功能
+2、优化分享功能体验
+2.5.0 2025/09/06
+新版本内增加了符合《人工智能生成合成内容标识办法》的AI内容标识信息。
+2.4.1 2025/08/29
+产品体验优化，用户权益更加清晰
+2.4.0 2025/08/12
+1.全新会员页样式，增加了更多优惠活动、更丰富的会员权益；
+2.优化产品体验。
+2.3.0 2025/07/26
+修复已知问题，改进用户体验。
+2.2.10 2025/07/04
+新增语音输入功能！
+无需打字，说说话即可生成PPT！
+2.2.9 2025/06/27
+修复应用内已知问题
+2.2.8 2025/05/15
+修复应用内已知问题
+2.2.7 2025/04/24
+修复应用内已知问题
+2.2.6 2025/04/15
+支持拍白板做同款、多张图片生成PPT，更便捷的操作体验！
+支持生成创意互动演示PPT，答题、诵读、公式实验、小游戏等，制作更有趣的演示课件！
+支持PPT生成视频播客，让自己的数字人形象替你讲！
+快来试试吧～
+更多
+版本 4.2.0 2026/12/23
+App 隐私
+App 隐私
+开发者“ 深圳像素绽放科技有限公司 ”已表明该 App 的隐私规范可能包括下述数据处理方式。此信息未经 Apple 验证。更多相关信息，请参阅 开发者隐私政策 。
+为帮助你进一步理解开发者的回应，请参阅 隐私定义和示例 。
+隐私规范可能因你使用的功能或你的年龄等因素而异。 进一步了解
+用于追踪你的数据
+以下数据可能会用于在其他公司的 App 和网站中追踪你：
+标识符
+与你关联的数据
+开发者可能会收集以下与你的身份关联的数据，并用于以下目的：
+第三方广告
+标识符 用户 ID
+设备 ID
+开发者广告或营销内容
+标识符 用户 ID
+设备 ID
+分析
+标识符 用户 ID
+App 功能
+购买项目 购买历史记录
+联系信息 电子邮件地址
+姓名
+电话号码
+标识符 用户 ID
+设备 ID
+未与你关联的数据
+开发者可能会收集以下不会与你的身份关联的数据，并用于以下目的：
+App 功能
+用户内容 照片或视频
+客户支持
+其他用户内容
+诊断 崩溃数据
+性能数据
+其他诊断数据
+开发者“ 深圳像素绽放科技有限公司 ”已表明该 App 的隐私规范可能包括下述数据处理方式。更多相关信息，请参阅 开发者隐私政策 。
+用于追踪你的数据
+以下数据可能会用于在其他公司的 App 和网站中追踪你：
+标识符
+与你关联的数据
+开发者可能会收集以下数据，且数据与你的身份关联：
+购买项目
+联系信息
+标识符
+未与你关联的数据
+开发者可能会收集以下数据，但数据不会关联你的身份：
+用户内容
+诊断
+隐私规范可能因你使用的功能或你的年龄等因素而异。 进一步了解
+辅助功能
+开发者尚未表明此 App 支持哪些辅助功能。 进一步了解
+信息
+大小
+55.2 MB
+类别
+工具
+兼容性
+设备需装有 iOS 16.0 或更高版本。 iPhone
+设备需装有 iOS 16.0 或更高版本。
+Mac
+需要 macOS 13.0 或更高版本以及装有 Apple M1 或更高版本芯片的 Mac。
+语言
+英语
+年龄分级
+13+ 13+
+了解更多
+包含
+用户生成内容
+App内购买
+是 连续包月VIP ¥39.00
+AiPPT标准VIP-1个月 ¥49.00
+连续包年VIP ¥99.00
+尊享1年 VIP ¥119.00
+AiPPT标准VIP-终身 ¥299.00
+AiPPT标准VIP-2年 ¥169.00
+AiPPT专业版VIP-1个月 ¥199.00
+AiPPT专业积分包-10000积分 ¥199.00
+AiPPT专业积分包-500000积分 ¥3,999.00
+AiPPT专业积分包-100000积分 ¥999.00
+进一步了解
+提供者
+深圳像素绽放科技有限公司 名称或姓名
+深圳像素绽放科技有限公司
+统一社会信用代码
+91440300MA5GWXF51H
+版权
+© 2026 深圳像素绽放科技有限公司
+隐私政策
+更多来自"深圳像素绽放科技有限公司"的 App
+查看
+爱设计-海报设计、图片处理全能工具
+模板作图一键生成，精美证件照
+你可能还喜欢
+查看
+AiPPT-MindPPT & AI生成PPT
+一键生成PPT & 海量PPT模板
+查看
+大师奇门-奇门遁甲六壬排盘
+奇门遁甲六壬排盘工具
+查看
+一键生成ppt-Ai生成ppt&海量模板
+AI一键智能生成ppt，简单，高效，好用！
+查看
+大师八字-算命周易占卜紫微斗数工具
+八字紫微斗数排盘测算软件
+查看
+AiPPT生成—AI一键制作PPT
+AI自动生成大纲&海量PPT模板
+查看
+AI扑克记牌器-2026新一代AI记牌神器，万能记牌器助手
+通用斗地主跑得快掼蛋双扣510K干瞪眼红十A3打大A保皇够级
+查看
+练字棒棒-孩子练字硬笔书法写字
+孩子练字有人教、有人改，老师1对1指导
+查看
+精真估二手车-AI二手车估价、查出险维保、查车况、助力卖车
+二手车估价比价高价卖车查出险查维保记录查综合车况新能源车车况
+查看
+Hi Echo 虚拟人口语私教 - 口语学习方案解决者
+网易有道重磅出品
+查看
+抖度AI-数字人探店短剧漫剧视频复刻变现工具
+AI视频一键复刻漫剧短剧创作，数字人口播多平台变现神器
+选择国家或地区
+非洲、中东和印度
+查看全部
+Algeria
+Angola
+Armenia
+Azerbaijan
+Bahrain
+Benin
+Botswana
+Burkina Faso
+Cameroun
+Cape Verde
+Chad
+Côte d’Ivoire
+Congo, The Democratic Republic Of The
+Egypt
+Eswatini
+Gabon
+Gambia
+Ghana
+Guinea-Bissau
+India
+Iraq
+Israel
+Jordan
+Kenya
+Kuwait
+Lebanon
+Liberia
+Libya
+Madagascar
+Malawi
+Mali
+Mauritania
+Mauritius
+Morocco
+Mozambique
+Namibia
+Niger (English)
+Nigeria
+Oman
+Qatar
+Congo, Republic of
+Rwanda
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Seychelles
+Sierra Leone
+South Africa
+Sri Lanka
+Tajikistan
+Tanzania, United Republic Of
+Tunisia
+Turkmenistan
+United Arab Emirates
+Uganda
+Yemen
+Zambia
+Zimbabwe
+亚太地区
+查看全部
+Afghanistan
+Australia
+Bhutan
+Brunei Darussalam
+Cambodia
+中国大陆
+Fiji
+香港
+Indonesia (English)
+日本
+Kazakhstan
+대한민국
+Kyrgyzstan
+Lao People's Democratic Republic
+澳門
+Malaysia (English)
+Maldives
+Micronesia, Federated States of
+Mongolia
+Myanmar
+Nauru
+Nepal
+New Zealand
+Pakistan
+Palau
+Papua New Guinea
+Philippines
+Singapore
+Solomon Islands
+台灣
+Thailand
+Tonga
+Turkmenistan
+Uzbekistan
+Vanuatu
+Vietnam
+欧洲
+查看全部
+Albania
+Armenia
+Österreich
+Belarus
+Belgium
+Bosnia and Herzegovina
+Bulgaria
+Croatia
+Cyprus
+Czechia
+Denmark
+Estonia
+Finland
+France (Français)
+Georgia
+Deutschland
+Greece
+Hungary
+Iceland
+Ireland
+Italia
+Kosovo
+Latvia
+Lithuania
+Luxembourg (English)
+Malta
+Moldova, Republic Of
+Montenegro
+Nederland
+North Macedonia
+Norway
+Poland
+Portugal (Português)
+Romania
+Россия
+Serbia
+Slovakia
+Slovenia
+España
+Sverige
+Schweiz
+Türkiye (English)
+Ukraine
+United Kingdom
+拉丁美洲和加勒比海地区
+查看全部
+Anguilla
+Antigua and Barbuda
+Argentina (Español)
+Bahamas
+Barbados
+Belize
+Bermuda
+Bolivia (Español)
+Brasil
+Virgin Islands, British
+Cayman Islands
+Chile (Español)
+Colombia (Español)
+Costa Rica (Español)
+Dominica
+República Dominicana
+Ecuador (Español)
+El Salvador (Español)
+Grenada
+Guatemala (Español)
+Guyana
+Honduras (Español)
+Jamaica
+México
+Montserrat
+Nicaragua (Español)
+Panamá
+Paraguay (Español)
+Perú
+St. Kitts and Nevis
+Saint Lucia
+St. Vincent and The Grenadines
+Suriname
+Trinidad and Tobago
+Turks and Caicos
+Uruguay (English)
+Venezuela (Español)
+美国和加拿大
+查看全部
+Canada (English)
+Canada (Français)
+United States
+Estados Unidos (Español México)
+الولايات المتحدة
+США
+美国 (简体中文)
+États-Unis (Français France)
+미국
+Estados Unidos (Português Brasil)
+Hoa Kỳ
+美國 (繁體中文台灣)
+Copyright © 2027 Apple Inc. 保留所有权利。
+互联网服务条款
+App Store 与隐私
+Cookie 警告
+支持

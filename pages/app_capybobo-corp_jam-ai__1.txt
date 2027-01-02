@@ -1,0 +1,472 @@
+URL: https://apps.apple.com/ke/app/jam-ai-ai-songs-music/id6763723028
+FINAL: https://apps.apple.com/ke/app/jam-ai-ai-songs-music/id6763723028
+STATUS: 200
+TITLE: ‎Jam AI - AI Songs &amp; Music App - App Store
+FETCHED: 2027-01-02T12:13:45.422Z
+
+‎Jam AI - AI Songs & Music App - App Store
+Search
+Today
+Games
+Apps
+Arcade
+Platform
+iPhone
+iPad
+Mac
+Watch
+TV
+Jam AI - AI Songs & Music
+AI music & song generator
+Only for iPhone
+Free · In-App Purchases · Designed for iPhone. Not verified for macOS.
+Share
+4 Ratings
+3.8
+Age Rating
+4+ Years
+Chart
+No. 135 Music
+Developer
+CapyBobo, Corp.
+Language
+EN English
+Size
+133.4 MB
+iPhone
+Jam AI: Generate Studio-Quality Songs in Seconds
+Type a Prompt. Create a Masterpiece.
+With Jam AI, you can turn a simple text prompt into a catchy, studio-quality song in seconds. No musical training? No problem. Whether you’re a shower-singer, an aspiring songwriter, or just looking to surprise your friends, Jam AI is the ultimate AI music app for pure creative fun.
+Studio Hits from Simple Prompts
+- Instant Classics: Zero musical experience required. Just type a simple prompt like "A catchy hip-hop song about being late" and generate a fully-produced, radio-ready track in seconds.
+- High-Fidelity Audio: Powered by the world’s most advanced AI, your tracks sound like they came straight out of a professional recording studio—without the professional price tag.
+- Creative Templates: Jumpstart your creativity with guided templates designed to help you instantly craft romantic anniversary gifts, heartfelt pet tributes, deep personal reflections, or even catchy business jingles.
+Turn Photos & Texts into Tracks
+- Text-to-Lyrics: Upload a screenshot of your texts and watch Jam AI transform your conversations into a hilarious rap song or a dramatic ballad.
+- Photo Magic: Upload any image to generate custom lyrics. Let our lyrics generator turn your vacation photos into a tropical pop hit or your gym selfies into a high-energy anthem.
+Total Creative Control
+- Choose Your Genre: From viral rap and hip hop to lo-fi beats and energetic pop, you dictate the style.
+- Magic Write: Have a basic idea but need better rhymes? Let our Magic Write AI instantly enhance, polish, and structure your raw lyrics for the perfect flow.
+- Your Voice, Your Choice: Pick a male or female vocal style to perfectly match the mood of your creation.
+Build, Share, and Discover
+- Playlists & Library: Curate your own AI music library. Browse your favorite tracks and instrumentals on your Library page to revisit them anytime.
+- Connect & Share: Send your songs directly to friends or drop them on social media to share the groove.
+- Discover New Styles: Get inspired by exploring different voice styles, AI covers, and trending beats.
+Music has no boundaries at Jam AI. Whether you're chasing a viral hit or making a fun song for the group chat, infinite possibilities begin with a simple prompt.
+Download Jam AI today and start jamming!
+—
+Subscription Details: Your subscription will be charged to your Apple Account at confirmation of purchase and will automatically renew unless auto-renew is turned off at least 24 hours before the end of the current period. Subscription includes access to weekly song credits & credit store, downloading songs, and copying other users prompts
+Manage Subscriptions: You can manage your subscription or turn off auto-renewal by visiting your Apple Account Settings after purchase.
+Terms of Service: https://jamaiapp.com/terms-of-service
+Privacy Policy: https://jamaiapp.com/privacy-policy
+more
+Ratings & Reviews
+3.8
+out of 5
+4 Ratings
+What’s New
+Version History
+This Update Includes:
+- Voice Overhaul: a faster, simpler voice setup with clearer verification and recovery.
+- Fix or re-record a voice directly from My Voices without starting over.
+- Smarter song creation: if a voice isn’t ready, choose another voice or generate without one.
+- Upgraded playback and lock-screen controls.
+- Improved creator links and purchase restoration.
+- Bug fixes and UI improvements across the app.
+1.0.18 19/11/2026
+This update includes:
+- New Voice System
+- Cover songs feature
+- Generate instrumental songs
+- Upload audio files to use in songs
+- Improved quick create
+- Simplified UI
+- Bug fixes
+1.0.17 07/10/2026
+This update includes:
+- background audio playing
+- stability improvements
+- bug fixes
+1.0.16 09/09/2026
+This updated includes:
+- Fresh New Look: We’ve completely revamped the app interface for a cleaner, sleeker experience.
+- New Smart Mode: Turn a single text prompt into a full studio-quality track—faster and easier than ever.
+- Guided Templates: Spark your inspiration instantly with custom templates for pet tributes, anniversaries, business jingles, and more.
+- Optimized Generation Flow: Enjoy smoother, lightning-fast track generation from start to finish.
+1.0.15 04/09/2026
+This update contains:
+- UI Improvements
+- Several Bug Fixes
+1.0.14 17/08/2026
+This update includes:
+- removed mandatory apple/google signup
+- UX improvements
+- smoother onboarding
+- bug fixes
+1.0.13 14/08/2026
+This update includes:
+- Faster song generation
+- Network issue resilience
+- Bug fixes
+1.0.9 21/07/2026
+This update includes:
+- Improved onboarding experience
+- Updated song generation options
+- Improved song generation speed
+- Referral system
+- Credit Store
+- UI improvements
+- Bug fixes
+1.0.7 13/07/2026
+This version includes:
+- bug fixes
+1.0.6 30/05/2026
+This update includes:
+- New Explore Page
+- Share your creations & View others'
+- Like songs to save them
+- Trending / New song
+- Improved free trial!
+1.0.5 29/05/2026
+This update includes:
+- Overhauled song generation
+- UI Improvements
+- Bug fixes
+1.0.4 19/05/2026
+This Update Includes:
+- More bug fixes
+- UI Improvements
+1.0.2 04/05/2026
+Update Includes:
+- new and improved creation flow
+- improved UI
+- more customization for songs
+1.0.1 02/05/2026
+1.0 28/04/2026
+This Update Includes:
+- Voice Overhaul: a faster, simpler voice setup with clearer verification and recovery.
+- Fix or re-record a voice directly from My Voices without starting over.
+- Smarter song creation: if a voice isn’t ready, choose another voice or generate without one.
+- Upgraded playback and lock-screen controls.
+- Improved creator links and purchase restoration.
+- Bug fixes and UI improvements across the app.
+more
+Version 1.0.18 19/11/2026
+App Privacy
+App Privacy
+The developer, CapyBobo, Corp. , indicated that the app’s privacy practices may include handling of data as described below. This information has not been verified by Apple. For more information, see the developer’s privacy policy .
+Learn how the developer lets you manage your privacy choices .
+To help you better understand the developer’s responses, see Privacy Definitions and Examples .
+Privacy practices may vary based, for example, on the features you use or your age. Learn More
+Data Used to Track You
+The following data may be used to track you across apps and websites owned by other companies:
+Identifiers
+Usage Data
+Data Not Linked to You
+The following data, which may be collected but is not linked to your identity, may be used for the following purposes:
+Developer’s Advertising or Marketing
+Usage Data Advertising Data
+Analytics
+Purchases Purchase History
+User Content Photos or Videos
+Identifiers Device ID
+Usage Data Product Interaction
+Diagnostics Other Diagnostic Data
+App Functionality
+Purchases Purchase History
+Contact Info Email Address
+User Content Photos or Videos
+Identifiers User ID
+The developer, CapyBobo, Corp. , indicated that the app’s privacy practices may include handling of data as described below. For more information, see the developer’s privacy policy .
+Data Used to Track You
+The following data may be used to track you across apps and websites owned by other companies:
+Identifiers
+Usage Data
+Data Not Linked to You
+The following data may be collected but it is not linked to your identity:
+Purchases
+Contact Info
+User Content
+Identifiers
+Usage Data
+Diagnostics
+Privacy practices may vary based, for example, on the features you use or your age. Learn More
+Accessibility
+The developer has not yet indicated which accessibility features this app supports. Learn More
+Information
+Provider
+CapyBobo, Corp.
+Size
+133.4 MB
+Category
+Music
+Compatibility
+Requires iOS 16.4 or later. iPhone
+Requires iOS 16.4 or later.
+Mac
+Requires macOS 12.0 or later and a Mac with Apple M1 chip or later.
+Apple Vision
+Requires visionOS 1.0 or later.
+Languages
+English
+Age Rating
+4+ 4+
+Learn More
+In-App Purchases
+Yes Pro Plan USD 11.99
+Pro Plan USD 69.99
+Pro Plan USD 11.99
+240 Credits USD 3.99
+Pro Plan USD 99.99
+Pro Plan USD 69.99
+Pro Plan USD 17.99
+Pro Plan USD 69.99
+Pro Plan USD 79.00
+Pro Plan USD 12.99
+Learn More
+Copyright
+© Capybobo Corp.
+Developer Website
+Privacy Policy
+More by CapyBobo, Corp.
+View
+Odyssey - Ranked Gym Tracker
+Weight Lifting Workout Planner
+View
+Cherry: Romance Stories
+Spicy Love Stories On The Go
+You Might Also Like
+View
+Riff: AI Music Generator
+AI Songs, Music, and Lyrics
+View
+Vibella: AI Music & Song Maker
+AI Music & Song Generator
+View
+AI Song Generator: Music Maker
+Song Writing & Song making app
+View
+AI Song Generator - Zona
+AI Music Generator
+View
+Mozart AI: Song Generator
+Music Maker: Vocals & Lyrics
+View
+AI Songs: AI Music Generator
+Song maker & Lyrics Generator
+View
+MusicGPT - AI Song Generator
+AI Music, Lyrics, Voice & More
+View
+Treblo - AI Music
+Unlimited AI Music Generator
+View
+MusiQ AI - AI Music Generator
+AI Song, Music & Cover Creator
+View
+TuneCraft. AI Song Generator
+Music Maker & Cover Creator
+Kenya
+Select a country or region
+Africa, Middle East, and India
+See All
+Algeria
+Angola
+Armenia
+Azerbaijan
+Bahrain
+Benin
+Botswana
+Burkina Faso
+Cameroun
+Cape Verde
+Chad
+Côte d’Ivoire
+Congo, The Democratic Republic Of The
+Egypt
+Eswatini
+Gabon
+Gambia
+Ghana
+Guinea-Bissau
+India
+Iraq
+Israel
+Jordan
+Kenya
+Kuwait
+Lebanon
+Liberia
+Libya
+Madagascar
+Malawi
+Mali
+Mauritania
+Mauritius
+Morocco
+Mozambique
+Namibia
+Niger (English)
+Nigeria
+Oman
+Qatar
+Congo, Republic of
+Rwanda
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Seychelles
+Sierra Leone
+South Africa
+Sri Lanka
+Tajikistan
+Tanzania, United Republic Of
+Tunisia
+Turkmenistan
+United Arab Emirates
+Uganda
+Yemen
+Zambia
+Zimbabwe
+Asia Pacific
+See All
+Afghanistan
+Australia
+Bhutan
+Brunei Darussalam
+Cambodia
+中国大陆
+Fiji
+香港
+Indonesia (English)
+日本
+Kazakhstan
+대한민국
+Kyrgyzstan
+Lao People's Democratic Republic
+澳門
+Malaysia (English)
+Maldives
+Micronesia, Federated States of
+Mongolia
+Myanmar
+Nauru
+Nepal
+New Zealand
+Pakistan
+Palau
+Papua New Guinea
+Philippines
+Singapore
+Solomon Islands
+台灣
+Thailand
+Tonga
+Turkmenistan
+Uzbekistan
+Vanuatu
+Vietnam
+Europe
+See All
+Albania
+Armenia
+Österreich
+Belarus
+Belgium
+Bosnia and Herzegovina
+Bulgaria
+Croatia
+Cyprus
+Czechia
+Denmark
+Estonia
+Finland
+France (Français)
+Georgia
+Deutschland
+Greece
+Hungary
+Iceland
+Ireland
+Italia
+Kosovo
+Latvia
+Lithuania
+Luxembourg (English)
+Malta
+Moldova, Republic Of
+Montenegro
+Nederland
+North Macedonia
+Norway
+Poland
+Portugal (Português)
+Romania
+Россия
+Serbia
+Slovakia
+Slovenia
+España
+Sverige
+Schweiz
+Türkiye (English)
+Ukraine
+United Kingdom
+Latin America and the Caribbean
+See All
+Anguilla
+Antigua and Barbuda
+Argentina (Español)
+Bahamas
+Barbados
+Belize
+Bermuda
+Bolivia (Español)
+Brasil
+Virgin Islands, British
+Cayman Islands
+Chile (Español)
+Colombia (Español)
+Costa Rica (Español)
+Dominica
+República Dominicana
+Ecuador (Español)
+El Salvador (Español)
+Grenada
+Guatemala (Español)
+Guyana
+Honduras (Español)
+Jamaica
+México
+Montserrat
+Nicaragua (Español)
+Panamá
+Paraguay (Español)
+Perú
+St. Kitts and Nevis
+Saint Lucia
+St. Vincent and The Grenadines
+Suriname
+Trinidad and Tobago
+Turks and Caicos
+Uruguay (English)
+Venezuela (Español)
+The United States and Canada
+See All
+Canada (English)
+Canada (Français)
+United States
+Estados Unidos (Español México)
+الولايات المتحدة
+США
+美国 (简体中文)
+États-Unis (Français France)
+미국
+Estados Unidos (Português Brasil)
+Hoa Kỳ
+美國 (繁體中文台灣)
+Copyright © 2027 Apple Inc. All rights reserved.
+Internet Service Terms
+App Store & Privacy
+Cookie Warning
+Support

@@ -1,0 +1,383 @@
+URL: https://apps.apple.com/cn/app/%E6%99%BA%E7%A8%8E%E5%AE%9D/id6772952057
+FINAL: https://apps.apple.com/cn/app/%E6%99%BA%E7%A8%8E%E5%AE%9D/id6772952057
+STATUS: 200
+TITLE: ‎智税宝 App - App Store
+FETCHED: 2027-01-02T12:14:58.914Z
+
+‎智税宝 App - App Store
+搜索
+Today
+游戏
+App
+平台
+iPhone
+iPad
+Mac
+Vision
+Watch
+智税宝
+工具
+仅适用于 iPhone
+免费 · App 内购买 · 专为 iPhone 设计。未针对 macOS 验证。
+分享
+年龄分级
+18+ 岁
+类别
+工具
+开发者
+Beijing Zhongshuiwang Holding Co.,Ltd.
+语言
+ZH + 1 种语言
+大小
+42.7 MB
+iPhone
+有财税问题，就问智税宝。AI 财税问答、法规查询、文件解读、风险检测与规划建议，辅助企业更高效地处理日常财税事务。
+智税宝是一款面向企业经营者、财务人员和办税人员的 AI 财税服务工具，围绕日常财税咨询、政策法规查询、文件解读、税务风险识别和财税规划建议，帮助用户更快速地理解问题、查找依据、提升财税管理效率。
+在智税宝中，你可以随时发起财税问题咨询，获取清晰、易懂的解答；也可以围绕税法政策、实务案例、发票管理、税务风险、财税合规等场景进行查询和分析，让复杂的财税问题更容易处理。
+主要功能：
+AI 财税问答：输入财税问题，快速获取参考解答。
+政策法规查询：辅助理解税收政策、法规依据和实务口径。
+文件解读：支持对财税相关文件内容进行理解与分析。
+税务风险检测：帮助识别企业经营中的潜在税务风险。
+财税规划建议：围绕合规经营、成本优化和政策适用提供参考。
+7x24 小时使用：随时打开，随时咨询，适合日常高频财税场景。
+智税宝致力于让企业财税管理更轻松、更高效，让财务工作从繁琐查询中解放出来，把更多时间用于判断、管理与决策。
+温馨提示：智税宝提供的内容仅供参考，不构成法律、税务或审计意见。具体业务处理请结合企业实际情况，并咨询专业税务顾问或主管机关意见。
+更多
+评分及评论
+此 App 尚未收到足够的评分或评论，无法显示整体评分。
+新功能
+版本历史记录
+· AI 问答——税务问题随问随答，支持快速回答、深度思考和专家模式；专家模式提供更具引导性的专业咨询，帮助梳理问题、分析依据与解决思路；
+· AI 税务哨兵——7×24 小时监测企业税务风险，风险变化及时提醒；
+· 税务风险评估——企业授权一键体检，支持单次评估、风险看板及完整风险报告；
+· 发票合规监测——发票验真、状态查验、税务风险及上下游风险动态监测，异常及时提醒；
+· 合同税务审核——AI 逐项识别合同税务风险，生成清晰、专业的审核结果及风险建议；
+· 统一工作台——首页、问答、税务哨兵、风险评估、发票监测和合同审核一站式切换。
+1.2.5 2026/12/21
+· AI 问答——税务问题随问随答，支持快速回答、深度思考和专家模式；专家模式提供更具引导性的专业咨询，帮助梳理问题、分析依据与解决思路；
+· AI 税务哨兵——7×24 小时监测企业税务风险，风险变化及时提醒；
+· 税务风险评估——企业授权一键体检，支持单次评估、风险看板及完整风险报告；
+· 发票合规监测——发票验真、状态查验、税务风险及上下游风险动态监测，异常及时提醒；
+· 合同税务审核——AI 逐项识别合同税务风险，生成清晰、专业的审核结果及风险建议；
+· 统一工作台——首页、问答、税务哨兵、风险评估、发票监测和合同审核一站式切换。
+1.2.3 2026/12/09
+· AI 问答——税务问题随问随答，支持快速回答、深度思考和专家模式；专家模式提供更具引导性的专业咨询，帮助梳理问题、分析依据与解决思路；
+· AI 税务哨兵——7×24 小时监测企业税务风险，风险变化及时提醒；
+· 税务风险评估——企业授权一键体检，支持单次评估、风险看板及完整风险报告；
+· 发票合规监测——发票验真、状态查验、税务风险及上下游风险动态监测，异常及时提醒；
+· 合同税务审核——AI 逐项识别合同税务风险，生成清晰、专业的审核结果及风险建议；
+· 统一工作台——首页、问答、税务哨兵、风险评估、发票监测和合同审核一站式切换。
+1.2.2 2026/11/26
+· AI 问答——税务问题随问随答，支持快速回答、深度思考和专家模式；专家模式提供更具引导性的专业咨询，帮助梳理问题、分析依据与解决思路；
+· AI 税务哨兵——7×24 小时监测企业税务风险，风险变化及时提醒；
+· 税务风险评估——企业授权一键体检，支持单次评估、风险看板及完整风险报告；
+· 发票合规监测——发票验真、状态查验、税务风险及上下游风险动态监测，异常及时提醒；
+· 合同税务审核——AI 逐项识别合同税务风险，生成清晰、专业的审核结果及风险建议；
+· 统一工作台——首页、问答、税务哨兵、风险评估、发票监测和合同审核一站式切换。
+1.1.9 2026/10/15
+1.1.5 2026/09/24
+· AI 问答——税务问题随问随答，支持快速回答、深度思考和专家模式；专家模式提供更具引导性的专业咨询，帮助梳理问题、分析依据与解决思路；
+· AI 税务哨兵——7×24 小时监测企业税务风险，风险变化及时提醒；
+· 税务风险评估——企业授权一键体检，支持单次评估、风险看板及完整风险报告；
+· 发票合规监测——发票验真、状态查验、税务风险及上下游风险动态监测，异常及时提醒；
+· 合同税务审核——AI 逐项识别合同税务风险，生成清晰、专业的审核结果及风险建议；
+· 统一工作台——首页、问答、税务哨兵、风险评估、发票监测和合同审核一站式切换。
+更多
+版本 1.2.5 2026/12/21
+App 隐私
+App 隐私
+开发者“ Beijing Zhongshuiwang Holding Co.,Ltd. ”已表明该 App 的隐私规范可能包括下述数据处理方式。此信息未经 Apple 验证。更多相关信息，请参阅 开发者隐私政策 。
+为帮助你进一步理解开发者的回应，请参阅 隐私定义和示例 。
+隐私规范可能因你使用的功能或你的年龄等因素而异。 进一步了解
+未收集数据
+开发者不会从此 App 中收集任何数据。
+开发者“ Beijing Zhongshuiwang Holding Co.,Ltd. ”已表明该 App 的隐私规范可能包括下述数据处理方式。更多相关信息，请参阅 开发者隐私政策 。
+未收集数据
+开发者不会从此 App 中收集任何数据。
+隐私规范可能因你使用的功能或你的年龄等因素而异。 进一步了解
+辅助功能
+开发者尚未表明此 App 支持哪些辅助功能。 进一步了解
+信息
+大小
+42.7 MB
+类别
+工具
+兼容性
+设备需装有 iOS 13.0 或更高版本。 iPhone
+设备需装有 iOS 13.0 或更高版本。
+iPod touch
+设备需装有 iOS 13.0 或更高版本。
+Mac
+需要 macOS 11.0 或更高版本以及装有 Apple M1 或更高版本芯片的 Mac。
+Apple Vision
+设备需装有 visionOS 1.0 或更高版本。
+语言
+简体中文和英语
+年龄分级
+18+ 18+
+了解更多
+App内购买
+是 智税点5988 ¥5,988.00
+智税点998 ¥998.00
+智税点368 ¥368.00
+智税点299 ¥299.00
+智税点199 ¥199.00
+智税点99 ¥99.00
+智税点29.9 ¥29.90
+智税点19.9 ¥19.90
+智税点9.9 ¥9.90
+进一步了解
+提供者
+Beijing Zhongshuiwang Holding Co., Ltd. 名称或姓名
+Beijing Zhongshuiwang Holding Co., Ltd.
+统一社会信用代码
+91110105751329296B
+版权
+Copyright © Tax-China Inc. All Rights Reserved 中税网(北京)智慧科技有限公司版权所有
+开发者网站
+隐私政策
+更多来自"Beijing Zhongshuiwang Holding Co.,Ltd."的 App
+查看
+中税网继教
+教育
+查看
+汇学堂SaaS
+财务
+查看
+个税筹划
+工具
+你可能还喜欢
+查看
+税掌柜
+企业一站式财税服务平台
+查看
+政策通-一站式全场景政策服务平台
+工具
+查看
+提前还款计算器
+房贷计算器，算月供、公积金与省息方案
+查看
+Betterly
+你的饮食生活日记本
+查看
+全选拷贝：一键复制Safari网页全文
+无需长按，也不用拖动选择手柄
+查看
+中观罗盘
+一款融合 RTK 测量、堪舆工具、理气分析的专业参考工具
+查看
+乐森声波G1
+乐森声波G1
+查看
+农产品价格查询宝
+菜价肉价水果价格
+查看
+房贷计算器 Pro +
+2026年最新LPR利率房贷计算器
+查看
+AI总裁
+工具
+选择国家或地区
+非洲、中东和印度
+查看全部
+Algeria
+Angola
+Armenia
+Azerbaijan
+Bahrain
+Benin
+Botswana
+Burkina Faso
+Cameroun
+Cape Verde
+Chad
+Côte d’Ivoire
+Congo, The Democratic Republic Of The
+Egypt
+Eswatini
+Gabon
+Gambia
+Ghana
+Guinea-Bissau
+India
+Iraq
+Israel
+Jordan
+Kenya
+Kuwait
+Lebanon
+Liberia
+Libya
+Madagascar
+Malawi
+Mali
+Mauritania
+Mauritius
+Morocco
+Mozambique
+Namibia
+Niger (English)
+Nigeria
+Oman
+Qatar
+Congo, Republic of
+Rwanda
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Seychelles
+Sierra Leone
+South Africa
+Sri Lanka
+Tajikistan
+Tanzania, United Republic Of
+Tunisia
+Turkmenistan
+United Arab Emirates
+Uganda
+Yemen
+Zambia
+Zimbabwe
+亚太地区
+查看全部
+Afghanistan
+Australia
+Bhutan
+Brunei Darussalam
+Cambodia
+中国大陆
+Fiji
+香港
+Indonesia (English)
+日本
+Kazakhstan
+대한민국
+Kyrgyzstan
+Lao People's Democratic Republic
+澳門
+Malaysia (English)
+Maldives
+Micronesia, Federated States of
+Mongolia
+Myanmar
+Nauru
+Nepal
+New Zealand
+Pakistan
+Palau
+Papua New Guinea
+Philippines
+Singapore
+Solomon Islands
+台灣
+Thailand
+Tonga
+Turkmenistan
+Uzbekistan
+Vanuatu
+Vietnam
+欧洲
+查看全部
+Albania
+Armenia
+Österreich
+Belarus
+Belgium
+Bosnia and Herzegovina
+Bulgaria
+Croatia
+Cyprus
+Czechia
+Denmark
+Estonia
+Finland
+France (Français)
+Georgia
+Deutschland
+Greece
+Hungary
+Iceland
+Ireland
+Italia
+Kosovo
+Latvia
+Lithuania
+Luxembourg (English)
+Malta
+Moldova, Republic Of
+Montenegro
+Nederland
+North Macedonia
+Norway
+Poland
+Portugal (Português)
+Romania
+Россия
+Serbia
+Slovakia
+Slovenia
+España
+Sverige
+Schweiz
+Türkiye (English)
+Ukraine
+United Kingdom
+拉丁美洲和加勒比海地区
+查看全部
+Anguilla
+Antigua and Barbuda
+Argentina (Español)
+Bahamas
+Barbados
+Belize
+Bermuda
+Bolivia (Español)
+Brasil
+Virgin Islands, British
+Cayman Islands
+Chile (Español)
+Colombia (Español)
+Costa Rica (Español)
+Dominica
+República Dominicana
+Ecuador (Español)
+El Salvador (Español)
+Grenada
+Guatemala (Español)
+Guyana
+Honduras (Español)
+Jamaica
+México
+Montserrat
+Nicaragua (Español)
+Panamá
+Paraguay (Español)
+Perú
+St. Kitts and Nevis
+Saint Lucia
+St. Vincent and The Grenadines
+Suriname
+Trinidad and Tobago
+Turks and Caicos
+Uruguay (English)
+Venezuela (Español)
+美国和加拿大
+查看全部
+Canada (English)
+Canada (Français)
+United States
+Estados Unidos (Español México)
+الولايات المتحدة
+США
+美国 (简体中文)
+États-Unis (Français France)
+미국
+Estados Unidos (Português Brasil)
+Hoa Kỳ
+美國 (繁體中文台灣)
+Copyright © 2027 Apple Inc. 保留所有权利。
+互联网服务条款
+App Store 与隐私
+Cookie 警告
+支持

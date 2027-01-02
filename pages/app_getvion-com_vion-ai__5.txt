@@ -1,0 +1,92 @@
+URL: https://www.getvion.com/terms
+FINAL: https://www.getvion.com/terms
+STATUS: 200
+TITLE: Terms of Service for the Vion AI Platform | Vion AI
+FETCHED: 2027-01-02T12:14:01.215Z
+
+Clinic Hotels E-Commerce Skills Answers
+General AI Assistant AI Training Resources Guided Widget Voice Dynamic Data Context
+Requests and bookings
+Lead Collection Appointments Human Handoff Survey & Polling Data Privacy & KVKK
+Sales
+Sales & Catalog Smart Shopping Assistant Sales Optimization Proactive Engagement Gamification & Wheel Special Days
+Industry-specific
+Hotel Website AI Hotel Guest AI Restaurant & Cafe AI Visual Diagnosis & Analysis
+General AI Assistant Sales & Catalog Lead Collection
+20 ready-made skills
+All inside the same assistant. Switch on what you need in the console.
+All skills
+Integrations Messaging channels Web Widget WordPress WhatsApp Business Instagram DM Facebook Messenger
+E-commerce ikas IdeaSoft Ticimax T-Soft Shopify
+CRM & calendar HubSpot Slack Zoho CRM Google Calendar Outlook Calendar
+Developers Webhook
+Don&#x27;t see your system? Connect it with the API and webhooks. All integrations
+Company Get to know Vion
+Why Vion What the product does differently All Industries Every sector Vion already answers for Help Center (FAQ) Common questions Blog Industry insights and news
+Company
+About Who builds Vion Partner Program Earn commissions by reselling Vion Contact Talk to us about your setup
+Pricing
+en
+Login Start free
+Toggle menu
+Terms of Service
+Rules governing the use of Vion AI Platform.
+1. ACCEPTANCE OF TERMS
+By accessing Vion AI, you agree to be bound by these Terms. If you disagree with any part, you may not use the Service.
+2. INTELLECTUAL PROPERTY
+The Service and its original content, features, and functionality are and will remain the exclusive property of Yasin Çelenk (Userex Design Studio). The content you generate using the AI belongs to you, subject to fair use.
+3. USER RESPONSIBILITIES
+You agree not to use the Service for any illegal purpose or in any way that interrupts, damages, or impairs the service. You are responsible for safeguarding the password that you use to access the Service.
+3.1 FREE TRIAL AND FREE PLAN
+New accounts start with a 14-day free trial; no credit card is required. During the trial the Scale plan's features are available. If no paid plan is chosen by the end of the trial, the account automatically moves to the free Starter plan; nothing is charged.
+The Free plan includes a monthly message limit, one assistant, the website widget only and a lighter AI model, and the widget shows "Powered by Vion". When the monthly limit is reached, the assistant directs visitors to the business's contact details. WhatsApp, Instagram and other channel connections are paused, not deleted, and resume when a paid plan is chosen. Account data and settings are kept.
+Vion AI may change the trial length and the scope and limits of the Free plan with prior notice. Accounts that abuse the trial or Free plan (for example by repeatedly opening accounts for the same business or by automated sign-ups) may be suspended or closed.
+3.2 CHANGES, SUSPENSION AND DISCONTINUATION OF THE SERVICE (ALL PLANS)
+This section applies to all plans, including the free Starter plan (Starter, Scale, Pro and Enterprise). Vion AI reserves the right to change the features, plans and limits of the Service or any part of it, to suspend it temporarily, or to discontinue it entirely, including where the project is wound down for commercial, technical or legal reasons.
+Free accounts: The Free plan is not a commitment and is not guaranteed to be offered indefinitely. Free accounts and the Free plan may be closed with reasonable prior notice. They may be suspended or closed without notice where needed for security, abuse or legal reasons.
+Paid plans: If the Service is discontinued entirely, we will try to notify the email address on your account at least 30 days in advance. If Vion AI ends the Service, the prepaid amount for the period you can no longer use is refunded in line with our Delivery and Refund terms. No such refund applies where the termination results from your own breach.
+Data export: From the notice of discontinuation (except in urgent security or legal cases) you have at least 30 days to export your data from the panel or to request it at info@getvion.com.
+Data deletion: After that period, account data is deleted or anonymised in line with the Privacy Policy, subject to legal retention obligations.
+To the extent permitted by law, Vion AI is not liable for indirect losses arising from a change, suspension or discontinuation under this section. Your mandatory rights under consumer law remain unaffected.
+4. LIMITATION OF LIABILITY
+In no event shall Yasin Çelenk (Userex Design Studio) be liable for any indirect, incidental, special, or consequential damages resulting from your use of the service. The AI outputs are for informational purposes and should be verified.
+5. TERMINATION
+We may terminate or suspend your account immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms. Changes, suspension and discontinuation of the Service as a whole are also governed by section 3.2.
+6. CHANGES TO TERMS
+We reserve the right, at our sole discretion, to modify or replace these Terms at any time. By continuing to access or use our Service after those revisions become effective, you agree to be bound by the revised terms.
+Answers the questions on your website and messaging channels from your own information.
+Product
+Live demo
+Ready-made demos
+Try with your site
+AI readiness scan
+Lost sales calculator
+All skills
+Pricing
+Solutions
+Clinics
+Hotels
+E-commerce
+All industries
+Integrations
+WhatsApp
+Instagram
+Shopify
+WordPress
+All integrations
+Resources
+Blog
+FAQ
+Help center
+Calculators
+Contact
+Company
+About
+Why Vion?
+Log in
+Start free
+2027 Vion AI
+tr en de
+Privacy Terms KVKK Distance sales Delivery & returns Data deletion Legal notice / Impressum Content complaints Cookie Settings
+Terms of Service for the Vion AI Platform | Vion AI
+[payment logo] alt: Pay with iyzico, Mastercard, Visa, American Express, Troy

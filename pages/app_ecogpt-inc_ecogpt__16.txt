@@ -1,0 +1,30 @@
+URL: https://eco.ai/help/ads
+FINAL: https://eco.ai/help/ads
+STATUS: 200
+TITLE: Ads · Eco Help
+FETCHED: 2027-01-02T12:15:41.176Z
+
+Ads · Eco Help Skip to content About Apply Trees
+Chat Menu Help Center
+/
+Chat
+Ads
+Who sees ads, where they appear, how Pro removes them, and how to report a bad ad.
+Updated September 24, 2026
+Ads help keep EcoGPT free.
+Who sees ads
+Guests and free accounts may see ads.
+Pro never shows ads. See Free and Pro .
+If your browser sends Global Privacy Control or Do Not Track , we don&#x27;t show ads there.
+Where they appear
+A sponsored suggestion can appear under a finished answer. It&#x27;s always labelled as sponsored and never appears while a reply is still writing. Ads are chosen by our advertising partners using the conversation; the Privacy Policy explains what they receive.
+Report an ad
+If an ad is offensive, misleading or inappropriate, contact support with a screenshot and roughly when you saw it. See also Report abuse .
+Related articles
+Getting started with Eco
+Free and Pro: what each plan includes
+Usage limits
+Replies in the wrong language
+Still need help?
+Contact support Or email support@ecogpt.com .
+© 2026 EcoGPT · a Delaware Public Benefit Corporation Download Advertise Blog Help Apply Creators Media kit Bug bounty Contact Terms Privacy

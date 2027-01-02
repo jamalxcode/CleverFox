@@ -1,0 +1,67 @@
+URL: https://teamily.ai/about/help-center
+FINAL: https://teamily.ai/about/help-center
+STATUS: 200
+TITLE: Help Center - Teamily AI
+FETCHED: 2027-01-02T12:14:07.397Z
+
+Help Center - Teamily AI
+English Login
+Help Center
+Welcome to the Teamily Billing & Account FAQ . This page provides answers to common questions about billing, subscriptions, credits, and account usage for Teamily.ai .
+Billing & Subscription
+Does my subscription renew automatically?
+Yes. Paid subscriptions automatically renew at the end of each billing period unless you cancel.
+Can I cancel my subscription at any time?
+Yes. You can cancel your subscription at any time from your Settings. You&#x27;ll keep access to paid features until the end of your current billing period.
+Will I be charged again after canceling?
+No. Once your subscription is canceled, no future charges will be made.
+I subscribed on my phone. Can I manage my subscription on the web?
+Subscriptions purchased through the App Store or Google Play must be managed on your mobile device. Go to your device&#x27;s subscription settings to upgrade, downgrade, or cancel.
+Why are the subscription buttons grayed out?
+This means you subscribed on a different platform. Subscription changes must be made on the platform where you originally subscribed. Check the banner at the top of the page for instructions.
+I subscribed on the web. Can I manage my subscription on my phone?
+Web subscriptions are managed at teamily.ai. Open your browser and go to Settings → Subscription to make changes.
+Can I switch from a mobile subscription to a web subscription?
+Yes. First cancel your mobile subscription. After it expires at the end of your billing period, you can subscribe on the web. Your account data and usage history are preserved.
+Usage
+What is On-Demand Usage?
+On-Demand Usage is a pay-as-you-go feature for Plus and Pro subscribers. When your included usage runs out, On-Demand Usage automatically continues your session at per-token rates. You can set an optional monthly spending limit.
+How is usage different between plans?
+Higher plans provide more usage capacity and access to more capable AI models. See each plan&#x27;s details for specifics.
+Help & Support
+I ran out of usage. What can I do?
+You can upgrade your plan for more usage, or enable On-Demand Usage for pay-as-you-go billing (Plus/Pro).
+How do I contact support?
+Email us at support@teamily.ai or join our Discord community for help from the team and other users.
+Where can I find legal documents?
+You can find our Terms of Service, Privacy Policy, and Refund Policy in the Settings menu under About.
+Where can I find your legal policies?
+You can review our legal documents here:
+Terms of Service
+Privacy Policy
+Refund Policy
+This Billing & Account FAQ is provided for informational purposes only and does not replace or modify the Terms of Service, Privacy Policy, or Refund Policy.
+Table of Contents
+Help Center Billing & Subscription Usage Help & Support
+Teamily AI
+The Human–Agent Platform Where You and Always-on Agents Get Work Done Together in One Unified and Context-Aware Space
+Connected Context. Living Memory. Self-Improving Intelligence. Built on the Reinvented AI-Native Messenger for Human+AI Teams.
+Product
+Teamily.ai
+Download
+Pricing
+Company
+About
+Help Center
+Blog
+Programs
+Referral Program
+Education Referral
+Affiliate Program
+Resources
+Campus
+Legal
+Privacy Policy
+Terms of Service
+Open Source Licenses
+© 2027 Teamily, Inc. All rights reserved.

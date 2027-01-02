@@ -1,0 +1,485 @@
+URL: https://apps.apple.com/vn/app/monica-ai-ultimate-ai-assist/id6450770590
+FINAL: https://apps.apple.com/vn/app/monica-ai-ultimate-ai-assist/id6450770590
+STATUS: 200
+TITLE: ‎Monica AI: Ultimate AI Assist App - App Store
+FETCHED: 2027-01-02T12:13:18.580Z
+
+‎Monica AI: Ultimate AI Assist App - App Store
+Search
+Today
+Games
+Apps
+Arcade
+Platform
+iPhone
+iPad
+Mac
+Watch
+TV
+Monica AI: Ultimate AI Assist
+Chat, Search, Write, Translate
+Free · In-App Purchases · Designed for iPad
+Share
+3.7k Ratings
+4.7
+Age Rating
+12+ Years
+Category
+Productivity
+Developer
+BUTTERFLY EFFECT PTE. LTD.
+Language
+EN + 21 More
+Size
+208.6 MB
+iPhone, iPad
+Meet Monica
+Your all-in-one AI companion for chat, search, writing, translation, and creative images/videos. Powerful enough to handle any task, simple enough to use anywhere. Powered by cutting-edge models like GPT-5.4 Pro, GPT-5.4, Claude 4.6 Sonnet, Claude 4.6 Opus, GPT- 5.3 Codex, Claude 4.5 Sonnet & DALL.E 3, Monica is designed to supercharge your productivity and creativity.
+With Monica in your pocket, you'll get:
+[Smart AI Chat Experience]
+Top AI Models: Access premium AI models (GPT-5.4 Pro, Gemini 3.1 Pro, Claude 4.6 Sonnet, Gemini 3.0, Google Nano Banana 2 and more) in one place.
+Instant Answers: Sub-second response times for real-time problem solving.
+Voice Mode: Tap the headphones icon to chat in voice mode. Save yourself the trouble of typing.
+[Creative Art Studio]
+Text-to-Image: Create visuals with Google Nano Banana 2, Nano Banana, DALL.E 3, Stable Diffusion, Flux, Recraft, Ideogram, Playground and Imagen. 50+ artistic styles.
+Text-to-Video: Convert static images into animated stories with dynamic transitions. Powered by Sora 2, SVD, Runway Gen-3, and Pika.
+Pro Image Editing: Remove objects, upscale resolution, or adjust backgrounds with one click.
+[Intelligent Search & Summaries]
+Smart Search Agent: Ask complex questions - Monica cross-references keywords and delivers curated answers.
+Instant Summaries: Extract key points and mindmaps from webpages, PDFs, YouTube videos in seconds.
+Chat With Files: Upload PDFs or images to ask questions directly.
+[Study & Writing Toolkit]
+AI Writing Templates: Generate essays, reports, or emails with adjustable tone and structure.
+AI Humanizer: Rewrite content to sound human while preserving meaning.
+AI Tutor: Solve academic problems across all subjects with photo-to-solution feature.
+[Global Translation Hub]
+Real-Time Voice Translator: Speak freely - Monica converts speech across languages instantly.
+PDF Translation: Translate entire documents while preserving layout.
+Parallel Translation: Compare original and translated texts side-by-side for accuracy.
+[Your AI Knowledge Vault]
+Save webpages, chat logs, images, and PDFs into Memo - retrieve them through natural conversations. As your Memo grows, Monica offers smarter, personalized responses.
+[Play & Explore]
+Voice Cloning: Mimic any voice style for fun or professional use.
+Photo Analysis: Take a picture to identify plants, insects, mushrooms, coins, and other items.
+Roast Master: AI Roast Generator for Instagram, TikTok, Facebook, Twitter.
+Make It More: Turn AI drawings into quirky story videos with one click.
+Give it a whirl and prepare to be wowed by AI Chat!
+Explore even more AI magic at our web version: https://monica.im
+Privacy Policy: https://monica.im/privacy
+User Agreement: https://monica.im/terms
+Dive in now - let Monica redefine your digital world!
+more
+Ratings & Reviews
+4.7
+out of 5
+3.7k Ratings
+Tốt
+13/09/2026 Tôi là ao
+Năm sao lun
+Tốt
+13/09/2026 Tôi là ao
+Năm sao lun
+Cập nhật model quá chậm
+27/02/2026 LiasVN
+App cập nhật model quá chậm. Grok xài bản free còn đi trước 2,3 phiên bản. Còn tôi trả phí cho monica thì xài bản đời cổ
+Cập nhật model quá chậm
+27/02/2026 LiasVN
+App cập nhật model quá chậm. Grok xài bản free còn đi trước 2,3 phiên bản. Còn tôi trả phí cho monica thì xài bản đời cổ
+App lừa đảo mọi người đừng tải
+23/04/2025 ZiMhtq
+App A.I gì toàn trả lời sai .thông tin sai bét .không đúng sự thật .app ủng hộ đường lưỡi bò của Trung Quốc .cút
+App lừa đảo mọi người đừng tải
+23/04/2025 ZiMhtq
+App A.I gì toàn trả lời sai .thông tin sai bét .không đúng sự thật .app ủng hộ đường lưỡi bò của Trung Quốc .cút
+Lừa đảo
+24/08/2024 doan26012000
+Lừa đảo
+Lừa đảo
+24/08/2024 doan26012000
+Lừa đảo
+What’s New
+Version History
+Fixed some known issues
+5.14.0 21/07/2026
+Fixed some known issues
+5.13.6 03/06/2026
+Fixed some known issues
+5.13.4 08/05/2026
+Fixed some known issues
+5.13.3 04/05/2026
+Fixed some known issues
+5.13.2 16/04/2026
+Fixed some known issues
+5.13.1 06/04/2026
+- New AI Models: Gemini 3 Flash & Claude Opus 4.5 now available
+- AI Agent: Now live on Web (Mobile coming soon)
+- Enhanced Performance: Bug fixes and improved stability
+5.12.2 21/01/2026
+- New AI Models: Gemini 3 Flash & Claude Opus 4.5 now available
+- AI Agent: Now live on Web (Mobile coming soon)
+- Enhanced Performance: Bug fixes and improved stability
+5.12.1 11/01/2026
+- Unlock Powerful AI Models: Now supporting Nano Banana Pro & GPT-5.1
+- Enhanced Performance: Bug fixes and improved stability
+5.11.1 08/12/2025
+- New Model: Gemini 3 Pro unlocked—smarter, faster, more powerful.
+- Under the Hood: Smoother performance, fewer bugs.
+5.10.9 23/11/2025
+- Unlock Powerful AI Models: Now supporting GPT-5 & Claude Sonnet 4.5
+- Enhanced Performance: Bug fixes and improved stability
+5.10.8 11/11/2025
+- Monica now supports DeepSeek V3 & R1
+- Artifacts: Monica now can create charts and webpages during chat
+5.10.1 14/03/2025
+- Monica now supports DeepSeek V3 & R1
+- Artifacts: Monica now can create charts and webpages during chat
+5.10.0 13/03/2025
+- Monica now supports DeepSeek V3 & R1
+- Artifacts: Monica now can create charts and webpages during chat
+5.9.1 22/02/2025
+- Monica now supports DeepSeek V3 & R1
+- Artifacts: Monica now can create charts and webpages during chat
+5.9.0 21/02/2025
+- Monica now supports DeepSeek V3 & R1
+- Artifacts: Monica now can create charts and webpages during chat
+5.8.1 20/02/2025
+- Monica now supports DeepSeek V3 & R1
+- Artifacts: Monica now can create charts and webpages during chat
+5.8.0 13/02/2025
+- Monica now supports DeepSeek V3 & R1
+- Artifacts: Monica now can create charts and webpages during chat
+5.7.1 25/01/2025
+- 2024 Wrapped: Let Monica analyze your social activities and generate an annual review for you
+- Artifacts: Monica now can create charts and webpages during chat
+5.7.0 23/01/2025
+- 2024 Wrapped: Let Monica analyze your social activities and generate an annual review for you
+- Artifacts: Monica now can create charts and webpages during chat
+5.6.2 20/01/2025
+- 2024 Wrapped: Let Monica analyze your social activities and generate an annual review for you
+- Artifacts: Monica now can create charts and webpages during chat
+5.6.1 15/01/2025
+- 2024 Wrapped: Let Monica analyze your social activities and generate an annual review for you
+- Artifacts: Monica now can create charts and webpages during chat
+5.6.0 15/01/2025
+- 2024 Wrapped: Let Monica analyze your social activities and generate an annual review for you
+- Artifacts: Monica now can create charts and webpages during chat
+5.5.1 10/01/2025
+- 2024 Wrapped: Let Monica analyze your social activities and generate an annual review for you
+- Artifacts: Monica now can create charts and webpages during chat
+5.4.1 07/01/2025
+- 2024 Wrapped: Let Monica analyze your social activities and generate an annual review for you
+- Artifacts: Monica now can create charts and webpages during chat
+5.4.0 02/01/2025
+Fixed some known issues
+more
+Version 5.14.0 21/07/2026
+App Privacy
+App Privacy
+The developer, BUTTERFLY EFFECT PTE. LTD. , indicated that the app’s privacy practices may include handling of data as described below. This information has not been verified by Apple. For more information, see the developer’s privacy policy .
+To help you better understand the developer’s responses, see Privacy Definitions and Examples .
+Privacy practices may vary based, for example, on the features you use or your age. Learn More
+Data Not Linked to You
+The following data, which may be collected but is not linked to your identity, may be used for the following purposes:
+Analytics
+Identifiers User ID
+Usage Data Product Interaction
+App Functionality
+Contact Info Email Address
+User Content Photos or Videos
+Audio Data
+Identifiers User ID
+Usage Data Product Interaction
+Diagnostics Crash Data
+Performance Data
+Other Diagnostic Data
+The developer, BUTTERFLY EFFECT PTE. LTD. , indicated that the app’s privacy practices may include handling of data as described below. For more information, see the developer’s privacy policy .
+Data Not Linked to You
+The following data may be collected but it is not linked to your identity:
+Contact Info
+User Content
+Identifiers
+Usage Data
+Diagnostics
+Privacy practices may vary based, for example, on the features you use or your age. Learn More
+Accessibility
+The developer has not yet indicated which accessibility features this app supports. Learn More
+Information
+Provider
+BUTTERFLY EFFECT PTE. LTD.
+Size
+208.6 MB
+Category
+Productivity
+Compatibility
+Requires iOS 15.1 or later. iPhone
+Requires iOS 15.1 or later.
+iPad
+Requires iPadOS 15.1 or later.
+iPod touch
+Requires iOS 15.1 or later.
+Mac
+Requires macOS 12.0 or later and a Mac with Apple M1 chip or later.
+Apple Vision
+Requires visionOS 1.0 or later.
+Languages
+English and 21 more English, Arabic, Czech, Dutch, French, German, Hindi, Indonesian, Italian, Japanese, Korean, Persian, Polish, Portuguese, Russian, Simplified Chinese, Spanish, Thai, Traditional Chinese, Turkish, Ukrainian, Vietnamese
+Age Rating
+12+ 12+
+Learn More
+Infrequent
+Medical Treatment Information
+In-App Purchases
+Yes Monica Pro Weekly 129.000đ
+Monica Pro Yearly 2.499.000đ
+Monica Pro Monthly 249.000đ
+Unlimited Yearly 4.999.000đ
+Unlimited Monthly 699.000đ
+Monica Pro+ Monthly 499.000đ
+Monica Pro+ Yearly 4.999.000đ
+Monica Pro Yearly 2.499.000đ
+Learn More
+Copyright
+© 2026 Butterfly Effect
+Privacy Policy
+More by BUTTERFLY EFFECT PTE. LTD.
+View
+Manus - AI Agent & Automation
+Web Dev, Slides, Research
+View
+Cue: Your Personal AI Agent
+Assistant made by Manus Team
+You Might Also Like
+View
+Sider: Chat & Work with AI
+Top AI Models All in One.
+View
+EdrawMind: AI Mind Map, Notes
+Mind Mapping, Brainstorm Ideas
+View
+Mapify: AI Mind Map Summarizer
+Anything to mind maps by AI
+View
+Gamma AI - Writing Prompts
+Paragraph writer
+View
+Typeless: AI Voice Keyboard
+Effortless voice dictation
+View
+Poe – Fast AI Chat
+Ask questions and get answers
+View
+ChatLLM: AI Chat, Bot & Agent
+Voice, Image, Video & Notes
+View
+You.com - Enterprise grade AI
+Deep research, agents, 20+LLMs
+View
+AI Chat Chatbot Assistant
+Essay Writer Bot Ask Anything
+View
+Yating: audio transcription
+Convert speech & voice to text
+Vietnam Tiếng Việt
+Select a country or region
+Africa, Middle East, and India
+See All
+Algeria
+Angola
+Armenia
+Azerbaijan
+Bahrain
+Benin
+Botswana
+Burkina Faso
+Cameroun
+Cape Verde
+Chad
+Côte d’Ivoire
+Congo, The Democratic Republic Of The
+Egypt
+Eswatini
+Gabon
+Gambia
+Ghana
+Guinea-Bissau
+India
+Iraq
+Israel
+Jordan
+Kenya
+Kuwait
+Lebanon
+Liberia
+Libya
+Madagascar
+Malawi
+Mali
+Mauritania
+Mauritius
+Morocco
+Mozambique
+Namibia
+Niger (English)
+Nigeria
+Oman
+Qatar
+Congo, Republic of
+Rwanda
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Seychelles
+Sierra Leone
+South Africa
+Sri Lanka
+Tajikistan
+Tanzania, United Republic Of
+Tunisia
+Turkmenistan
+United Arab Emirates
+Uganda
+Yemen
+Zambia
+Zimbabwe
+Asia Pacific
+See All
+Afghanistan
+Australia
+Bhutan
+Brunei Darussalam
+Cambodia
+中国大陆
+Fiji
+香港
+Indonesia (English)
+日本
+Kazakhstan
+대한민국
+Kyrgyzstan
+Lao People's Democratic Republic
+澳門
+Malaysia (English)
+Maldives
+Micronesia, Federated States of
+Mongolia
+Myanmar
+Nauru
+Nepal
+New Zealand
+Pakistan
+Palau
+Papua New Guinea
+Philippines
+Singapore
+Solomon Islands
+台灣
+Thailand
+Tonga
+Turkmenistan
+Uzbekistan
+Vanuatu
+Vietnam
+Europe
+See All
+Albania
+Armenia
+Österreich
+Belarus
+Belgium
+Bosnia and Herzegovina
+Bulgaria
+Croatia
+Cyprus
+Czechia
+Denmark
+Estonia
+Finland
+France (Français)
+Georgia
+Deutschland
+Greece
+Hungary
+Iceland
+Ireland
+Italia
+Kosovo
+Latvia
+Lithuania
+Luxembourg (English)
+Malta
+Moldova, Republic Of
+Montenegro
+Nederland
+North Macedonia
+Norway
+Poland
+Portugal (Português)
+Romania
+Россия
+Serbia
+Slovakia
+Slovenia
+España
+Sverige
+Schweiz
+Türkiye (English)
+Ukraine
+United Kingdom
+Latin America and the Caribbean
+See All
+Anguilla
+Antigua and Barbuda
+Argentina (Español)
+Bahamas
+Barbados
+Belize
+Bermuda
+Bolivia (Español)
+Brasil
+Virgin Islands, British
+Cayman Islands
+Chile (Español)
+Colombia (Español)
+Costa Rica (Español)
+Dominica
+República Dominicana
+Ecuador (Español)
+El Salvador (Español)
+Grenada
+Guatemala (Español)
+Guyana
+Honduras (Español)
+Jamaica
+México
+Montserrat
+Nicaragua (Español)
+Panamá
+Paraguay (Español)
+Perú
+St. Kitts and Nevis
+Saint Lucia
+St. Vincent and The Grenadines
+Suriname
+Trinidad and Tobago
+Turks and Caicos
+Uruguay (English)
+Venezuela (Español)
+The United States and Canada
+See All
+Canada (English)
+Canada (Français)
+United States
+Estados Unidos (Español México)
+الولايات المتحدة
+США
+美国 (简体中文)
+États-Unis (Français France)
+미국
+Estados Unidos (Português Brasil)
+Hoa Kỳ
+美國 (繁體中文台灣)
+Copyright © 2027 Apple Inc. All rights reserved.
+Internet Service Terms
+App Store & Privacy
+Cookie Warning
+Support

@@ -1,0 +1,172 @@
+URL: https://bearly.ai/faq
+FINAL: https://bearly.ai/docs/
+STATUS: 200
+TITLE: Get started with Bearly | Bearly Documentation
+FETCHED: 2027-01-02T12:13:59.945Z
+
+Get started with Bearly | Bearly Documentation Skip to content Docs Search Ctrl K Cancel
+Courses Guides Manual Select theme Dark Light Auto Open Bearly
+Courses All courses Getting started 0/6
+Research with sources 0/4
+Work with documents 0/4
+Create and automate 0/4
+How AI works
+Getting Started 6 Welcome
+First Conversation
+Files in a Chat
+Share a Chat or File
+Organize Chats
+Manage Chats with Bearly
+Bearly Platform 18 Get started
+Roll out an approved AI tool
+Create an organization
+Add and manage members
+Manage groups
+Set policies
+Turn the API and CLI on or off
+Create an API key
+Add a service account
+Add API credit
+Review usage
+Set spending limits
+Buy and assign seats
+Review the audit log
+Change organization settings
+Set an access banner
+Connect Microsoft Entra
+Share skills with your organization
+API Access 15 Quickstart
+Overview
+API Keys
+Models
+Generate Text
+Tool Calling
+Structured Output
+Images & PDFs
+Text Embeddings
+Document OCR
+Ask Jev
+Errors & Limits
+Connect Claude Code
+Connect Codex
+Connect OpenCode
+Research & Context 17 Web, Image & Deep Research
+Scholar
+YouTube
+People Search
+Best Pick
+Document Research
+Deep Summary
+Memory & Search
+Work Locally
+Computer Use
+Browser
+Browser Extension
+Control Chrome
+Domain Research
+SEO Data
+Maps
+Weather
+Create & Transform 13 Pages
+Canvas
+Code Interpreter
+Charts
+Document Editor
+Grammar Correction
+Image Generation
+Image Editing
+Image Combining
+Video Generation
+Download Video
+Text to Speech
+Transcripts
+Workflows 9 Routines
+Meetings
+Dictation
+Voice Conversations
+Skills
+Prompt Templates
+Council of Experts
+Send email or text
+Connectors
+Projects 5 Overview
+Docs & Data
+Settings
+Collaboration
+Password Protection
+Settings & Account 5 Chat Settings
+Agent Permissions
+Billing & Usage
+Cancel a Subscription
+Delete Your Account
+Privacy & Security 3 Overview
+Zero Data Retention
+Unitemized Billing
+Changelog
+Legal 2 Privacy Policy
+Terms of Service
+Bearly Manual
+GitHub
+Select theme Dark Light Auto
+On this page Overview
+Choose where to work
+Sign in
+Start your first chat
+Where to go next
+On this page
+Overview
+Choose where to work
+Sign in
+Start your first chat
+Where to go next
+Get started with Bearly
+Sign in, start a conversation, and learn the essential controls for working with Bearly.
+Copy as Markdown ⋯ View as markdown Copy Markdown Link
+Courses
+All courses →
+Start here
+Getting started with Bearly
+6 lessons · 16 min
+0 of 6 done Start course →
+Research with sources
+4 lessons · 11 min
+0 of 4 done Start course →
+Work with documents
+4 lessons · 12 min
+0 of 4 done Start course →
+Create and automate
+4 lessons · 11 min
+0 of 4 done Start course →
+Bearly gives you one place to ask questions, work with files, research ideas, and return to earlier conversations.
+These guides cover one feature at a time. For every setting, how features connect, and step-by-step recipes that combine them, read the Bearly Manual .
+Choose where to work
+Section titled “Choose where to work”
+Web: open Bearly in your browser . The web app works without an installation.
+Desktop: visit bearly.ai and choose the download for Mac, Windows, or Linux. If you are already signed in on the web, open Settings → Get desktop app .
+iPhone or iPad: install Bearly from the App Store . Other mobile devices can use the web app.
+Bearly uses the same account across its apps. A chat protected to one device must still be opened on that device, and features that work with local files or other apps may require Bearly for desktop.
+Sign in
+Section titled “Sign in”
+Open Bearly and select Continue with Google or Continue with Microsoft when it is offered, or enter your address under Email and select Continue . Microsoft sign-in works for organizations that have connected Microsoft Entra to their Bearly team .
+If you continue by email, open the message from Bearly. Paste the three-word code—or type one word into each field—under Check your email .
+Select Sign in .
+A code works for 30 minutes. School and work email can take a few minutes to arrive, so check spam if it isn’t there; after 20 seconds, the Check your email screen also links to Microsoft or Google sign-in where those are offered. A minute after the screen opens, Send another code under the buttons emails a new code. When the screen then says “Either code works”, the code from either email signs you in; otherwise use the code from the newest email. If Bearly says the code has expired, select Send another code . If it says the codewords are invalid, paste or type the three words exactly as emailed. Some managed accounts require a work email.
+Start your first chat
+Section titled “Start your first chat”
+Select New chat , the pen icon at the top of the sidebar.
+Write what you want in the message box. A useful first request includes the outcome, any context Bearly should know, and the form you want back.
+For example: Turn these meeting notes into a concise decision memo with owners and open questions.
+To include a file, select the + button and choose Attach files . Wait for the file to finish uploading or analyzing.
+Select Send , or press Enter on a computer.
+Bearly begins answering in the same chat. You can keep asking follow-up questions without repeating the whole request. Select Stop if you need to end an answer while it is being written.
+Your work is organized as you go
+Bearly gives an active conversation a title and places it in the sidebar. You can rename, pin, archive, move, or delete it later.
+Where to go next
+Section titled “Where to go next”
+Have your first conversation for editing, rerunning, copying, and deleting messages.
+Work with files in a chat for previews, downloads, and the file browser.
+Organize your chats for search, projects, archives, and bulk actions.
+Create a project when several chats and documents belong to the same body of work.
+Set up Bearly for your organization to buy seats, add members, connect Microsoft Entra, and limit which models and how much each team can use. For what Bearly offers a company or a school, see Bearly for companies and Bearly for higher education .
+If Bearly cannot prepare a new chat, it keeps your draft in the composer and usually retries automatically. Use Try again if the notice remains after your connection returns. For other problems, contact Bearly Support .
+Previous Teach with Bearly Next First Conversation

@@ -1,0 +1,475 @@
+URL: https://apps.apple.com/ke/app/drma-ai-short-drama-maker/id6737835950
+FINAL: https://apps.apple.com/ke/app/drma-ai-short-drama-maker/id6737835950
+STATUS: 200
+TITLE: ‎Drma: AI Short Drama Maker App - App Store
+FETCHED: 2027-01-02T12:13:43.585Z
+
+‎Drma: AI Short Drama Maker App - App Store
+Search
+Today
+Games
+Apps
+Arcade
+Platform
+iPhone
+iPad
+Mac
+Watch
+TV
+Drma: AI Short Drama Maker
+Make Your Own AI Short Dramas
+Only for iPhone
+Free · In-App Purchases · Designed for iPhone. Not verified for macOS.
+Share
+16 Ratings
+4.7
+Age Rating
+13+ Years
+Chart
+No. 29 Photo & Video
+Developer
+Video AI Generator
+Language
+EN + 14 More
+Size
+67.9 MB
+iPhone
+Drma is an AI short drama creation app that helps turn your ideas into complete short drama videos.
+Start with a simple story idea, and Drma can help you create AI scripts, storyboard scripts, storyboard videos, AI edits, and final videos. Whether you want to build a dramatic scene, a short story, a character moment, or a social-ready video concept, Drma gives you a clear creation flow from idea to final result.
+Drma supports two creation modes:
+Step-by-Step Generation
+• Review and confirm each stage of the creation process, including story preview, storyboard script, storyboard video, and final video.
+Quick Generation
+• Enter your idea and generate a complete short drama video with one tap.
+Key Features:
+• AI Short Drama Creation: Create short drama videos from your ideas with an AI-powered workflow.
+• AI Script Creation: Turn your story concept into a structured script.
+• AI Storyboard Script Generation: Break your story into clear scenes and shots.
+• AI Storyboard Video Creation: Generate storyboard videos for each part of your story.
+• AI Editing: Bring generated scenes together into a complete video.
+• One-Tap Final Video Generation: Create a finished short drama quickly and easily.
+Drma is designed for creators, storytellers, short video makers, and anyone who wants to explore AI-powered drama creation.
+Write your idea. Direct the story. Create with Drma.
+Privacy Policy: https://superinteractica.ai/drma-privacy-policy.html
+Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+more
+Ratings & Reviews
+4.7
+out of 5
+16 Ratings
+What’s New
+Version History
+- Updated the design of the screen where you review your finished short drama.
+- Improved the overall app experience and service stability.
+- Fixed known issues.
+2.1.5 17/12/2026
+What's New:
+- New Props Library! Add props to your stories and videos, save them, and reuse them across projects.
+- Enhanced Story Creation: Redesigned story cards, suspenseful endings, and support for up to 4 reference characters.
+- Improved Video Editing: Edit individual shots, use props, and restore previous versions.
+- Voice & AI Video: Choose or upload voices, trim audio on a timeline, and use images, videos, or audio as references.
+- Asset Library & Notifications: Manage characters and props in one place and receive generation progress updates.
+- Improved foldable and large-screen support, video quality options, and overall performance.
+2.1.4 01/12/2026
+What's New:
+- New Props Library! Add props to your stories and videos, save them, and reuse them across projects.
+- Enhanced Story Creation: Redesigned story cards, suspenseful endings, and support for up to 4 reference characters.
+- Improved Video Editing: Edit individual shots, use props, and restore previous versions.
+- Voice & AI Video: Choose or upload voices, trim audio on a timeline, and use images, videos, or audio as references.
+- Asset Library & Notifications: Manage characters and props in one place and receive generation progress updates.
+- Improved foldable and large-screen support, video quality options, and overall performance.
+2.1.2 23/11/2026
+Fixed known bugs and improved user experience.
+2.1.1 14/11/2026
+Fixed known bugs and improved user experience.
+2.1.0 12/11/2026
+What's New:
+- Improved short drama quality for a better creation experience.
+- New Character Library: Save and manage your characters for future creations.
+- Add, delete, or replace characters in your projects.
+- Improved storyboard editing for more flexible video creation.
+- Re-edit completed dramas and continue refining your stories.
+- Fixed known issues and improved the UI and overall user experience.
+2.0.9 10/11/2026
+- Continue your stories with returning characters and your own ideas—or let AI write what happens next.
+- Create with video templates and reuse favorites from your finished videos.
+- Explore a refreshed media library with clearer categories and a two-column layout.
+- Turn story inspiration into your next creation with a tap.
+- Fixes for image selection, video playback, and downloads.
+2.0.8 31/10/2026
+Bug fixes and improvements for a smoother user experience.
+2.0.7 20/10/2026
+What's New in Drma V2.0.5
+• Added Genre selection for Short Drama, allowing you to choose from different themes and styles for better visual results.
+• Improved the interface and overall user experience.
+• Fixed known bugs and improved app stability.
+2.0.5 09/10/2026
+Fixed known bugs and improved user experience.
+2.0.4 02/09/2026
+• Fixed an issue where character names in dramas did not match the configured character names.
+• Improved interactions during storyboard video creation.
+• Improved UI layout.
+• Improved app resource loading speed.
+2.0.2 27/08/2026
+Drma V2.0.1 Update
+- Added the new AI Short Drama feature. Drma now supports both Step-by-Step Generation and Quick Generation modes. In Step-by-Step Generation, you can review and confirm each stage of creation. In Quick Generation, you can generate a complete video with one tap.
+- Added AI script creation, AI storyboard script generation, AI storyboard video creation, AI editing, and other creative features.
+- Optimized the interface UI and interaction experience.
+- Fixed known bugs and improved overall stability.
+2.0.1 21/08/2026
+Drma V2.0.0 Update
+- Added the new AI Short Drama feature. Drma now supports both Step-by-Step Generation and Quick Generation modes. In Step-by-Step Generation, you can review and confirm each stage of creation. In Quick Generation, you can generate a complete video with one tap.
+- Added AI script creation, AI storyboard script generation, AI storyboard video creation, AI editing, and other creative features.
+- Optimized the interface UI and interaction experience.
+- Fixed known bugs and improved overall stability.
+2.0.0 17/08/2026
+Fixed several known issues
+Improved performance and overall user experience
+1.4.6 16/04/2026
+AI Short Drama Maker is here!
+Turn your ideas or scripts into full AI-generated short dramas.
+Create, edit, and share your mini movies effortlessly.
+1.4.4 09/03/2026
+AI Short Drama Maker is here!
+Turn your ideas or scripts into full AI-generated short dramas.
+Create, edit, and share your mini movies effortlessly.
+1.4.2 19/12/2025
+AI Short Drama Maker is here!
+Turn your ideas or scripts into full AI-generated short dramas.
+Create, edit, and share your mini movies effortlessly.
+1.4.1 21/11/2025
+Bug fixes and performance enhancements for a smoother experience.
+1.4.0 13/10/2025
+Bug fixes and performance enhancements for a smoother experience.
+1.3.9 08/09/2025
+Bug fixes and performance enhancements for a smoother experience.
+1.3.8 25/08/2025
+Upload a selfie to create fun stickers and memes.
+1.3.5 02/07/2025
+- Turn images into Action Figure style!
+- Invite friends to join and get credits — use them to create videos, images, or unlock effects!
+1.3.3 10/06/2025
+- Turn images into Action Figure style!
+- Invite friends to join and get credits — use them to create videos, images, or unlock effects!
+1.3.2 09/06/2025
+- Turn images into Action Figure style!
+- Invite friends to join and get credits — use them to create videos, images, or unlock effects!
+1.3.1 26/04/2025
+● Add BGM: Now you can easily add background music when generating videos to enhance the atmosphere.
+1.2.9 27/03/2025
+- Updated the design of the screen where you review your finished short drama.
+- Improved the overall app experience and service stability.
+- Fixed known issues.
+more
+Version 2.1.5 17/12/2026
+App Privacy
+App Privacy
+The developer, Video AI Generator , indicated that the app’s privacy practices may include handling of data as described below. This information has not been verified by Apple. For more information, see the developer’s privacy policy .
+To help you better understand the developer’s responses, see Privacy Definitions and Examples .
+Privacy practices may vary based, for example, on the features you use or your age. Learn More
+Data Used to Track You
+The following data may be used to track you across apps and websites owned by other companies:
+Identifiers
+Data Linked to You
+The following data, which may be collected and linked to your identity, may be used for the following purposes:
+App Functionality
+Identifiers User ID
+Device ID
+Data Not Linked to You
+The following data, which may be collected but is not linked to your identity, may be used for the following purposes:
+Analytics
+Location Coarse Location
+Identifiers User ID
+Diagnostics Crash Data
+Performance Data
+The developer, Video AI Generator , indicated that the app’s privacy practices may include handling of data as described below. For more information, see the developer’s privacy policy .
+Data Used to Track You
+The following data may be used to track you across apps and websites owned by other companies:
+Identifiers
+Data Linked to You
+The following data may be collected and linked to your identity:
+Identifiers
+Data Not Linked to You
+The following data may be collected but it is not linked to your identity:
+Location
+Identifiers
+Diagnostics
+Privacy practices may vary based, for example, on the features you use or your age. Learn More
+Accessibility
+The developer has not yet indicated which accessibility features this app supports. Learn More
+Information
+Provider
+SUPER INTERACTICA K.K.
+Size
+67.9 MB
+Category
+Photo & Video
+Compatibility
+Requires iOS 15.6 or later. iPhone
+Requires iOS 15.6 or later.
+iPod touch
+Requires iOS 15.6 or later.
+Mac
+Requires macOS 12.5 or later and a Mac with Apple M1 chip or later.
+Apple Vision
+Requires visionOS 1.0 or later.
+Languages
+English and 14 more English, Arabic, French, German, Indonesian, Italian, Japanese, Korean, Polish, Portuguese, Russian, Simplified Chinese, Spanish, Traditional Chinese, Turkish
+Age Rating
+13+ 13+
+Learn More
+In-App Purchases
+Yes Weekly Plan USD 11.99
+500 Credits USD 11.99
+Monthly Plan USD 34.99
+5000 Credits USD 79.99
+Weekly Plan USD 5.99
+1800 Credits USD 34.99
+Annual Plan USD 79.99
+Monthly Subscribe USD 34.99
+Weekly Subscribe USD 11.99
+Unlock 1 MV Shot USD 1.00
+Learn More
+Copyright
+© Video AI Generator
+Privacy Policy
+Licence Agreement
+More by Video AI Generator
+View
+Tuni: AI Music Video Maker
+Turn Songs into Music Videos.
+You Might Also Like
+View
+Sceni: AI Short Drama Maker
+Create Your Own Short Dramas
+View
+AI Video Generator - Vimo AI
+Photo to Video Maker, AI Dance
+View
+Magical Video Maker - Vizmo AI
+Turn Text&Photo To Vivid Video
+View
+VideoGPT - AI Video Generator
+Aı Vlog Movie Maker & Editor
+View
+Pollo AI: AI Video & Image
+Marketing, Story & Design
+View
+AI Video Generator - AI Studio
+AI Dance Maker & Photo Editor
+View
+Kiva: AI Product Video & Ads
+Photo to UGC Content Generator
+View
+AI HD Movie Maker: Director AI
+Text to Video & Film Studio
+View
+AI Video Generator Serda
+Text to Video
+View
+GenV - AI Video Generator
+AI Video & Image Generator
+Kenya
+Select a country or region
+Africa, Middle East, and India
+See All
+Algeria
+Angola
+Armenia
+Azerbaijan
+Bahrain
+Benin
+Botswana
+Burkina Faso
+Cameroun
+Cape Verde
+Chad
+Côte d’Ivoire
+Congo, The Democratic Republic Of The
+Egypt
+Eswatini
+Gabon
+Gambia
+Ghana
+Guinea-Bissau
+India
+Iraq
+Israel
+Jordan
+Kenya
+Kuwait
+Lebanon
+Liberia
+Libya
+Madagascar
+Malawi
+Mali
+Mauritania
+Mauritius
+Morocco
+Mozambique
+Namibia
+Niger (English)
+Nigeria
+Oman
+Qatar
+Congo, Republic of
+Rwanda
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Seychelles
+Sierra Leone
+South Africa
+Sri Lanka
+Tajikistan
+Tanzania, United Republic Of
+Tunisia
+Turkmenistan
+United Arab Emirates
+Uganda
+Yemen
+Zambia
+Zimbabwe
+Asia Pacific
+See All
+Afghanistan
+Australia
+Bhutan
+Brunei Darussalam
+Cambodia
+中国大陆
+Fiji
+香港
+Indonesia (English)
+日本
+Kazakhstan
+대한민국
+Kyrgyzstan
+Lao People's Democratic Republic
+澳門
+Malaysia (English)
+Maldives
+Micronesia, Federated States of
+Mongolia
+Myanmar
+Nauru
+Nepal
+New Zealand
+Pakistan
+Palau
+Papua New Guinea
+Philippines
+Singapore
+Solomon Islands
+台灣
+Thailand
+Tonga
+Turkmenistan
+Uzbekistan
+Vanuatu
+Vietnam
+Europe
+See All
+Albania
+Armenia
+Österreich
+Belarus
+Belgium
+Bosnia and Herzegovina
+Bulgaria
+Croatia
+Cyprus
+Czechia
+Denmark
+Estonia
+Finland
+France (Français)
+Georgia
+Deutschland
+Greece
+Hungary
+Iceland
+Ireland
+Italia
+Kosovo
+Latvia
+Lithuania
+Luxembourg (English)
+Malta
+Moldova, Republic Of
+Montenegro
+Nederland
+North Macedonia
+Norway
+Poland
+Portugal (Português)
+Romania
+Россия
+Serbia
+Slovakia
+Slovenia
+España
+Sverige
+Schweiz
+Türkiye (English)
+Ukraine
+United Kingdom
+Latin America and the Caribbean
+See All
+Anguilla
+Antigua and Barbuda
+Argentina (Español)
+Bahamas
+Barbados
+Belize
+Bermuda
+Bolivia (Español)
+Brasil
+Virgin Islands, British
+Cayman Islands
+Chile (Español)
+Colombia (Español)
+Costa Rica (Español)
+Dominica
+República Dominicana
+Ecuador (Español)
+El Salvador (Español)
+Grenada
+Guatemala (Español)
+Guyana
+Honduras (Español)
+Jamaica
+México
+Montserrat
+Nicaragua (Español)
+Panamá
+Paraguay (Español)
+Perú
+St. Kitts and Nevis
+Saint Lucia
+St. Vincent and The Grenadines
+Suriname
+Trinidad and Tobago
+Turks and Caicos
+Uruguay (English)
+Venezuela (Español)
+The United States and Canada
+See All
+Canada (English)
+Canada (Français)
+United States
+Estados Unidos (Español México)
+الولايات المتحدة
+США
+美国 (简体中文)
+États-Unis (Français France)
+미국
+Estados Unidos (Português Brasil)
+Hoa Kỳ
+美國 (繁體中文台灣)
+Copyright © 2027 Apple Inc. All rights reserved.
+Internet Service Terms
+App Store & Privacy
+Cookie Warning
+Support

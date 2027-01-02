@@ -1,0 +1,7 @@
+URL: https://chatnova.com//landing/pricing
+FINAL: https://chatnova.com//landing/pricing
+STATUS: 200
+TITLE: Pricing - Nova
+FETCHED: 2027-01-02T12:15:46.463Z
+
+Application error: a client-side exception has occurred while loading chatnova.com (see the browser console for more information).

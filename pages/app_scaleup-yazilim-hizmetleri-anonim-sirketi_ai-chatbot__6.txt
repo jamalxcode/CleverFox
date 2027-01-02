@@ -1,0 +1,135 @@
+URL: https://chatnova.com/terms
+FINAL: https://chatnova.com/terms
+STATUS: 200
+TITLE: Nova - AI Chatbot
+FETCHED: 2027-01-02T12:13:17.892Z
+
+Back
+Last updated: 7 December 2026
+Nova — Terms of Use
+1. Introduction
+These Terms of Use (“Terms”) are a binding agreement between you and ScaleUp Yazılım Hizmetleri A.Ş., Hacı İsa Mah. 75. Yıl Cumhuriyet Cad. No: 5 İç Kapı No: 2, Urla/İzmir, Türkiye (“Company”, “we”, “us” or “our”). They govern your use of the Nova mobile application, the web application at https://chatnova.com, and all related features and services (together, the “Service”).
+Our Privacy Policy, available at https://chatnova.com/privacy, explains how we process personal data when you use the Service. Our Refund Policy, available at https://chatnova.com/refund-policy, forms part of these Terms.
+2. Acceptance of These Terms
+By accessing or using the Service, you agree to these Terms, our Privacy Policy and our Refund Policy. We make these documents available before subscription and at any time in the app settings and on our web app.
+If you do not agree to these Terms, the Privacy Policy or the Refund Policy, do not use the Service.
+3. Eligibility and Minimum Age
+You must be at least 16 years old to use the Service. If you are under the age of majority where you live, you may use the Service only with the permission and supervision of a parent or legal guardian, who agrees to these Terms on your behalf and is responsible for your use of the Service. If we learn that a user is under 16, we will close the account and delete the related data as described in the Privacy Policy. Parents or guardians who believe a child is using the Service are invited to contact us.
+By using the Service, you confirm that you meet these requirements and that you have the legal capacity to enter into these Terms.
+4. The Service
+Nova is an AI assistant that gives you access to large language models and other generative AI models developed by third-party providers (“AI Providers”) through a single interface. Depending on your plan and platform, the Service may include text chat, file and image analysis, image generation, voice mode, web search and writing, coding and research tools.
+The models we offer and the features of each plan may change over time. The models and features available to you are shown in the app or on the website before you purchase.
+5. Use of AI Technologies
+You are talking to an AI. Responses in the Service are generated automatically by AI models. They are not written or reviewed by a human, and the assistant is not a person.
+Outputs can be wrong. AI outputs may be inaccurate, incomplete, outdated, biased or not unique. The same or similar outputs may be generated for other users. Review and verify outputs before you rely on, use or share them.
+No professional advice. Outputs are for general information only. They are not medical, legal, financial, tax, psychological or other professional advice and do not replace a qualified professional. Do not use the Service in an emergency; contact your local emergency services instead.
+Your inputs. You are responsible for what you submit. Do not submit content you have no right to share, or confidential or sensitive information you do not want processed by AI Providers.
+No affiliation. We are an independent company. We are not affiliated with, sponsored by or endorsed by any AI Provider. Model names and trademarks belong to their respective owners.
+6. Accounts
+You need an account to use the Service. You can create one, for example, with Apple or Google sign-in. You are responsible for keeping your login credentials secure and for all activity under your account. Tell us promptly at support@novaapp.ai (mobile app) or websupport@novaapp.ai (web app) if you believe your account has been accessed without permission. Accounts are personal and cannot be shared, sold or transferred.
+7. License to Use the Service
+Subject to these Terms, we grant you a limited, personal, revocable, non-exclusive, non-transferable and non-sublicensable license to download, install and use the Service for your own personal use. All rights not expressly granted to you are reserved.
+You may not:
+copy, modify, distribute, sell, rent, sublicense or otherwise commercially exploit the Service or make it available to third parties;
+decompile, reverse engineer or attempt to extract the source code of the Service, except where the law expressly permits it;
+remove or alter any proprietary notices;
+use bots, scrapers or other automated means to access the Service, or bypass usage limits or security measures;
+use the Service or its outputs to develop a competing product or to train AI models;
+interfere with or disrupt the integrity, security or performance of the Service.
+8. Subscriptions, Free Trials and Payments
+8.1 General
+Some features require a paid subscription or in-app purchase. The plan, price, billing period, any trial or introductory offer and the renewal price are shown on the purchase screen before you buy. Prices may include or exclude taxes depending on your location; any applicable taxes are shown at checkout.
+Automatic renewal. Subscriptions renew automatically at the end of each billing period at the same price and for the same period, unless you cancel before the current period ends.
+Free trials and introductory offers. If your plan starts with a free trial or a discounted introductory period, it converts automatically into a paid subscription at the price and billing period shown at purchase, unless you cancel before the trial or introductory period ends. A trial is available once per user unless stated otherwise.
+Effect of cancellation. Cancelling stops future renewals. You keep access to paid features until the end of the period you have already paid for. Deleting the app or your account does not cancel a subscription by itself.
+Price changes. If we change the price of a subscription, we will notify you in advance where required. The new price applies from your next renewal and does not affect amounts already paid. If you do not agree, you can cancel before the new price applies.
+Usage limits. Plans may include usage limits, such as message, file or image limits. The current limits are shown in the app or on the website.
+8.2 Purchases through the Apple App Store
+Payment is charged to your Apple ID account when you confirm the purchase. Your subscription renews automatically unless auto-renewal is turned off at least 24 hours before the end of the current period. Your account is charged for renewal within 24 hours before the end of the current period.
+To cancel or manage your subscription:
+Open the Settings app on your iPhone or iPad.
+Tap your name, then tap Subscriptions.
+Select the Nova subscription and tap Cancel Subscription.
+You can also open this page from the app, under Settings > Manage Subscription.
+8.3 Purchases through Google Play
+Payment is charged to your Google Play account when you confirm the purchase. Your subscription renews automatically unless you cancel it before the end of the current period.
+To cancel or manage your subscription:
+Open the Google Play Store app.
+Tap your profile icon, then Payments & subscriptions > Subscriptions.
+Select the Nova subscription and tap Cancel subscription.
+8.4 Purchases on Our Website
+Purchases made on https://chatnova.com are sold by ScaleUp Yazılım Hizmetleri A.Ş. Payments are processed through Paddle and Primer. HubX Studios LTD acts as a merchant of record and is authorized to handle payments for our offerings made through our web app via available payment options. In case of payment-related technical issues or operational requirements, payments may alternatively be processed by Blackwood Solutions LLC or Atlas Digital Services LLC as the merchant, without affecting your rights or the applicable terms. Your subscription renews automatically at the same price and for the same billing period using your saved payment method unless you cancel before the end of the current period. Cancellation takes effect at the end of the current billing period, and no pro-rata refund is provided for the remaining period, except as stated in our Refund Policy or required by law.
+To cancel or manage your subscription:
+Sign in at https://chatnova.com.
+Go to Settings > Manage Subscription.
+Select Cancel subscription and confirm.
+You can also cancel by emailing support@novaapp.ai (mobile app) or websupport@novaapp.ai (web app) from the email address linked to your account. Removing a payment method or filing a chargeback does not cancel your subscription.
+8.5 Refunds
+Refunds and the statutory right of withdrawal, where applicable, are governed by our Refund Policy at https://chatnova.com/refund-policy. For App Store and Google Play purchases, refund requests are handled by Apple or Google under their own refund policies; the Refund Policy explains how to submit them. You may find further information on withdrawals on our refund policy.
+9. Your Content
+“Input” means the prompts, messages, files, images, voice and other content you submit to the Service. “Output” means the content the Service generates in response. Input and Output together are “User Content”.
+You own your User Content. As between you and us, you keep all rights you have in your Input, and you own the Output generated for you, to the extent the law allows. We do not claim ownership of your User Content.
+What we do with it. You give us a non-exclusive, worldwide, royalty-free license to host, store, process, transmit and display your User Content only as needed to provide, maintain and secure the Service, to send your Input to the AI Provider that generates the Output, to enforce these Terms and to comply with the law. This license ends when you delete the User Content or your account, except for copies we must keep as described in the Privacy Policy. We do not use your chats to train AI models.
+Your responsibility. You confirm that you have the rights needed to submit your Input and that your Input and your use of Output do not violate these Terms, the law or anyone’s rights. You must not present Output as human-generated where that would mislead others.
+Feedback. If you send us ideas or suggestions about the Service, we may use them without restriction or compensation to you. This does not give us any rights in your User Content.
+10. Usage Policy
+You may use the Service only for lawful purposes and in line with this Usage Policy. You must not use the Service to create, request, upload or share content that:
+Child safety: sexualizes minors in any way, or involves child sexual abuse material (CSAM), grooming, or the exploitation or endangerment of minors;
+Self-harm: promotes, encourages or gives instructions for suicide, self-harm or eating disorders;
+Sexual content: is sexually explicit or pornographic;
+Non-consensual intimate imagery and deepfakes: depicts a real person nude or in a sexual situation without their consent, or impersonates a real person in a misleading or harmful way;
+Violence and hate: threatens, incites or glorifies violence or terrorism, or harasses, bullies or attacks people on the basis of protected characteristics;
+Illegal activity: facilitates fraud, scams, weapons, illegal drugs or other illegal acts, or creates malware or tools to attack systems;
+Privacy and rights: collects or discloses other people’s personal data without authorization, or infringes intellectual property, privacy or publicity rights;
+Deception: spreads disinformation intended to cause harm, or is used for spam or impersonation;
+Regulated advice: is used to make medical, legal, financial or other high-stakes decisions about you or others without review by a qualified professional.
+Intended use. The Service is intended for general, informational and personal use. If you want to use the Service for your team or organization, please purchase a Team or Enterprise plan. If you use the Service or its Outputs for any other purpose, such as commercial use, you are solely responsible for reviewing the Outputs and for making sure you have all the rights and permissions that use requires.
+Moderation. We and our AI Providers use automated filters and other measures to detect and block prohibited content. We may refuse, restrict or remove content, limit features, or suspend or terminate accounts that violate this Usage Policy, and we may report illegal content to the competent authorities where required or permitted by law.
+11. Reporting Content
+You can report an AI response or generated image that you believe violates these Terms or the law by using the Report option on that message in the app, or by emailing support@novaapp.ai (mobile app) or websupport@novaapp.ai (web app) with a description and, if possible, a screenshot. We review reports and act on them as quickly as possible.
+Non-consensual intimate images. If an intimate image of you, or of a person you are authorized to act for, was created or shared through the Service without consent, email support@novaapp.ai (mobile app) or websupport@novaapp.ai (web app) with the subject line “NCII Removal Request”. Include your name and contact details, a description or link that helps us identify the content, and a statement that the content was created or shared without consent. We will remove valid requests within 48 hours and take reasonable steps to prevent the same content from being generated or shared again.
+12. Intellectual Property
+The Service, including its software, design, text, graphics, logos and the Nova name, is owned by the Company or its licensors and is protected by copyright, trademark and other intellectual property laws. Except for the license in Section 7 and your rights in your User Content, these Terms give you no rights in the Service. You may not use our names, logos or trademarks without our prior written permission.
+13. Copyright Infringement Notices (DMCA)
+We respect intellectual property rights and respond to notices of alleged infringement under the U.S. Digital Millennium Copyright Act and similar laws. If you believe content available through the Service infringes your copyright, send a notice to support@novaapp.ai (mobile app) or websupport@novaapp.ai (web app) with the subject line “DMCA Notice” that includes:
+your physical or electronic signature, or that of a person authorized to act on behalf of the copyright owner;
+identification of the copyrighted work you claim has been infringed;
+identification of the material you claim is infringing, with enough information for us to locate it;
+your name, address, telephone number and email address;
+a statement that you have a good-faith belief that the use is not authorized by the copyright owner, its agent or the law; and
+a statement, made under penalty of perjury, that the information in the notice is accurate and that you are the copyright owner or authorized to act on its behalf.
+We may remove or disable access to the material and, in appropriate cases, terminate the accounts of repeat infringers.
+14. Third-Party Services
+The Service relies on third-party services, including app stores, payment providers and web search providers, and may contain links to third-party websites. We do not control and are not responsible for third-party services, content or websites, and your use of them may be subject to their own terms and privacy policies.
+15. Disclaimer of Warranties
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE SERVICE AND ALL OUTPUTS ARE PROVIDED “AS IS” AND “AS AVAILABLE”, WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED OR STATUTORY, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT AND ACCURACY. WE DO NOT WARRANT THAT THE SERVICE WILL BE UNINTERRUPTED, ERROR-FREE, SECURE OR FREE OF HARMFUL COMPONENTS, THAT ANY PARTICULAR MODEL OR FEATURE WILL REMAIN AVAILABLE, OR THAT OUTPUTS WILL BE ACCURATE, COMPLETE OR RELIABLE.
+Some jurisdictions do not allow the exclusion of certain warranties, so some of these exclusions may not apply to you.
+16. Limitation of Liability
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE COMPANY AND ITS AFFILIATES, OFFICERS, EMPLOYEES, AGENTS AND LICENSORS WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, DATA, GOODWILL OR BUSINESS OPPORTUNITY, ARISING OUT OF OR RELATING TO THE SERVICE OR THESE TERMS, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, OUR TOTAL LIABILITY FOR ALL CLAIMS ARISING OUT OF OR RELATING TO THE SERVICE OR THESE TERMS WILL NOT EXCEED THE AMOUNT YOU PAID US FOR THE SERVICE IN THE TWELVE (12) MONTHS BEFORE THE EVENT GIVING RISE TO THE CLAIM.
+Nothing in these Terms limits or excludes liability that cannot be limited or excluded under applicable law, such as liability for gross negligence, willful misconduct, or death or personal injury caused by negligence.
+17. Indemnification
+To the extent permitted by law, you agree to indemnify and hold harmless the Company and its affiliates, officers, employees, agents and licensors from any claims, losses, damages, liabilities and expenses, including reasonable attorneys’ fees, arising from (a) your use of the Service, (b) your User Content, (c) your violation of these Terms or the law, or (d) your violation of any third party’s rights.
+18. Suspension and Termination
+These Terms apply until terminated by you or us. You may stop using the Service at any time and may delete your account in the app or as described in the Privacy Policy. Deleting the app or your account does not cancel an active subscription; cancel it as described in Section 8.
+We may suspend or terminate your access to the Service, with or without notice, if you violate these Terms or the law, if your use creates risk or legal exposure for us, other users or third parties, or if we discontinue the Service. On termination, your license to use the Service ends. Sections that by their nature should survive termination, including Sections 9 to 17 and 20, will survive.
+19. Changes to the Service and These Terms
+We may add, change or remove models, features or plans, or suspend or discontinue the Service, for example to reflect changes by AI Providers, legal requirements or our business.
+We may update these Terms from time to time. Changes take effect when we publish the updated Terms with a new “Last updated” date. If you continue to use the Service after a change takes effect, you accept the updated Terms. If you do not agree, stop using the Service and delete your account.
+20. Dispute Resolution and Governing Law
+Dispute Resolution. Any dispute between you and the Company relating in any way to the Service or these Terms, whether based in contract, warranty, tort, statute, regulation or any other legal or equitable basis (a “Dispute”), is subject to this section. In the event of a Dispute, you or we must give the other a written notice of the Dispute by email to support@novaapp.ai (mobile app) or websupport@novaapp.ai (web app) (for notices to us). The notice must include the name and contact information of the party giving it, the facts giving rise to the Dispute and the relief requested. We will send any notice to you by mail if available, or otherwise by email. You and we will attempt to resolve any Dispute through informal negotiation within fifty (50) days from the date the notice is sent.
+Governing Law and Jurisdiction. If the Dispute is not resolved within that fifty (50) day period, you or we may bring an action in court. These Terms are governed by the laws of the Republic of Türkiye, without regard to its conflict of law principles. Any legal action or proceeding arising out of or relating to the Service or these Terms must be brought exclusively in the competent courts and enforcement offices of İzmir, Türkiye, and you and we consent to the jurisdiction of and venue in those courts.
+21. General Provisions
+Entire agreement. These Terms, together with the Privacy Policy, the Refund Policy and any terms shown to you at purchase, are the entire agreement between you and us about the Service.
+Severability. If any provision is found invalid or unenforceable, it will be enforced to the maximum extent permitted and the remaining provisions remain in full force.
+No waiver. Our failure to enforce a right or provision is not a waiver of that right or provision.
+Assignment. You may not assign or transfer these Terms without our consent. We may assign them, including in connection with a merger, acquisition or sale of assets.
+Promotions. Promotions, contests or special offers may have additional rules, which will be shown to you and form part of these Terms.
+Pricing errors. If a product is listed at an incorrect price because of an error, we may cancel the order and refund any amount charged.
+Force majeure. We are not responsible for delays or failures caused by events beyond our reasonable control, including outages of AI Providers, networks or hosting providers.
+Language. If these Terms are translated, the English version prevails in case of conflict, unless the law requires otherwise.
+22. Contact
+ScaleUp Yazılım Hizmetleri A.Ş.
+Hacı İsa Mah. 75. Yıl Cumhuriyet Cad. No: 5 İç Kapı No: 2, Urla/İzmir, Türkiye
+Email: support@novaapp.ai (mobile app) or websupport@novaapp.ai (web app)
+Web app: https://chatnova.com

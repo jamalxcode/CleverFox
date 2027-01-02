@@ -1,0 +1,7 @@
+URL: https://chatnova.com//landing/terms
+FINAL: https://chatnova.com//landing/terms
+STATUS: 200
+TITLE: Terms of Service - Nova
+FETCHED: 2027-01-02T12:15:46.784Z
+
+Application error: a client-side exception has occurred while loading chatnova.com (see the browser console for more information).

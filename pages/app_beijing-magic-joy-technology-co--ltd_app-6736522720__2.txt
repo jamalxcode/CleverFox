@@ -1,0 +1,437 @@
+URL: https://apps.apple.com/cn/app/%E5%A4%A9%E9%97%AE-%E5%85%AB%E5%AD%97%E6%8E%92%E7%9B%98%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B0/id6736522720
+FINAL: https://apps.apple.com/cn/app/%E5%A4%A9%E9%97%AE-%E5%85%AB%E5%AD%97%E6%8E%92%E7%9B%98%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B0/id6736522720
+STATUS: 200
+TITLE: ‎天问 - 八字排盘紫微斗数 App - App Store
+FETCHED: 2027-01-02T12:14:55.452Z
+
+‎天问 - 八字排盘紫微斗数 App - App Store
+搜索
+Today
+游戏
+App
+平台
+iPhone
+iPad
+Mac
+Vision
+Watch
+天问 - 八字排盘紫微斗数
+AI算命塔罗占卜看运势与开运壁纸
+免费 · App 内购买 · 专为 iPad 设计。未针对 macOS 验证。
+分享
+24个评分
+4.5
+年龄分级
+4+ 岁
+类别
+生活
+开发者
+Beijing Magic Joy Technology Co., Ltd.
+语言
+ZH + 2 种语言
+大小
+21 MB
+iPhone、iPad
+输入生辰，自动完成真太阳时八字排盘与紫微斗数十二宫计算；连续对话追问流年、事业与感情，记得你在意的人和事，并直接生成 9:16 专属开运锁屏壁纸。
+天问 — 把命理盘面，聊成日常可参考的答案
+从你的出生时刻出发，天问结合真太阳时历法计算与多轮对话，帮你排盘、看流年、聊感情与抉择，还能把当下所需化作一张国风开运壁纸。
+【真太阳时八字排盘】
+输入出生时间与地点，系统按真太阳时与节气交接自动排定四柱、十神、大运与流年盘面，不再只背诵模板结论，而是围绕你的当下处境连续追问。
+【紫微斗数十二宫推演】
+一键排出命宫、夫妻、官禄、财帛等十二宫星曜格局与四化飞星，把复杂星盘拆解成清楚、好懂的对话解读。
+【塔罗占卜与日常抉择】
+遇到感情犹豫、工作换挡或生活选择时，随时发起一轮倾诉与占卜，通过连续对话梳理脉络、看见盲点。
+【记得你与在意的人】
+天问会在对话中记住你分享的个人背景、亲友生辰与近况重点，合盘对照或后续追问时无需每次重新交代。
+【一句对话，直出开运壁纸】
+聊完运势或当下心愿后，天问可根据你的五行喜忌与偏好，直接为你绘制 9:16 竖屏国风开运壁纸，顶部留白方便设为锁屏。
+【天问会员】
+天问会员包含无限深度命理对话，并每月附赠专属开运壁纸生成额度；提供月付和年付方案，具体价格与权益以应用内订阅页面为准。
+传统文化与命理内容基于历法计算与民俗文化表达，解读仅供文化娱乐与自我反思参考。重要健康、财务与人生决定请由你本人结合实际情况慎重作出。AI 内容可能存在误差，请自行核实。
+隐私政策：https://imagen.hanzhe.com/chatt-privacy.html
+使用条款（EULA）：https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+更多
+评分及评论
+4.5
+满分 5 分
+24 个评分
+太好用
+2025/12/14 😌天天开心哦
+对于价格实惠免费的多，非常适合办公使用
+太好用
+2025/12/14 😌天天开心哦
+对于价格实惠免费的多，非常适合办公使用
+好用
+2025/11/12 LHH-raba
+好用 有好几种AI 对大学生非常好
+好用
+2025/11/12 LHH-raba
+好用 有好几种AI 对大学生非常好
+不行
+2025/09/10 用生命影响生命
+使用一次就不能用了，需要积分，但是充值也充不了
+开发者回复 是我们设计的问题，充值隐藏的太深了。我们下一版就改进，欢迎关注哈
+不行
+2025/09/10 用生命影响生命
+使用一次就不能用了，需要积分，但是充值也充不了 开发者回复 2025/09/18
+是我们设计的问题，充值隐藏的太深了。我们下一版就改进，欢迎关注哈
+good
+2025/12/30 很好的软件、非常实用
+非常好用的一款 AI助手
+good
+2025/12/30 很好的软件、非常实用
+非常好用的一款 AI助手
+新功能
+版本历史记录
+新版天问专注东方传统命理与日常运势探索：
+• 修复账号会话迁移与版本更新问题，对话体验更稳定
+• 精简为单一「天问会员」方案：享无限命理对谈，并每月包含专属开运壁纸生成额度
+• 优化八字排盘、紫微斗数对话卡片，并新增 9:16 国风开运锁屏壁纸直出能力
+26.11.21 2026/11/20
+新版天问，陪你谈心、帮你办公、把想法画出来。支持上传资料整理文档与报告，记住你分享的人和事；专业会员可使用云端电脑和自定义智能体。
+26.10.29 2026/10/29
+本次更新新增电脑功能：
+• 连接 Mac 或 Windows 电脑，让 AI 读取文件、修改代码和执行命令。
+• 在手机上浏览电脑文件、预览内容并查看任务结果。
+• 支持会员云端电脑，无需一直开着自己的电脑。
+26.10.24 2026/10/25
+全新升级的天问：
+• 重新设计对话与导航界面，持续交流更顺手。
+• 支持配置智能体，按任务选择模型与指令。
+• 整合对话附件、文件管理和历史记录。
+26.10.20 2026/10/21
+Bug fix
+26.02.20 2026/02/28
+bug fix
+25.12.19 2025/12/21
+bug fix
+25.10.08 2025/10/09
+bug fix
+25.09.15 2025/10/02
+bug fix
+25.09.05 2025/09/10
+增加了模型对比的功能
+25.09.01 2025/09/03
+体验优化，问题修复。
+25.04.30 2025/04/30
+可以联网回答问题
+25.03.22 2025/03/24
+bug fix
+24.12.01 2024/12/02
+bug fix
+24.10.27 2024/10/28
+bug fix
+24.10.21 2024/10/22
+24.09.18 2024/10/09
+新版天问专注东方传统命理与日常运势探索：
+• 修复账号会话迁移与版本更新问题，对话体验更稳定
+• 精简为单一「天问会员」方案：享无限命理对谈，并每月包含专属开运壁纸生成额度
+• 优化八字排盘、紫微斗数对话卡片，并新增 9:16 国风开运锁屏壁纸直出能力
+更多
+版本 26.11.21 2026/11/20
+App 隐私
+App 隐私
+开发者“ Beijing Magic Joy Technology Co., Ltd. ”已表明该 App 的隐私规范可能包括下述数据处理方式。此信息未经 Apple 验证。更多相关信息，请参阅 开发者隐私政策 。
+为帮助你进一步理解开发者的回应，请参阅 隐私定义和示例 。
+隐私规范可能因你使用的功能或你的年龄等因素而异。 进一步了解
+未收集数据
+开发者不会从此 App 中收集任何数据。
+开发者“ Beijing Magic Joy Technology Co., Ltd. ”已表明该 App 的隐私规范可能包括下述数据处理方式。更多相关信息，请参阅 开发者隐私政策 。
+未收集数据
+开发者不会从此 App 中收集任何数据。
+隐私规范可能因你使用的功能或你的年龄等因素而异。 进一步了解
+辅助功能
+开发者尚未表明此 App 支持哪些辅助功能。 进一步了解
+信息
+大小
+21 MB
+类别
+生活
+兼容性
+设备需装有 iOS 16.0 或更高版本。 iPhone
+设备需装有 iOS 16.0 或更高版本。
+iPad
+设备需装有 iPadOS 16.0 或更高版本。
+Mac
+需要 macOS 13.0 或更高版本以及装有 Apple M1 或更高版本芯片的 Mac。
+Apple Vision
+设备需装有 visionOS 1.0 或更高版本。
+语言
+简体中文和另外2种 简体中文、繁体中文、英语
+年龄分级
+4+ 4+
+了解更多
+App内购买
+是 畅聊会员 ¥28.00
+初级月会员 ¥38.00
+迷你积分包 ¥8.00
+畅聊会员 ¥198.00
+迷你积分包 ¥10.00
+专业会员 ¥998.00
+高级月会员 ¥148.00
+专业会员 ¥98.00
+小积分包 ¥38.00
+大积分包 ¥148.00
+进一步了解
+提供者
+Beijing Magic Joy Technology Co., Ltd. Ltd. 名称或姓名
+Beijing Magic Joy Technology Co., Ltd. Ltd.
+统一社会信用代码
+911101080612507161
+版权
+© 2026 Magic Joy Inc.
+开发者网站
+隐私政策
+更多来自"Beijing Magic Joy Technology Co., Ltd."的 App
+查看
+炼图 - ComfyUI手机版·云端工作流
+文生图 图生图 文生视频 AI漫剧分镜创作
+查看
+组局大师-德州扑克记账结算
+朋友局筹码记账·自动结算分账
+查看
+Flux Kontext - AI改图生图与视觉设计
+一句话P图、换背景、商品图与多模型创作
+查看
+图匠
+AI编辑图片
+查看
+抠图神器 - 批量抠图
+一键抠图，宝宝抠图，批量抠图
+查看
+垂杨柳
+成语接龙与经典诵读
+你可能还喜欢
+查看
+问天AI - 专业算命AI·八字奇门遁甲塔罗
+专业AI八字、紫微斗数、七政四余、奇门遁甲、合婚、大衍筮法
+查看
+AI算命大師 - 八字合婚,命運的答案之書
+生活
+查看
+卜瓜-AI算命·八字排盘·占卜
+生辰八字解读·紫微斗数·六爻排盘·奇门遁甲·万年历
+查看
+爻知 - AI六爻八字·易经周易解卦
+AI解卦·卦象分析·生辰流运·理清选择
+查看
+千问生活
+在生活中练习 在练习中生活
+查看
+测天机
+先验证过去，再推演未来！命运推演·八字算命·紫微·占星排盘
+查看
+准吖-AI星盘塔罗情感运势
+星座配对·合盘解读·八字紫微·每日运势
+查看
+命镜-八字排盘 紫微斗数 真太阳时
+本地双盘命书·无广告不登录
+查看
+动迹-AI运动记录器·跑步骑行力量健身全程训练计划
+实时追踪你的体能状态，专业数据分析与私人指导式陪伴
+查看
+Soravia: 运势 八字 塔罗 星座 合盘
+今日运势 解梦 面相 手相 万年历
+选择国家或地区
+非洲、中东和印度
+查看全部
+Algeria
+Angola
+Armenia
+Azerbaijan
+Bahrain
+Benin
+Botswana
+Burkina Faso
+Cameroun
+Cape Verde
+Chad
+Côte d’Ivoire
+Congo, The Democratic Republic Of The
+Egypt
+Eswatini
+Gabon
+Gambia
+Ghana
+Guinea-Bissau
+India
+Iraq
+Israel
+Jordan
+Kenya
+Kuwait
+Lebanon
+Liberia
+Libya
+Madagascar
+Malawi
+Mali
+Mauritania
+Mauritius
+Morocco
+Mozambique
+Namibia
+Niger (English)
+Nigeria
+Oman
+Qatar
+Congo, Republic of
+Rwanda
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Seychelles
+Sierra Leone
+South Africa
+Sri Lanka
+Tajikistan
+Tanzania, United Republic Of
+Tunisia
+Turkmenistan
+United Arab Emirates
+Uganda
+Yemen
+Zambia
+Zimbabwe
+亚太地区
+查看全部
+Afghanistan
+Australia
+Bhutan
+Brunei Darussalam
+Cambodia
+中国大陆
+Fiji
+香港
+Indonesia (English)
+日本
+Kazakhstan
+대한민국
+Kyrgyzstan
+Lao People's Democratic Republic
+澳門
+Malaysia (English)
+Maldives
+Micronesia, Federated States of
+Mongolia
+Myanmar
+Nauru
+Nepal
+New Zealand
+Pakistan
+Palau
+Papua New Guinea
+Philippines
+Singapore
+Solomon Islands
+台灣
+Thailand
+Tonga
+Turkmenistan
+Uzbekistan
+Vanuatu
+Vietnam
+欧洲
+查看全部
+Albania
+Armenia
+Österreich
+Belarus
+Belgium
+Bosnia and Herzegovina
+Bulgaria
+Croatia
+Cyprus
+Czechia
+Denmark
+Estonia
+Finland
+France (Français)
+Georgia
+Deutschland
+Greece
+Hungary
+Iceland
+Ireland
+Italia
+Kosovo
+Latvia
+Lithuania
+Luxembourg (English)
+Malta
+Moldova, Republic Of
+Montenegro
+Nederland
+North Macedonia
+Norway
+Poland
+Portugal (Português)
+Romania
+Россия
+Serbia
+Slovakia
+Slovenia
+España
+Sverige
+Schweiz
+Türkiye (English)
+Ukraine
+United Kingdom
+拉丁美洲和加勒比海地区
+查看全部
+Anguilla
+Antigua and Barbuda
+Argentina (Español)
+Bahamas
+Barbados
+Belize
+Bermuda
+Bolivia (Español)
+Brasil
+Virgin Islands, British
+Cayman Islands
+Chile (Español)
+Colombia (Español)
+Costa Rica (Español)
+Dominica
+República Dominicana
+Ecuador (Español)
+El Salvador (Español)
+Grenada
+Guatemala (Español)
+Guyana
+Honduras (Español)
+Jamaica
+México
+Montserrat
+Nicaragua (Español)
+Panamá
+Paraguay (Español)
+Perú
+St. Kitts and Nevis
+Saint Lucia
+St. Vincent and The Grenadines
+Suriname
+Trinidad and Tobago
+Turks and Caicos
+Uruguay (English)
+Venezuela (Español)
+美国和加拿大
+查看全部
+Canada (English)
+Canada (Français)
+United States
+Estados Unidos (Español México)
+الولايات المتحدة
+США
+美国 (简体中文)
+États-Unis (Français France)
+미국
+Estados Unidos (Português Brasil)
+Hoa Kỳ
+美國 (繁體中文台灣)
+Copyright © 2027 Apple Inc. 保留所有权利。
+互联网服务条款
+App Store 与隐私
+Cookie 警告
+支持

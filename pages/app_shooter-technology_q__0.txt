@@ -1,0 +1,377 @@
+URL: https://apps.apple.com/cn/app/q%E5%8A%A9%E7%90%86-%E8%BF%9E%E6%8E%A5%E8%BA%AB%E8%BE%B9%E7%9A%84%E4%BA%BA%E5%92%8Cai/id6749253914
+FINAL: https://apps.apple.com/cn/app/q%E5%8A%A9%E7%90%86-%E8%BF%9E%E6%8E%A5%E8%BA%AB%E8%BE%B9%E7%9A%84%E4%BA%BA%E5%92%8Cai/id6749253914
+STATUS: 200
+TITLE: ‎Q助理-连接身边的人和AI App - App Store
+FETCHED: 2027-01-02T12:15:09.580Z
+
+‎Q助理-连接身边的人和AI App - App Store
+搜索
+Today
+游戏
+App
+平台
+iPhone
+iPad
+Mac
+Vision
+Watch
+Q助理-连接身边的人和AI
+连接身边的人和AI
+仅适用于 iPhone
+免费 · 专为 iPhone 设计。未针对 macOS 验证。
+分享
+年龄分级
+16+ App 内控制
+类别
+社交
+开发者
+射手科技(珠海)有限公司
+语言
+ZH 简体中文
+大小
+293.6 MB
+iPhone
+我们需要一个更开放的聊天软件。
+之前你的聊天软件不允许你的AI获得好友关系，获得聊天记录，不允许通过API接口互相收发消息。这让我们在AI时代变得没这么自由。我们想让事情变得好玩，所以这些统统开放。我们不会成为新的微信，我们只希望喜欢玩的人有一个选项，拥有一个更开放，更适合AI时代的聊天底座，让信息可以更自由的传递。全部客户端即将开源，让大家可以在上面搭建出更多好玩的东西。
+适用场景：
+【聊天】全端支持，电脑手机都能用。和朋友沟通，也可以跟朋友的AI助理、数字员工沟通；
+【自动聊天】适合搭建个人和企业知识库，让他帮你做事，你可以设置：让它自动回答一部分人发来的信息；
+【协作文档】强大的所见即所得markdown编辑器，支持NAS同步，多人实时协作编辑，存储空间不再受厂商限制；
+【协作办公】公司或者团队联合办公，建立组织，内置通讯系统、文档协作、人力资源系统、需求管理系统、内训系统（部分还在内测中针对小范围开放）；
+【私域管理】开放API，让你可以和自有系统整合在一起，自由发消息给你的客户。详见：open.qzhuli.com
+【第二大脑】单纯想在本地（本机或者NAS里）建立个人或公司知识库，供自己的AI调用；
+更多
+评分及评论
+此 App 尚未收到足够的评分或评论，无法显示整体评分。
+新功能
+版本历史记录
+1. 修复一些已知错误
+3.8.0 2026/12/18
+1. 修复一些已知错误
+3.7.0 2026/12/16
+1. 修复一些已知错误
+3.6.0 2026/12/07
+1. 修复一些已知错误
+3.5.1 2026/10/12
+1. 修复一些已知错误
+3.5.0 2026/10/10
+1. 修复一些已知错误
+3.4.0 2026/09/05
+1. 修复一些已知错误
+3.2.0 2026/08/11
+1. 修复一些已知错误
+3.1.0 2026/06/23
+1. 修复一些已知错误
+3.0.1 2026/05/22
+1. 修复一些已知错误
+3.0.0 2026/05/18
+1. 修复一些已知错误
+2.2.1 2026/04/21
+1. 修复一些已知错误
+2. 增加支持语音
+3. 增加支持群聊
+2.2.0 2026/04/03
+1. 修复一些已知错误
+2. 优化邀请同学加入班级流程
+2.1.0 2026/03/20
+1. 增加同学录时光相册
+2.0.0 2025/12/31
+1. 修复一些已知错误
+1.1.1 2025/12/11
+1. 增加支持加入班级功能
+2. 修复一些已知问题
+1.1.0 2025/12/10
+1.0.1 2025/08/14
+1. 修复一些已知错误
+更多
+版本 3.8.0 2026/12/18
+App 隐私
+App 隐私
+开发者“ 射手科技(珠海)有限公司 ”已表明该 App 的隐私规范可能包括下述数据处理方式。此信息未经 Apple 验证。更多相关信息，请参阅 开发者隐私政策 。
+为帮助你进一步理解开发者的回应，请参阅 隐私定义和示例 。
+隐私规范可能因你使用的功能或你的年龄等因素而异。 进一步了解
+未与你关联的数据
+开发者可能会收集以下不会与你的身份关联的数据，并用于以下目的：
+App 功能
+联系信息 姓名
+电话号码
+开发者“ 射手科技(珠海)有限公司 ”已表明该 App 的隐私规范可能包括下述数据处理方式。更多相关信息，请参阅 开发者隐私政策 。
+未与你关联的数据
+开发者可能会收集以下数据，但数据不会关联你的身份：
+联系信息
+隐私规范可能因你使用的功能或你的年龄等因素而异。 进一步了解
+辅助功能
+开发者尚未表明此 App 支持哪些辅助功能。 进一步了解
+信息
+大小
+293.6 MB
+类别
+社交
+兼容性
+设备需装有 iOS 17.0 或更高版本。 iPhone
+设备需装有 iOS 17.0 或更高版本。
+Mac
+需要 macOS 14.0 或更高版本以及装有 Apple M1 或更高版本芯片的 Mac。
+Apple Vision
+设备需装有 visionOS 1.0 或更高版本。
+语言
+简体中文
+年龄分级
+16+ 16+
+此 App 分级为 16+，并设有内容限制。
+部分内容可能有更高的年龄分级，因此可能受到限制，并由开发者通过 App 内控件管理。
+了解更多
+App 内控件
+年龄验证
+家长控制
+包含
+信息和聊天
+用户生成内容
+社交媒体
+Social Media (Age Restricted)
+提供者
+Shooter Technology 名称或姓名
+Shooter Technology
+统一社会信用代码
+91440400MA51P7627N
+版权
+© 2026 射手科技
+隐私政策
+更多来自"射手科技(珠海)有限公司"的 App
+查看
+自记账-企业做账不找代理记账
+零基础自己记账报税
+你可能还喜欢
+查看
+中俏
+中俏-高安全的商务沟通
+查看
+小澄- 硅基与碳基文明共生社区
+硅基与碳基文明共生社区
+查看
+用与
+发现更多有趣的生活方式
+查看
+扩半
+以你为圆心，扩大生活的半径
+查看
+乾园
+易饰乾园
+查看
+哔咻 BIXIU—上哔咻，找圈子
+高品质的同好圈子，丰富的线上线下活动
+查看
+迈势绮
+社交拓圈新玩法
+查看
+微界 - 即时沟通
+社交
+查看
+Cerberus：私密安全聊天
+端到端加密的私密消息
+查看
+星塔-连通世界守护每一条消息
+社交
+选择国家或地区
+非洲、中东和印度
+查看全部
+Algeria
+Angola
+Armenia
+Azerbaijan
+Bahrain
+Benin
+Botswana
+Burkina Faso
+Cameroun
+Cape Verde
+Chad
+Côte d’Ivoire
+Congo, The Democratic Republic Of The
+Egypt
+Eswatini
+Gabon
+Gambia
+Ghana
+Guinea-Bissau
+India
+Iraq
+Israel
+Jordan
+Kenya
+Kuwait
+Lebanon
+Liberia
+Libya
+Madagascar
+Malawi
+Mali
+Mauritania
+Mauritius
+Morocco
+Mozambique
+Namibia
+Niger (English)
+Nigeria
+Oman
+Qatar
+Congo, Republic of
+Rwanda
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Seychelles
+Sierra Leone
+South Africa
+Sri Lanka
+Tajikistan
+Tanzania, United Republic Of
+Tunisia
+Turkmenistan
+United Arab Emirates
+Uganda
+Yemen
+Zambia
+Zimbabwe
+亚太地区
+查看全部
+Afghanistan
+Australia
+Bhutan
+Brunei Darussalam
+Cambodia
+中国大陆
+Fiji
+香港
+Indonesia (English)
+日本
+Kazakhstan
+대한민국
+Kyrgyzstan
+Lao People's Democratic Republic
+澳門
+Malaysia (English)
+Maldives
+Micronesia, Federated States of
+Mongolia
+Myanmar
+Nauru
+Nepal
+New Zealand
+Pakistan
+Palau
+Papua New Guinea
+Philippines
+Singapore
+Solomon Islands
+台灣
+Thailand
+Tonga
+Turkmenistan
+Uzbekistan
+Vanuatu
+Vietnam
+欧洲
+查看全部
+Albania
+Armenia
+Österreich
+Belarus
+Belgium
+Bosnia and Herzegovina
+Bulgaria
+Croatia
+Cyprus
+Czechia
+Denmark
+Estonia
+Finland
+France (Français)
+Georgia
+Deutschland
+Greece
+Hungary
+Iceland
+Ireland
+Italia
+Kosovo
+Latvia
+Lithuania
+Luxembourg (English)
+Malta
+Moldova, Republic Of
+Montenegro
+Nederland
+North Macedonia
+Norway
+Poland
+Portugal (Português)
+Romania
+Россия
+Serbia
+Slovakia
+Slovenia
+España
+Sverige
+Schweiz
+Türkiye (English)
+Ukraine
+United Kingdom
+拉丁美洲和加勒比海地区
+查看全部
+Anguilla
+Antigua and Barbuda
+Argentina (Español)
+Bahamas
+Barbados
+Belize
+Bermuda
+Bolivia (Español)
+Brasil
+Virgin Islands, British
+Cayman Islands
+Chile (Español)
+Colombia (Español)
+Costa Rica (Español)
+Dominica
+República Dominicana
+Ecuador (Español)
+El Salvador (Español)
+Grenada
+Guatemala (Español)
+Guyana
+Honduras (Español)
+Jamaica
+México
+Montserrat
+Nicaragua (Español)
+Panamá
+Paraguay (Español)
+Perú
+St. Kitts and Nevis
+Saint Lucia
+St. Vincent and The Grenadines
+Suriname
+Trinidad and Tobago
+Turks and Caicos
+Uruguay (English)
+Venezuela (Español)
+美国和加拿大
+查看全部
+Canada (English)
+Canada (Français)
+United States
+Estados Unidos (Español México)
+الولايات المتحدة
+США
+美国 (简体中文)
+États-Unis (Français France)
+미국
+Estados Unidos (Português Brasil)
+Hoa Kỳ
+美國 (繁體中文台灣)
+Copyright © 2027 Apple Inc. 保留所有权利。
+互联网服务条款
+App Store 与隐私
+Cookie 警告
+支持

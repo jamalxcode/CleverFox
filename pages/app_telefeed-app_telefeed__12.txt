@@ -1,0 +1,328 @@
+URL: https://telefeed.app/pt/pricing
+FINAL: https://telefeed.app/pt/pricing
+STATUS: 200
+TITLE: Preços do TeleFeed: Planos do Bot de Encaminhamento do Telegram
+FETCHED: 2027-01-02T12:15:47.529Z
+
+Preços do TeleFeed: Planos do Bot de Encaminhamento do Telegram
+Pular para o conteúdo
+TeleFeed
+Planos
+Comparar
+Perguntas
+PT
+Todos os idiomas
+View in English
+EN
+English
+Inglês
+PT
+Português
+RU
+Русский
+Russo
+简中
+简体中文
+Chinês (simplificado)
+繁中
+繁體中文
+Chinês (tradicional)
+Abrir
+Preços
+View in English
+Início
+Abrir
+Blog
+Planos
+Comparar
+Perguntas
+English
+Português
+Русский
+简体中文
+繁體中文
+Preços simples e honestos
+Preços do TeleFeed.
+Comece grátis, mude de plano quando quiser .
+O TeleFeed tem quatro planos: Grátis para sempre, depois Basic a $7, Plus a $12 e Pro a $15 por mês. Todos os planos, inclusive o Grátis, encaminham mensagens sem limite. Pague de 1 a 12 meses de cada vez, com 10% de desconto em 6 meses e 15% em um ano, ou pague uma vez só pelo acesso vitalício ($300, $450 ou $750). Toda conta nova começa com um teste de 5 dias do Pro, sem cartão. Os planos são pré-pagos e nunca renovam automaticamente.
+Mensal
+2 meses
+3 meses
+6 meses −10%
+1 ano −15%
+Vitalício
+Teste grátis de 5 dias
+Sem renovação automática
+Hospedado na UE
+Grátis
+Encaminhamento simples, chats privados incluídos.
+Grátis
+para sempre
+Com anúncios · sem cartão · sem limite de tempo
+O que está incluído
+5 configurações
+Até 5 origens e 5 destinos em cada
+Canais e grupos privados
+Não incluído: Edição, exclusão e respostas
+Não incluído: Filtros e edição
+Não incluído: Suporte
+ECONOMIZE $12,60
+Basic
+Mais configurações, sem anúncios, Clone.
+$
+5,95
+/mês cobrado anualmente
+$71,40
+por 1 ano
+Tudo do Grátis, mais
+15 configurações
+Até 15 origens e 15 destinos em cada
+Sem anúncios
+Servidor dedicado
+Edição, exclusão e respostas
+Filtro de duplicados
+Clone
+Encaminhar para bots
+ECONOMIZE $21,60
+Plus
+Sem limites, com filtros, edição e horários.
+$
+10,20
+/mês cobrado anualmente
+$122,40
+por 1 ano
+Tudo do Basic, mais
+Configurações ilimitadas
+Origens e destinos ilimitados
+Filtro por tipo de post
+Transform e Cleaner
+Agenda e Atraso
+Comentários como posts
+ECONOMIZE $27,00
+Pro
+Ferramentas avançadas para controle total.
+$
+12,75
+/mês cobrado anualmente
+$153
+por 1 ano
+Tudo do Plus, mais
+Tradução (100+ idiomas)
+Listas branca e negra de palavras
+Filtro por remetente
+Reescrita de links
+Watermark
+Action (aperta botões na origem)
+Business · Projetos sob medida
+O Pro atende a maioria das equipes. Precisa de algo que ele não faz?
+Propor um projeto
+No plano Business, nós construímos para você. Três que já fizemos: lógica de trading, fontes de dados externas e entrega por webhook.
+Projeto · 01
+Mesa de trading
+Leitor de sinais com tamanho de posição por conta
+Lia sinais de entrada brutos de um canal VIP, calculava o tamanho de cada posição pelo saldo real da conta e postava um card de operação limpo num grupo privado, sem planilha nem conta à mão.
+<3 s
+do sinal bruto ao card formatado
+Projeto · 02
+Coleta de dados
+Cotações e APIs de notícias reunidas num só resumo no Telegram
+Reunia quatro fontes externas (cotações, APIs de notícias e um webhook próprio) num só formato e postava um resumo combinado a cada 5 minutos, sem nenhum canal do Telegram como origem.
+4 ×
+fontes externas num só resumo
+Projeto · 03
+Integração com CRM
+Leads de vendas do Telegram enviados direto para um CRM
+Monitorava um grupo de vendas atrás de mensagens qualificadas, extraía os dados de contato e enviava ao webhook do CRM como dados estruturados. Substituiu um turno inteiro de monitoramento manual.
+0
+passos manuais da mensagem ao CRM
+Compare os planos
+Todos os planos, lado a lado .
+Os limites e as ferramentas que cada plano acrescenta, numa só tabela.
+Recurso
+Grátis para sempre
+Basic $5,95/mês cobrado anualmente
+Plus $10,20/mês cobrado anualmente
+Pro $12,75/mês cobrado anualmente
+Encaminhamento
+Configurações
+5
+15
+Ilimitado
+Ilimitado
+Origens por configuração
+5
+15
+Ilimitado
+Ilimitado
+Destinos por configuração
+5
+15
+Ilimitado
+Ilimitado
+Mensagens encaminhadas
+Ilimitado
+Ilimitado
+Ilimitado
+Ilimitado
+Sem anúncios
+—
+Sim
+Sim
+Sim
+Servidor dedicado
+—
+Sim
+Sim
+Sim
+Edição, exclusão e respostas
+—
+Sim
+Sim
+Sim
+Encaminhar para bots
+—
+Sim
+Sim
+Sim
+Clone
+—
+Sim
+Sim
+Sim
+Agenda
+—
+—
+Sim
+Sim
+Atraso
+—
+—
+Sim
+Sim
+Comentários como posts
+—
+—
+Sim
+Sim
+Tradução
+—
+—
+—
+100+ idiomas
+Watermark
+—
+—
+—
+Sim
+Action
+—
+—
+—
+Sim
+Suporte
+—
+Sim
+Sim
+Sim
+Filtros
+Tipos de post
+—
+—
+Sim
+Sim
+Listas branca e negra de palavras
+—
+—
+—
+Sim
+Filtro por remetente
+—
+—
+—
+Sim
+Filtro de duplicados
+—
+Sim
+Sim
+Sim
+Edição
+Formato
+—
+—
+Sim
+Sim
+Remover linhas
+—
+—
+Sim
+Sim
+Localizar e substituir
+—
+—
+Sim
+Sim
+Reescrita de links
+—
+—
+—
+Sim
+Cleaner
+—
+—
+Sim
+Sim
+Perguntas frequentes
+Perguntas, respondidas .
+Para qualquer outra coisa, mande um e-mail para support@telefeed.app . Uma pessoa responde.
+O TeleFeed é grátis?
+Sim. O plano Grátis não tem limite de tempo e não pede cartão. Ele roda 5 configurações, cada uma com até 5 origens e 5 destinos, de canais e grupos públicos ou privados que a sua conta consegue ler. O plano Grátis tem anúncios; todos os planos pagos removem os anúncios.
+O que conta como uma configuração?
+Uma configuração, chamada de redirecionamento no TeleFeed, liga uma ou mais origens a um ou mais destinos, com os próprios filtros, edição e horários. Os planos definem quantas configurações você roda e quantas origens e destinos cada uma tem: 5 no Grátis, 15 no Basic e sem limite no Plus e no Pro.
+De qual plano eu preciso?
+O Basic remove os anúncios e adiciona Clone, sincronização de edições e exclusões, encaminhamento para bots e o filtro de duplicados. O Plus tira todos os limites e adiciona filtros por tipo de post, Transform, Cleaner, Agenda e Atraso. O Pro adiciona tradução, filtros de palavra-chave e de remetente, reescrita de links, Watermark e Action.
+Como funciona o teste de 5 dias?
+Toda conta nova do TeleFeed começa com um teste de 5 dias com tudo do Pro. Sem cartão, sem formulário. Quando ele acaba, a conta passa para o Grátis, a menos que você escolha um plano, e as configurações que precisam de mais do que o Grátis cobre param até você fazer upgrade ou ajustá-las.
+Preciso de um plano pago para canais privados?
+Não. Todos os planos, incluindo o Grátis, copiam de canais, grupos e chats privados que a sua conta do Telegram consegue ler. A página do Espelhar explica como funcionam as origens privadas.
+Posso mudar de plano ou cancelar a qualquer momento?
+Sim. Você pode fazer upgrade a qualquer momento, e os dias que restam no plano atual viram crédito no novo. Os planos são pré-pagos e sem renovação automática, então não há nada para cancelar. O plano expira no fim do período e você escolhe se quer renovar.
+Como posso pagar?
+Com PayPal, cartão de crédito, cripto ou Pix.
+O que acontece quando chego aos limites do plano?
+Você não consegue rodar mais do que o seu plano cobre. Se as suas configurações precisarem de mais configurações, origens, destinos ou ferramentas do que o plano inclui, o TeleFeed não as inicia até você fazer upgrade ou reduzi-las.
+Onde os meus dados ficam guardados?
+Os servidores ficam na UE (Frankfurt). O conteúdo das mensagens é processado em memória e não é guardado depois da entrega. Só os dados da sua conta e das configurações são mantidos. Mais sobre a segurança da conta .
+Vocês dão desconto?
+Sim. Além dos preços de 6 meses e anual, quem roda mais de 5 contas pagas tem 20% de desconto em períodos de até 3 meses, 30% acima de 10 contas e 40% acima de 15. Também oferecemos descontos e planos grátis para organizações sem fins lucrativos, estudantes e usuários que nos mostrem como usam o TeleFeed no trabalho. Mande um e-mail para support@telefeed.app com uma descrição curta do seu caso de uso.
+Tudo pronto
+Comece a encaminhar nos próximos 60 segundos .
+Escolha uma origem, escolha um destino e as mensagens começam a ser encaminhadas. Seu teste de 5 dias começa na hora, sem cartão.
+Abrir o @tg_feedbot
+Grátis para sempre · mude de plano quando quiser
+TeleFeed
+O TeleFeed é um bot de encaminhamento do Telegram, em funcionamento desde 2019, que funciona em qualquer chat que a sua conta vê: canais, grupos, DMs e conversas com bots.
+Abrir no Telegram
+Produto
+Espelhar
+Clonar
+Filtrar
+Reescrever
+Traduzir
+Agendar e Atrasar
+Preços
+Guias
+Tradutor do Telegram
+Estrelas do Telegram
+Como Agendar Mensagem no Telegram
+Mensagem de Boas-Vindas no Telegram
+IA no Telegram
+Como Ganhar Dinheiro no Telegram
+Todos os posts
+Empresa
+Status
+Segurança
+Documentação
+Termos de Serviço
+Política de Privacidade
+support@telefeed.app
+© 2026 TeleFeed. Todos os direitos reservados. Atualizado em 24 de dezembro de 2026 .

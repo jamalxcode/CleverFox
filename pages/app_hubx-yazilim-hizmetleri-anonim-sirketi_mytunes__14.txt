@@ -1,0 +1,28 @@
+URL: https://help.aimusicapp.org/
+FINAL: https://help.aimusicapp.org/en/
+STATUS: 200
+TITLE: Home | MyTunes
+FETCHED: 2027-01-02T12:15:39.767Z
+
+Home | MyTunes Skip to main content
+MyTunes
+Need help? We&#x27;ve got you covered
+Search for articles...
+Getting Started
+Everything you need to get going.
+5 articles
+Using MyTunes
+7 articles
+Subscription & Billing
+Manage payments and subscriptions.
+7 articles
+Troubleshooting
+Solutions to common problems.
+7 articles
+Account
+Managing personal account details.
+1 article
+Commercial Use & Rights
+Ownership, commercial use and sharing your songs.
+12 articles
+MyTunes

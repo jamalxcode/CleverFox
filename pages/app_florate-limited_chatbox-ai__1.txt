@@ -1,0 +1,591 @@
+URL: https://apps.apple.com/za/app/chatbox-ai-chatbot-assistant/id6447763703
+FINAL: https://apps.apple.com/za/app/chatbox-ai-chatbot-assistant/id6447763703
+STATUS: 200
+TITLE: ‎ChatBox AI - Chatbot Assistant App - App Store
+FETCHED: 2027-01-02T12:13:24.551Z
+
+‎ChatBox AI - Chatbot Assistant App - App Store
+Search
+Today
+Games
+Apps
+Arcade
+Platform
+iPhone
+iPad
+Mac
+Watch
+TV
+ChatBox AI - Chatbot Assistant
+Top Al models・Image Generator
+Only for iPhone
+Free · In-App Purchases
+Share
+3k Ratings
+4.7
+Age Rating
+13+ Years
+Category
+Productivity
+Developer
+FLORATE LIMITED
+Language
+EN + 13 More
+Size
+150.6 MB
+iPhone
+ChatBox is a multi-model AI chatbot and productivity hub for exploring GPT-6, Claude, Gemini, DeepSeek, and other leading AI models. Trusted by over 80M users worldwide, ChatBox helps you compare AI answers, research live sources, analyze documents, create text, visuals, and work-ready drafts, use advanced OCR, debug code, and manage prompts in one AI workspace.
+WHY CHATBOX
+Unlike most AI chatbot apps, which lock you into a single model ecosystem, ChatBox lets you send the same prompt to multiple AI models and compare their answers side by side — without needing separate subscriptions or having to switch between apps.
+Best for:
+- Writing, editing, and brainstorming—draft emails, reports, scripts, and creative content
+- Web research—search live sources and get reports with verifiable citations
+- Document summarization—extract key clauses from contracts, summarize research papers, compare two documents
+- Work tasks—analyze files, prepare reports, and choose between AI responses
+- Everyday use—get quick answers, translations, help with travel plans, and second opinions from other AI models
+KEY FEATURES
+MULTI-MODEL AI CHATBOT
+Ask one question and get answers from GPT-6, Claude, Gemini, DeepSeek, and other AI models. Assess outputs, reasoning styles, citations, code quality, and writing tone before choosing the best response.
+AI WRITING ASSISTANT
+Draft articles, reports, emails, study guides, and business documents. Save tone, formatting, and structure as reusable prompts across models.
+WEB RESEARCH WITH CITATIONS
+ChatBox searches multiple live sources simultaneously, cross-references results, and delivers a structured research report with verifiable citations. Use it for competitive analysis, academic research, market deep-dives, or any topic where a simple answer isn't enough.
+AI DOCUMENT ANALYZER
+Upload PDF, DOCX, XLSX, and PPTX files. Extract key clauses from contracts, summarize research papers, review spreadsheets, or compare two documents — all in one app, across any AI model.
+AI IMAGE GENERATOR
+Convert any text prompt into original AI-generated artwork, ready to download or share.
+IMAGE ANALYSIS & OCR
+Extract and interpret text from screenshots, scanned documents, receipts, and handwritten notes using OCR combined with AI vision.
+SPECIALIZED AI ASSISTANTS
+Switch to a coding assistant for debugging, a writing assistant for editing tone, or a research assistant for structured analysis.
+FAQ
+Q: Who is ChatBox for?
+A: Researchers, developers, writers, analysts, marketers, and students who use AI tools regularly and want multiple models in one place — without managing separate subscriptions and apps.
+Q: Can I compare GPT-6, Claude, Gemini, and DeepSeek in ChatBox?
+A: Yes. ChatBox lets you send the same prompt to multiple AI models, compare their answers, and choose the best response for your task.
+Q: Can ChatBox summarize PDFs and documents?
+A: Yes. ChatBox can analyze PDFs, DOCX files, spreadsheets, presentations, and Markdown files to summarize content, extract key points, and identify differences between documents.
+Q: Can I use ChatBox for free?
+A: Core features are available without a subscription. Pro unlocks unlimited access to premium features and expanded model usage.
+Q: Can ChatBox generate text in multiple languages?
+A: Yes. ChatBox supports multilingual AI writing, translation, summarization, and everyday chat in 15+ languages.
+Q: Does ChatBox have an audio mode?
+A: Yes, ChatBox supports hands-free, spoken conversations with AI.
+PRO SUBSCRIPTION
+Subscribe for unlimited access to selected PRO features.
+Subscriptions renew automatically according to the selected plan.
+Privacy Policy: http://florate.io/projects/chatbox/ios/privacy/
+Terms of Use: http://florate.io/projects/chatbox/ios/terms/
+more
+Ratings & Reviews
+4.7
+out of 5
+3k Ratings
+The Best thing I have ever come across in my entire life
+21/08/2023 Sinoxolo Papu
+This app has been helpful. I have been using it for less than a week, and I must say it has come in handy. It is informative and has made my business life easier. I’m grateful I stumbled onto it. Wow! 🙌🏼
+The Best thing I have ever come across in my entire life
+21/08/2023 Sinoxolo Papu
+This app has been helpful. I have been using it for less than a week, and I must say it has come in handy. It is informative and has made my business life easier. I’m grateful I stumbled onto it. Wow! 🙌🏼
+Recommending good advice
+31/08/2023 Abz Sharon
+I opened up to this app and got clear and understanding answers, thanks to this app for recognizing what I was going threw and recommending great advice, now I just need to improve and implement them.
+Recommending good advice
+31/08/2023 Abz Sharon
+I opened up to this app and got clear and understanding answers, thanks to this app for recognizing what I was going threw and recommending great advice, now I just need to improve and implement them.
+Beta app ever
+30/07/2023 juniortrading48
+It helped me with my work my fitness and my nutrition I’ve never felt better
+Beta app ever
+30/07/2023 juniortrading48
+It helped me with my work my fitness and my nutrition I’ve never felt better
+Glitchy app
+02/02/2024 Kendallgirl137
+It works well and gives me pretty pictures, but every now and then the pictures don’t load properly or are just blurry. Please fix
+Developer Response Hello! We appreciate you taking the time to write a review for us. Please get in touch with us at support@florate.io so that we can investigate and find a solution to this problem. Your needs will be better met by our support team.
+Glitchy app
+02/02/2024 Kendallgirl137
+It works well and gives me pretty pictures, but every now and then the pictures don’t load properly or are just blurry. Please fix Developer Response 07/03/2024
+Hello! We appreciate you taking the time to write a review for us. Please get in touch with us at support@florate.io so that we can investigate and find a solution to this problem. Your needs will be better met by our support team.
+What’s New
+Version History
+Greetings!
+It’s ChatBox here with a cool update!
+My human colleagues and I have made multiple improvements to enhance your chatting experience. Now, I’m even faster, more convenient and useful!
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+1.129 4 days ago
+Greetings!
+It’s ChatBox here with a cool update!
+My human colleagues and I have made multiple improvements to enhance your chatting experience. Now, I’m even faster, more convenient and useful!
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+1.128 18/12/2026
+Greetings!
+It’s ChatBox here with a cool update!
+My human colleagues and I have made multiple improvements to enhance your chatting experience. Now, I’m even faster, more convenient and useful!
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+1.127 09/12/2026
+Greetings!
+It’s ChatBox here with a cool update!
+My human colleagues and I have made multiple improvements to enhance your chatting experience. Now, I’m even faster, more convenient and useful!
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+1.126 27/11/2026
+Greetings!
+It’s ChatBox here with a cool update!
+My human colleagues and I have made multiple improvements to enhance your chatting experience. Now, I’m even faster, more convenient and useful!
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+1.125 17/11/2026
+Greetings!
+It’s ChatBox here with a cool update!
+My human colleagues and I have made multiple improvements to enhance your chatting experience. Now, I’m even faster, more convenient and useful!
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+1.124 12/11/2026
+Greetings!
+It’s ChatBox here with a cool update!
+My human colleagues and I have made multiple improvements to enhance your chatting experience. Now, I’m even faster, more convenient and useful!
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+1.123 08/11/2026
+Greetings!
+It’s ChatBox here with a cool update!
+My human colleagues and I have made multiple improvements to enhance your chatting experience. Now, I’m even faster, more convenient and useful!
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+1.122 19/10/2026
+Greetings!
+It's ChatBox here with a great update for you:
+• Meet GPT-5.6—ask anything and get faster, more accurate responses with improved reasoning and smoother conversations.
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+1.121 24/09/2026
+Greetings!
+It’s ChatBox here with a cool update!
+My human colleagues and I have made multiple improvements to enhance your chatting experience. Now, I’m even faster, more convenient and useful!
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+1.120 15/09/2026
+Greetings!
+It’s ChatBox here with a cool update!
+My human colleagues and I have made multiple improvements to enhance your chatting experience. Now, I’m even faster, more convenient and useful!
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+1.119 01/09/2026
+Greetings!
+It’s ChatBox here with a great update for you:
+• Math solver—Snap a photo of any math problem and get step-by-step guidance to the solution
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+1.118 25/08/2026
+Greetings!
+It’s ChatBox here with a cool update!
+Writing Assistant—write, enhance, and tweak any text from emails to essays, then turn it into clean, ready-to-download HTML reports.
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+1.117 13/08/2026
+Greetings!
+It’s ChatBox here with a cool update!
+My human colleagues and I have made multiple improvements to enhance your chatting experience. Now, I’m even faster, more convenient and useful!
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+1.116 31/07/2026
+Greetings!
+It’s ChatBox here with a cool update!
+My human colleagues and I have made multiple improvements to enhance your chatting experience. Now, I’m even faster, more convenient and useful!
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+1.115 22/07/2026
+Greetings!
+It’s ChatBox here with a cool update!
+My human colleagues and I have made multiple improvements to enhance your chatting experience. Now, I’m even faster, more convenient and useful!
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+1.114 09/07/2026
+Greetings!
+It’s ChatBox here with a cool update!
+My human colleagues and I have made multiple improvements to enhance your chatting experience. Now, I’m even faster, more convenient and useful!
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+1.113 01/07/2026
+Greetings!
+It’s ChatBox here with a cool update!
+My human colleagues and I have made multiple improvements to enhance your chatting experience. Now, I’m even faster, more convenient and useful!
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+1.112 30/06/2026
+Greetings!
+It’s ChatBox here with a cool update!
+My human colleagues and I have made multiple improvements to enhance your chatting experience. Now, I’m even faster, more convenient and useful!
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+1.111 23/06/2026
+Greetings!
+It’s ChatBox here with a cool update!
+My human colleagues and I have made multiple improvements to enhance your chatting experience. Now, I’m even faster, more convenient and useful!
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+1.110 18/06/2026
+Greetings!
+It’s ChatBox here with a cool update!
+My human colleagues and I have made multiple improvements to enhance your chatting experience. Now, I’m even faster, more convenient and useful!
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+1.109 04/06/2026
+Greetings!
+It’s ChatBox here with a cool update!
+My human colleagues and I have made multiple improvements to enhance your chatting experience. Now, I’m even faster, more convenient and useful!
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+1.108 25/05/2026
+Greetings!
+It’s ChatBox here with a cool update!
+· Cup Guide 2026—your AI sidekick for football's biggest event of the year.
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+1.106 11/05/2026
+Greetings!
+It’s ChatBox here with great news for you!
+My human colleagues and I have made multiple improvements to enhance your chatting experience. Now, I’m even faster, more convenient and useful!
+As always, our mission is to ensure that you have the best possible time chatting with me. We value your feedback highly, so please don't hesitate to share your thoughts on the App Store!
+1.105 30/04/2026
+Greetings!
+It’s ChatBox here with great news for you!
+My human colleagues and I have made multiple improvements to enhance your chatting experience. Now, I’m even faster, more convenient and useful!
+As always, our mission is to ensure that you have the best possible time chatting with me. We value your feedback highly, so please don't hesitate to share your thoughts on the App Store!
+1.104 17/04/2026
+Greetings!
+It’s ChatBox here with a cool update!
+My human colleagues and I have made multiple improvements to enhance your chatting experience. Now, I’m even faster, more convenient and useful!
+As always, your feedback is highly valued, so please don't hesitate to share your thoughts on the App Store!
+more
+Version 1.129 4 days ago
+App Privacy
+App Privacy
+The developer, FLORATE LIMITED , indicated that the app’s privacy practices may include handling of data as described below. This information has not been verified by Apple. For more information, see the developer’s privacy policy .
+To help you better understand the developer’s responses, see Privacy Definitions and Examples .
+Privacy practices may vary based, for example, on the features you use or your age. Learn More
+Data Used to Track You
+The following data may be used to track you across apps and websites owned by other companies:
+Purchases
+Location
+User Content
+Identifiers
+Usage Data
+Diagnostics
+Other Data
+Data Linked to You
+The following data, which may be collected and linked to your identity, may be used for the following purposes:
+Third-Party Advertising
+Identifiers User ID
+Device ID
+Usage Data Advertising Data
+Analytics
+Purchases Purchase History
+Location Coarse Location
+User Content Customer Support
+Identifiers User ID
+Device ID
+Usage Data Product Interaction
+Advertising Data
+Other Usage Data
+Diagnostics Performance Data
+Other Data Other Data Types
+App Functionality
+Purchases Purchase History
+User Content Customer Support
+Identifiers User ID
+Usage Data Product Interaction
+Other Usage Data
+Diagnostics Performance Data
+Other Data Other Data Types
+Data Not Linked to You
+The following data, which may be collected but is not linked to your identity, may be used for the following purposes:
+Analytics
+User Content Emails or Text Messages
+Diagnostics Crash Data
+App Functionality
+User Content Emails or Text Messages
+Diagnostics Crash Data
+The developer, FLORATE LIMITED , indicated that the app’s privacy practices may include handling of data as described below. For more information, see the developer’s privacy policy .
+Data Used to Track You
+The following data may be used to track you across apps and websites owned by other companies:
+Purchases
+Location
+User Content
+Identifiers
+Usage Data
+Diagnostics
+Other Data
+Data Linked to You
+The following data may be collected and linked to your identity:
+Purchases
+Location
+User Content
+Identifiers
+Usage Data
+Diagnostics
+Other Data
+Data Not Linked to You
+The following data may be collected but it is not linked to your identity:
+User Content
+Diagnostics
+Privacy practices may vary based, for example, on the features you use or your age. Learn More
+Accessibility
+Accessibility
+The developer, FLORATE LIMITED , indicated that this app supports the following accessibility features to help make common tasks in the app faster and easier to complete. Learn More
+Dark Interface
+Apply a dark colour scheme to the screens, menus and controls to reduce eye strain.
+The developer indicated that this app supports the following accessibility features. Learn More
+Supported Features
+Dark Interface
+Information
+Provider
+FLORATE LIMITED
+Size
+150.6 MB
+Category
+Productivity
+Compatibility
+Requires iOS 17.0 or later. iPhone
+Requires iOS 17.0 or later.
+Apple Vision
+Requires visionOS 1.0 or later.
+Languages
+English and 13 more English, Dutch, French, German, Italian, Japanese, Korean, Norwegian Bokmål, Polish, Portuguese, Russian, Simplified Chinese, Spanish, Swedish
+Age Rating
+13+ 13+
+Learn More
+Contains
+User-Generated Content
+In-App Purchases
+Yes Weekly subscription R149.99
+Weekly premium R149.99
+Yearly subscription R799.99
+Yearly subscription R399.99
+Weekly subscription R149.99
+Weekly Pro Plus R199.99
+Weekly subscription R199.99
+Weekly Pro Plus R199.99
+Weekly premium R149.99
+Yearly subscription R999.99
+Learn More
+Copyright
+© FLORATE LIMITED
+Developer Website
+Privacy Policy
+You Might Also Like
+View
+AI ChatBot Assistant: AskEasy
+Ask Anything, Get Answers
+View
+Chat AI: Ask Chatbot Assistant
+AI Writer & AI Image Generator
+View
+ChatOn AI - Chat Bot Assistant
+Al Chatbot & Image Generator
+View
+AI Keyboard - Smart Writing
+Write, Check & Translate
+View
+Chat AI: Ask Agent Anything
+Chatbot & Smart Assistant
+View
+Chat AI - Ask Anything
+AI Chatbot & Essay Writer Bot
+View
+Savvi - AI Chat, Image & Files
+Best AI Chat & Image Generator
+View
+AI Chatbot: Pixi
+Chat built on top Al models
+View
+G-Chat - AI ChatBot
+Ask Smart Chatbot & Al Writer
+View
+AI Chat Assistant – ChatNow
+Built on Claude, GPT-6, Grok 4
+South Africa
+Select a country or region
+Africa, Middle East, and India
+See All
+Algeria
+Angola
+Armenia
+Azerbaijan
+Bahrain
+Benin
+Botswana
+Burkina Faso
+Cameroun
+Cape Verde
+Chad
+Côte d’Ivoire
+Congo, The Democratic Republic Of The
+Egypt
+Eswatini
+Gabon
+Gambia
+Ghana
+Guinea-Bissau
+India
+Iraq
+Israel
+Jordan
+Kenya
+Kuwait
+Lebanon
+Liberia
+Libya
+Madagascar
+Malawi
+Mali
+Mauritania
+Mauritius
+Morocco
+Mozambique
+Namibia
+Niger (English)
+Nigeria
+Oman
+Qatar
+Congo, Republic of
+Rwanda
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Seychelles
+Sierra Leone
+South Africa
+Sri Lanka
+Tajikistan
+Tanzania, United Republic Of
+Tunisia
+Turkmenistan
+United Arab Emirates
+Uganda
+Yemen
+Zambia
+Zimbabwe
+Asia Pacific
+See All
+Afghanistan
+Australia
+Bhutan
+Brunei Darussalam
+Cambodia
+中国大陆
+Fiji
+香港
+Indonesia (English)
+日本
+Kazakhstan
+대한민국
+Kyrgyzstan
+Lao People's Democratic Republic
+澳門
+Malaysia (English)
+Maldives
+Micronesia, Federated States of
+Mongolia
+Myanmar
+Nauru
+Nepal
+New Zealand
+Pakistan
+Palau
+Papua New Guinea
+Philippines
+Singapore
+Solomon Islands
+台灣
+Thailand
+Tonga
+Turkmenistan
+Uzbekistan
+Vanuatu
+Vietnam
+Europe
+See All
+Albania
+Armenia
+Österreich
+Belarus
+Belgium
+Bosnia and Herzegovina
+Bulgaria
+Croatia
+Cyprus
+Czechia
+Denmark
+Estonia
+Finland
+France (Français)
+Georgia
+Deutschland
+Greece
+Hungary
+Iceland
+Ireland
+Italia
+Kosovo
+Latvia
+Lithuania
+Luxembourg (English)
+Malta
+Moldova, Republic Of
+Montenegro
+Nederland
+North Macedonia
+Norway
+Poland
+Portugal (Português)
+Romania
+Россия
+Serbia
+Slovakia
+Slovenia
+España
+Sverige
+Schweiz
+Türkiye (English)
+Ukraine
+United Kingdom
+Latin America and the Caribbean
+See All
+Anguilla
+Antigua and Barbuda
+Argentina (Español)
+Bahamas
+Barbados
+Belize
+Bermuda
+Bolivia (Español)
+Brasil
+Virgin Islands, British
+Cayman Islands
+Chile (Español)
+Colombia (Español)
+Costa Rica (Español)
+Dominica
+República Dominicana
+Ecuador (Español)
+El Salvador (Español)
+Grenada
+Guatemala (Español)
+Guyana
+Honduras (Español)
+Jamaica
+México
+Montserrat
+Nicaragua (Español)
+Panamá
+Paraguay (Español)
+Perú
+St. Kitts and Nevis
+Saint Lucia
+St. Vincent and The Grenadines
+Suriname
+Trinidad and Tobago
+Turks and Caicos
+Uruguay (English)
+Venezuela (Español)
+The United States and Canada
+See All
+Canada (English)
+Canada (Français)
+United States
+Estados Unidos (Español México)
+الولايات المتحدة
+США
+美国 (简体中文)
+États-Unis (Français France)
+미국
+Estados Unidos (Português Brasil)
+Hoa Kỳ
+美國 (繁體中文台灣)
+Copyright © 2027 Apple Inc. All rights reserved.
+Internet Service Terms
+App Store & Privacy
+Cookie Warning
+Support

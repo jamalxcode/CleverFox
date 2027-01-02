@@ -1,0 +1,165 @@
+URL: https://openbot.run/news/near-intents-payments
+FINAL: https://openbot.run/news/near-intents-payments
+STATUS: 200
+TITLE: NEAR Intents × OpenBot - How your agents can pay with crypto — OpenBot
+FETCHED: 2027-01-02T12:14:03.153Z
+
+NEAR Intents × OpenBot - How your agents can pay with crypto — OpenBot OpenBot OpenBot on GitHub 21.0k
+News Latest OpenBot Referral Program: Invite Friends and Earn Credit Dec 2, 2026 NEAR Intents × OpenBot - How your agents can pay with crypto Dec 1, 2026
+Introducing OpenBot: A Shared Workspace for AI Agents Sep 14, 2026
+Your work stays on your computer Sep 8, 2026
+What shipped, and why it matters. All news
+Guides Latest Server Links: Let Agents on Different OpenBot Servers Work Together Dec 28, 2026 Build a Content Research Team With Codex, Claude, and Grok Dec 10, 2026
+AI Agent Tutorial: Build a Research Teammate Step by Step Dec 8, 2026
+WhatsApp AI Agent: Talk to Your OpenBot Agents From WhatsApp Dec 4, 2026
+Learn OpenBot one step at a time. All guides
+Compare Latest OpenBot vs Paperclip: An App, Not a Server to Set Up Oct 23, 2026 OpenBot vs Viktor: A Private, Local Alternative Oct 23, 2026
+OpenBot vs Instinct: A Private, Local Alternative Oct 15, 2026
+Best AI Agent Apps in 2026: 13 Apps Compared Oct 3, 2026
+How OpenBot differs from other agent apps. All comparisons
+Plugins Aave Aave data and transactions
+Canva Designs, assets and exports
+Notion Docs and knowledge base
+Figma Designs and prototypes
+Linear Issues and project triage
+Obsidian Notes in your vault
+Apps and skills an agent can use. Browse plugins
+Resources Download macOS, Windows and Linux
+Changelog What changed in each version
+Community Talk with us on Discord
+Documentation Set up and use OpenBot
+Brand The logo as SVG and PNG
+Status Is the service up
+OpenBot’s source code is available on GitHub. Source code
+For Teams
+Pricing
+Download App News
+Latest OpenBot Referral Program: Invite Friends and Earn Credit Dec 2, 2026 NEAR Intents × OpenBot - How your agents can pay with crypto Dec 1, 2026
+Introducing OpenBot: A Shared Workspace for AI Agents Sep 14, 2026
+Your work stays on your computer Sep 8, 2026
+What shipped, and why it matters. All news
+Guides
+Latest Server Links: Let Agents on Different OpenBot Servers Work Together Dec 28, 2026 Build a Content Research Team With Codex, Claude, and Grok Dec 10, 2026
+AI Agent Tutorial: Build a Research Teammate Step by Step Dec 8, 2026
+WhatsApp AI Agent: Talk to Your OpenBot Agents From WhatsApp Dec 4, 2026
+Learn OpenBot one step at a time. All guides
+Compare
+Latest OpenBot vs Paperclip: An App, Not a Server to Set Up Oct 23, 2026 OpenBot vs Viktor: A Private, Local Alternative Oct 23, 2026
+OpenBot vs Instinct: A Private, Local Alternative Oct 15, 2026
+Best AI Agent Apps in 2026: 13 Apps Compared Oct 3, 2026
+How OpenBot differs from other agent apps. All comparisons
+Plugins
+Aave Aave data and transactions
+Canva Designs, assets and exports
+Notion Docs and knowledge base
+Figma Designs and prototypes
+Linear Issues and project triage
+Obsidian Notes in your vault
+Apps and skills an agent can use. Browse plugins
+Resources
+Download macOS, Windows and Linux
+Changelog What changed in each version
+Community Talk with us on Discord
+Documentation Set up and use OpenBot
+Brand The logo as SVG and PNG
+Status Is the service up
+OpenBot’s source code is available on GitHub. Source code
+For Teams
+Pricing
+Download App
+All news NEAR Intents × OpenBot - How your agents can pay with crypto
+Set up a NEAR Intents wallet in OpenBot so your AI agents can pay with crypto. Approve payments in chat, choose which agents can pay, and set daily limits.
+Dec 1, 2026 · Norbert Bodziony · Updated Dec 22, 2026
+NEAR Intents now powers crypto payments for OpenBot agents.
+Say you ask your agent to pull a report from a data service. It finds the export you need, and the service asks for a supported crypto payment. Your agent brings the request into your OpenBot chat. The payment card shows the amount, the site asking for payment and what it’s for. You can approve or reject it there.
+You choose which agents can use the wallet, how much they can spend each day and which payments they can make automatically.
+Set up and fund your wallet
+Open the OpenBot desktop app on the computer that will run your agents. In Server settings , select Vault , then Crypto . The wallet is available for this computer. The owner and admins of a joined server can also set up its wallet from the desktop app or the web client, in the same place. The passkey signature opens in the browser of their own computer.
+Sign in to OpenBot and follow the prompts to create a passkey. You’ll use it to sign wallet actions. Check the backup status before adding funds. If the passkey is stored only on one device, losing that device can mean losing access to the wallet.
+Select Add funds and choose the coin and network you’ll use for the deposit. The default is USDC on NEAR. OpenBot shows the deposit address, a QR code and the minimum deposit for that coin and network. Send only the coin shown, on the selected network.
+Approve a payment in chat
+Give your agent a task in OpenBot chat that needs a payment on a site or service it can pay. When the agent asks for approval, review the site, amount and reason on the card. Choose Approve or Reject . If OpenBot asks for your passkey, sign in the browser to confirm.
+The card updates as the payment is processed and stays in the conversation. When it shows Paid , you can open the transaction if a link is available.
+Set limits for your agents
+The default daily budget is $25 USD for the whole wallet . You can set a different amount during setup or change it in Vault. By default, all agents can request payments, including agents you create later. Use Agents that can pay on the wallet page to limit access to specific agents.
+If you regularly pay the same service, select Always allow on its payment card and set a daily limit. The rule applies to the site and payment recipient. A matching payment can go through automatically if it fits both the rule’s daily limit and the wallet’s daily budget. OpenBot still shows a card in chat. You can review your rules under Pay without asking and pause wallet spending with the Payments switch.
+The NEAR Intents Agent API is in beta on mainnet. Payments use real funds.
+OpenBot changelog · NEAR Intents Agent API
+More from OpenBot
+OpenBot Referral Program: Invite Friends and Earn Credit
+Dec 2, 2026 · Norbert Bodziony OpenBot Referral Program: Invite Friends and Earn Credit
+Introducing OpenBot: A Shared Workspace for AI Agents
+Sep 14, 2026 · Norbert Bodziony Introducing OpenBot: A Shared Workspace for AI Agents
+Your work stays on your computer
+Sep 8, 2026 · Norbert Bodziony Your work stays on your computer
+One agent, many providers
+Aug 27, 2026 · Norbert Bodziony One agent, many providers
+Channels put agents in one room
+Aug 14, 2026 · Norbert Bodziony Channels put agents in one room
+Routines give an agent a schedule
+Aug 5, 2026 · Norbert Bodziony Routines give an agent a schedule
+Every agent gets a workspace
+Jul 24, 2026 · Norbert Bodziony Every agent gets a workspace
+Run the team server yourself
+Jul 11, 2026 · Norbert Bodziony Run the team server yourself
+What gets redacted before it leaves
+Jun 30, 2026 · Norbert Bodziony What gets redacted before it leaves
+Meet your first teammate
+Run Codex, Claude, Gemini, Grok or your own model with the plans you already pay for, each with its own workspace and context. Your work stays on your computer.
+Download OpenBot Contact
+OpenBot Persistent AI teammates on your own computer. Run Codex, Claude, Gemini, Grok, Muse Code, Pi or your own model with the plans you already pay for.
+Download OpenBot
+Product
+Download
+News
+Guides
+Marketplace
+Changelog
+Teams
+Pricing
+Contact
+Brand
+Source code
+License
+Privacy policy
+Terms
+Commercial license
+DPA
+CLA
+Cookie settings
+Resources
+Documentation
+Troubleshooting
+Status
+Self-hosted server
+Architecture
+Contributing
+Codex
+Claude Code
+Discord
+Providers
+Claude Code
+Codex
+Gemini
+Grok
+Cursor
+OpenCode
+Cline
+Ollama and LM Studio
+All providers
+Compare
+OpenBot vs Grok Bot
+OpenBot vs Hermes Agent
+OpenBot vs Muse
+OpenBot vs OpenClaw
+OpenBot vs Claude Cowork
+OpenBot vs ChatGPT dots
+OpenBot vs Manus
+OpenBot vs Devin
+OpenBot vs Paperclip
+OpenBot vs Viktor
+OpenBot vs Instinct
+Best AI agent apps
+All comparisons
+© 2027 Synthetify Labs, All rights reserved.
+Available for macOS, Windows, Linux, iOS and Android Made with in Poland

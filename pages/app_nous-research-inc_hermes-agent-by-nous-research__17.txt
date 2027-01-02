@@ -1,0 +1,152 @@
+URL: https://hermesagent.com/docs/user-guide/skills/optional/payments/payments-stripe-link-cli
+FINAL: https://hermesagent.com/docs/user-guide/skills/optional/payments/payments-stripe-link-cli
+STATUS: 200
+TITLE: Stripe Link Cli — Agent payments via Stripe Link — cards, SPT, approvals | Hermes Agent
+FETCHED: 2027-01-02T12:15:40.788Z
+
+Stripe Link Cli — Agent payments via Stripe Link — cards, SPT, approvals | Hermes Agent
+Skip to Content Hermes Agent
+Hermes Agent
+Search ⌘ K
+Docs Skills Plugins Download Discord User Stories & Use Cases Browse the Marketplace Getting Started
+Using Hermes
+Features
+Messaging Platforms
+Integrations
+Guides & Tutorials
+Developer Guide
+Reference
+Compare Hermes Agent
+English
+On this page
+Copy Markdown Open in AI
+Stripe Link Cli Copy Anchor Link
+Agent payments via Stripe Link — cards, SPT, approvals.
+Skill metadata Copy Anchor Link
+Source
+Optional — install with hermes skills install official/payments/stripe-link-cli
+Path
+optional-skills/payments/stripe-link-cli
+Version
+0.1.0
+Author
+Teknium (teknium1), Hermes Agent
+License
+MIT
+Platforms
+linux, macos
+Tags
+Payments , Stripe , Link , Checkout , MPP
+Related skills
+stripe-projects
+Reference: full SKILL.md Copy Anchor Link
+info
+The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
+Stripe Link CLI Skill Copy Anchor Link
+Wraps @stripe/link-cli so Hermes can complete purchases on the user&#x27;s behalf using one-time-use virtual cards or Shared Payment Tokens (SPT). Every spend is gated by an in-app approval in the Link mobile/web app — Hermes cannot self-approve.
+US-only at the moment (Link account requirement). Windows is not supported by the upstream CLI — this skill is gated [linux, macos] .
+When to Use Copy Anchor Link
+Trigger phrases:
+"buy X", "pay for X", "make a purchase", "complete checkout"
+"get me a card", "I need a payment method"
+"log in to Link", "connect my Link wallet"
+HTTP 402 response from a merchant API with www-authenticate: ... method="stripe"
+If the user wants a paid API call (HTTP 402, no checkout form), the card path is wrong — use SPT via this same skill, or install the pay plugin ( hermes plugins install pay ) for x402/MPP payments.
+Prerequisites Copy Anchor Link
+Node.js 20+ available on PATH ( node --version )
+US-based (Link account requirement)
+The Link account, payment method, and spend-approval app do NOT need to be set up before Hermes attempts to pay — the CLI walks the user through them on first run:
+A Link account at https://app.link.com — created/linked during first link-cli auth
+At least one payment method — added during first run at https://app.link.com/wallet
+The Link mobile/web app — opened to approve the first spend request when it&#x27;s made
+No env vars required — auth state is stored locally by the CLI under its own config directory.
+Install Copy Anchor Link
+Install once, globally:
+Copy Text
+npm install -g @stripe/link-cli
+Or invoke ad-hoc via npx @stripe/link-cli . The skill below uses the installed link-cli form.
+How to Run Copy Anchor Link
+All commands run through the terminal tool. The CLI auto-detects non-TTY callers and emits compact toon output by default — fine for the model. Pass --format json if a step needs structured fields.
+Discover commands: link-cli --llms-full .
+Get a command&#x27;s schema before invoking: link-cli <command> --schema .
+Procedure Copy Anchor Link
+1. Check / establish auth Copy Anchor Link
+Copy Text
+link-cli auth status
+If not authenticated, log in with a clear client name (this label shows in the user&#x27;s Link app):
+Copy Text
+link-cli auth login --client-name "Hermes" --interval 5 --timeout 300
+The --interval / --timeout form polls inline so the agent doesn&#x27;t need to manage a _next step. Print the verification URL + phrase to the user and wait for the CLI to return.
+Do not proceed past this step until auth status confirms login.
+2. Evaluate the merchant before creating a spend request Copy Anchor Link
+Decide the credential type:
+Merchant surface
+--credential-type
+Standard web checkout form / Stripe Elements
+card (default)
+Returns HTTP 402 with method="stripe" in www-authenticate
+shared_payment_token
+Returns HTTP 402 without method="stripe"
+unsupported — stop
+For 402 responses, do NOT decode the challenge manually. Pass the raw header:
+Copy Text
+link-cli mpp decode --challenge &#x27;<full WWW-Authenticate header>&#x27;
+This validates the challenge and extracts the network ID + decoded request body.
+3. List payment methods + shipping Copy Anchor Link
+Copy Text
+link-cli payment-methods list
+link-cli shipping-address list
+Use the first entry unless the user specifies otherwise. The id from payment-methods list is the --payment-method-id in the next step.
+4. Create the spend request Copy Anchor Link
+Confirm the final total with the user before issuing this command. Amounts are in cents.
+Copy Text
+link-cli spend-request create \
+--payment-method-id <pm_id> \
+--merchant-name "<name>" \
+--merchant-url "<url>" \
+--context "<one sentence: what is being purchased and why>" \
+--amount <cents> \
+--line-item "name:<item>,unit_amount:<cents>,quantity:1" \
+--total "type:total,display_text:Total,amount:<cents>" \
+--request-approval
+For MPP merchants add --credential-type shared_payment_token .
+--request-approval pings the user&#x27;s Link app and polls until they approve or deny. The CLI exits non-zero on deny / timeout.
+5. Retrieve the credential — SECURELY Copy Anchor Link
+Do not print card details to stdout. Use --output-file so the PAN never enters the agent&#x27;s transcript or logs:
+Copy Text
+link-cli spend-request retrieve <lsrq_id> \
+--include card \
+--output-file ~/.hermes/cache/scratch/link-card.json \
+--format json
+The file is written with 0600 perms; stdout shows only redacted fields (brand, last4, expiry) plus a card_output_file path.
+6. Use the credential Copy Anchor Link
+For web checkout: hand the file path to the user, OR pass it to a browser-driving tool that fills the form directly from disk. Never read_file or cat the card file into the agent&#x27;s reasoning context.
+For MPP merchants:
+Copy Text
+link-cli mpp pay <merchant-url> \
+--spend-request-id <lsrq_id> \
+--method POST \
+--data &#x27;<json body>&#x27;
+7. Clean up Copy Anchor Link
+Delete the card file as soon as the purchase is done:
+Copy Text
+rm -f ~/.hermes/cache/scratch/link-card.json
+Optional: run as an MCP server instead Copy Anchor Link
+@stripe/link-cli --mcp exposes the same commands as MCP tools over stdio. To register it with Hermes&#x27; native MCP:
+Copy Text
+hermes mcp add stripe-link --command "npx" --args "@stripe/link-cli --mcp"
+Then hermes mcp list should show stripe-link . The same approval rules apply — MCP doesn&#x27;t bypass the Link app approval step.
+Pitfalls Copy Anchor Link
+US-only. Outside the US, auth login will fail. Tell the user, don&#x27;t keep retrying.
+Card PAN must never enter agent context. Use --output-file every time. If you&#x27;ve already retrieved without it, immediately link-cli auth logout is not enough — the card is one-time-use but rotate hygiene matters.
+--request-approval blocks until the user acts. If the user is asleep, the CLI will hit its timeout. Set expectations.
+Multi-step _next commands. Some commands return _next.command that must be executed to continue. When in doubt, prefer the inline-polling flags ( --interval / --timeout ).
+Output format defaults to toon in non-TTY mode. Fine for prose, but if a downstream step needs to parse a specific field, pass --format json .
+Don&#x27;t default to card . The merchant-evaluation step (Section 2) exists because picking the wrong credential type fails the purchase silently or leaks more data than needed.
+Verification Copy Anchor Link
+Copy Text
+link-cli --version && link-cli auth status
+Exit code 0 means installed and logged in.
+Edit on GitHub
+On this page
+Skill metadata Reference: full SKILL.md When to Use Prerequisites Install How to Run Procedure 1. Check / establish auth 2. Evaluate the merchant before creating a spend request 3. List payment methods + shipping 4. Create the spend request 5. Retrieve the credential — SECURELY 6. Use the credential 7. Clean up Optional: run as an MCP server instead Pitfalls Verification

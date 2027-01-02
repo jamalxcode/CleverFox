@@ -1,0 +1,192 @@
+URL: https://chatnova.com/pricing
+FINAL: https://chatnova.com/pricing
+STATUS: 200
+TITLE: Nova - AI Chatbot
+FETCHED: 2027-01-02T12:13:13.928Z
+
+Platform
+Models
+AI Store
+Pricing
+Download
+Blog
+Log in
+Sign up
+Pricing
+Individual
+Team & Enterprise
+Free
+Get started with Nova
+$0
+Free for everyone
+Get Started
+Limited access to GPT-5.6 Luna
+Limited messages
+Basic web search
+File Upload
+Image Generation
+Chat with images, PDFs & Excel files
+Deep Research
+Voice Mode
+Projects
+Canvas Mode
+Memory & Context
+Advanced AI tools
+Premium AI models
+Pro
+Get started with Nova
+$29.99
+1 week trial for $1.99, then $29.99 billed monthly
+Get Pro
+Everything in Free, plus:
+Access to all premium AI models, including OpenAI GPT-6.3 Astra, Anthropic Claude Opus 5.5, Google Gemini 4 Carbon, and more
+Higher message and file upload limits
+Image creation with 10+ AI image models
+Chat with images, PDFs & Excel files
+Advanced web search
+Deep Research & Agent Mode
+Memory & Context
+Create Docs, Slides & Sheets
+Early access to new features
+Limits apply
+Max
+Get the most out of Nova
+From $69.99
+Per person billed monthly
+Coming Soon
+Everything in Pro, plus:
+Up to 10× higher usage limits than Pro
+Access to the most capable reasoning models
+Unlimited basic model usage*
+Unlimited file uploads*
+Faster and higher-volume image generation
+Maximum Deep Research & Agent Mode limits
+Maximum Memory & Context
+Highest output limits for all tasks
+Priority access during peak usage
+Early access to advanced capabilities
+Unlimited subject to abuse guardrails. Learn more
+Prices shown don't include applicable tax. Usage limits apply.
+Compare Plan Features
+Unlock advanced AI models, media generations, and premium features
+Free
+$0/Month
+Current Plan
+Pro
+$29.99/month
+Upgrade
+AI Chat Basic Models
+Usage Limits
+Usage Limits
+Extended
+Auto
+GPT-5.6 Luna
+GPT-4o Mini
+GPT-4.1 Mini
+GPT-5.4 Mini
+GPT-5 Mini
+GPT-5 Nano
+Grok 4 Fast
+Gemini 2.5 Flash
+Claude 3.5 Haiku
+Claude 4.5 Haiku
+AI Chat Advanced Models
+Usage Limits
+Limited
+Extended
+GPT-4o
+GPT-4.1
+GPT-5
+GPT-5.2
+GPT-5.3
+GPT-5.4
+GPT-5.5
+GPT-5.6 Sol
+GPT-5.6 Terra
+Grok 4.20
+Grok 4.5
+Gemini 2.5 Pro
+Gemini 3 Pro
+Gemini 3.1 Pro
+Gemini 3.1 Pro
+Gemini 3.6 Flash
+Claude Sonnet 4.6
+Claude Opus 4.6
+Claude Opus 4.8
+Claude Opus 5
+Claude Sonnet 5
+Claude fable 5
+DeepSeek V4 Flash
+DeepSeek V4 Pro
+AI Image Generation
+Usage Limits
+Up to 240 Images / Month
+Supported Models
+Auto
+Seedream 4.0
+Nano Banana
+Ideogram 3.0
+Qwen Image
+Qwen Image Edit
+Flux Kontext Pro
+Features
+Web Search & Advanced Skills
+Extended
+Chat with PDF files
+Extended
+Multi-Model Answer Comparison
+Advanced Models
+Canvas Mode
+Full Access
+Ask PDF
+Extended
+Projects
+Up to 10
+Summarize Webpage
+File Uploads over 10
+Text-to-Speech
+YouTube Summarizer
+Full Platform Support
+Frequently Asked Questions
+How do I access the AI models?
+Which AI models are available on Nova?
+What is your refund policy?
+How does billing work?
+How does billing work across different platforms?
+Can I cancel my subscription?
+Can I upgrade or downgrade my subscription?
+Is my data secure?
+Still Deciding? Start Free.
+No credit card required. Upgrade anytime.
+Get Started Free
+Contact Sales
+The World's Leading AI Models. In One Place.
+English
+Features
+Model Library
+Fact-check
+Unified Memory
+Learn
+Model Catalog
+Leaderboard
+Contact
+Solutions
+For Individuals
+For Businesses
+Models
+All models
+GPT
+Claude
+Gemini
+Grok
+Deepseek
+Compare
+ChatGPT Alternative
+Claude Alternative
+Gemini Alternative
+Grok Alternative
+Terms of Service
+Privacy Policy
+Refund Policy
+Privacy Choices
+Nova provides access to third-party AI models via APIs. We are not affiliated with, endorsed by, or the owners of these models.

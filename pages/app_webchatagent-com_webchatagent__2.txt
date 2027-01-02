@@ -1,0 +1,210 @@
+URL: https://webchatagent.com/features/live-chat
+FINAL: https://webchatagent.com/features/live-chat
+STATUS: 200
+TITLE: AI Live Chat Automation with Human Takeover | WebChatAgent
+FETCHED: 2027-01-02T12:14:18.768Z
+
+AI Live Chat Automation with Human Takeover | WebChatAgent
+WebChatAgent _
+Product Channels
+Website Chatbot Answers website questions from your content
+AI phone assistant Answers calls around the clock
+Chat inside the page Chat right beside the product
+WhatsApp Business Automates conversations through WhatsApp Business
+Instagram Connect an Instagram account and the chatbot answers direct messages automatically.
+Facebook Messenger Connect a Facebook Page and the chatbot answers Messenger messages sent to that Page.
+Email Assistant Write, organize and follow up on emails in one workspace.
+Capabilities
+Live chat Helps visitors directly in chat
+AI Product Advisor Recommends suitable products in conversation
+Buttons for links, WhatsApp, Calendly Keeps key actions beside chat
+Engage visitors automatically Starts conversations at the right moment
+Tools Runs tasks directly inside chat
+Knowledge & connections
+AI Team Wiki Shares team knowledge through AI
+Internal knowledge Finds answers across internal sources
+Connect shop, CRM, and systems Connects external data sources securely
+Integrations Connects your most important systems
+Zapier Launches Zapier workflows from conversations
+Claude & ChatGPT Answers questions about your chatbot inside Claude and ChatGPT
+Put it live
+Any website Paste two lines of code, also on Shopify, Wix or Webflow
+WordPress Plugin Ready-made plugin, no code needed
+TYPO3 Extension Ready-made extension, no code needed
+View all features
+Solutions Chatbot for your industry
+AI chatbot for medical practices
+AI chatbot for hotels
+AI chatbot for law firms
+AI chatbot for tax advisory firms
+AI chatbot for online shops
+AI chatbot for trade businesses
+AI chatbot for car repair shops
+AI chatbot for real estate agents
+AI chatbot for property management
+Phone assistant for your industry
+Phone Assistant for Restaurants
+Phone Assistant for Law Firms
+Phone Assistant for Car Dealerships
+Phone Assistant for Pharmacies
+Phone Assistant for Hotels
+Phone Assistant for Medical Practices
+Phone Assistant for Auto Repair Shops
+Phone Assistant for Trades
+Phone Assistant for Real Estate Agents
+Phone Assistant for Tax Advisors
+White-Label Platform
+Overview Sell chatbots and phone assistants under your own brand
+How it works Pick a plan, connect your domain, add clients
+Pricing from €29 plus VAT · businesses only
+Partner inquiry We usually reply within one business day
+Built for
+Agencies Offer chatbots as your own client service
+Hosting providers Add AI assistants to your hosting packages
+Software vendors A chatbot under your brand next to your software
+IT service providers Sell an AI assistant to clients you already serve
+Security Privacy and security
+How we protect your data Servers, encryption and backups at a glance
+Chatbots and the GDPR Every data route with provider and location
+Read the DPA The data processing agreement, readable upfront
+Pricing
+Help Help
+How It Works Explains setup and daily use
+Documentation Documents every dashboard setting and workflow
+Frequently Asked Questions
+Tutorials Teaches workflows step by step
+Blog Shares news and practical tips
+News Shows new features with screenshots
+Comparisons Puts product scope, pricing and access side by side
+Affiliate Program Rewards successful referrals with commissions
+Sign in Start for free
+EN
+EN
+Home Features Live chat Live chat with AI. Your team takes over when needed.
+The AI answers simple questions right away. When it gets tricky, you take over with one click. The whole conversation is already there, translated if you like.
+Start Free Now Pricing
+Free, no payment details. Premium features for the first 14 days.
+Watch video 0:36
+The AI handles the simple part
+It answers common questions, takes down contact details and books appointments around the clock. Your team has time for the difficult cases.
+You can step in at any time
+You take over any running conversation with one click. The AI pauses, and you see everything written so far.
+You hear about it at once
+New requests reach you by email or as a notice on your screen. You can answer on a computer or a phone.
+How the handover works
+Four steps from the AI answer to a personal conversation.
+Step 1
+A visitor writes
+They ask in the chat, and the AI answers right away from your content.
+Step 2
+You are told
+For complex requests, WebChatAgent notifies you immediately by email or push.
+Step 3
+You take over
+With one click you are in the conversation. The AI pauses.
+Step 4
+You talk to each other directly
+You reply, send files along and have both sides translated if you like.
+What Makes Our Live Chat Special
+Automatic translation both ways: you write English, the visitor reads German
+Send and receive files in the conversation
+Step into running conversations, even when nobody has asked
+Told at once by email or on your screen
+The whole conversation is kept at the handover
+Works on computer, tablet and phone
+Hours per weekday: outside them the chatbot doesn't offer a person and, if Collect contact details is on, takes the request instead
+Works in the floating chat window and in the inline chat embedded right in your page
+Example: a handover
+The AI starts, a person takes over
+I have a question about my order #12345. Can you help me?
+Of course! Let me connect you with a team member who can assist you right away.
+Your team takes over
+Hi there! I've found your order. How can I help you?
+Frequently asked about Live Chat
+Everything you need to know about handing off chats from the AI chatbot to your team.
+When does the chatbot hand off to a human? In two ways: the visitor clicks “Talk to a person”, or the chatbot notices by itself that someone should join. Your team is told. If nobody answers within the waiting time (normally 5 minutes), the chatbot carries on.
+Does the chatbot ask for name and email before the handover? You decide. Set name and email each to “Required”, “If possible” or “Don't ask”. “If possible” means the chatbot asks once but doesn't insist. That way your team knows who it is talking to.
+How does my team hear about new requests? By email to the recipients you choose (in the paid plans). Anyone with the live chats area open sees new conversations at once. It is best to keep it open during working hours.
+Can I take over a conversation the chatbot is having? Yes. Under live chats you see all running conversations. One click, and the chatbot pauses. When you finish your part, it answers the next messages itself again.
+Can I see what was written before? Yes, the whole conversation with all AI answers. The visitor simply keeps writing and does not have to repeat anything.
+What happens when nobody is available? You set a waiting time: 1 to 60 minutes or no limit, 5 minutes by default. If nobody joins in that time, the chatbot answers again. You can also set hours per weekday when someone is available. Outside those hours the chatbot doesn't offer a person. If Collect contact details is on, it takes the request instead.
+Does live chat also work in the embedded inline chat? Yes. Handing over to your team works in the floating chat window and in the inline chat you embed right in a page, for example next to a product. The visitor stays on your page.
+Which plan includes Live Chat? Human chat takeover requires Standard or above; full Live Chat requires Premium or Enterprise. The 14-day Premium trial includes both.
+Show all questions
+Explore related features
+All features work together as one complete suite for AI chatbots and live chat.
+Appointments, contacts, feedback
+Booking appointments, taking down contact details, collecting feedback: the chatbot can do it out of the box.
+Learn more Buttons and forms in the chat
+Links, WhatsApp, Calendly or your own form as a button right in the chat window.
+Learn more Engage visitors automatically
+Your chatbot gets in touch at the right moment, for example when someone has been on the pricing page for a while or is about to leave.
+Learn more
+See all features in the pricing table
+Ready? Create your first AI chatbot.
+Enter the address and ask your assistant the first question.
+Website address Create assistant
+Free, no payment details. Premium features for the first 14 days.
+View all features
+WebChatAgent _ AI agents for website chat, WhatsApp, Instagram, Facebook Messenger, email, and phone—for customer service, sales, and internal knowledge.
+We operate in accordance with GDPR.
+Start Free
+Free, no payment details. Premium features for the first 14 days.
+Start Free Trial Pricing
+Features Features
+AI phone assistant
+Live Chat
+Connect shop, CRM, and systems
+Engage visitors automatically
+Tools
+Pricing
+Integrations Integrations
+WhatsApp Business
+Instagram Chatbot
+Facebook Messenger
+Make email easier
+Zapier
+Claude & ChatGPT
+WordPress Plugin
+TYPO3 Extension
+Chatbot API Integration
+Website for your business: sitemostra from the same provider
+Resources Documentation
+Security
+Tutorials
+Blog
+News
+Newsletter
+FAQ
+Affiliate Program
+Solutions AI Team Wiki
+Internal knowledge
+AI Product Advisor
+AI Answering Machine
+Phone Appointment Booking
+Phone Order Taking
+Confluence Chatbot
+Notion Chatbot
+Enterprise White-Label
+Nonprofits & Associations
+Comparisons WebChatAgent vs. Microsoft 365 Copilot
+WebChatAgent vs. Tidio
+WebChatAgent vs. moin.ai
+WebChatAgent vs. Chatbase
+WebChatAgent vs. Zendesk
+WebChatAgent vs. LiveChat
+WebChatAgent vs. Crisp
+WebChatAgent vs. Freshworks
+All comparisons
+Solutions by industry AI chatbot for medical practices
+AI chatbot for hotels
+AI chatbot for law firms
+AI chatbot for tax advisory firms
+AI chatbot for online shops
+AI chatbot for trade businesses
+AI chatbot for car repair shops
+AI chatbot for real estate agents
+AI chatbot for property management
+© 2027 WebChatAgent. All rights reserved.
+Made with in Bielefeld, Germany
+Cookie settings Legal Notice Privacy Policy Terms

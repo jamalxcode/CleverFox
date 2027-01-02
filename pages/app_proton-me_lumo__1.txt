@@ -1,0 +1,417 @@
+URL: https://proton.me/lumo/pricing
+FINAL: https://proton.me/lumo/pricing
+STATUS: 200
+TITLE: Lumo pricing and plans | Proton
+FETCHED: 2027-01-02T12:14:04.822Z
+
+Lumo pricing and plans | Proton Close
+Private AI chat app
+Get
+Features
+Download
+Pricing
+Business
+API
+Discover Proton
+Features
+Lumo AI Security Personalization Image generation Productivity Lumo Code
+Switch from
+ChatGPT Gemini Copilot DeepSeek
+Resources
+Lumo AI news What everyone should know about AI What does AI know about you?
+Pricing
+Compare plans
+Support
+Product support
+Lumo AI
+AI that respects your privacy
+Start a chat (new window)
+Mobile apps
+iOS (new window) Android (new window)
+Desktop apps
+macOS Windows Linux
+Web app
+Open web app (new window)
+All Lumo AI apps
+Scan with your phone to get the app
+Encrypted email Proton Mail VP N Proton VPN (new window) Cloud storage Proton Drive Password manager Proton Pass AI assistant Lumo AI
+Video conferencing Proton Meet Private translation Proton Translate (new window) Private scheduling Proton Calendar Collaborative documents Proton Docs Collaborative spreadsheets Proton Sheets
+Two-factor authenticator Proton Authenticator Bitcoin wallet Proton Wallet Encrypted notes Standard Notes (new window) Hide-my-email aliases SimpleLogin (new window)
+Business
+Proton for Business
+Company
+About us Impact Social media Open source Team Careers We’re hiring Proton Foundation Proton blog Proton homepage
+Change language EN
+Start a chat (new window)
+Sign in
+Open menu
+Every plan keeps your data private
+Choose a plan for everyday chats, getting more done, or building something new. Your conversations are protected by zero-access encryption, so not even Proton can read them.
+Personal Business
+Monthly Yearly
+Free
+Try Lumo
+$0.00
+Get Lumo Free
+No credit card required
+Includes:
+Limited messages and chat history
+Limited skills, projects, and scheduled tasks
+Limited image generation
+Lumo Code
+23% off
+Lumo Basic
+For everyday chats
+$12.99
+$9.99 /month
+Get Lumo Basic
+30-day money-back guarantee
+Everything in Free, and:
+More usage
+More image generation
+More skills, projects, and scheduled tasks
+Billed at $119.88 every 12 months.
+Recommended
+20% off
+Lumo Plus
+For getting more done
+$24.99
+$19.99 /month
+Get Lumo Plus
+30-day money-back guarantee
+Everything in Basic, and:
+2x Basic usage
+Extended image generation
+Maximum skills and projects
+Billed at $239.88 every 12 months.
+20% off
+Lumo Ultra
+For coding and building
+$49.99
+$39.99 /month
+Get Lumo Ultra
+30-day money-back guarantee
+Everything in Plus, and:
+5x Plus usage
+Maximum image generation
+API access with $50 a month credit
+Billed at $479.88 every 12 months.
+20% off
+Lumo Professional
+Private AI for your team
+$14.99
+$11.99 /user per month
+Buy now
+Add on Lumo Professional to any Proton Business plan
+Flexible usage across Lumo
+Maximum skills, projects, and scheduled tasks
+Image generation
+Lumo Code
+API access
+Administrative tools and SSO
+Billed at $143.88 every 12 months.
+Taxes may apply.
+20% off
+Workspace Premium
+Private AI and a complete workspace for your business
+$24.99
+$19.99 /user per month
+Buy now
+Get Lumo Professional with all Proton for Business apps and premium features
+3 TB storage per user
+20 custom email domains
+Secure mail and calendar
+Appointment scheduling
+Cloud storage and file sharing
+Document & spreadsheet editor
+Video meetings, 250 participants
+VPN with ad-blocker and malware protection
+Password manager with team vaults
+Data retention policies
+Billed at $239.88 every 12 months.
+Taxes may apply.
+Compare Lumo plans and pricing
+Monthly Yearly
+Yearly
+Compare our plans
+Proton Free
+Lumo Basic
+$0.00
+Get Lumo Free
+$9.99 /month
+Get Lumo Basic
+Show only differences
+Essentials
+Collapse Essentials features
+Proton Free
+Lumo Basic
+Lumo Lite usage
+Limited
+More usage
+Lumo Max usage
+Limited
+More usage
+Context window
+128K tokens
+256K tokens
+Web, mobile, and desktop apps
+Included
+Included
+Privacy
+Expand Privacy features
+Features
+Expand Features features
+Show only differences
+Compare our plans Features
+Free
+$0.00
+Get Lumo Free
+Lumo Basic
+$9.99 /month
+Get Lumo Basic
+Lumo Plus
+$19.99 /month
+Get Lumo Plus
+Lumo Ultra
+$39.99 /month
+Get Lumo Ultra
+Essentials
+Collapse Essentials features
+Lumo Lite usage
+Limited
+More usage
+2× Basic usage
+5× Plus usage
+Lumo Max usage
+Limited
+More usage
+2× Basic usage
+5× Plus usage
+Context window
+128K tokens
+256K tokens
+256K tokens
+256K tokens
+Web, mobile, and desktop apps
+Included
+Included
+Included
+Included
+Privacy
+Expand Privacy features
+Zero-access encrypted
+Included
+Included
+Included
+Included
+No model training on your conversations
+Included
+Included
+Included
+Included
+No ads
+Included
+Included
+Included
+Included
+Features
+Expand Features features
+Web search
+Included
+Included
+Included
+Included
+Dictation
+Included
+Included
+Included
+Included
+Connectors
+Included
+Included
+Included
+Included
+Memory
+Included
+Included
+Included
+Included
+Creations
+Included
+Included
+Included
+Included
+Data visualization
+Included
+Included
+Included
+Included
+Image generation
+Limited
+More
+Extended
+Maximum
+Skills
+Limited
+More
+Maximum
+Maximum
+Projects
+Limited
+More
+Maximum
+Maximum
+Scheduled tasks
+Limited
+More
+Extended
+Maximum
+Lumo Code
+Included
+Included
+Included
+Included
+Lumo API
+Not included
+Not included
+Not included
+Included
+Monthly API credits
+Not included
+Not included
+Not included
+$50
+Confidential AI for teams and businesses
+Drive innovation without compromise with Lumo for Business.
+Lumo for Business
+Best Inventions of 2025 Special Mention
+Frequently asked questions
+Is Lumo free to use?
+View details
+Yes. You can start chatting without creating a Proton account. The Free plan includes limited usage and image generation, with access to skills, projects, and scheduled tasks. Paid plans offer higher allowances. Every plan has the same privacy protections: we never use your conversations to train AI models or serve personalized ads.
+What’s the difference between Basic, Plus, and Ultra?
+View details
+Basic is designed for everyday chats. Plus gives you more room for productivity, including working with connected apps and files. Ultra is built for coding and development, with API access to bring Lumo into your own tools and workflows. Each tier includes everything in the plan below it, with higher usage allowances. See the comparison table above for what each plan includes.
+Which plans include Lumo Code?
+View details
+Lumo Code is available on all Lumo plans, including Free. It requires an API key, which you can access through Lumo Ultra, Lumo business plans, or Proton Visionary. You can also bring your own from another supported provider.
+Does Lumo have usage limits?
+View details
+Yes. Each plan has usage limits, with higher allowances on paid plans. How much you can do depends on the length of your conversations, the files you upload, and the features you use. AI is evolving quickly, and we’re still learning how people use Lumo’s new capabilities. We may adjust allowances over time as we find the right balance for each plan, so we can keep Lumo reliable and deliver good value.
+How do I get Lumo API access?
+View details
+Lumo API access is included with Lumo Ultra, Lumo business plans, and Proton Visionary. To create an API key, open Lumo on web or desktop and select API in the sidebar. You can use the key with Lumo Code or your own software. Your API requests are never used to train models.
+Are business plans available?
+View details
+Yes. Lumo Professional gives teams private AI with centralized account management. It’s also included in Proton Workspace Premium alongside other Proton business tools. Your company’s conversations are never used to train models, and saved chat history is protected with zero-access encryption, so even Proton can’t read it.
+Can I change or cancel my plan?
+View details
+Yes. You can upgrade, downgrade, or cancel your subscription through your account settings. If you cancel, you’ll retain access to your paid plan until the end of your current billing period. Moving to a lower tier changes the features and usage allowances available to you.
+Privacy by default
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+(new window)
+Proton AG Route de la Galaise 32
+1228 Plan-les-Ouates
+Geneva, Switzerland
+Products Proton Mail
+Proton Calendar
+Proton Drive
+Proton VPN (new window)
+Proton Pass
+Proton Wallet
+Proton Docs
+Proton Sheets New
+Proton Authenticator
+Proton Meet New
+Proton Translate (new window) New
+Lumo AI
+Standard Notes (new window)
+Simple Login (new window)
+Proton for Business
+Pricing
+Switch to Proton
+Products
+Proton Mail
+Proton Calendar
+Proton Drive
+Proton VPN (new window)
+Proton Pass
+Proton Wallet
+Proton Docs
+Proton Sheets New
+Proton Authenticator
+Proton Meet New
+Proton Translate (new window) New
+Lumo AI
+Standard Notes (new window)
+Simple Login (new window)
+Proton for Business
+Pricing
+Switch to Proton
+Privacy Password generator
+Username generator
+Tor
+Open source
+Student discount
+Special reports
+Proton vs. competitors
+Privacy
+Password generator
+Username generator
+Tor
+Open source
+Student discount
+Special reports
+Proton vs. competitors
+Company About us
+Team
+Impact
+Proton Foundation
+Careers We’re hiring
+Shop (new window)
+Donate
+Blog
+Company
+About us
+Team
+Impact
+Proton Foundation
+Careers We’re hiring
+Shop (new window)
+Donate
+Blog
+Connect Social media
+Help and support
+Partners and affiliates
+Referral program
+Press and media
+Contact us
+Connect
+Social media
+Help and support
+Partners and affiliates
+Referral program
+Press and media
+Contact us
+English
+System status (new window)
+Report abuse
+Report a problem
+Report a security issue
+Request a feature (new window)
+English
+Privacy Policy
+Terms & conditions
+Transparency report
+© 2026 Proton AG. All rights reserved.

@@ -1,0 +1,405 @@
+URL: https://webchatagent.com/pricing
+FINAL: https://webchatagent.com/pricing
+STATUS: 200
+TITLE: Pricing &amp; Plans | GDPR Chatbot from €19&#x2F;mo | WebChatAgent
+FETCHED: 2027-01-02T12:14:18.118Z
+
+Pricing & Plans | GDPR Chatbot from €19&#x2F;mo | WebChatAgent
+WebChatAgent _
+Product Channels
+Website Chatbot Answers website questions from your content
+AI phone assistant Answers calls around the clock
+Chat inside the page Chat right beside the product
+WhatsApp Business Automates conversations through WhatsApp Business
+Instagram Connect an Instagram account and the chatbot answers direct messages automatically.
+Facebook Messenger Connect a Facebook Page and the chatbot answers Messenger messages sent to that Page.
+Email Assistant Write, organize and follow up on emails in one workspace.
+Capabilities
+Live chat Helps visitors directly in chat
+AI Product Advisor Recommends suitable products in conversation
+Buttons for links, WhatsApp, Calendly Keeps key actions beside chat
+Engage visitors automatically Starts conversations at the right moment
+Tools Runs tasks directly inside chat
+Knowledge & connections
+AI Team Wiki Shares team knowledge through AI
+Internal knowledge Finds answers across internal sources
+Connect shop, CRM, and systems Connects external data sources securely
+Integrations Connects your most important systems
+Zapier Launches Zapier workflows from conversations
+Claude & ChatGPT Answers questions about your chatbot inside Claude and ChatGPT
+Put it live
+Any website Paste two lines of code, also on Shopify, Wix or Webflow
+WordPress Plugin Ready-made plugin, no code needed
+TYPO3 Extension Ready-made extension, no code needed
+View all features
+Solutions Chatbot for your industry
+AI chatbot for medical practices
+AI chatbot for hotels
+AI chatbot for law firms
+AI chatbot for tax advisory firms
+AI chatbot for online shops
+AI chatbot for trade businesses
+AI chatbot for car repair shops
+AI chatbot for real estate agents
+AI chatbot for property management
+Phone assistant for your industry
+Phone Assistant for Restaurants
+Phone Assistant for Law Firms
+Phone Assistant for Car Dealerships
+Phone Assistant for Pharmacies
+Phone Assistant for Hotels
+Phone Assistant for Medical Practices
+Phone Assistant for Auto Repair Shops
+Phone Assistant for Trades
+Phone Assistant for Real Estate Agents
+Phone Assistant for Tax Advisors
+White-Label Platform
+Overview Sell chatbots and phone assistants under your own brand
+How it works Pick a plan, connect your domain, add clients
+Pricing from €29 plus VAT · businesses only
+Partner inquiry We usually reply within one business day
+Built for
+Agencies Offer chatbots as your own client service
+Hosting providers Add AI assistants to your hosting packages
+Software vendors A chatbot under your brand next to your software
+IT service providers Sell an AI assistant to clients you already serve
+Security Privacy and security
+How we protect your data Servers, encryption and backups at a glance
+Chatbots and the GDPR Every data route with provider and location
+Read the DPA The data processing agreement, readable upfront
+Pricing
+Help Help
+How It Works Explains setup and daily use
+Documentation Documents every dashboard setting and workflow
+Frequently Asked Questions
+Tutorials Teaches workflows step by step
+Blog Shares news and practical tips
+News Shows new features with screenshots
+Comparisons Puts product scope, pricing and access side by side
+Affiliate Program Rewards successful referrals with commissions
+Sign in Start for free
+EN
+EN
+Home Pricing Compare Plans
+Find the right plan for your business. See all features side by side.
+Start Free Now View all features
+Free, no payment details. Premium features for the first 14 days.
+Businesses only · all prices exclude tax
+Save up to 14% Monthly Yearly
+Swipe to compare plans
+Compare all features
+Free
+€0
+Start Free
+Basic
+€19
+Billed yearly
+€204
+Get Started
+Recommended
+Standard
+€35
+Billed yearly
+€360
+Get Started
+Premium
+€85
+Billed yearly
+€876
+Get Started
+Enterprise
+Contact us
+Contact us
+Basics
+AI Agents
+1
+2
+4
+10
+Custom
+Team Members
+—
+—
+3
+10
+Custom
+Messages/month
+70
+350
+2,500
+6,000
+Custom
+Domains
+1
+3
+5
+10
+Custom
+Knowledge Sources
+Knowledge capacity (characters)
+100K
+2M
+10M
+25M
+100M
+Upload per file
+1 MB
+5 MB
+10 MB
+50 MB
+Custom
+Auto re-indexing
+—
+—
+3/7/30 days
+daily/3/7/30 days
+Custom
+Confluence & Notion
+—
+—
+—
+Connected folders (SharePoint, Google Drive, Nextcloud and SFTP)
+—
+—
+—
+AI text optimization
+—
+—
+AI auto-filename & category
+—
+Chatbot Features
+Human Takeover
+—
+—
+Live Chat
+—
+—
+—
+Proactive Triggers
+—
+—
+Basic
+with AI responses
+with AI responses
+API Connectors
+—
+—
+AI Chat File Upload
+—
+—
+—
+Action Bar & Form Builder
+—
+—
+Custom design with AI
+—
+—
+Auto-translate Widget
+—
+Hide Branding
+—
+—
+Integrations
+WhatsApp Business
+—
+—
+—
+Facebook Messenger
+—
+—
+—
+Instagram direct messages
+—
+—
+—
+Email assistant
+—
+—
+—
+AI phone assistant
+—
+—
+€0.29/min
+€0.22/min
+€0.22/min
+Free phone minutes (one time)
+—
+—
+15 min
+30 min
+60 min
+MCP Server
+—
+Custom
+Connect Claude & ChatGPT
+—
+AI Team Wiki
+—
+—
+Extras
+Feedback, Questions & Leads Tools
+—
+Kanban Board
+—
+—
+SAML/SSO
+—
+—
+—
+—
+Support
+Support
+—
+Email support (up to 7 business days)
+Email support (3-4 business days)
+Priority email support (8-48 hours)
+SLA & priority support
+Still not sure? Start free and upgrade when you're ready.
+Start Free Contact us for Enterprise
+Monthly plans cancel monthly. Upgrade or downgrade anytime.
+A question and the AI’s answer count as 2 messages together. Some AI models and attachments count more.
+All listed prices are net, plus VAT. For businesses only.
+Clubs and non-profit organizations receive 30% off Standard and Premium. Learn more
+Phone credit
+You only pay for the time on the phone.
+From the Standard plan, no base fee. You top up credit and every call is billed to the second. Whatever you don't use stays yours.
+With the Standard plan
+€0.29 /minute
+Up to 2 calls at the same time
+15 free minutes to start, one time only
+With the Premium plan
+€0.22 /minute
+Up to 3 calls at the same time
+30 free minutes to start, one time only
+Billed per second, not in whole minutes
+Phone answers don't count as chatbot messages
+Free test call in the browser, 5 minutes per day
+Get started
+Do the maths: what does your phone cost per month?
+Call minutes per month min
+Standard plan
+€34.80
+Up to 2 calls at the same time
+Premium plan
+€26.40
+Up to 3 calls at the same time
+An employee for the same minutes
+Handles only one call at a time. For 3 calls at once you would need 3 employees.
+€90
+You save €55.20 a month
+Call costs only, net. Your plan's monthly fee comes on top, plus €9 a month if you rent a number from us. With your own number via your phone system, that cost goes away.
+Employee: €45 labour cost per hour (wages plus extra costs, German average 2025, Federal Statistical Office). Waiting time between calls is not included, so an employee tends to cost more.
+Your own phone number
+€9 per month, paid from your phone credit
+Top up credit
+€20 / €50 / €100, automatically if you like, as soon as less than €5 is left
+Your own phone system
+Keep your existing number and connect it through your phone system, then there is no number rent
+All prices net plus VAT. Credit is not paid out while the contract runs. After you cancel, we refund the rest on request. Otherwise it only expires after 3 full calendar years without a call or top-up.
+We add the free minutes once per account as soon as you have paid for a Standard, Premium or Enterprise plan. They cover calls only, not the rent of a phone number, and are not paid out. A later plan change does not add more free minutes.
+Where calls are processed: by default the voice AI and the model that writes the answers in the background run on OpenAI. Processing may take place worldwide, including in the USA. With the setting “EU only” both run at Microsoft in the EU data zone.
+How to choose the right plan for your business
+WebChatAgent offers five transparent tiers: Free, Basic (€19), Standard (€35), Premium (€85), and Enterprise. Every plan answers questions from your own content, supports multiple languages, and uses primary hosting in Germany. Plans differ in message volume, AI assistants, team seats, and advanced features.
+Pick the plan that matches your traffic
+The Standard plan at €35 per month fits most growing businesses. It includes personal chat takeover, automatic visitor outreach, and a generous message allowance. Free lets you test how the chatbot answers from your own content without a credit card. Choose your plan using these four questions:
+Chatbots
+How many chatbots do you need? One bot per brand/website is typical. Premium supports up to 10 agents for multiple websites or client projects.
+Messages
+How many monthly chat messages do you expect? Standard covers most growing-business traffic; Premium adds headroom for high-volume support.
+Branding
+Do you need white-label branding? Hiding WebChatAgent branding in the widget starts on Standard; a fully branded platform with custom domain uses the separate monthly White-Label plans.
+Integrations
+Do you need API connectors to push leads into your CRM, HubSpot, or a custom webhook? Available from Standard upwards.
+What counts as a message?
+A message is one chat message, either from the visitor or from the AI. A typical question-and-answer exchange therefore counts as 2 messages. If you run out of included messages, you can top up via add-ons (€12 / 500 messages) without changing your plan. Quotas reset on the first of each month. Attachments count extra against the quota: an image +2, a voice message +3, a document +5 messages. Phone calls don't count as messages: they are paid per minute from your phone credit.
+Monthly vs yearly billing
+Every paid tier is available as monthly or yearly billing. Yearly billing gives you up to 14 % off the monthly price, billed once per year. You can switch between intervals any time from your dashboard, the next invoice is pro-rated automatically.
+EU Compliance
+GDPR, AVG, and data protection
+WebChatAgent is primarily hosted in Germany. A Data Processing Agreement (DPA) is available, and content submitted through WebChatAgent is not used to retrain the underlying AI models. Providers and data routes depend on your configuration.
+Need a signed AV-Vertrag before purchase? It's available for every paid plan, just contact us.
+More about the GDPR chatbot How we protect your data
+Website Chatbot Visitors get answers from your website and documents, with sources when you choose. Add your website, include files if needed, then paste a short piece of code. For agencies and hosting providers
+Agencies & resellers: white-label
+If you sell chatbots to your own clients, the White-Label plans give you a branded platform with custom domain support, client management, and a reseller structure. Small partners can start with White-Label Solo for one client bot and scale later through larger plans or add-ons.
+See White-Label
+Start free, no credit card
+WebChatAgent or Microsoft 365 Copilot?
+Compare document sources, Office integration, employee permissions, channels and the different billing models.
+Open the comparison
+Questions about pricing
+Straight answers about plans, billing, and what's included.
+How much does a chatbot cost? With WebChatAgent you can start free: the free plan includes a fully working AI chatbot for your website. Paid plans start at €19 per month, yearly billing saves up to 14%, and white-label or enterprise setups are quoted individually.
+Is there a free trial? Yes. A Free plan is available without a credit card. Every new account additionally gets 14 days of Premium features so you can experience the full platform before deciding on a plan.
+Do I need a credit card to sign up? No. You can create a Free account with just your email address. A payment method is only requested when you upgrade to a paid plan.
+How are messages counted? One message equals one chat message, whether it comes from the visitor or from the AI. One visitor question plus one AI answer counts as 2 messages. If you need more, you can add €12 / 500-message top-ups without changing your plan. More powerful AI models count for more: at 6×, the question and the reply each count 6 times, so one exchange uses 12 messages instead of 2; you choose the model per bot. Attachments count extra against the quota: an image +2, a voice message +3, a document +5 messages. Phone calls don't count as messages: they are paid per minute from your phone credit.
+Can I upgrade or downgrade later? Yes, at any time from the billing dashboard. Upgrades are immediate and pro-rated; downgrades take effect at the end of the current billing period.
+I pay less than the prices shown here. Will my price go up? Not on its own. Your subscription keeps the price you booked, even after we change the prices on this page. A plan booked at an older, lower price renews at that same price. The current price only applies when you switch to another plan or billing interval, or take out a new subscription after your old one has ended. If we ever change the price of a running subscription, we email you at least 30 days before the renewal, and you can cancel before it takes effect.
+Can I cancel at any time? Yes. You cancel in your account settings, effective at the end of the paid month or year. Your account then continues on the Free plan and your data stays available.
+How much do I save with yearly billing? Yearly billing is up to 14 % cheaper than monthly. You pay once per year. An upgrade applies immediately, a downgrade or cancellation at the end of the paid year. There are no pro-rated refunds.
+Can WebChatAgent support a GDPR-compliant deployment? WebChatAgent provides German primary hosting, a DPA, documented safeguards and selectable EU models. Lawfulness depends on the intended purpose, legal basis, configuration and provider choice.
+Do you offer a white-label version? Yes. White-Label is available as separate reseller and agency plans, including a branded platform, custom domain, custom branding, custom email sender, and client management. See the White-Label page for details.
+Do you offer discounts for non-profits? Yes, registered non-profits and associations receive a 30 % discount on the Standard and Premium plans. Apply via the Discount for Non-Profits page.
+What is the refund policy? We don't refund paid periods, not even pro rata. If you cancel, your plan keeps running until the end of the paid month or year. That's why you can test it free for 14 days first.
+WebChatAgent _ AI agents for website chat, WhatsApp, Instagram, Facebook Messenger, email, and phone—for customer service, sales, and internal knowledge.
+We operate in accordance with GDPR.
+Start Free
+Free, no payment details. Premium features for the first 14 days.
+Start Free Trial Pricing
+Features Features
+AI phone assistant
+Live Chat
+Connect shop, CRM, and systems
+Engage visitors automatically
+Tools
+Pricing
+Integrations Integrations
+WhatsApp Business
+Instagram Chatbot
+Facebook Messenger
+Make email easier
+Zapier
+Claude & ChatGPT
+WordPress Plugin
+TYPO3 Extension
+Chatbot API Integration
+Website for your business: sitemostra from the same provider
+Resources Documentation
+Security
+Tutorials
+Blog
+News
+Newsletter
+FAQ
+Affiliate Program
+Solutions AI Team Wiki
+Internal knowledge
+AI Product Advisor
+AI Answering Machine
+Phone Appointment Booking
+Phone Order Taking
+Confluence Chatbot
+Notion Chatbot
+Enterprise White-Label
+Nonprofits & Associations
+Comparisons WebChatAgent vs. Microsoft 365 Copilot
+WebChatAgent vs. Tidio
+WebChatAgent vs. moin.ai
+WebChatAgent vs. Chatbase
+WebChatAgent vs. Zendesk
+WebChatAgent vs. LiveChat
+WebChatAgent vs. Crisp
+WebChatAgent vs. Freshworks
+All comparisons
+Solutions by industry AI chatbot for medical practices
+AI chatbot for hotels
+AI chatbot for law firms
+AI chatbot for tax advisory firms
+AI chatbot for online shops
+AI chatbot for trade businesses
+AI chatbot for car repair shops
+AI chatbot for real estate agents
+AI chatbot for property management
+© 2027 WebChatAgent. All rights reserved.
+Made with in Bielefeld, Germany
+Cookie settings Legal Notice Privacy Policy Terms

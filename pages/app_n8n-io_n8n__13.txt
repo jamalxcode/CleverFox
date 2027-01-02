@@ -1,0 +1,96 @@
+URL: https://n8n.io/pricing/startup-plan/
+FINAL: https://n8n.io/pricing/startup-plan/
+STATUS: 200
+TITLE: n8n Pricing Startup plan- n8n.io
+FETCHED: 2027-01-02T12:15:47.931Z
+
+n8n Pricing Startup plan- n8n.io
+n8n.io
+Product
+Use cases
+Community
+Enterprise
+Pricing
+216k
+Sign in Get started
+Product
+Use cases
+Community
+Enterprise
+Pricing
+See llms.txt for all machine-readable content.
+Pricing startup plan
+All plans include unlimited users & workflows and every integration. Pricing is based on monthly workflow executions, regardless of complexity.
+Monthly
+Annually
+Startup plan
+Perfect for early-stage start-ups to scale faster with AI workflows.
+333€ 3 3 3 € /mo, billed annually annually
+40K workflow executions with unlimited steps
+Start free trial
+Self-hosted Hosted by n8n?
+This plan includes:
+6 shared project
+SSO, SAML and LDAP
+Admin roles
+Version control
+Different environments
+Scaling options
+Global variables
+30 days of insights
+Forum support
+Deployment options
+The Business plan is currently available only for self-hosted deployments. Check out our n8n Cloud plans if you prefer a hosted setup.
+Billing and cancellation
+Pay monthly or annually, and cancel anytime on your monthly subscription
+Am I eligible?
+Your startup must meet the following criteria:
+</> Fewer than 20 employees
+</> Less than €5M in total funding
+</> You can use the startup discounted plan for one year, or longer if you still meet the requirements.
+Am I eligible?
+Get started
+Sign up now and unlock powerful workflow automation for your start-up!
+Start free trial
+Frequently asked questions
+How do I use my startup discount?
+Subscribe to our startup offer here . You will then receive a license key generated for your instance, which will give you access to all of our Business plan features. You can then enter your license from the Settings in your instance to activate it.
+How do I cancel my discounted Business plan?
+Click on the three-dot menu in the bottom-left corner > Settings
+Go to Usage and plan
+Enter your license key if you have not done so already.
+You should now see a button called Manage Plan
+Click on the link at the end of the page and in the Business plan section (please make sure to use the link for the Business plan and not the one under Start-up plan)
+I can’t activate my license with an error “Activation Failed: Activation key has already been used on this instance”
+If you have trouble activating your license key, try clearing your existing license by running the following command before activating.
+n8n license:clear
+Can I get access to a dedicated support?
+Dedicated support is only available for enterprise customers. However, you can ask questions, share workflows, and learn from others on our community forum .
+Simple enough to understand + sophisticated enough to ship
+Start building
+n8n.io
+Careers Hiring
+Contact
+Press
+Brand guidelines
+Merch
+Docs
+Changelog
+Status
+Education
+AI agent report
+Events
+Partners
+n8n on SAP
+n8n alternatives
+Imprint
+Security
+Privacy
+Legal
+Report a vulnerability
+Twitter/X
+GitHub
+Discord
+Linkedin
+youtube
+© 2026 n8n All rights reserved.

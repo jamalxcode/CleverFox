@@ -1,0 +1,621 @@
+URL: https://apps.apple.com/ke/app/verba-ai-video-editor-captions/id6467481048
+FINAL: https://apps.apple.com/ke/app/verba-ai-video-editor-captions/id6467481048
+STATUS: 200
+TITLE: ‎Verba・AI Video Editor・Captions App - App Store
+FETCHED: 2027-01-02T12:13:41.560Z
+
+‎Verba・AI Video Editor・Captions App - App Store
+Search
+Today
+Games
+Apps
+Arcade
+Platform
+iPhone
+iPad
+Mac
+Watch
+TV
+Verba・AI Video Editor・Captions
+Reel Maker & Teleprompter
+Free · In-App Purchases
+Share
+26 Ratings
+4.9
+Age Rating
+13+ Years
+Chart
+No. 55 Photo & Video
+Developer
+Verba Creative Inc.
+Language
+EN + 11 More
+Size
+634.4 MB
+iPhone, iPad
+Turn ideas into scroll-stopping videos with AI captions, B-roll, voiceovers & image generation. Edit, enhance, and export in high quality. Try it now!
+Verba is an AI-powered video editor and caption generator for short-form video creators who want to record, edit, and publish polished videos faster. Whether you're adding dynamic AI captions, cleaning up background noise, or styling subtitles to match your brand - Verba handles it all in one place.
+Rated 4.9 by creators who say Verba captures audio accurately even in noisy environments, where other apps fall short.
+• Dynamic AI captions - AI auto-generates, positions, and styles subtitles to match your video. 50+ presets, unlimited custom styles.
+• Publish in 1080p or 4K - your content looks sharp on any platform and any screen.
+• Make subtitles yours - 50+ caption presets, custom fonts, colors, animations, and gradient styles to match your brand.
+• Studio-quality audio - Audio Enhancement removes background noise so your voice sounds clear and professional.
+• Reach a global audience - translate your subtitles into 25+ languages with a single tap.
+KEY FEATURES
+Smart Captions
+Verba's AI analyzes every frame of your video and automatically positions, sizes, and styles your subtitles to match the visual context - or take full control with 50+ ready-made presets, custom fonts, colors, animations, gradient text, and background options so subtitles feel like part of your brand. Now with trending presets, a liquid glass effect, and more languages.
+High Resolution Export
+Export every video at 1080p or 4K so your content looks sharp on any platform and any screen.
+Teleprompter
+Record while reading your script on screen. Scrolls at your pace, available in portrait and landscape mode. Plus dual-camera, Bluetooth remote, exposure, and white balance - shoot like a pro.
+Audio Enhancement
+One tap removes background noise and brings your voice to studio-quality clarity - no external mic needed.
+AI Translation
+Translate your subtitles into 25+ languages in one tap and reach audiences worldwide - without re-recording a single word.
+AI Voiceover
+Add a voice to your video without recording. Choose language, style, and pacing - Verba generates the audio and syncs it automatically.
+Beat-Sync Edit
+AI analyzes your audio track and cuts your footage to the beat automatically - perfect for vlog-format content without manual timeline work.
+Clean Speech
+Removes pauses, filler words, and dead air from your talking videos automatically - so every sentence lands clean.
+AI B-Roll
+Never shoot B-roll again - AI generates matching photorealistic footage the moment you say it. Regenerate any shot to get exactly what you imagined.
+Pro Editor Tools
+Pro-level control - masks, blurs, transparency, keyframes, animations, freeze-frame, and cinematic zoom (0.5x-10x, custom curve).
+Download Verba and publish your next video today.
+Q: Can Verba add captions to my video automatically?
+A: Yes - drop in your video and AI generates accurate subtitles in seconds. Works reliably even with background noise or multiple speakers.
+Q: Is Verba built for short-form video?
+A: Yes - Verba is designed for short-form content. It handles AI captions, teleprompter, beat-sync editing, voiceover, and 4K export in one place, optimized for vertical formats.
+Q: Can Verba translate my video captions into other languages?
+A: Yes - AI Translation converts your subtitles into 25+ languages in one tap, so you can reach a global audience without re-recording anything.
+SUBSCRIPTION
+Unlock the full Verba experience - more AI tools, higher export quality, and everything you need to create faster. Start free - no commitment needed. Subscriptions auto-renew unless cancelled at least 24 hours before the end of the current period.
+Privacy Policy: https://static.verba.digital/verba-privacy-policy.pdf
+Terms of Use: https://static.verba.digital/verba-terms-and-conditions.pdf
+Support: support@verba.digital
+more
+Ratings & Reviews
+4.9
+out of 5
+26 Ratings
+What’s New
+Version History
+This update brings smarter AI editing with graphics, easier headline editing, and new ways to set the mood of your videos.
+AI EDIT WITH GRAPHICS
+AI Edit can now add graphics to your videos. Choose a Look for your colours, text, and captions, or describe your own idea. Want to change the result? Just say what you have in mind, and AI Edit will update it.
+ALL YOUR HEADLINES IN ONE TIMELINE
+Headlines no longer hide in thin strips. They now live in one timeline that expands and collapses, making it easier to see and edit all your captions in one place.
+FOOTAGE EFFECTS
+Add effects over your footage to bring more atmosphere and energy to your video. Pick an effect in the editor, place it on your clip, and fine-tune it in just a few taps.
+Thanks for creating with Verba. Enjoy the update!
+3.76.0 22/12/2026
+This update brings more flexibility and personality to your captions.
+MORE CAPTION CONTROL
+You can now convert Smart Captions to Classic Captions, making it easy to fine-tune their look and timing whenever you want more hands-on control.
+NEW CAPTION ANIMATIONS
+Give your words more energy with fresh caption animations. Choose the style that fits your video and make every line feel more engaging.
+Enjoy the update!
+3.75.0 14/12/2026
+This update is all about making your editing experience smoother and more reliable.
+BUG FIXES & PERFORMANCE IMPROVEMENTS
+We fixed some bugs and made the app faster and more stable.
+Thanks for creating with Verba. Enjoy the update!
+3.74.0 07/12/2026
+This update gives you more control over your edits, new ways to start creating, and festive captions for the holiday season.
+FESTIVE WINTER CAPTIONS
+Get ready for winter and Christmas with new classic caption presets designed to add a warm, seasonal touch to your holiday videos.
+BRING TEXT TO LIFE WITH KEYFRAMES
+Make your captions and headlines move exactly how you want. Use keyframes to animate position, zoom, opacity, and masks for smooth, professional-looking motion.
+A FASTER, MORE FLEXIBLE EDITING
+Duplicate clips and overlays with a single tap, then easily reorder your layers from the new Layers screen. It is quicker to experiment, organize your edit, and keep your creative flow going.
+CREATE A VIDEO FROM IMAGES
+Have a story sitting in your photo library? You can now create a new project directly from your photos and turn favorite moments into a video.
+SMOOTHER AND MORE RELIABLE
+Sure, we fixed bugs and improved performance to make Verba faster, smoother, and more stable.
+Thanks for creating with Verba. Enjoy the update!
+3.73.0 30/11/2026
+Verba is ready for your winter and Christmas content, with festive new ways to make every video and image feel special.
+WINTER AND CHRISTMAS BACKGROUNDS
+Give your videos a seasonal glow with snowy scenes, cosy holiday vibes, and more. They are perfect for adding a festive touch to your edits, no matter what the weather looks like outside.
+SEASONAL AI IMAGE PROMPTS
+Create festive visuals in seconds with new winter and Christmas prompts for AI Image. Just choose your favourite, tap "Create image", and let Verba bring the seasonal magic.
+A SMOOTHER EDITING
+We fixed a few bugs and made improvements across the app to make editing feel easier and more intuitive. We are always paying attention to the little things, so you can enjoy the process.
+Thanks for creating with Verba!
+3.72.0 23/11/2026
+Fresh seasonal stickers are here to give your winter videos a little extra magic.
+NEW WINTER STICKERS
+Decorate your videos with four festive sticker packs: Christmas, Potteriana, Snowy, and Winter. Perfect for cozy edits, snowy scenes, and all your seasonal creations.
+BUG FIXES & PERFORMANCE IMPROVEMENTS
+We fixed a few bugs and made Verba faster and more stable, so you can spend less time waiting and more time creating.
+Thanks for creating with Verba. Enjoy the update!
+3.71.0 16/11/2026
+This update is all about making Verba smoother and more reliable.
+BUG FIXES & IMPROVEMENTS
+We fixed a few bugs and fine-tuned performance to keep your editing experience fast, stable, and enjoyable.
+Thanks for creating with Verba!
+3.70.2 09/11/2026
+This update makes exporting your videos smoother and more reliable.
+SMOOTHER EXPORTS
+We improved the export experience to help your finished videos process more smoothly and consistently, so you can create and share with fewer interruptions.
+BUG FIXES & IMPROVEMENTS
+We also fixed a few bugs and made behind-the-scenes improvements to keep Verba running at its best.
+Enjoy the update!
+3.70.1 05/11/2026
+This update gives you more ways to create, a more natural recording experience, and smoother AI-powered editing.
+CREATE ON MORE DEVICES
+Verba is now available on iPad, so you can shoot, edit, and bring your ideas to life on the device that fits your flow.
+MIRRORED TELEPROMPTER RECORDING
+You can now mirror the front camera while recording with the Teleprompter. It makes framing feel more familiar and helps you stay focused on delivering your message naturally.
+SMOOTHER, CLEARER AI EDITING
+AI Edit is now more stable and transparent, so you can better understand what is happening while Verba shapes your footage into a polished video.
+BUG FIXES & PERFORMANCE IMPROVEMENTS
+We squashed a few bugs and fine-tuned performance to keep your creative flow fast, smooth, and reliable.
+Thanks for creating with Verba. Enjoy the update!
+3.70.0 28/10/2026
+This update makes AI Editor much smarter, adds support for image-based projects and improves export stability on iOS 27.2.
+SMARTER AI EDITING
+AI Edit now understands your project better and supports even more creative concepts. With the new prompt mode, you can tell it exactly what you want, giving you more control over every edit while keeping the process quick and easy.
+CREATE WITH IMAGES
+You can now start projects using images, opening up new ways to create stories, slideshows, and eye-catching edits in Verba.
+4K EXPORTS on iSO 27.2
+We fixed an issue that could cause 4K exports to fail on iOS 27.2, so your high-resolution projects export more reliably.
+We hope you enjoy creating with this update!
+3.69.0 14/10/2026
+This update brings more creative freedom to your edits, with powerful animation tools and an easier way to capture cinematic footage.
+LAYER VIDEOS WITH OVERLAYS
+Add a second video on top of your main clip and edit it independently. It is perfect for reactions, tutorials, picture-in-picture effects, and more.
+MORE POWERFUL KEYFRAME ANIMATIONS
+Bring more of your edit to life with keyframes. You can now animate Blur, Volume, Filters, Gradients, Masks, and Color Correction for smoother, more expressive results.
+ONE-TAP GRAPHICS ANIMATIONS
+Make graphics move without setting up keyframes by hand. Choose from ready-made animation presets and add polished motion to your edit in a single tap.
+CINEMATIC TELEPROMPTER RECORDING
+Cinematic mode is now available on the teleprompter recording screen, helping you create beautifully focused videos while staying confidently on script.
+We hope these new tools make your next video even more fun to create!
+3.68.0 05/10/2026
+This update is all about making Verba smoother and more reliable.
+BUG FIXES & IMPROVEMENTS
+We fixed a few bugs and made behind-the-scenes improvements to keep your editing experience running smoothly.
+Thanks for creating with Verba!
+3.67.0 14/09/2026
+This update gives you more freedom when recording, plus a few behind-the-scenes improvements to keep everything running smoothly. Here’s what’s new:
+DUAL CAMERA IN TELEPROMPTER
+You can now record with the front and back cameras at the same time, giving your videos more variety and movement. Give it a try — sometimes one angle just isn’t enough.
+FIXES & IMPROVEMENTS
+We also fixed a few little things behind the scenes to make your experience smoother. Update now and get back to creating.
+Now it’s your turn. Open the app, try DUAL CAMERA and find your best angle.
+3.66.0 02/09/2026
+This update brings major storytelling upgrades to the teleprompter and subtitles, with a little extra visual polish too.
+B-ROLL, BUILT RIGHT IN
+You can now add B-roll while working in the video editor, making it much easier to build a more dynamic video without breaking your flow. It's a smoother way to layer in supporting shots and keep your story moving.
+LIQUID GLASS EFFECT FOR ACTIVE WORD
+Your highlighted active word can now use a new liquid glass effect for a more modern, eye-catching look. It adds a subtle bit of motion and shine that makes captions feel even more alive.
+FRESH SUBTITLE PRESETS
+We added new subtitle presets to give you more styles to choose from, whether you want something clean, bold, or more expressive. It's a quick way to find a look that fits your video without extra tweaking.
+Hope you enjoy the update!
+3.65.0 25/08/2026
+This update focuses on making teleprompter feel a little smoother and more reliable.
+TELEPROMPTER FIXES & IMPROVEMENTS
+We fixed issues, polished rough edges, and made behind-the-scenes improvements to keep editing feeling fast and dependable. Nothing flashy - just a better, more stable experience every time you open Verba.
+Thanks for editing with us!
+3.64.0 17/08/2026
+This update keeps things simple - a smoother, more reliable editing experience all around.
+BUG FIXES & IMPROVEMENTS
+We fixed a handful of issues and made behind-the-scenes improvements to keep Verba feeling fast, stable, and easy to use. Nothing flashy here - just a better experience every time you open the app.
+Thanks for creating with Verba!
+3.63.0 10/08/2026
+This update brings a nicer polish to both the look and feel of editing.
+LIQUID GLASS BACKGROUND
+Captions and Headlines now support the Liquid Glass background.
+SMOOTHER AUDIO EDITING
+You can now add fade-in and fade-out effects to audio tracks for cleaner starts and softer endings. We also made trimming audio much easier.
+BETTER TOOLS, FEWER ROUGH EDGES
+We fixed a lot of bugs in this release and made the app feel more responsive overall. Two of the biggest improvements: Bluetooth microphones now work with Teleprompter, and sliders across the app should feel much smoother and easier to control.
+Thank you for creating with Verba!
+3.62.0 03/08/2026
+This version fixes an issue where recoding a video in the Teleprompter could fail
+3.61.0 23/07/2026
+This update focuses on making Verba feel smoother, faster, and more reliable every time you edit. That means fewer hiccups, faster responses, and a more dependable editing flow from start to finish.
+Thanks for editing with us!
+3.60.0 20/07/2026
+This update focuses on small polish touches that make editing feel smoother and more reliable.
+SMOOTHER EDITING FLOW
+We made a handful of behind-the-scenes improvements to keep things feeling steady as you work. That includes fixes for a caption picker animation glitch and a teleprompter issue, plus general tuning to make the app feel more polished overall.
+CLEARER TOOLS, LESS CONFUSION
+The Clean Speech button now appears disabled when it is not available, like in projects with no captions or image-only edits. We also removed some less popular caption presets to keep the experience cleaner and easier to navigate.
+BETTER SCREEN BEHAVIOR
+We fixed a few interface quirks, including a case where the bottom toolbar could get pushed off screen. We also adjusted AI Image saving from Home so it does not automatically close afterward, making the flow feel more natural.
+Thanks for editing with us - we are always working to make Verba better.
+3.59.0 14/07/2026
+This update brings more motion and control to your edits.
+MEET KEYFRAMES
+You can now animate your content with much more precision using keyframes. Add movement, scale, rotation, and opacity changes at any point in time and the editor will smoothly animate them according to the selected curve. It works with videos, images, and stickers.
+SPEED CONTROL FOR YOUR VIDEOS
+You can now slow down or speed up your videos right in the editor. Whether you want a dramatic slow-motion moment or a faster, punchier pace, it is now easier to shape the feel and timing of your video.
+Hope you have fun creating with this one!
+3.58.0 06/07/2026
+This update is all about helping your videos stand out with more style, more motion, and a little summer energy.
+MATCH THE MOOD WITH COLOR
+You can now color match your video using a selected clip or a reference from your gallery. It works like a custom preset, so if you want to recreate the atmosphere of a favorite film or keep a consistent look across your edits, it is now much easier to do.
+MORE DYNAMIC GRAPHICS
+We added blur and masks for graphics, giving you more ways to make overlays feel polished, layered, and alive. These tools help added elements blend into your edit more naturally and make your videos even more eye-catching in the feed.
+SUMMER CONTENT, READY TO GO
+New summer caption presets, stickers, and AI image prompts are here to help you create that perfect seasonal vibe. Whether you are editing videos or generating summery visuals for carousels and posts, this update makes it quicker to create content that feels timely, fresh, and fun.
+SMOOTHER EVERYDAY EDITING
+We also made lots of small bug fixes and UX improvements across the app. Verba should now feel easier, faster, and more enjoyable to use from start to finish.
+Enjoy the update!
+3.57.0 30/06/2026
+This update focuses on making Verba feel smoother, faster, and more reliable. We fixed a handful of issues behind the scenes and made performance improvements across the app.
+Thanks for creating with Verba!
+3.56.0 23/06/2026
+This update gives you more creative control, so your videos can look and feel even more like you.
+COLOR CORRECTION THAT FEELS JUST RIGHT
+You can now fine-tune your video with colour correction tools like exposure, brightness, contrast, and more. Whether you are fixing tricky lighting or shaping a specific mood, it is now much easier to get the look you want.
+CAPTIONS WITH MORE PERSONALITY
+We added more ways to customise captions, including blur backgrounds for the active word and custom background insets. Small details like these can make captions feel cleaner, more polished, and better matched to your style.
+Thanks for creating with Verba - we are excited to keep making it better for you.
+3.55.0 17/06/2026
+This update is all about making editing faster, more expressive, and a lot more fun.
+ROYALTY-FREE MUSIC & SOUND EFFECTS
+You can now explore a library of trendy royalty-free music and sound effects to give your videos the right vibe. Add more energy, emotion, and polish to every clip - and post with confidence knowing you do not have to stress about copyright issues on social media.
+FRESH CAPTION PRESETS
+We added 20+ new trendy caption presets so you can get polished, attention-grabbing captions in just one tap. It is an easy way to make your videos feel more professional while helping keep viewers locked in.
+DRAG & DROP TIMELINE CONTROL
+A highly requested one is here. If something lands in the wrong spot, you can now quickly drag and drop elements exactly where they should be. It makes editing more flexible, more precise, and saves a lot of time when fine-tuning your timeline.
+DUPLICATE HEADLINES IN A TAP
+When you create a headline style you love, you can now duplicate it instead of rebuilding it from scratch. This makes it much easier to reuse custom-styled headline combos across different parts of your video and keep everything looking consistent.
+BOLDER CAPTION EFFECTS
+We added new caption effects to help your text stand out in more dynamic and creative ways. If you want captions that feel more bold, unique, and full of motion, there is more to play with now.
+SMALL UPGRADES THAT SPEED THINGS UP
+We also added a few quality-of-life improvements to make editing smoother - you can now:
+- favourite text presets and filters for quicker access
+- rotate gradients for more styling control
+- customise smart caption presets with capitalisation.
+On top of that, we fixed many minor bugs to keep everything feeling cleaner and more reliable.
+Enjoy the update!
+3.54.0 08/06/2026
+This update brings smarter AI editing with graphics, easier headline editing, and new ways to set the mood of your videos.
+AI EDIT WITH GRAPHICS
+AI Edit can now add graphics to your videos. Choose a Look for your colours, text, and captions, or describe your own idea. Want to change the result? Just say what you have in mind, and AI Edit will update it.
+ALL YOUR HEADLINES IN ONE TIMELINE
+Headlines no longer hide in thin strips. They now live in one timeline that expands and collapses, making it easier to see and edit all your captions in one place.
+FOOTAGE EFFECTS
+Add effects over your footage to bring more atmosphere and energy to your video. Pick an effect in the editor, place it on your clip, and fine-tune it in just a few taps.
+Thanks for creating with Verba. Enjoy the update!
+more
+Version 3.76.0 22/12/2026
+App Privacy
+App Privacy
+The developer, Verba Creative Inc. , indicated that the app’s privacy practices may include handling of data as described below. This information has not been verified by Apple. For more information, see the developer’s privacy policy .
+To help you better understand the developer’s responses, see Privacy Definitions and Examples .
+Privacy practices may vary based, for example, on the features you use or your age. Learn More
+Data Used to Track You
+The following data may be used to track you across apps and websites owned by other companies:
+Identifiers
+Data Linked to You
+The following data, which may be collected and linked to your identity, may be used for the following purposes:
+Analytics
+Identifiers User ID
+Product Personalisation
+Identifiers User ID
+App Functionality
+User Content Audio Data
+Identifiers User ID
+Other Purposes
+User Content Customer Support
+Data Not Linked to You
+The following data, which may be collected but is not linked to your identity, may be used for the following purposes:
+Third-Party Advertising
+Identifiers Device ID
+Usage Data Advertising Data
+Developer’s Advertising or Marketing
+Identifiers Device ID
+Analytics
+Purchases Purchase History
+Identifiers Device ID
+Usage Data Product Interaction
+Product Personalisation
+Identifiers Device ID
+App Functionality
+Identifiers Device ID
+Other Purposes
+Diagnostics Crash Data
+Performance Data
+Other Diagnostic Data
+The developer, Verba Creative Inc. , indicated that the app’s privacy practices may include handling of data as described below. For more information, see the developer’s privacy policy .
+Data Used to Track You
+The following data may be used to track you across apps and websites owned by other companies:
+Identifiers
+Data Linked to You
+The following data may be collected and linked to your identity:
+User Content
+Identifiers
+Data Not Linked to You
+The following data may be collected but it is not linked to your identity:
+Purchases
+Identifiers
+Usage Data
+Diagnostics
+Privacy practices may vary based, for example, on the features you use or your age. Learn More
+Accessibility
+The developer has not yet indicated which accessibility features this app supports. Learn More
+Information
+Provider
+Verba Creative Inc.
+Size
+634.4 MB
+Category
+Photo & Video
+Compatibility
+Requires iOS 16.1 or later. iPhone
+Requires iOS 16.1 or later.
+iPad
+Requires iPadOS 16.1 or later.
+Apple Vision
+Requires visionOS 1.0 or later.
+Languages
+English and 11 more English, Czech, German, Italian, Japanese, Korean, Polish, Portuguese, Romanian, Slovak, Spanish, Ukrainian
+Age Rating
+13+ 13+
+Learn More
+Infrequent
+Cartoon or Fantasy Violence
+Mature or Suggestive Themes
+Alcohol, Tobacco, Drug Use or References
+Contains
+Advertising
+In-App Purchases
+Yes Verba Pro (Yearly) USD 59.99
+Verba Pro (Monthly) USD 22.99
+Verba Pro (Weekly) USD 11.99
+Verba Premium (Weekly) USD 2.99
+Verba Growth USD 22.99
+Verba Premium (Annual) USD 29.99
+Verba Premium (Monthly) USD 4.99
+Verba Premium (Monthly) USD 4.99
+Verba Pro (Monthly) USD 22.99
+Verba Pro (Weekly) USD 11.99
+Learn More
+Copyright
+© 2026 Verba Creative Inc.
+Privacy Policy
+Supports
+Family Sharing
+Some in-app purchases and subscriptions may be shareable with your family group when Family Sharing is enabled.
+Learn More
+You Might Also Like
+View
+Liro: AI Captions & Subtitles
+Auto Video Editor, Reels Maker
+View
+AI Captions for Video: GARMASH
+Auto Subtitles & Teleprompter
+View
+Unreels: AI Reels Video Editor
+Trending Video Maker & Effects
+View
+Auto Captions: Video Subtitles
+AI Closed Captioning for Reels
+View
+Captions AI for Videos - Dubs
+Teleprompter & Dubbing
+View
+Captions AI: Video Subtitles
+Generator Auto Text Caption
+View
+MULI: Photo Editor & Collages
+Carousels, Fonts, Feed Planner
+View
+Captions for Videos - SubMe AI
+Subtitles maker for Instagram
+View
+SubApp - Captions For Video
+For Social Media
+View
+Cinematic Camera - Plivka
+Photo Video Digicam
+Kenya
+Select a country or region
+Africa, Middle East, and India
+See All
+Algeria
+Angola
+Armenia
+Azerbaijan
+Bahrain
+Benin
+Botswana
+Burkina Faso
+Cameroun
+Cape Verde
+Chad
+Côte d’Ivoire
+Congo, The Democratic Republic Of The
+Egypt
+Eswatini
+Gabon
+Gambia
+Ghana
+Guinea-Bissau
+India
+Iraq
+Israel
+Jordan
+Kenya
+Kuwait
+Lebanon
+Liberia
+Libya
+Madagascar
+Malawi
+Mali
+Mauritania
+Mauritius
+Morocco
+Mozambique
+Namibia
+Niger (English)
+Nigeria
+Oman
+Qatar
+Congo, Republic of
+Rwanda
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Seychelles
+Sierra Leone
+South Africa
+Sri Lanka
+Tajikistan
+Tanzania, United Republic Of
+Tunisia
+Turkmenistan
+United Arab Emirates
+Uganda
+Yemen
+Zambia
+Zimbabwe
+Asia Pacific
+See All
+Afghanistan
+Australia
+Bhutan
+Brunei Darussalam
+Cambodia
+中国大陆
+Fiji
+香港
+Indonesia (English)
+日本
+Kazakhstan
+대한민국
+Kyrgyzstan
+Lao People's Democratic Republic
+澳門
+Malaysia (English)
+Maldives
+Micronesia, Federated States of
+Mongolia
+Myanmar
+Nauru
+Nepal
+New Zealand
+Pakistan
+Palau
+Papua New Guinea
+Philippines
+Singapore
+Solomon Islands
+台灣
+Thailand
+Tonga
+Turkmenistan
+Uzbekistan
+Vanuatu
+Vietnam
+Europe
+See All
+Albania
+Armenia
+Österreich
+Belarus
+Belgium
+Bosnia and Herzegovina
+Bulgaria
+Croatia
+Cyprus
+Czechia
+Denmark
+Estonia
+Finland
+France (Français)
+Georgia
+Deutschland
+Greece
+Hungary
+Iceland
+Ireland
+Italia
+Kosovo
+Latvia
+Lithuania
+Luxembourg (English)
+Malta
+Moldova, Republic Of
+Montenegro
+Nederland
+North Macedonia
+Norway
+Poland
+Portugal (Português)
+Romania
+Россия
+Serbia
+Slovakia
+Slovenia
+España
+Sverige
+Schweiz
+Türkiye (English)
+Ukraine
+United Kingdom
+Latin America and the Caribbean
+See All
+Anguilla
+Antigua and Barbuda
+Argentina (Español)
+Bahamas
+Barbados
+Belize
+Bermuda
+Bolivia (Español)
+Brasil
+Virgin Islands, British
+Cayman Islands
+Chile (Español)
+Colombia (Español)
+Costa Rica (Español)
+Dominica
+República Dominicana
+Ecuador (Español)
+El Salvador (Español)
+Grenada
+Guatemala (Español)
+Guyana
+Honduras (Español)
+Jamaica
+México
+Montserrat
+Nicaragua (Español)
+Panamá
+Paraguay (Español)
+Perú
+St. Kitts and Nevis
+Saint Lucia
+St. Vincent and The Grenadines
+Suriname
+Trinidad and Tobago
+Turks and Caicos
+Uruguay (English)
+Venezuela (Español)
+The United States and Canada
+See All
+Canada (English)
+Canada (Français)
+United States
+Estados Unidos (Español México)
+الولايات المتحدة
+США
+美国 (简体中文)
+États-Unis (Français France)
+미국
+Estados Unidos (Português Brasil)
+Hoa Kỳ
+美國 (繁體中文台灣)
+Copyright © 2027 Apple Inc. All rights reserved.
+Internet Service Terms
+App Store & Privacy
+Cookie Warning
+Support

@@ -1,0 +1,430 @@
+URL: https://apps.apple.com/us/app/askara-ai-bazi-astrology/id6736522720
+FINAL: https://apps.apple.com/us/app/askara-ai-bazi-astrology/id6736522720
+STATUS: 200
+TITLE: ‎Askara: AI BaZi &amp; Astrology App - App Store
+FETCHED: 2027-01-02T12:14:55.166Z
+
+‎Askara: AI BaZi & Astrology App - App Store
+Search
+Today
+Games
+Apps
+Arcade
+Platform
+iPhone
+iPad
+Mac
+Vision
+Watch
+TV
+Askara: AI BaZi & Astrology
+Ziwei Chart & Fortune Reading
+Free · In‑App Purchases · Designed for iPad. Not verified for macOS.
+Share
+Age Rating
+4+ Years
+Category
+Lifestyle
+Developer
+Beijing Magic Joy Technology Co., Ltd.
+Language
+EN + 2 More
+Size
+21 MB
+iPhone, iPad
+Enter your birth details for real-time True Solar Time BaZi & Ziwei Dou Shu charts, ongoing AI insights on love and career, and bespoke 9:16 lucky lock-screen wallpapers.
+Askara — Ancient Eastern Astrology, Reimagined as Conversation
+Start with your birth date, time, and city. Askara calculates an accurate natal chart first, then helps you talk through love, timing, career shifts, and daily choices—turning insights into a custom lucky wallpaper.
+TRUE SOLAR TIME BAZI CHARTS
+Built on an astronomical and calendrical calculation engine, Askara adjusts for True Solar Time and solar terms to compute your Four Pillars, Five Elements balance, and Luck Cycles before interpreting what matters today.
+ZIWEI DOU SHU TWELVE HOUSES
+Generate your full Ziwei Dou Shu natal chart across Self, Career, Wealth, and Relationship palaces, and ask follow-up questions in plain English.
+TAROT & EVERYDAY REFLECTION
+Whenever you face a relationship question or career crossroads, combine traditional wisdom with interactive conversation and reflection.
+REMEMBERS YOU & LOVED ONES
+Askara remembers birth charts, preferences, and context for you and the people you care about—so compatibility checks and yearly updates pick up right where you left off.
+CUSTOM LUCKY LOCK-SCREEN WALLPAPERS
+Need a visual reset? Ask for a custom 9:16 lock-screen wallpaper tailored to your Five Elements, season, or current intention—composed with clean top space for your lock-screen clock.
+ASKARA MEMBERSHIP
+Askara Member unlocks unlimited astrology conversations and monthly custom lucky wallpaper generations, available monthly or yearly. See in-app pricing for details.
+Readings combine calendrical calculations with traditional cultural perspectives and are for entertainment and personal reflection only. Important life decisions remain yours. AI outputs may contain inaccuracies.
+Privacy Policy: https://imagen.hanzhe.com/chatt-privacy-en.html
+Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+more
+Ratings & Reviews
+This app hasn’t received enough ratings or reviews to display an overview.
+What’s New
+Version History
+Askara is now dedicated to Eastern astrology, fortune reading & bespoke lucky wallpapers:
+• Fixed account session migration and update stability issues
+• Simplified Askara Member plan with unlimited readings and monthly wallpaper allowances
+• Improved BaZi & Ziwei interactive charts and direct 9:16 auspicious wallpaper generation
+26.11.21 11/20/2026
+Talk things through, work with documents and reports, and turn ideas into images. Askara can remember what you share, while Pro adds a cloud computer and custom agents.
+26.10.29 10/29/2026
+New in this update: computers
+• Connect a Mac or Windows computer so AI can read files, edit code and run commands.
+• Browse computer files, preview content and view task results from your phone.
+• Use a membership cloud computer without keeping your own computer on.
+26.10.24 10/25/2026
+A refreshed Askara experience:
+• Redesigned conversations and navigation.
+• Configure agents with models and instructions for different tasks.
+• Manage conversation attachments, files and history in one place.
+26.10.20 10/21/2026
+Bug fix
+26.02.20 02/28/2026
+bug fix
+25.12.19 12/21/2025
+bug fix
+25.10.08 10/09/2025
+bug fix
+25.09.15 10/02/2025
+bug fix
+25.09.05 09/10/2025
+增加了模型对比的功能
+25.09.01 09/03/2025
+体验优化，问题修复。
+25.04.30 04/30/2025
+可以联网回答问题
+25.03.22 03/24/2025
+bug fix
+24.12.01 12/02/2024
+bug fix
+24.10.27 10/28/2024
+bug fix
+24.10.21 10/22/2024
+24.09.18 10/09/2024
+Askara is now dedicated to Eastern astrology, fortune reading & bespoke lucky wallpapers:
+• Fixed account session migration and update stability issues
+• Simplified Askara Member plan with unlimited readings and monthly wallpaper allowances
+• Improved BaZi & Ziwei interactive charts and direct 9:16 auspicious wallpaper generation
+more
+Version 26.11.21 11/20/2026
+App Privacy
+App Privacy
+The developer, Beijing Magic Joy Technology Co., Ltd. , indicated that the app’s privacy practices may include handling of data as described below. This information has not been verified by Apple. For more information, see the developer’s privacy policy .
+To help you better understand the developer’s responses, see Privacy Definitions and Examples .
+Privacy practices may vary, for example, based on the features you use or your age. Learn More
+Data Not Collected
+The developer does not collect any data from this app.
+The developer, Beijing Magic Joy Technology Co., Ltd. , indicated that the app’s privacy practices may include handling of data as described below. For more information, see the developer’s privacy policy .
+Data Not Collected
+The developer does not collect any data from this app.
+Privacy practices may vary, for example, based on the features you use or your age. Learn More
+Accessibility
+The developer has not yet indicated which accessibility features this app supports. Learn More
+Information
+Seller
+Beijing Magic Joy Technology Co., Ltd.
+Size
+21 MB
+Category
+Lifestyle
+Compatibility
+Requires iOS 16.0 or later. iPhone
+Requires iOS 16.0 or later.
+iPad
+Requires iPadOS 16.0 or later.
+Mac
+Requires macOS 13.0 or later and a Mac with Apple M1 chip or later.
+Apple Vision
+Requires visionOS 1.0 or later.
+Languages
+English and 2 more English, Simplified Chinese, Traditional Chinese
+Age Rating
+4+ 4+
+Learn More
+In-App Purchases
+Yes Pro Membership $149.99
+高级月会员 $19.99
+Pro Membership $14.99
+Small Credit Pack $4.99
+Large Credit Pack $19.99
+Medium Credit Pack $9.99
+Bronze Monthly Membership $4.99
+Mini Credit Pack $0.99
+中积分包 $6.99
+大积分包 $13.99
+Learn More
+Copyright
+© 2026 Magic Joy Inc.
+Developer Website
+Privacy Policy
+More by Beijing Magic Joy Technology Co., Ltd.
+View
+ComfyUI Cloud - Viku Studio
+AI Photo to Video & Workflow
+View
+Fluxy - AI Image Studio & Edit
+Photo Retouch, Design & Art
+View
+Home Game Poker Log: PokerPot
+Buy-Ins, Rebuys & Settlements
+View
+Area Map: GPS Acres & Distance
+Field Measure & Land Survey
+View
+Paycheck Budget: Payday Bills
+Planner, Calendar & Reminder
+View
+图匠
+Graphics & Design
+View
+抠图神器 - 批量抠图
+Graphics & Design
+View
+PDF Photos: JPG & PNG Maker
+Image & Picture Converter
+View
+垂杨柳
+Utilities
+View
+Land Nav: MGRS & UTM GPS Map
+Offline Compass & Coordinates
+View
+Schengen 90/180 Calculator Log
+Visa, Country & Tax Residency
+You Might Also Like
+View
+千问文化
+在生活中练习 在练习中生活
+View
+爱回收-不止回收，严选二手
+买卖手机电脑数码 奢侈品腕表包包闲置交易
+View
+建行生活
+Lifestyle
+View
+平安好车主—奔赴美好生活
+中国平安财产保险股份有限公司
+View
+贝壳租房
+Lifestyle
+View
+网上国网
+Lifestyle
+View
+贝壳找房-买房装修新房二手房租房平台
+真实房源租赁买卖，整装家居装修设计
+View
+安居客-新房二手房产卖房买房房价
+租房买房交易平台，房产装修软件
+View
+58同城-求职招聘找工作租房二手车
+高品质保姆月嫂家政保洁服务
+View
+Meituan-Eat Better,Live Better
+Delivery,Reservations,Hotels…
+United States Español (México)
+العربية
+Русский
+简体中文
+Français (France)
+한국어
+Português (Brazil)
+Tiếng Việt
+繁體中文 (台灣)
+Select a country or region
+Africa, Middle East, and India
+See All
+Algeria
+Angola
+Armenia
+Azerbaijan
+Bahrain
+Benin
+Botswana
+Burkina Faso
+Cameroun
+Cape Verde
+Chad
+Côte d’Ivoire
+Congo, The Democratic Republic Of The
+Egypt
+Eswatini
+Gabon
+Gambia
+Ghana
+Guinea-Bissau
+India
+Iraq
+Israel
+Jordan
+Kenya
+Kuwait
+Lebanon
+Liberia
+Libya
+Madagascar
+Malawi
+Mali
+Mauritania
+Mauritius
+Morocco
+Mozambique
+Namibia
+Niger (English)
+Nigeria
+Oman
+Qatar
+Congo, Republic of
+Rwanda
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Seychelles
+Sierra Leone
+South Africa
+Sri Lanka
+Tajikistan
+Tanzania, United Republic Of
+Tunisia
+Turkmenistan
+United Arab Emirates
+Uganda
+Yemen
+Zambia
+Zimbabwe
+Asia Pacific
+See All
+Afghanistan
+Australia
+Bhutan
+Brunei Darussalam
+Cambodia
+中国大陆
+Fiji
+香港
+Indonesia (English)
+日本
+Kazakhstan
+대한민국
+Kyrgyzstan
+Lao People's Democratic Republic
+澳門
+Malaysia (English)
+Maldives
+Micronesia, Federated States of
+Mongolia
+Myanmar
+Nauru
+Nepal
+New Zealand
+Pakistan
+Palau
+Papua New Guinea
+Philippines
+Singapore
+Solomon Islands
+台灣
+Thailand
+Tonga
+Turkmenistan
+Uzbekistan
+Vanuatu
+Vietnam
+Europe
+See All
+Albania
+Armenia
+Österreich
+Belarus
+Belgium
+Bosnia and Herzegovina
+Bulgaria
+Croatia
+Cyprus
+Czechia
+Denmark
+Estonia
+Finland
+France (Français)
+Georgia
+Deutschland
+Greece
+Hungary
+Iceland
+Ireland
+Italia
+Kosovo
+Latvia
+Lithuania
+Luxembourg (English)
+Malta
+Moldova, Republic Of
+Montenegro
+Nederland
+North Macedonia
+Norway
+Poland
+Portugal (Português)
+Romania
+Россия
+Serbia
+Slovakia
+Slovenia
+España
+Sverige
+Schweiz
+Türkiye (English)
+Ukraine
+United Kingdom
+Latin America and the Caribbean
+See All
+Anguilla
+Antigua and Barbuda
+Argentina (Español)
+Bahamas
+Barbados
+Belize
+Bermuda
+Bolivia (Español)
+Brasil
+Virgin Islands, British
+Cayman Islands
+Chile (Español)
+Colombia (Español)
+Costa Rica (Español)
+Dominica
+República Dominicana
+Ecuador (Español)
+El Salvador (Español)
+Grenada
+Guatemala (Español)
+Guyana
+Honduras (Español)
+Jamaica
+México
+Montserrat
+Nicaragua (Español)
+Panamá
+Paraguay (Español)
+Perú
+St. Kitts and Nevis
+Saint Lucia
+St. Vincent and The Grenadines
+Suriname
+Trinidad and Tobago
+Turks and Caicos
+Uruguay (English)
+Venezuela (Español)
+The United States and Canada
+See All
+Canada (English)
+Canada (Français)
+United States
+Estados Unidos (Español México)
+الولايات المتحدة
+США
+美国 (简体中文)
+États-Unis (Français France)
+미국
+Estados Unidos (Português Brasil)
+Hoa Kỳ
+美國 (繁體中文台灣)
+Copyright © 2027 Apple Inc. All rights reserved.
+Internet Service Terms
+App Store & Privacy
+Cookie Warning
+Support

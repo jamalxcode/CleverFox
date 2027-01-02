@@ -1,0 +1,18 @@
+URL: https://huggingface.co/spaces/Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora
+FINAL: https://huggingface.co/spaces/Ridinthatjawn/Wan_2.2_I2V_14B_Custom_Lora
+STATUS: 200
+TITLE: Wan2.2 14B Custom Lora,Fast Options, ZeroGPU cost, settings profiles - a Hugging Face Space by Ridinthatjawn
+FETCHED: 2027-01-02T12:15:20.431Z
+
+Wan2.2 14B Custom Lora,Fast Options, ZeroGPU cost, settings profiles - a Hugging Face Space by Ridinthatjawn
+Spaces Duplicated from traderharikrishna/Wan_2.2_I2V_14B_Custom_Lora
+Ridinthatjawn /
+Wan_2.2_I2V_14B_Custom_Lora
+Like 541
+Instructions for AI agents to use this Space Agents
+Running on Zero
+Get PRO More actions
+App Files Files Community
+More actions
+Fetching metadata from the HF Docker repository...
+Refreshing

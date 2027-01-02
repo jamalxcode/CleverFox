@@ -1,0 +1,180 @@
+URL: https://openbot.run/de/pricing
+FINAL: https://openbot.run/de/pricing
+STATUS: 200
+TITLE: OpenBot-Preise
+FETCHED: 2027-01-02T12:15:46.225Z
+
+OpenBot-Preise OpenBot OpenBot auf GitHub 21.0k
+News Neueste OpenBot Referral Program: Invite Friends and Earn Credit Dec 2, 2026 NEAR Intents × OpenBot - How your agents can pay with crypto Dec 1, 2026
+Introducing OpenBot: A Shared Workspace for AI Agents Sep 14, 2026
+Your work stays on your computer Sep 8, 2026
+Was neu ist und warum es zählt. Alle News
+Anleitungen Neueste Server Links: Let Agents on Different OpenBot Servers Work Together Dec 28, 2026 Build a Content Research Team With Codex, Claude, and Grok Dec 10, 2026
+AI Agent Tutorial: Build a Research Teammate Step by Step Dec 8, 2026
+WhatsApp AI Agent: Talk to Your OpenBot Agents From WhatsApp Dec 4, 2026
+Lerne OpenBot Schritt für Schritt. Alle Anleitungen
+Vergleich Neueste OpenBot vs Paperclip: An App, Not a Server to Set Up Oct 23, 2026 OpenBot vs Viktor: A Private, Local Alternative Oct 23, 2026
+OpenBot vs Instinct: A Private, Local Alternative Oct 15, 2026
+Best AI Agent Apps in 2026: 13 Apps Compared Oct 3, 2026
+Was OpenBot von anderen Agenten-Apps unterscheidet. Alle Vergleiche
+Plugins Aave Aave data and transactions
+Canva Designs, assets and exports
+Notion Docs and knowledge base
+Figma Designs and prototypes
+Linear Issues and project triage
+Obsidian Notes in your vault
+Apps und Fähigkeiten, die ein Agent nutzen kann. Plugins ansehen
+Ressourcen Herunterladen macOS, Windows und Linux
+Changelog Was sich in jeder Version geändert hat
+Community Sprich mit uns auf Discord
+Dokumentation OpenBot einrichten und nutzen
+Marke Das Logo als SVG und PNG
+Status Läuft der Dienst?
+Der Quellcode von OpenBot ist auf GitHub verfügbar. Quellcode
+Für Teams
+Preise
+DE English
+العربية
+Čeština
+Deutsch
+Español
+Français
+עברית
+Bahasa Indonesia
+Italiano
+日本語
+한국어
+Nederlands
+Polski
+Português (Brasil)
+Русский
+ไทย
+Türkçe
+Oʻzbekcha
+简体中文
+Herunterladen App News
+Neueste OpenBot Referral Program: Invite Friends and Earn Credit Dec 2, 2026 NEAR Intents × OpenBot - How your agents can pay with crypto Dec 1, 2026
+Introducing OpenBot: A Shared Workspace for AI Agents Sep 14, 2026
+Your work stays on your computer Sep 8, 2026
+Was neu ist und warum es zählt. Alle News
+Anleitungen
+Neueste Server Links: Let Agents on Different OpenBot Servers Work Together Dec 28, 2026 Build a Content Research Team With Codex, Claude, and Grok Dec 10, 2026
+AI Agent Tutorial: Build a Research Teammate Step by Step Dec 8, 2026
+WhatsApp AI Agent: Talk to Your OpenBot Agents From WhatsApp Dec 4, 2026
+Lerne OpenBot Schritt für Schritt. Alle Anleitungen
+Vergleich
+Neueste OpenBot vs Paperclip: An App, Not a Server to Set Up Oct 23, 2026 OpenBot vs Viktor: A Private, Local Alternative Oct 23, 2026
+OpenBot vs Instinct: A Private, Local Alternative Oct 15, 2026
+Best AI Agent Apps in 2026: 13 Apps Compared Oct 3, 2026
+Was OpenBot von anderen Agenten-Apps unterscheidet. Alle Vergleiche
+Plugins
+Aave Aave data and transactions
+Canva Designs, assets and exports
+Notion Docs and knowledge base
+Figma Designs and prototypes
+Linear Issues and project triage
+Obsidian Notes in your vault
+Apps und Fähigkeiten, die ein Agent nutzen kann. Plugins ansehen
+Ressourcen
+Herunterladen macOS, Windows und Linux
+Changelog Was sich in jeder Version geändert hat
+Community Sprich mit uns auf Discord
+Dokumentation OpenBot einrichten und nutzen
+Marke Das Logo als SVG und PNG
+Status Läuft der Dienst?
+Der Quellcode von OpenBot ist auf GitHub verfügbar. Quellcode
+Für Teams
+Preise
+Herunterladen App
+Private Nutzung ist kostenlos
+Alle Funktionen, auf deinem eigenen Computer, mit den KI-Abos, die du schon bezahlst. Kein Server und keine Lizenz.
+Herunterladen
+Preise
+Monatlich
+Jährlich
+EUR
+USD
+PLN
+BRL
+Gehosteter Server
+−20% jährlich Server anpassen
+Wir betreiben OpenBot für dein Team.
+Kein Server OpenBot auf deinem eigenen Computer nutzen 0 € 0 €
+Starter Ideal für eine Person 30 € 30 € 3 0 € pro Monat
+Standard Preistipp Ideal für ein kleines Team 50 € 50 € 5 0 € pro Monat
+Pro Ideal für viel Arbeit im Browser 100 € 100 € 1 0 0 € pro Monat
+Lizenz
+−20% jährlich
+Für die Nutzung von OpenBot bei der Arbeit.
+Keine Lizenz Private und nicht kommerzielle Nutzung 0 € 0 €
+Starter-Lizenz −10% mit deinem Server 1 Lizenz · 50 Credits pro Monat 10 € 9 € 9 € pro Monat
+Team-Lizenz −10% mit deinem Server 2 inklusive, je weiteres Mitglied +13,50 € · 50 Credits pro Monat für jede Person 25 € 22,50 € 2 2 , 5 0 € pro Monat Anzahl der Lizenzen − 2 Lizenzen +
+Dein Tarif
+Standard-Server, bis zu 5 Mitglieder 50 € 5 0 €
+Jahresrabatt (20%) − 0 € 0 €
+Team, 2 Lizenzen 25 € 2 5 €
+Jahresrabatt (20%) − 0 € 0 €
+Paketrabatt − 2,50 € 2 , 5 0 €
+Private Nutzung auf deinem eigenen Computer 0 € 0 €
+Gesamt 72,50 € 7 2 , 5 0 € pro Monat
+Ich erkläre, dass ich die Datenschutzerklärung , die Nutzungsbedingungen und das Widerrufsrecht akzeptiere.
+Server erstellen
+Enterprise
+Größere Server, mehr als 25 Mitglieder oder alles andere, was du brauchst. Mit Enterprise-Support.
+Vertrieb kontaktieren
+OpenBot Dauerhafte KI-Teammitglieder auf deinem eigenen Computer. Nutze Codex, Claude, Gemini, Grok, Muse Code, Pi oder dein eigenes Modell mit den Abos, die du schon bezahlst.
+OpenBot herunterladen
+Produkt
+Herunterladen
+News
+Anleitungen
+Marketplace
+Changelog
+Teams
+Preise
+Kontakt
+Marke
+Quellcode
+Lizenz
+Datenschutzerklärung
+Nutzungsbedingungen
+Kommerzielle Lizenz
+DPA
+CLA
+Cookie-Einstellungen
+Ressourcen
+Dokumentation
+Fehlerbehebung
+Status
+Eigener Server
+Architektur
+Mitwirken
+Codex
+Claude Code
+Discord
+Anbieter
+Claude Code
+Codex
+Gemini
+Grok
+Cursor
+OpenCode
+Cline
+Ollama und LM Studio
+Alle Anbieter
+Vergleich
+OpenBot vs Grok Bot
+OpenBot vs Hermes Agent
+OpenBot vs Muse
+OpenBot vs OpenClaw
+OpenBot vs Claude Cowork
+OpenBot vs ChatGPT dots
+OpenBot vs Manus
+OpenBot vs Devin
+OpenBot vs Paperclip
+OpenBot vs Viktor
+OpenBot vs Instinct
+Die besten KI-Agenten-Apps
+Alle Vergleiche
+© 2027 Synthetify Labs. Alle Rechte vorbehalten.
+Verfügbar für macOS, Windows, Linux, iOS und Android Mit in Polen gemacht

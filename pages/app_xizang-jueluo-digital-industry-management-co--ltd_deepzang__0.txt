@@ -1,0 +1,387 @@
+URL: https://apps.apple.com/cn/app/deepzang-%E6%B7%B1%E6%BA%AF%E8%97%8F%E6%BA%90/id6755019636
+FINAL: https://apps.apple.com/cn/app/deepzang-%E6%B7%B1%E6%BA%AF%E8%97%8F%E6%BA%90/id6755019636
+STATUS: 200
+TITLE: ‎DeepZang-深溯藏源 App - App Store
+FETCHED: 2027-01-02T12:14:29.043Z
+
+‎DeepZang-深溯藏源 App - App Store
+搜索
+Today
+游戏
+App
+平台
+iPhone
+iPad
+Mac
+Vision
+Watch
+DeepZang-深溯藏源
+工具
+仅适用于 iPhone
+免费 · App 内购买 · 专为 iPhone 设计。未针对 macOS 验证。
+分享
+334个评分
+3.9
+年龄分级
+18+ 岁
+类别
+工具
+开发者
+西藏觉罗数字产业管理有限公司
+语言
+EN 英语
+大小
+50.7 MB
+iPhone
+DeepZang是由西藏觉罗数字产业管理有限公司自主研发的新一代人工智能应用，支持藏语、中文与英文三语智能交互。作为国内首个以藏语为核心并通过国家算法和大模型备案的原生大语言模型产品，DeepZang基于先进的AI技术，实现藏语与汉语、英语间高质量的语义理解、自然生成与多轮对话，为全球用户提供专业、安全、可控的多语种人工智能服务。
+DeepZang应用深度融合了AI对话、140多语言机器翻译、智能语音转写等核心功能，全面覆盖日常交流、文化学习、专业研究等多类场景。
+更多
+评分及评论
+3.9
+满分 5 分
+334 个评分
+真正懂藏语的AI
+2026/03/27 岗青青
+Deepzang 刚发布的时候有些不稳定，但近期做了更新，感觉越来越好用了，果然专业的事还是要交给专门训练的模型。
+开发者回复 感谢您的长期关注与支持！DeepZang上线初期确实存在部分稳定性问题，我们始终高度重视用户反馈，并持续对模型进行专项优化与迭代升级。如今产品体验不断提升，正是我们深耕藏语智能领域、坚持专业化训练的成果。未来我们将继续专注藏语大模型技术研发，为用户提供更稳定、更精准、更高效的服务。
+真正懂藏语的AI
+2026/03/27 岗青青
+Deepzang 刚发布的时候有些不稳定，但近期做了更新，感觉越来越好用了，果然专业的事还是要交给专门训练的模型。 开发者回复 2026/04/22
+感谢您的长期关注与支持！DeepZang上线初期确实存在部分稳定性问题，我们始终高度重视用户反馈，并持续对模型进行专项优化与迭代升级。如今产品体验不断提升，正是我们深耕藏语智能领域、坚持专业化训练的成果。未来我们将继续专注藏语大模型技术研发，为用户提供更稳定、更精准、更高效的服务。
+太贵了
+2026/08/07 nsshshhsshshshshshsh
+太失望 太贵了 普通人用不起
+开发者回复 “非常感谢您的真实反馈。我们深知您的不易，产品定价确实是基于研发成本和专家服务成本综合考量的。为了让普通用户也能体验到，我们也提供了一些免费翻译功能。您可以先免费使用看看，如果觉得确实能帮到您，再考虑付费部分。感谢理解！”
+太贵了
+2026/08/07 nsshshhsshshshshshsh
+太失望 太贵了 普通人用不起 开发者回复 2026/11/18
+“非常感谢您的真实反馈。我们深知您的不易，产品定价确实是基于研发成本和专家服务成本综合考量的。为了让普通用户也能体验到，我们也提供了一些免费翻译功能。您可以先免费使用看看，如果觉得确实能帮到您，再考虑付费部分。感谢理解！”
+吃相太难看！！
+2026/12/14 白狐绣屏
+满心以为能学习一些安多藏语，了解一些藏文化，结果第一句话就回给我“Token”不足，一点体验感都没有，就要充值！这样的APP不会有多少人用的！太着急宰割了。开发布会，还好意思。快快关掉吧。豆包都能免费翻译藏语句子了。
+吃相太难看！！
+2026/12/14 白狐绣屏
+满心以为能学习一些安多藏语，了解一些藏文化，结果第一句话就回给我“Token”不足，一点体验感都没有，就要充值！这样的APP不会有多少人用的！太着急宰割了。开发布会，还好意思。快快关掉吧。豆包都能免费翻译藏语句子了。
+没有用
+2026/04/08 仁青扎巴
+本来满心欢喜平时学习或者工作中急需这种藏文AI方便快捷下载至今除了占用内存其它毫无用处，使用几次都是思考中没有生成任何东西最后一次思考后提示余额不足？？？ 我看是你数据不足
+开发者回复 尊敬的用户：您好！非常抱歉给您带来了如此糟糕的使用体验，对于您反馈的 “功能无响应、提示余额不足” 等问题，我们深表歉意，也高度重视您提出的批评与建议。DeepZang 作为基于大规模模型架构的民族语言数字化工具，在运行过程中需要持续投入高额算力资源、电力能耗、模型词元（Token）消耗以及 7×24 小时常态化运维保障。项目全程由企业自主投入、自负盈亏，暂不具备长期免费运营的资金条件，因此平台设置了透明的计费规则，新用户也会获赠 3500 个 Token 免费额度，以满足日常基础咨询、简短问答的使用需求。但您遇到的 “思考中无结果、异常提示余额不足” 等情况，针对您的问题，我们已启动售后服务绿色通道，为您处理：账户问题排查：我们将立即核查您的账户状态，为您恢复并补足可用额度，确保您能正常体验基础功能；技术问题优化：已同步技术团队加急优化模型响应效率与算力调度，解决生成卡顿、无响应的问题；后续若您在使用中遇到任何问题，可随时通过官方客服渠道反馈，我们承诺复杂问题 30 分钟内响应、订单异常 24 小时内给出明确结论。再次为此次不佳体验致歉，我们会以更快的迭代、更透明的沟通、更专业的服务，回馈您的信任与支持。
+没有用
+2026/04/08 仁青扎巴
+本来满心欢喜平时学习或者工作中急需这种藏文AI方便快捷下载至今除了占用内存其它毫无用处，使用几次都是思考中没有生成任何东西最后一次思考后提示余额不足？？？ 我看是你数据不足 开发者回复 2026/04/21
+尊敬的用户：您好！非常抱歉给您带来了如此糟糕的使用体验，对于您反馈的 “功能无响应、提示余额不足” 等问题，我们深表歉意，也高度重视您提出的批评与建议。DeepZang 作为基于大规模模型架构的民族语言数字化工具，在运行过程中需要持续投入高额算力资源、电力能耗、模型词元（Token）消耗以及 7×24 小时常态化运维保障。项目全程由企业自主投入、自负盈亏，暂不具备长期免费运营的资金条件，因此平台设置了透明的计费规则，新用户也会获赠 3500 个 Token 免费额度，以满足日常基础咨询、简短问答的使用需求。但您遇到的 “思考中无结果、异常提示余额不足” 等情况，针对您的问题，我们已启动售后服务绿色通道，为您处理：账户问题排查：我们将立即核查您的账户状态，为您恢复并补足可用额度，确保您能正常体验基础功能；技术问题优化：已同步技术团队加急优化模型响应效率与算力调度，解决生成卡顿、无响应的问题；后续若您在使用中遇到任何问题，可随时通过官方客服渠道反馈，我们承诺复杂问题 30 分钟内响应、订单异常 24 小时内给出明确结论。再次为此次不佳体验致歉，我们会以更快的迭代、更透明的沟通、更专业的服务，回馈您的信任与支持。
+新功能
+版本历史记录
+优化AI新模型，回答更精准
+1.8.0 2026/08/18
+优化中文语言对话模型。
+1.7.0 2026/05/15
+1、优化苹果支付可能丢单问题
+2、新增手机号一键登录
+3、新增苹果登录功能
+1.6.0 2026/03/26
+解决tokens消耗数量问题
+1.5.0 2026/03/17
+更新商店的预览图
+更改商店描述文案
+修复已知问题
+1.4.0 2026/03/16
+1、修复充值记录不展示金额问题
+1.3.0 2026/03/15
+本次更新：
+- 新增每日推荐问题
+- 优化AI回答动画效果
+- token购买价格调整
+- 藏语、英语文案修改
+- 修复已知文图
+1.2.0 2026/03/12
+1.1.0 2026/01/15
+优化AI新模型，回答更精准
+更多
+版本 1.8.0 2026/08/18
+App 隐私
+App 隐私
+开发者“ 西藏觉罗数字产业管理有限公司 ”已表明该 App 的隐私规范可能包括下述数据处理方式。此信息未经 Apple 验证。更多相关信息，请参阅 开发者隐私政策 。
+了解开发者如何让你 管理你的隐私选项 。
+为帮助你进一步理解开发者的回应，请参阅 隐私定义和示例 。
+隐私规范可能因你使用的功能或你的年龄等因素而异。 进一步了解
+未收集数据
+开发者不会从此 App 中收集任何数据。
+开发者“ 西藏觉罗数字产业管理有限公司 ”已表明该 App 的隐私规范可能包括下述数据处理方式。更多相关信息，请参阅 开发者隐私政策 。
+未收集数据
+开发者不会从此 App 中收集任何数据。
+隐私规范可能因你使用的功能或你的年龄等因素而异。 进一步了解
+辅助功能
+开发者尚未表明此 App 支持哪些辅助功能。 进一步了解
+信息
+大小
+50.7 MB
+类别
+工具
+兼容性
+设备需装有 iOS 15.6 或更高版本。 iPhone
+设备需装有 iOS 15.6 或更高版本。
+iPod touch
+设备需装有 iOS 15.6 或更高版本。
+Mac
+需要 macOS 12.5 或更高版本以及装有 Apple M1 或更高版本芯片的 Mac。
+Apple Vision
+设备需装有 visionOS 1.0 或更高版本。
+语言
+英语
+年龄分级
+18+ 18+
+了解更多
+App内购买
+是 5万token ¥10.00
+10万token ¥20.00
+30万token ¥60.00
+100万token ¥200.00
+60万token ¥120.00
+200万token次数 ¥380.00
+100万token次数 ¥200.00
+1000万token次数 ¥2,799.00
+500万token次数 ¥1,599.00
+进一步了解
+提供者
+西藏觉罗数字产业管理有限公司 名称或姓名
+西藏觉罗数字产业管理有限公司
+统一社会信用代码
+91540000MA6T15RU0N
+版权
+© 西藏觉罗数字产业管理有限公司
+隐私政策
+你可能还喜欢
+查看
+藏汉翻译君
+工具
+查看
+智达AI
+智达智能
+查看
+东噶藏文输入法
+东噶
+查看
+YumpaCalendar
+工具
+查看
+ADARSHAH
+工具
+查看
+藏语通(原藏文识别)
+藏汉识别、藏汉互译、AI助手
+查看
+桑泊词典搜索
+工具
+查看
+藏译通
+工具
+查看
+藏汉翻译
+藏语学习翻译器
+查看
+Tibetan Calendrical Data
+工具
+选择国家或地区
+非洲、中东和印度
+查看全部
+Algeria
+Angola
+Armenia
+Azerbaijan
+Bahrain
+Benin
+Botswana
+Burkina Faso
+Cameroun
+Cape Verde
+Chad
+Côte d’Ivoire
+Congo, The Democratic Republic Of The
+Egypt
+Eswatini
+Gabon
+Gambia
+Ghana
+Guinea-Bissau
+India
+Iraq
+Israel
+Jordan
+Kenya
+Kuwait
+Lebanon
+Liberia
+Libya
+Madagascar
+Malawi
+Mali
+Mauritania
+Mauritius
+Morocco
+Mozambique
+Namibia
+Niger (English)
+Nigeria
+Oman
+Qatar
+Congo, Republic of
+Rwanda
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Seychelles
+Sierra Leone
+South Africa
+Sri Lanka
+Tajikistan
+Tanzania, United Republic Of
+Tunisia
+Turkmenistan
+United Arab Emirates
+Uganda
+Yemen
+Zambia
+Zimbabwe
+亚太地区
+查看全部
+Afghanistan
+Australia
+Bhutan
+Brunei Darussalam
+Cambodia
+中国大陆
+Fiji
+香港
+Indonesia (English)
+日本
+Kazakhstan
+대한민국
+Kyrgyzstan
+Lao People's Democratic Republic
+澳門
+Malaysia (English)
+Maldives
+Micronesia, Federated States of
+Mongolia
+Myanmar
+Nauru
+Nepal
+New Zealand
+Pakistan
+Palau
+Papua New Guinea
+Philippines
+Singapore
+Solomon Islands
+台灣
+Thailand
+Tonga
+Turkmenistan
+Uzbekistan
+Vanuatu
+Vietnam
+欧洲
+查看全部
+Albania
+Armenia
+Österreich
+Belarus
+Belgium
+Bosnia and Herzegovina
+Bulgaria
+Croatia
+Cyprus
+Czechia
+Denmark
+Estonia
+Finland
+France (Français)
+Georgia
+Deutschland
+Greece
+Hungary
+Iceland
+Ireland
+Italia
+Kosovo
+Latvia
+Lithuania
+Luxembourg (English)
+Malta
+Moldova, Republic Of
+Montenegro
+Nederland
+North Macedonia
+Norway
+Poland
+Portugal (Português)
+Romania
+Россия
+Serbia
+Slovakia
+Slovenia
+España
+Sverige
+Schweiz
+Türkiye (English)
+Ukraine
+United Kingdom
+拉丁美洲和加勒比海地区
+查看全部
+Anguilla
+Antigua and Barbuda
+Argentina (Español)
+Bahamas
+Barbados
+Belize
+Bermuda
+Bolivia (Español)
+Brasil
+Virgin Islands, British
+Cayman Islands
+Chile (Español)
+Colombia (Español)
+Costa Rica (Español)
+Dominica
+República Dominicana
+Ecuador (Español)
+El Salvador (Español)
+Grenada
+Guatemala (Español)
+Guyana
+Honduras (Español)
+Jamaica
+México
+Montserrat
+Nicaragua (Español)
+Panamá
+Paraguay (Español)
+Perú
+St. Kitts and Nevis
+Saint Lucia
+St. Vincent and The Grenadines
+Suriname
+Trinidad and Tobago
+Turks and Caicos
+Uruguay (English)
+Venezuela (Español)
+美国和加拿大
+查看全部
+Canada (English)
+Canada (Français)
+United States
+Estados Unidos (Español México)
+الولايات المتحدة
+США
+美国 (简体中文)
+États-Unis (Français France)
+미국
+Estados Unidos (Português Brasil)
+Hoa Kỳ
+美國 (繁體中文台灣)
+Copyright © 2027 Apple Inc. 保留所有权利。
+互联网服务条款
+App Store 与隐私
+Cookie 警告
+支持

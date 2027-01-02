@@ -1,0 +1,180 @@
+URL: https://openbot.run/cs/pricing
+FINAL: https://openbot.run/cs/pricing
+STATUS: 200
+TITLE: Ceník OpenBot
+FETCHED: 2027-01-02T12:15:46.002Z
+
+Ceník OpenBot OpenBot OpenBot na GitHubu 21.0k
+Novinky Nejnovější OpenBot Referral Program: Invite Friends and Earn Credit Dec 2, 2026 NEAR Intents × OpenBot - How your agents can pay with crypto Dec 1, 2026
+Introducing OpenBot: A Shared Workspace for AI Agents Sep 14, 2026
+Your work stays on your computer Sep 8, 2026
+Co jsme vydali a proč na tom záleží. Všechny novinky
+Průvodci Nejnovější Server Links: Let Agents on Different OpenBot Servers Work Together Dec 28, 2026 Build a Content Research Team With Codex, Claude, and Grok Dec 10, 2026
+AI Agent Tutorial: Build a Research Teammate Step by Step Dec 8, 2026
+WhatsApp AI Agent: Talk to Your OpenBot Agents From WhatsApp Dec 4, 2026
+Naučte se OpenBot krok za krokem. Všichni průvodci
+Porovnání Nejnovější OpenBot vs Paperclip: An App, Not a Server to Set Up Oct 23, 2026 OpenBot vs Viktor: A Private, Local Alternative Oct 23, 2026
+OpenBot vs Instinct: A Private, Local Alternative Oct 15, 2026
+Best AI Agent Apps in 2026: 13 Apps Compared Oct 3, 2026
+Čím se OpenBot liší od jiných aplikací pro agenty. Všechna porovnání
+Pluginy Aave Aave data and transactions
+Canva Designs, assets and exports
+Notion Docs and knowledge base
+Figma Designs and prototypes
+Linear Issues and project triage
+Obsidian Notes in your vault
+Aplikace a dovednosti, které může agent používat. Procházet pluginy
+Zdroje Stáhnout macOS, Windows a Linux
+Seznam změn Co se v jednotlivých verzích změnilo
+Komunita Popovídejte si s námi na Discordu
+Dokumentace Jak nastavit a používat OpenBot
+Značka Logo ve formátu SVG a PNG
+Stav Zda služba běží
+Zdrojový kód OpenBot je dostupný na GitHubu. Zdrojový kód
+Pro týmy
+Ceník
+CS English
+العربية
+Čeština
+Deutsch
+Español
+Français
+עברית
+Bahasa Indonesia
+Italiano
+日本語
+한국어
+Nederlands
+Polski
+Português (Brasil)
+Русский
+ไทย
+Türkçe
+Oʻzbekcha
+简体中文
+Stáhnout Aplikace Novinky
+Nejnovější OpenBot Referral Program: Invite Friends and Earn Credit Dec 2, 2026 NEAR Intents × OpenBot - How your agents can pay with crypto Dec 1, 2026
+Introducing OpenBot: A Shared Workspace for AI Agents Sep 14, 2026
+Your work stays on your computer Sep 8, 2026
+Co jsme vydali a proč na tom záleží. Všechny novinky
+Průvodci
+Nejnovější Server Links: Let Agents on Different OpenBot Servers Work Together Dec 28, 2026 Build a Content Research Team With Codex, Claude, and Grok Dec 10, 2026
+AI Agent Tutorial: Build a Research Teammate Step by Step Dec 8, 2026
+WhatsApp AI Agent: Talk to Your OpenBot Agents From WhatsApp Dec 4, 2026
+Naučte se OpenBot krok za krokem. Všichni průvodci
+Porovnání
+Nejnovější OpenBot vs Paperclip: An App, Not a Server to Set Up Oct 23, 2026 OpenBot vs Viktor: A Private, Local Alternative Oct 23, 2026
+OpenBot vs Instinct: A Private, Local Alternative Oct 15, 2026
+Best AI Agent Apps in 2026: 13 Apps Compared Oct 3, 2026
+Čím se OpenBot liší od jiných aplikací pro agenty. Všechna porovnání
+Pluginy
+Aave Aave data and transactions
+Canva Designs, assets and exports
+Notion Docs and knowledge base
+Figma Designs and prototypes
+Linear Issues and project triage
+Obsidian Notes in your vault
+Aplikace a dovednosti, které může agent používat. Procházet pluginy
+Zdroje
+Stáhnout macOS, Windows a Linux
+Seznam změn Co se v jednotlivých verzích změnilo
+Komunita Popovídejte si s námi na Discordu
+Dokumentace Jak nastavit a používat OpenBot
+Značka Logo ve formátu SVG a PNG
+Stav Zda služba běží
+Zdrojový kód OpenBot je dostupný na GitHubu. Zdrojový kód
+Pro týmy
+Ceník
+Stáhnout Aplikace
+Osobní použití je zdarma
+Všechny funkce na vašem vlastním počítači s AI tarify, které už si platíte. Bez serveru a bez licence.
+Stáhnout
+Ceník
+Měsíčně
+Ročně
+EUR
+USD
+PLN
+BRL
+Hostovaný server
+−20 % ročně Přizpůsobit server
+OpenBot provozujeme pro váš tým.
+Bez serveru Spouštějte OpenBot na vlastním počítači 0 € 0 €
+Starter Ideální pro jednu osobu 30 € 30 € 3 0 € měsíčně
+Standard Nejlepší poměr ceny Ideální pro malý tým 50 € 50 € 5 0 € měsíčně
+Pro Ideální pro náročnou práci v prohlížeči 100 € 100 € 1 0 0 € měsíčně
+Licence
+−20 % ročně
+Pro používání OpenBot v práci.
+Bez licence Osobní a nekomerční použití 0 € 0 €
+Licence Starter −10 % se serverem 1 licence · 50 kreditů měsíčně 10 € 9 € 9 € měsíčně
+Licence Team −10 % se serverem 2 v ceně, +13,50 € za každou další · 50 kreditů měsíčně pro každou osobu 25 € 22,50 € 2 2 , 5 0 € měsíčně Počet licencí − 2 licence +
+Váš tarif
+Server Standard, až 5 členů 50 € 5 0 €
+Roční sleva (20 %) − 0 € 0 €
+Team, 2 licence 25 € 2 5 €
+Roční sleva (20 %) − 0 € 0 €
+Balíčková sleva − 2,50 € 2 , 5 0 €
+Osobní použití na vlastním počítači 0 € 0 €
+Celkem 72,50 € 7 2 , 5 0 € měsíčně
+Prohlašuji, že přijímám zásady ochrany soukromí a podmínky a právo na odstoupení .
+Vytvořit server
+Enterprise
+Větší servery, více než 25 členů nebo cokoli dalšího, co potřebujete. S podporou pro firmy.
+Kontaktovat obchod
+OpenBot Trvalí AI kolegové na vašem vlastním počítači. Spouštějte Codex, Claude, Gemini, Grok, Muse Code, Pi nebo vlastní model s tarify, které už si platíte.
+Stáhnout OpenBot
+Produkt
+Stáhnout
+Novinky
+Průvodci
+Marketplace
+Seznam změn
+Týmy
+Ceník
+Kontakt
+Značka
+Zdrojový kód
+Licence
+Zásady ochrany soukromí
+Podmínky
+Komerční licence
+DPA
+CLA
+Nastavení cookies
+Zdroje
+Dokumentace
+Řešení potíží
+Stav
+Vlastní server
+Architektura
+Přispívání
+Codex
+Claude Code
+Discord
+Poskytovatelé
+Claude Code
+Codex
+Gemini
+Grok
+Cursor
+OpenCode
+Cline
+Ollama a LM Studio
+Všichni poskytovatelé
+Porovnání
+OpenBot vs Grok Bot
+OpenBot vs Hermes Agent
+OpenBot vs Muse
+OpenBot vs OpenClaw
+OpenBot vs Claude Cowork
+OpenBot vs ChatGPT dots
+OpenBot vs Manus
+OpenBot vs Devin
+OpenBot vs Paperclip
+OpenBot vs Viktor
+OpenBot vs Instinct
+Nejlepší aplikace pro AI agenty
+Všechna porovnání
+© 2027 Synthetify Labs. Všechna práva vyhrazena.
+Dostupné pro macOS, Windows, Linux, iOS a Android Vytvořeno s v Polsku

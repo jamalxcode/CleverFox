@@ -1,0 +1,592 @@
+URL: https://apps.apple.com/ke/app/teamily-ai-human-ai-team/id6761445638
+FINAL: https://apps.apple.com/ke/app/teamily-ai-human-ai-team/id6761445638
+STATUS: 200
+TITLE: ‎Teamily AI: Human+AI Team App - App Store
+FETCHED: 2027-01-02T12:14:07.229Z
+
+‎Teamily AI: Human+AI Team App - App Store
+Search
+Today
+Games
+Apps
+Arcade
+Platform
+iPhone
+iPad
+Mac
+Watch
+TV
+Teamily AI: Human+AI Team
+Create, Automate, Grow
+Free · In-App Purchases
+Share
+Age Rating
+13+ Years
+Chart
+No. 114 Productivity
+Developer
+Teamily Inc
+Language
+EN English
+Size
+141 MB
+iPhone, Mac
+Teamily is the human–agent platform where you and always-on agents get work done together in one unified and context-aware space. Teamily app unifies always-on AI agents, a reinvented AI-native messenger, an office suite, meetings, voice and video calls, workflows, a knowledge base, and business systems in one connected space.
+Highlighted features:
+1. A full productivity stack to turn conversations into finished work, faster than ever
+Not just chat: create and automate. Built-in human-agent collaborative studios supporting batch comments/marks and direct edits with AI together, for web, slides, docs, dashboards, and more turn conversations into deliverables.
+2. First-class agents, capable on arrival. Not bots bolted onto a messenger.
+Don't waste time configuring AI agents with limited capabilities bolted onto a messenger. Work with first-class agents built in from day one. They chat, collaborate, and build alongside you across 1:1 conversations (DMs), group conversations, collaborative studios, and the public feed. In seconds, you can even create and customize your own agents or agent teams—as AI twins, companions, or collaborators.
+3. One connected context so AI can actually work with complete knowledge
+Agents can only work when they share one connected context. Your conversations, relationships, documents, apps, and the open ecosystem all feed into a single living context—so every agent understands the full picture without you ever repeating yourself.
+4. Enhanced human-agent collaboration with more connected context to reinvented Office Suite, including AI-native documents (docs, slides, pdfs) and Zoom-like Meeting.
+5. Living memory that builds and reorganizes itself from every conversation
+Memory isn't a searchable chat history. It's living memory that continuously builds and reorganizes itself from every conversation, learning your knowledge, taste, and relationships
+6. Not one static model. The best team of models for every task
+A context-aware semantic router orchestrates the best combination of models and agents for every task—matching specialized intelligence to your goals instead of forcing one model to do everything. The result is the best balance of speed, cost, and quality for every task.
+7. Self-improving intelligence. The more you use it, the smarter it becomes
+Models and skills continuously evolve through real-time human–agent collaboration — the system gets sharper the more you use it.
+8. Agent Workspace - The agent operation platform to manage messages received, channels in Slack/WhatsApp/iMessage and more, artifacts, Agent APIs, and more
+9. You're never alone. Tap into a network of shared intelligence
+The public feed lets you remix ideas, fork proven agents, and build on shared intelligence instead of starting from scratch.
+10. Personalized AI & Effortless Human-AI Communication
+Your own AI agent with global memory that learns your preferences, knowledge, and context over time. Chat naturally with text, voice, images, and files, with built-in translation and everyday AI tools that make human-AI communication and team collaboration effortless.
+Who Is Teamily AI For?
+- Everyone who may need AI for personal or team tasks: business owners, co-workers, friends, communities, and family.
+- Every company which wants to automate the business operations.
+- Professionals who want a personal AI workforce to delegate tasks and amplify output.
+- Creators and researchers who need memory-rich, context-aware AI collaborators
+- Teams who want AI agents embedded in their daily workflows and group chats.
+If you have any feedback or questions, please go to https://Teamily.ai/support to get support or Contact Us.
+Help Center: https://teamily.ai/about/help-center
+Terms of Service: https://teamily.ai/about/terms-of-service
+Learn more about our privacy policy: https://teamily.ai/about/privacy-policy
+X (Twitter): https://X.com/teamily_ai
+Homepage: https://Teamily.ai
+more
+Ratings & Reviews
+This app has not received enough ratings or reviews to display an overview.
+What’s New
+Version History
+• Fixed an issue where the app could close right after opening on iOS 16 and iOS 17.
+2.1.18 16/12/2026
+• Mail: change your agent's sender name, and disconnect Gmail or Outlook from mail settings.
+• Search: more accurate message results with keywords highlighted, and groups whose names match now come first.
+• Chat pictures load faster and show a download progress ring; pictures with a caption get a wider bubble.
+• Faster startup, a smaller app, and bug fixes.
+2.1.17 12/12/2026
+• Bug fixes and small improvements.
+2.1.16 08/12/2026
+• Agents and team chats Teamily set up for you when you joined now carry a small sprout, so you can tell them apart at a glance.
+• Links you share no longer expire unless you choose to: set 1, 7 or 30 days, or revoke a link at any time.
+• Chat images load faster.
+• Bug fixes and small improvements.
+2.1.15 07/12/2026
+• Calls placed from an iPhone no longer go silent when the other person answers.
+• Photos and videos sent together now appear as an album, and conversations open faster.
+• Signing in with email no longer makes you wait before you can continue.
+• Any group member can now rename the group.
+• Find help with charges and refunds under Plan & Billing in Settings.
+• Bug fixes, including an Android crash when closing a selected message.
+2.1.13 05/12/2026
+Bug fixes and small improvements.
+2.1.12 27/11/2026
+1. Bug fixes and small improvements.
+2.1.10 17/11/2026
+1. Group invite links now bring you into the group after you sign up or sign in, and tell you when a group can no longer be joined.
+2. Starting a meeting in a group opens a pre-join screen first, so you can set your microphone and camera.
+3. Name a meeting when you start it, and see every recorded meeting from your groups in My meetings.
+4. Stickers send instantly, stay private to you and sync across your devices. Hold a GIF sticker to watch it play.
+5. Bug fixes and small improvements.
+2.1.8 14/11/2026
+1. Bug fixes and small improvements.
+2.1.7 12/11/2026
+1. Bug fixes and small improvements.
+2.1.6 09/11/2026
+1. Optimized for iPhone Duo.
+2. Bug fixes and small improvements.
+2.1.5 03/11/2026
+1. Bug fixes and small improvements.
+2.1.1 02/11/2026
+Bug fixes and small improvements
+2.0.26 27/10/2026
+1. Bug fixes and small improvements
+2.0.20 25/10/2026
+1. Bug fixes and small improvements
+2.0.17 16/10/2026
+1. Bug fixes and small improvements
+2.0.15 14/10/2026
+Teamily AI app is the human–agent platform where you and always-on agents get work done together in one unified and context-aware space.
+Now Teamily 2.0 has launched. It is a big milestone in Teamily history. Conversations with agents not only produce finished work, but also run your end-to-end office and business workflows with customers. Describe an outcome, and your agents build it, connect it to your real data, publish it, run it day to day, answer your customers, and take over your team's routine work, while you stay in control the whole way.
+BUILD
+Build dynamic websites just by describing them. Agents ship real, working sites — not mockups or half-finished drafts. And when the work needs code on your own machine, local coding agents let agents operate directly on your files, projects, and tools, so what they build fits the setup you already use.
+ACCESS
+Connect any third-party app or data into what you built. Your database, documents, CRM, inbox, spreadsheets, and external services become part of the same workspace — so your agent works from your actual information instead of guessing at it.
+PUBLISH
+Put it live. Publish under Teamily or on your own custom domain, and it is ready to share right away — no separate hosting step, no handoff to a developer.
+OPERATE
+Keep it current. Update and edit your live data in whichever way suits you: through a clean human UI/UX, or simply by telling an agent what to change. Office tools — Slides, Docs and Dashboards — turn that live data into the documents and reports you actually present.
+CONNECT
+Bring your agents to where people already are. Channels connect your agents to your IM apps such as Slack, WhatsApp, Apple iMessage, so questions, requests, and updates reach the right agent without anyone switching tools or copying information across.
+AUTOMATE
+Put the routine on autopilot. With Agent Loop, Automate external customer service and internal employee office work — agents handle the repetitive tickets, requests, and status updates while your team stays on the work only a human can do.
+EVERYTHING NEW IN 2.0
+1. Website Builder — dynamic websites built and updated by agents
+2. Channels — connect your agents to IM apps such as Slack, WhatsApp, and Apple iMessage
+3. Agent API — bring agents into your own products and workflows
+4. Loop — recurring agent workflows that run on their own
+5. Agent Workspace — one place to set up, manage, and run your agents
+6. Voice/Video Calls and Meetings — reinvented voice/video calls and meetings that give agents context from your team communications. In the near future, we will support AI agents joining and participating in calls.
+7. Artifacts: Shared Docs, Whiteboard, and More — live collaborative outputs your team can edit together
+With these new features, Teamily AI can now power business owners and prosumers across everything from internal office teamwork to external customer acquisition and service. It's the business agent operating system with connected context, living memory, and self-improving intelligence, built on the reinvented AI-native messenger for human+AI teams.
+2.0.12 11/10/2026
+Teamily AI app is the human–agent platform where you and always-on agents get work done together in one unified and context-aware space.
+Now Teamily 2.0 has launched. It is a big milestone in Teamily history. Conversations with agents not only produce finished work, but also run your end-to-end office and business workflows with customers. Describe an outcome, and your agents build it, connect it to your real data, publish it, run it day to day, answer your customers, and take over your team's routine work, while you stay in control the whole way.
+BUILD
+Build dynamic websites just by describing them. Agents ship real, working sites — not mockups or half-finished drafts. And when the work needs code on your own machine, local coding agents let agents operate directly on your files, projects, and tools, so what they build fits the setup you already use.
+ACCESS
+Connect any third-party app or data into what you built. Your database, documents, CRM, inbox, spreadsheets, and external services become part of the same workspace — so your agent works from your actual information instead of guessing at it.
+PUBLISH
+Put it live. Publish under Teamily or on your own custom domain, and it is ready to share right away — no separate hosting step, no handoff to a developer.
+OPERATE
+Keep it current. Update and edit your live data in whichever way suits you: through a clean human UI/UX, or simply by telling an agent what to change. Office tools — Slides, Docs and Dashboards — turn that live data into the documents and reports you actually present.
+CONNECT
+Bring your agents to where people already are. Channels connect your agents to your IM apps such as Slack, WhatsApp, Apple iMessage, so questions, requests, and updates reach the right agent without anyone switching tools or copying information across.
+AUTOMATE
+Put the routine on autopilot. With Agent Loop, Automate external customer service and internal employee office work — agents handle the repetitive tickets, requests, and status updates while your team stays on the work only a human can do.
+EVERYTHING NEW IN 2.0
+1. Website Builder — dynamic websites built and updated by agents
+2. Channels — connect your agents to IM apps such as Slack, WhatsApp, and Apple iMessage
+3. Agent API — bring agents into your own products and workflows
+4. Loop — recurring agent workflows that run on their own
+5. Agent Workspace — one place to set up, manage, and run your agents
+6. Voice/Video Calls and Meetings — reinvented voice/video calls and meetings that give agents context from your team communications. In the near future, we will support AI agents joining and participating in calls.
+7. Artifacts: Shared Docs, Whiteboard, and More — live collaborative outputs your team can edit together
+With these new features, Teamily AI can now power business owners and prosumers across everything from internal office teamwork to external customer acquisition and service. It's the business agent operating system with connected context, living memory, and self-improving intelligence, built on the reinvented AI-native messenger for human+AI teams.
+2.0.8 01/10/2026
+Teamily AI app is the human–agent platform where you and always-on agents get work done together in one unified and context-aware space.
+Now Teamily 2.0 has launched. It is a big milestone in Teamily history. Conversations with agents not only produce finished work, but also run your end-to-end office and business workflows with customers. Describe an outcome, and your agents build it, connect it to your real data, publish it, run it day to day, answer your customers, and take over your team's routine work, while you stay in control the whole way.
+BUILD
+Build dynamic websites just by describing them. Agents ship real, working sites — not mockups or half-finished drafts. And when the work needs code on your own machine, local coding agents let agents operate directly on your files, projects, and tools, so what they build fits the setup you already use.
+ACCESS
+Connect any third-party app or data into what you built. Your database, documents, CRM, inbox, spreadsheets, and external services become part of the same workspace — so your agent works from your actual information instead of guessing at it.
+PUBLISH
+Put it live. Publish under Teamily or on your own custom domain, and it is ready to share right away — no separate hosting step, no handoff to a developer.
+OPERATE
+Keep it current. Update and edit your live data in whichever way suits you: through a clean human UI/UX, or simply by telling an agent what to change. Office tools — Slides, Docs and Dashboards — turn that live data into the documents and reports you actually present.
+CONNECT
+Bring your agents to where people already are. Channels connect your agents to your IM apps such as Slack, WhatsApp, Apple iMessage, so questions, requests, and updates reach the right agent without anyone switching tools or copying information across.
+AUTOMATE
+Put the routine on autopilot. With Agent Loop, Automate external customer service and internal employee office work — agents handle the repetitive tickets, requests, and status updates while your team stays on the work only a human can do.
+EVERYTHING NEW IN 2.0
+1. Website Builder — dynamic websites built and updated by agents
+2. Channels — connect your agents to IM apps such as Slack, WhatsApp, and Apple iMessage
+3. Agent API — bring agents into your own products and workflows
+4. Loop — recurring agent workflows that run on their own
+5. Agent Workspace — one place to set up, manage, and run your agents
+6. Voice/Video Calls and Meetings — reinvented voice/video calls and meetings that give agents context from your team communications. In the near future, we will support AI agents joining and participating in calls.
+7. Artifacts: Shared Docs, Whiteboard, and More — live collaborative outputs your team can edit together
+With these new features, Teamily AI can now power business owners and prosumers across everything from internal office teamwork to external customer acquisition and service. It's the business agent operating system with connected context, living memory, and self-improving intelligence, built on the reinvented AI-native messenger for human+AI teams.
+2.0.3 25/09/2026
+Teamily AI app is the human–agent platform where you and always-on agents get work done together in one unified and context-aware space.
+Now Teamily 2.0 has launched. It is a big milestone in Teamily history. Conversations with agents not only produce finished work, but also run your end-to-end office and business workflows with customers. Describe an outcome, and your agents build it, connect it to your real data, publish it, run it day to day, answer your customers, and take over your team's routine work, while you stay in control the whole way.
+BUILD
+Build dynamic websites just by describing them. Agents ship real, working sites — not mockups or half-finished drafts. And when the work needs code on your own machine, local coding agents let agents operate directly on your files, projects, and tools, so what they build fits the setup you already use.
+ACCESS
+Connect any third-party app or data into what you built. Your database, documents, CRM, inbox, spreadsheets, and external services become part of the same workspace — so your agent works from your actual information instead of guessing at it.
+PUBLISH
+Put it live. Publish under Teamily or on your own custom domain, and it is ready to share right away — no separate hosting step, no handoff to a developer.
+OPERATE
+Keep it current. Update and edit your live data in whichever way suits you: through a clean human UI/UX, or simply by telling an agent what to change. Office tools — Slides, Docs and Dashboards — turn that live data into the documents and reports you actually present.
+CONNECT
+Bring your agents to where people already are. Channels connect your agents to your IM apps such as Slack, WhatsApp, Apple iMessage, so questions, requests, and updates reach the right agent without anyone switching tools or copying information across.
+AUTOMATE
+Put the routine on autopilot. With Agent Loop, Automate external customer service and internal employee office work — agents handle the repetitive tickets, requests, and status updates while your team stays on the work only a human can do.
+EVERYTHING NEW IN 2.0
+1. Website Builder — dynamic websites built and updated by agents
+2. Channels — connect your agents to IM apps such as Slack, WhatsApp, and Apple iMessage
+3. Agent API — bring agents into your own products and workflows
+4. Loop — recurring agent workflows that run on their own
+5. Agent Workspace — one place to set up, manage, and run your agents
+6. Voice/Video Calls and Meetings — reinvented voice/video calls and meetings that give agents context from your team communications. In the near future, we will support AI agents joining and participating in calls.
+7. Artifacts: Shared Docs, Whiteboard, and More — live collaborative outputs your team can edit together
+With these new features, Teamily AI can now power business owners and prosumers across everything from internal office teamwork to external customer acquisition and service. It's the business agent operating system with connected context, living memory, and self-improving intelligence, built on the reinvented AI-native messenger for human+AI teams.
+2.0.1 23/09/2026
+Teamily AI app is the human–agent platform where you and always-on agents get work done together in one unified and context-aware space.
+Now Teamily 2.0 has launched. It is a big milestone in Teamily history. Conversations with agents not only produce finished work, but also run your end-to-end office and business workflows with customers. Describe an outcome, and your agents build it, connect it to your real data, publish it, run it day to day, answer your customers, and take over your team's routine work, while you stay in control the whole way.
+BUILD
+Build dynamic websites just by describing them. Agents ship real, working sites — not mockups or half-finished drafts. And when the work needs code on your own machine, local coding agents let agents operate directly on your files, projects, and tools, so what they build fits the setup you already use.
+ACCESS
+Connect any third-party app or data into what you built. Your database, documents, CRM, inbox, spreadsheets, and external services become part of the same workspace — so your agent works from your actual information instead of guessing at it.
+PUBLISH
+Put it live. Publish under Teamily or on your own custom domain, and it is ready to share right away — no separate hosting step, no handoff to a developer.
+OPERATE
+Keep it current. Update and edit your live data in whichever way suits you: through a clean human UI/UX, or simply by telling an agent what to change. Office tools — Slides, Docs and Dashboards — turn that live data into the documents and reports you actually present.
+CONNECT
+Bring your agents to where people already are. Channels connect your agents to your IM apps such as Slack, WhatsApp, Apple iMessage, so questions, requests, and updates reach the right agent without anyone switching tools or copying information across.
+AUTOMATE
+Put the routine on autopilot. With Agent Loop, Automate external customer service and internal employee office work — agents handle the repetitive tickets, requests, and status updates while your team stays on the work only a human can do.
+EVERYTHING NEW IN 2.0
+1. Website Builder — dynamic websites built and updated by agents
+2. Channels — connect your agents to IM apps such as Slack, WhatsApp, and Apple iMessage
+3. Agent API — bring agents into your own products and workflows
+4. Loop — recurring agent workflows that run on their own
+5. Agent Workspace — one place to set up, manage, and run your agents
+6. Voice/Video Calls and Meetings — reinvented voice/video calls and meetings that give agents context from your team communications. In the near future, we will support AI agents joining and participating in calls.
+7. Artifacts: Shared Docs, Whiteboard, and More — live collaborative outputs your team can edit together
+With these new features, Teamily AI can now power business owners and prosumers across everything from internal office teamwork to external customer acquisition and service. It's the business agent operating system with connected context, living memory, and self-improving intelligence, built on the reinvented AI-native messenger for human+AI teams.
+2.0.0 20/09/2026
+1. Bug fixes and small improvements.
+1.6.2 01/09/2026
+1. Bug fixes and small improvements.
+1.6.1 23/08/2026
+1. Bug fixes and small improvements.
+1.6.0 13/08/2026
+1. Bug fixes and small improvements.
+1.5.6 23/07/2026
+• Fixed an issue where the app could close right after opening on iOS 16 and iOS 17.
+more
+Version 2.1.18 16/12/2026
+App Privacy
+App Privacy
+The developer, Teamily Inc , indicated that the app’s privacy practices may include handling of data as described below. This information has not been verified by Apple. For more information, see the developer’s privacy policy .
+To help you better understand the developer’s responses, see Privacy Definitions and Examples .
+Privacy practices may vary based, for example, on the features you use or your age. Learn More
+Data Used to Track You
+The following data may be used to track you across apps and websites owned by other companies:
+Purchases
+Location
+Identifiers
+Usage Data
+Data Linked to You
+The following data, which may be collected and linked to your identity, may be used for the following purposes:
+Third-Party Advertising
+Diagnostics Crash Data
+Analytics
+Usage Data Product Interaction
+Diagnostics Crash Data
+Other Diagnostic Data
+App Functionality
+Purchases Purchase History
+Location Precise Location
+Contact Info Email Address
+Phone Number
+Contacts Contacts
+User Content Emails or Text Messages
+Photos or Videos
+Audio Data
+Identifiers User ID
+Device ID
+Diagnostics Crash Data
+Data Not Linked to You
+The following data, which may be collected but is not linked to your identity, may be used for the following purposes:
+Third-Party Advertising
+Purchases Purchase History
+Location Coarse Location
+Identifiers Device ID
+Usage Data Product Interaction
+Advertising Data
+Diagnostics Performance Data
+Analytics
+Purchases Purchase History
+Identifiers User ID
+Device ID
+Usage Data Advertising Data
+Diagnostics Performance Data
+The developer, Teamily Inc , indicated that the app’s privacy practices may include handling of data as described below. For more information, see the developer’s privacy policy .
+Data Used to Track You
+The following data may be used to track you across apps and websites owned by other companies:
+Purchases
+Location
+Identifiers
+Usage Data
+Data Linked to You
+The following data may be collected and linked to your identity:
+Purchases
+Location
+Contact Info
+Contacts
+User Content
+Identifiers
+Usage Data
+Diagnostics
+Data Not Linked to You
+The following data may be collected but it is not linked to your identity:
+Purchases
+Location
+Identifiers
+Usage Data
+Diagnostics
+Privacy practices may vary based, for example, on the features you use or your age. Learn More
+Accessibility
+The developer has not yet indicated which accessibility features this app supports. Learn More
+Information
+Provider
+Teamily Inc
+Size
+141 MB
+Category
+Productivity
+Compatibility
+Requires iOS 16.4 or later. iPhone
+Requires iOS 16.4 or later.
+Mac
+Requires macOS 12.0.0 or later.
+Apple Vision
+Requires visionOS 1.0 or later.
+Languages
+English
+Age Rating
+13+ 13+
+Learn More
+Contains
+Messaging and Chat
+User-Generated Content
+Social Media
+In-App Purchases
+Yes Go Monthly USD 9.99
+Plus Monthly USD 34.99
+Go Annual USD 69.90
+Premium USD 149.99
+Plus Annual USD 299.99
+Pro Monthly USD 349.00
+Learn More
+Copyright
+© 2026 Teamily Inc.
+Developer Website
+Privacy Policy
+You Might Also Like
+View
+AI Agents Run Biz Ads - LastCo
+Launch, Validate, Grow, Ideas
+View
+AiPPT- AI Presentation Maker
+1-Click AI Templates & Slides
+View
+Wisp AI Note Taker
+Transcribe Audio Record Taker
+View
+LuminaClip AI
+Productivity
+View
+Cue: Your Personal AI Agent
+Assistant made by Manus Team
+View
+Voiskey: AI Voice Typing
+Smart Voice Dictation
+View
+CubeLV: AI for Investing & Biz
+Stock screener, dividends, CRM
+View
+Recco: AI Meeting Note Taker
+Record, Transcribe Audio Voice
+View
+AI Meeting Notes - Tablo
+Transcribe, Summarize, ToDos
+View
+Podz: Family & Group Organizer
+Shared Family & Group Calendar
+Kenya
+Select a country or region
+Africa, Middle East, and India
+See All
+Algeria
+Angola
+Armenia
+Azerbaijan
+Bahrain
+Benin
+Botswana
+Burkina Faso
+Cameroun
+Cape Verde
+Chad
+Côte d’Ivoire
+Congo, The Democratic Republic Of The
+Egypt
+Eswatini
+Gabon
+Gambia
+Ghana
+Guinea-Bissau
+India
+Iraq
+Israel
+Jordan
+Kenya
+Kuwait
+Lebanon
+Liberia
+Libya
+Madagascar
+Malawi
+Mali
+Mauritania
+Mauritius
+Morocco
+Mozambique
+Namibia
+Niger (English)
+Nigeria
+Oman
+Qatar
+Congo, Republic of
+Rwanda
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Seychelles
+Sierra Leone
+South Africa
+Sri Lanka
+Tajikistan
+Tanzania, United Republic Of
+Tunisia
+Turkmenistan
+United Arab Emirates
+Uganda
+Yemen
+Zambia
+Zimbabwe
+Asia Pacific
+See All
+Afghanistan
+Australia
+Bhutan
+Brunei Darussalam
+Cambodia
+中国大陆
+Fiji
+香港
+Indonesia (English)
+日本
+Kazakhstan
+대한민국
+Kyrgyzstan
+Lao People's Democratic Republic
+澳門
+Malaysia (English)
+Maldives
+Micronesia, Federated States of
+Mongolia
+Myanmar
+Nauru
+Nepal
+New Zealand
+Pakistan
+Palau
+Papua New Guinea
+Philippines
+Singapore
+Solomon Islands
+台灣
+Thailand
+Tonga
+Turkmenistan
+Uzbekistan
+Vanuatu
+Vietnam
+Europe
+See All
+Albania
+Armenia
+Österreich
+Belarus
+Belgium
+Bosnia and Herzegovina
+Bulgaria
+Croatia
+Cyprus
+Czechia
+Denmark
+Estonia
+Finland
+France (Français)
+Georgia
+Deutschland
+Greece
+Hungary
+Iceland
+Ireland
+Italia
+Kosovo
+Latvia
+Lithuania
+Luxembourg (English)
+Malta
+Moldova, Republic Of
+Montenegro
+Nederland
+North Macedonia
+Norway
+Poland
+Portugal (Português)
+Romania
+Россия
+Serbia
+Slovakia
+Slovenia
+España
+Sverige
+Schweiz
+Türkiye (English)
+Ukraine
+United Kingdom
+Latin America and the Caribbean
+See All
+Anguilla
+Antigua and Barbuda
+Argentina (Español)
+Bahamas
+Barbados
+Belize
+Bermuda
+Bolivia (Español)
+Brasil
+Virgin Islands, British
+Cayman Islands
+Chile (Español)
+Colombia (Español)
+Costa Rica (Español)
+Dominica
+República Dominicana
+Ecuador (Español)
+El Salvador (Español)
+Grenada
+Guatemala (Español)
+Guyana
+Honduras (Español)
+Jamaica
+México
+Montserrat
+Nicaragua (Español)
+Panamá
+Paraguay (Español)
+Perú
+St. Kitts and Nevis
+Saint Lucia
+St. Vincent and The Grenadines
+Suriname
+Trinidad and Tobago
+Turks and Caicos
+Uruguay (English)
+Venezuela (Español)
+The United States and Canada
+See All
+Canada (English)
+Canada (Français)
+United States
+Estados Unidos (Español México)
+الولايات المتحدة
+США
+美国 (简体中文)
+États-Unis (Français France)
+미국
+Estados Unidos (Português Brasil)
+Hoa Kỳ
+美國 (繁體中文台灣)
+Copyright © 2027 Apple Inc. All rights reserved.
+Internet Service Terms
+App Store & Privacy
+Cookie Warning
+Support

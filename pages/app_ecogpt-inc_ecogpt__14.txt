@@ -1,0 +1,36 @@
+URL: https://eco.ai/help/plans-and-pro
+FINAL: https://eco.ai/help/plans-and-pro
+STATUS: 200
+TITLE: Free and Pro: what each plan includes · Eco Help
+FETCHED: 2027-01-02T12:15:40.979Z
+
+Free and Pro: what each plan includes · Eco Help Skip to content About Apply Trees
+Chat Menu Help Center
+/
+First steps
+Free and Pro: what each plan includes
+What the free plan and EcoGPT Pro include, and where to buy Pro.
+Updated September 24, 2026
+EcoGPT has a free plan and a paid plan, EcoGPT Pro . No plan has a daily message cap, so Pro is not a way to send more messages. Short-term rate limits still apply (see Usage limits ).
+What Pro adds
+A large weekly allowance with no daily limits. Free has a daily allowance that resets every day at 00:00 UTC. Pro has one large weekly allowance that resets on Monday at 00:00 UTC. Images, image edits, Deep Research, live voice, games, apps, songs, videos, Humanizer and Slop Detector all draw on it.
+Longer voice calls: up to 2 hours a call instead of 10 minutes, and up to 10 hours of live voice a month.
+More code and Computer runs: 200 turns a day instead of 100.
+More scheduled tasks and watches: 20 active instead of 3.
+More transcription: 600 minutes a month instead of 60.
+100 GB of storage instead of 20 GB, 200 uploads a day instead of 50, and 10 published websites instead of 1.
+No ads.
+Trees twice as fast: your chats count double toward the trees your account plants.
+Longer memory, longer conversations, and more attachment text read per file.
+Price
+The price is shown before you pay: at checkout on the web, and on the App Store or Google Play in the apps. Prices vary by region and store.
+Where to buy
+On the web (paid by card through Stripe), or in the iPhone or Android app (paid through the App Store or Google Play). Your plan follows your EcoGPT account on every device. Where you bought it decides where you cancel and how refunds work.
+Related articles
+Getting started with Eco
+Usage limits
+Replies in the wrong language
+Change the email on your account
+Still need help?
+Contact support Or email support@ecogpt.com .
+© 2026 EcoGPT · a Delaware Public Benefit Corporation Download Advertise Blog Help Apply Creators Media kit Bug bounty Contact Terms Privacy

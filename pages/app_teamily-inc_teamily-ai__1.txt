@@ -1,0 +1,445 @@
+URL: https://teamily.ai/pricing
+FINAL: https://teamily.ai/pricing
+STATUS: 200
+TITLE: Holiday Sale: 60% off a new personal plan - Pricing - Teamily AI
+FETCHED: 2027-01-02T12:14:07.446Z
+
+Holiday Sale: 60% off a new personal plan - Pricing - Teamily AI
+Teamily / Pricing
+English Login
+Holiday Sale · 60% off personal plans
+Plans and pricing
+Personal Personal Teams & Business Teams & Business
+Monthly Monthly Yearly 2 Months Free Yearly 2 Months Free
+Holiday Sale −60%
+Free
+Bring your ideas to life with AI.
+$0 $0 /month
+$0.00
+First month 60% off
+For new personal subscriptions
+---
+Start for free Highlights:
+Usage & Capacity
+Base AI usage, refilled every 5 hours
+2 tasks at once
+Agents
+5 custom agents and Agent Teams
+Discover agents, examples, and artifacts
+Docs, Images & Video
+Docs, slides, PDFs, spreadsheets, and email drafts
+Generate and edit images
+Websites
+Build and publish 1 website
+Basic traffic overview
+See all features
+Holiday Sale −60%
+Plus Recommended
+Work together and bring your projects online.
+$8.00 $8.00 /month
+$19.99
+First month 60% off
+For new personal subscriptions
+Billed monthly
+Save $39.89 with yearly
+Get Plus All of Free, and:
+Usage & Capacity
+5× AI usage
+6 tasks at once
+Websites
+Publish 3 websites
+Connect your own domains
+Traffic by project and source
+Loops & Automation
+Save 20 personal and group Loops
+Shared tasks and handoffs
+8 scheduled tasks
+Meetings & Calls
+Agents join live meetings to listen, answer, and summarize
+Video conversations with agents
+Docs, Images & Video
+Complete AI video generation
+See all features
+Holiday Sale −60%
+Premium
+Keep projects running with your workflows.
+$40.00 $40.00 /month
+$99.99
+First month 60% off
+For new personal subscriptions
+Billed monthly
+Save $199.89 with yearly
+Get Premium All of Plus, and:
+Usage & Capacity
+15× AI usage
+10 tasks at once
+Loops & Automation
+Conditional branches and approvals
+Event triggers and continuous monitoring
+No limit on saved Loops, 16 scheduled tasks
+Agentic Mail
+Agents send email on their own, within rules you authorize
+See all features
+Holiday Sale −60%
+Pro
+Built for demanding creative work at scale.
+$80.00 $80.00 /month
+$199.99
+First month 60% off
+For new personal subscriptions
+Billed monthly
+Save $399.89 with yearly
+Get Pro All of Premium, and:
+Usage & Capacity
+30× AI usage
+20 tasks at once
+Docs, Images & Video
+500 versions kept for each artifact
+See all features
+Prices in USD, excluding applicable taxes.
+Compare plans
+Differences Only
+Modules
+Usage & Capacity
+Agents
+Docs, Images & Video
+Websites
+Loops & Automation
+Chat & Groups
+Meetings & Calls
+Agentic Mail
+Skills & Connections
+Memory & Insights
+Compare plans
+Free
+Plus Get Plus
+Premium Get Premium
+Pro Get Pro
+Usage & Capacity
+How much AI work you can run, and how many tasks at once.
+See how it works
+Base
+5× usage
+15× usage
+30× usage
+AI usage per 5-hour window Usage refills every 5 hours. Longer and more complex tasks use more of it.
+Base
+5×
+15×
+30×
+Weekly AI usage A weekly ceiling on top of the 5-hour windows. It resets every 7 days.
+Base
+5×
+15×
+30×
+Concurrent tasks How many tasks your agents can run at the same time. Further tasks wait their turn.
+2
+6
+10
+20
+Optional additional AI usage Keep working after your plan’s usage runs out. You pay for actual use, up to a monthly limit you set.
+—
+Supported
+Supported
+Supported
+Agents
+Create your own agents, let them work as a team, and reuse what others built.
+See how it works
+Custom agents
+5
+30
+100
+400
+Agent Teams: multiple agents working together Several agents split one task, hand results to each other, and finish it together.
+Discover: find and reuse agents, examples, and artifacts
+Find and reuse agents
+Browse examples
+Reuse artifacts
+AI template Remixes per month Adapt a template from Discover to your own work.
+5
+150
+750
+1,500
+Docs, Images & Video
+Write, design, and produce with agents, and keep earlier versions.
+See how it works
+Adds AI video
+Email writing, rewriting, and reply drafts
+Write emails
+Rewrite emails
+Reply drafts
+Slides, documents, PDFs, and spreadsheets
+Slides
+Documents
+PDFs
+Spreadsheets
+Image generation and editing
+Generate images
+Edit images
+View, upload, and manage existing videos
+Complete AI video generation
+—
+Retained artifact versions Earlier versions of your documents, slides, and websites that you can restore.
+5
+50
+200
+500
+Websites
+Build, publish, and measure websites.
+See how it works
+1 site
+3 sites
+5 sites
+10 sites
+Website creation, editing, and preview
+Create websites
+Edit websites
+Preview before publishing
+Published websites
+1
+3
+5
+10
+Connect your own domains
+—
+Website traffic analytics
+Basic overview
+Project and traffic-source analysis
+Trends, monitoring, and exports
+Same as Premium
+Basic traffic overview
+Project and traffic-source analysis
+—
+Trends and monitoring
+—
+—
+Exports
+—
+—
+Loops & Automation
+Repeat work in one click, schedule it, or let events start it.
+See how it works
+Templates
+20 Loops
+Unlimited
+Unlimited
+Use shared Loop templates
+Save your own Loops A Loop saves a piece of work so you can run it again in one click.
+Use shared templates
+20 personal and group Loops
+No saved-Loop limit
+No saved-Loop limit
+Shared tasks, handoffs, and group Loops
+—
+Shared tasks
+—
+Handoffs between people and agents
+—
+Group Loops
+—
+Scheduled tasks
+2
+8
+16
+32
+Conditional branches and approvals A Loop takes a different path depending on results, and waits for a person to approve when needed.
+—
+—
+Conditional branches
+—
+—
+Approvals
+—
+—
+Continuous event monitoring and triggers A Loop starts on its own when something happens, such as a new email or a form entry.
+—
+—
+Continuous event monitoring
+—
+—
+Event triggers
+—
+—
+Cross-app workflows
+Start manually
+Shared tasks and handoffs
+Event triggers, conditions, and approvals
+Same as Premium, with more usage
+Start manually
+Personal Loops and scheduled runs
+—
+Shared tasks and handoffs
+—
+Event triggers, conditions, and approvals
+—
+—
+Chat & Groups
+Work with people and agents in the same conversation.
+See how it works
+Adds group usage
+Adds group usage
+Adds group usage
+Human–agent chat, group chat, and collaborative Studio
+Human–agent chat
+Group chat
+Collaborative Studio
+Text, image, file, and voice input; shared context from multiple people
+Text input
+Image and file input
+Voice input
+Shared context from multiple people
+Cover AI usage for group members As a group owner, pay for the AI usage of the members in your group.
+—
+Meetings & Calls
+Talk with people and agents by voice and video.
+See how it works
+Adds agents
+Adds agents
+Adds agents
+Human voice and video calls
+Voice calls
+Video calls
+Human meetings, meeting notes, and action items
+Meetings
+Meeting notes
+Action items
+Agents in live meetings: listen, answer, and summarize
+—
+Listen in live meetings
+—
+Answer questions
+—
+Summarize the meeting
+—
+Real-time voice conversations with agents
+Real-time video conversations with agents
+—
+Agentic Mail
+Put an entire human–agent team behind it, turning everyday emails into conversations, decisions and completed work.
+See how it works
+Gmail only
+Gmail + 2 agent mailboxes
+Gmail + 5 agent mailboxes
+Gmail + 10 agent mailboxes
+Create Agent Mailboxes Connect an existing email address or create a dedicated @teamily.email address for your agent.
+—
+2
+5
+10
+Add Personal Email
+Unlimited
+Unlimited
+Unlimited
+Unlimited
+In-Chat Email Management Read email on one side, talk to your agent on the other, forward to a friend in one tap.
+Read and reply from chat
+Search conversations and memory
+—
+Receive notifications in chat
+Smart Label Organization Create a label and related emails are pulled in; the agent recommends labels
+Auto-sort new emails into labels
+Create your own labels
+—
+Organize existing emails
+—
+Smart Reply Draws on your chats, meetings and documents; matches your tone.
+—
+Mail to Task: Turn Emails into Real Work Emails can trigger deep research, documents, websites, video, images and other multi-step
+workflows
+—
+—
+—
+—
+Automatically turn emails into tasks
+—
+Turn an email into a task from chat
+Email Routing Send every email to the right people, agents or groups, based on content and rules.
+Tasks
+Tasks & Workflows
+Tasks & Workflows
+Tasks & Workflows
+Email routing via Loops
+—
+2
+4
+6
+Agent Autonomy Control how independently your agents handle emails.
+Draft replies for your review (default)
+Auto-reply to low-risk emails
+—
+Full autonomy within your rules
+—
+Agent Mail Access Choose which groups can read and act on each mailbox.
+—
+Skills & Connections
+Add skills and connect the apps you already use.
+See how it works
+Skill Library: browse, install, import, and create skills
+Browse and install skills
+Import skills
+Create skills
+App connectors: connect and use authorized applications
+Pause connections, revoke access, and view connection status
+Pause connections
+Revoke access
+View connection status
+Memory & Insights
+What agents remember, and how you keep track of their usage.
+See how it works
+Personal memory
+Adds shared memory
+Adds budgets
+Adds budgets
+Memory: preferences and relevant work
+—
+Maintain shared memory and context for collaborative workflows
+—
+Agent usage management
+View usage and stop execution
+Group usage sponsorship
+Agent budgets, analytics, and exports
+Same as Premium, with more usage
+View usage and stop execution
+Group usage sponsorship
+—
+Agent budgets
+—
+—
+Usage analytics and exports
+—
+—
+Plan benefits follow the November 26 proposal. New capabilities become available as features launch.
+Frequently asked questions
+Plans & Offers Plans & Offers Billing & Subscription Billing & Subscription Usage Usage Help & Support Help & Support
+Does my subscription renew automatically?
+Yes. Paid subscriptions automatically renew at the end of each billing period unless you cancel.
+Can I cancel my subscription at any time?
+Will I be charged again after canceling?
+I subscribed on my phone. Can I manage my subscription on the web?
+Why are the subscription buttons grayed out?
+I subscribed on the web. Can I manage my subscription on my phone?
+Can I switch from a mobile subscription to a web subscription?
+How can I remove or change my saved card?
+Subscriptions renew automatically. Cancel in Settings → Subscription. Prices exclude applicable taxes.
+Teamily AI
+The Human–Agent Platform Where You and Always-on Agents Get Work Done Together in One Unified and Context-Aware Space
+Connected Context. Living Memory. Self-Improving Intelligence. Built on the Reinvented AI-Native Messenger for Human+AI Teams.
+Product
+Teamily.ai
+Download
+Pricing
+Company
+About
+Help Center
+Blog
+Programs
+Referral Program
+Education Referral
+Affiliate Program
+Resources
+Campus
+Legal
+Privacy Policy
+Terms of Service
+Open Source Licenses
+© 2027 Teamily, Inc. All rights reserved.

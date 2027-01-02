@@ -1,0 +1,152 @@
+URL: https://www.getvion.com/pricing
+FINAL: https://www.getvion.com/pricing
+STATUS: 200
+TITLE: AI Chatbot Pricing for Growing Businesses | Vion AI
+FETCHED: 2027-01-02T12:14:00.979Z
+
+Clinic Hotels E-Commerce Skills Answers
+General AI Assistant AI Training Resources Guided Widget Voice Dynamic Data Context
+Requests and bookings
+Lead Collection Appointments Human Handoff Survey & Polling Data Privacy & KVKK
+Sales
+Sales & Catalog Smart Shopping Assistant Sales Optimization Proactive Engagement Gamification & Wheel Special Days
+Industry-specific
+Hotel Website AI Hotel Guest AI Restaurant & Cafe AI Visual Diagnosis & Analysis
+General AI Assistant Sales & Catalog Lead Collection
+20 ready-made skills
+All inside the same assistant. Switch on what you need in the console.
+All skills
+Integrations Messaging channels Web Widget WordPress WhatsApp Business Instagram DM Facebook Messenger
+E-commerce ikas IdeaSoft Ticimax T-Soft Shopify
+CRM & calendar HubSpot Slack Zoho CRM Google Calendar Outlook Calendar
+Developers Webhook
+Don&#x27;t see your system? Connect it with the API and webhooks. All integrations
+Company Get to know Vion
+Why Vion What the product does differently All Industries Every sector Vion already answers for Help Center (FAQ) Common questions Blog Industry insights and news
+Company
+About Who builds Vion Partner Program Earn commissions by reselling Vion Contact Talk to us about your setup
+Pricing
+en
+Login Start free
+Toggle menu
+Home Pricing
+Pick the plan that fits your business
+Start free and set up your assistant yourself in minutes. Our team is there if you want help with the setup.
+Starter
+Free
+For businesses that want to try an assistant on their website.
+One assistant on your website
+Learns from your site and documents
+Collects customer requests
+100 messages a month, up to 20 a day
+Start free No credit card
+Most chosen Scale
+$99/mo
+For businesses whose customers write on WhatsApp and Instagram.
+Everything in Starter
+Hands over to your team, guided chats and surveys
+WhatsApp, Instagram, Messenger, Telegram, email
+Takes appointments and bookings
+Follow-up messages and product suggestions
+5,000 messages a month
+Create a free account Request a plan upgrade in the console
+Pro
+$249/mo
+For businesses with high volume that are growing sales.
+Everything in Scale
+15,000 messages a month
+Up to 3 assistants
+Spin-to-win and gamified campaigns
+300 voice minutes a month included
+Priority support
+Create a free account Request a plan upgrade in the console
+Enterprise
+Custom Quote
+For multi-site businesses with their own systems.
+Everything in Pro
+Message volume set in the contract
+Integration with your own systems
+No Vion label, under your own brand
+Priority and enterprise support
+Up to 10 assistants
+Get a quote
+Use a business email for a 14-day Scale trial or a personal email for the free Starter plan. No credit card needed. Create a free account
+WhatsApp gives each number 1,000 free replies a month; after that Meta charges you per message directly, and this isn&#x27;t included in the plan price.
+Plan calculator Which plan is enough for you?
+Answer a few questions and see the right plan and the work the assistant takes on.
+How many customer messages do you get a month? 1,000 messages / month
+100 30,000 +
+Each assistant reply counts as one message.
+Also answer on WhatsApp and Instagram Messenger, Telegram and email included. Spin-to-win campaigns or voice assistant Gamification and the voice add-on. Connect to our own systems, under our brand Custom integration and white label.
+Recommended plan
+Scale
+$99/mo
+Work the assistant takes on
+≈ 33 hours / month
+Assuming your team needs 2 minutes per message. An estimate.
+Start free No credit card
+How far does each plan take your journey?
+The sector does not change the price, it changes what the package contains. Below is your customer&#x27;s journey and how far each tier takes it.
+Clinic Hotel Store
+Journey step
+Starter
+Scale
+Pro
+Enterprise
+First question and contact
+Photo pre-assessment
+Package offer and appointment
+Post-op follow-up
+Handover to the doctor
+Channels
+Web widget
+Web widget, WhatsApp, Instagram, Messenger, Telegram, E-mail
+Web widget, WhatsApp, Instagram, Messenger, Telegram, E-mail
+Web widget, WhatsApp, Instagram, Messenger, Telegram, E-mail
+The voice assistant, extra WhatsApp lines and extra message packs are add-ons on every tier.
+Frequently asked questions
+Do I need a credit card to start the trial? No. Sign up with a business email for a 14-day Scale trial, or use a personal email to start on the free Starter plan.
+What happens when the trial ends? If you don&#x27;t pay, your account moves to the free Starter plan on its own: 100 messages a month on your website. Your assistant and settings are kept.
+How are messages counted? Every reply the assistant sends a customer counts as one message. Messages your own team writes don&#x27;t count. The counter resets at the start of each month.
+Do I also pay Meta for WhatsApp? WhatsApp gives each number 1,000 free replies a month. After that Meta charges per message, based on your customer&#x27;s country; follow-ups sent with an approved template don&#x27;t count towards the free replies. Meta bills you directly; the fee isn&#x27;t part of your Vion plan. Without a payment method on your Meta account, replies beyond the first 1,000 aren&#x27;t delivered.
+What if I run out of messages? You can check your usage in the console and request a plan upgrade under Subscription.
+Is there a discount for paying yearly? Yes. Paying yearly, you pay for 10 months instead of 12, so 2 months are free.
+Do I have to set it up myself? Create a free account. Add your knowledge sources in the console, test the answers, and add the install code to your site.
+Where is my data kept, and is it GDPR-friendly? Conversations are stored only for your account and are never used to train another business&#x27;s assistant. The widget comes with a ready consent notice and opt-in step.
+Can I change my plan later? Yes. To request an upgrade, go to Settings → Subscription in the console.
+Answers the questions on your website and messaging channels from your own information.
+Product
+Live demo
+Ready-made demos
+Try with your site
+AI readiness scan
+Lost sales calculator
+All skills
+Pricing
+Solutions
+Clinics
+Hotels
+E-commerce
+All industries
+Integrations
+WhatsApp
+Instagram
+Shopify
+WordPress
+All integrations
+Resources
+Blog
+FAQ
+Help center
+Calculators
+Contact
+Company
+About
+Why Vion?
+Log in
+Start free
+2027 Vion AI
+tr en de
+Privacy Terms KVKK Distance sales Delivery & returns Data deletion Legal notice / Impressum Content complaints Cookie Settings
+AI Chatbot Pricing for Growing Businesses | Vion AI
+[payment logo] alt: Pay with iyzico, Mastercard, Visa, American Express, Troy

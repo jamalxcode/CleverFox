@@ -1,0 +1,419 @@
+URL: https://telefeed.app/
+FINAL: https://telefeed.app/
+STATUS: 200
+TITLE: Telegram Auto Forward Bot: Edit, Filter & Translate | TeleFeed
+FETCHED: 2027-01-02T12:14:08.418Z
+
+Telegram Auto Forward Bot: Edit, Filter & Translate | TeleFeed
+Skip to main content
+TeleFeed
+Features
+Use cases
+Why TeleFeed
+Stories
+FAQ
+EN
+All languages
+EN
+English
+PT
+Português
+Portuguese (Brazil)
+RU
+Русский
+Russian
+简中
+简体中文
+Chinese (Simplified)
+繁中
+繁體中文
+Chinese (Traditional)
+Open
+TeleFeed
+Features
+Use cases
+Why TeleFeed
+Stories
+FAQ
+Open
+Pricing
+Blog
+English
+Português
+Русский
+简体中文
+繁體中文
+TeleFeed
+Auto forward Telegram messages, your way.
+TeleFeed is a Telegram auto forward bot for channels, groups, DMs and bots. It copies new messages from any chat your account can see into the chats you choose, and edits, filters and translates them on the way. This Telegram forwarder needs no admin rights and no code, and it works even where forwarding is restricted.
+Get it on Telegram
+See features
+Throughput
+10M+
+Sent daily
+Per account
+1,000 /min
+Peak burst
+Uptime
+99.98%
+Last 90 days
+Battle‑tested
+7 yrs
+Since 2019
+00:00
+A
+Source
+158,105 subscribers
+📈 BTC pumping, call from @leakgroup
+📢 advertisement: trade with us
+🔥 winner of the day: longs paid
+Message
+00:00
+D
+Destination
+2,060 subscribers
+📈 BTC pumping, call from @leakgroup
+🔥 winner of the day: longs paid
+Message
+9 features
+What can one bot
+actually do ?
+TeleFeed does more than copy messages. Nine tools can run on any setup: live mirror, history backfill, rewrite, filter, clean, translate, button clicks, schedule and delay. Chain them: one setup can mirror a channel live, drop its ads, translate it and hold each post for a minute. Read access on the source is enough; admin rights are never required.
+Live message forwarding Redirection
+Mirror any Telegram channel in real time. One setup can take several sources and several destinations, so you can merge many channels into one or send one channel to many at once. New posts land as they are published, in order and with their formatting; older posts are left alone, and edits, deletes and replies can follow.
+Live mirror
+Many to one
+No admin rights
+Learn more about Redirection →
+$ src Alpha Calls · new post live
+> rule redirection
+✓ dst My Feed · in sync, edits live
+Copy message history Clone
+Backfill a Telegram source's history into your destination. Clone copies every old message in order and applies the setup's rules (rewriting, filtering, translation) to each one on the way. Run it on its own or on top of a live setup; text and media are both copied. Read access on the source is enough.
+History backfill
+In order
+Rules apply
+Learn more about Clone →
+$ src Locked Alpha · 1,240 messages
+> rule clone in order
+✓ dst My Archive · complete
+Filter messages Filtering
+Decide what reaches the destination. A keep list forwards only posts with your keywords (plain text or regex); a block list drops them. Switch off whole post types such as photos, stickers or links, and in groups, keep or drop messages by sender: chosen people, admins or bots.
+Keep + block lists
+Post types
+By sender
+Learn more about Filtering →
+$ src winner of the day: longs paid
+$ src advertisement: trade with us
+> rule whitelist winner blacklist ad*
+✓ dst winner of the day: longs paid
+Rewrite messages Transformation
+Rewrite every Telegram message before it lands. Add your own header or footer, find and replace text with optional regex, remove lines by keyword, or rewrite links. Brand each post with your channel name, or reformat it into a house style.
+Header + footer
+Find & replace
+Regex rewrite
+Learn more about Transformation →
+$ src 📈 BTC pumping, call from leakgroup
+> rule transform 'leakgroup' → '[VIP]'
+✓ dst [VIP] BTC pumping
+Clean messages Cleaner
+Strip what you don't want and forward the rest. Cleaner removes links, @mentions, hashtags, emojis, captions or whole media types, one switch each; Transformation handles the words you pick.
+Strip captions
+Remove links
+Drop hashtags
+Learn more about the Cleaner →
+$ src 📷 image · caption: follow @ch 🔥🔥
+> rule cleaner caption
+✓ dst 📷 image
+Translate messages Translation
+Auto-translate any Telegram channel into the language you want. Translation auto-detects the source and covers over 100 languages. Configured per setup, so one channel translates while another keeps its original language.
+100+ languages
+Auto-detect
+Per setup
+Learn more about Translation →
+$ src 🇩🇪 EZB hält Zinsen stabil
+> rule translate auto → en
+✓ dst 🇬🇧 ECB holds rates steady
+Automatic button clicks Action
+Click inline buttons automatically before forwarding. Action taps "I'm not a bot" captchas, presses several buttons in order, and answers bots that hide content behind a button.
+Captcha clicks
+Inline buttons
+Bot unlocks
+Learn more about the Action feature →
+$ src [ button: I'm human ]
+> rule action click "I'm human"
+✓ dst 🎯 Insider call: long ETH @ 3,180
+Schedule messages Scheduler
+Run a setup only during the hours you want: weekday market hours, weekends off, nights paused, set in your own timezone. Posts that arrive outside the window are skipped, not queued.
+Active hours
+Your timezone
+Auto pause
+Learn more about the Scheduler →
+$ src 14:02 → ETH alert (Sat, off-hours)
+> rule schedule mon-fri 09:00-17:00
+✓ dst (paused · resumes Mon 09:00)
+Delay forwarding Delay
+Hold each post for a set time before it is sent, from a few seconds to as long as you like. Run one setup live and a second one delayed, and you have a live VIP channel and a free tier an hour behind.
+Any length
+Live + delayed
+Tiered channels
+Learn more about Delay →
+$ src 14:02 → BTC long · entry 67.2k
+> rule delay 1h · free tier
+✓ dst 15:02 → BTC long · entry 67.2k
+6 use cases
+How do teams forward Telegram messages?
+TeleFeed runs six common Telegram forwarding patterns: trading desks broadcast signals, newsrooms merge many channels into one desk, admins tap past captcha gates on protected channels, analysts archive restricted-content channels, ops teams route bot alerts and DMs, and multilingual teams auto-translate foreign feeds.
+Trading signals
+Forward paid trading signals
+VIP + free tier
+SOURCE
+A
+Alpha Calls
+14:02
+BTC long · entry 67.2k · TP 69k
+DESTINATION
+F
+Free Tier (1h delay)
+15:02
+BTC long · entry 67.2k · TP 69k
+One source of alpha (crypto calls, forex signals, sports betting tips, options alerts) runs two channels: a live VIP for paying subscribers, a free tier an hour behind that funnels them in. The same call hits both, branded to your channel with the original poster's promo links left out. Build the funnel once, run it forever.
+News
+Multi-source news aggregation
+Many → one desk
+SOURCE
+R
+Market news
+12 channels
+Fed holds rates steady, Powell signals
+DESTINATION
+N
+Newsroom (Cleaned)
+1 channel
+Fed holds rates steady, Powell signals
+Build a custom newswire from public Telegram channels: a dozen news channels in, one desk out . One setup takes them all as sources, keyword filters let only macro and finance stories through, and the Cleaner strips each channel's links and hashtags, so every editor reads the same clean feed.
+Protected chats
+Verification-gated sources
+Click captcha
+SOURCE
+I
+Insider Drops
+09:14
+[Click to view] → (auto-clicked)
+DESTINATION
+M
+My feed
+09:14
+[Click to view] → (auto-clicked)
+Verification-gated Telegram channels (insider drops, subscription tiers) hide every post behind a "click to view" button. TeleFeed taps it for you on each message in the background, so unlocked content lands in your destination automatically. You stop tapping; the feed keeps coming.
+Restricted content
+“Restrict Saving Content” channels
+Restricted
+SOURCE
+L
+Locked Alpha · restricted
+11:47
+[Forwarding disabled · Copy disabled]
+DESTINATION
+A
+My Archive
+11:47
+Saved · pinned to my archive
+Whatever lock the source has on (“Restrict Saving Content”, no-forward, premium-only, owner-disabled), TeleFeed mirrors new posts to your archive and rebuilds the back catalog in original order. Read access on the source is enough. Everything you could read, you can save.
+Bots & DMs
+Alerts and direct messages
+Any bot · any DM
+SOURCE
+T
+@trading_bot
+DM
+BTC entry · 67k · TP 69k
+DESTINATION
+V
+My VIP Feed
+Channel
+BTC entry · 67k · TP 69k
+DMs, bot replies, alert streams: anything that lands in your account can land in a channel you control. Trading bots feeding your VIP, monitoring bots feeding ops, customer DMs feeding a team archive. Messages are reposted through your account, so they arrive as clean posts without the “Forwarded from” tag , text and media intact.
+Multilingual
+Auto-translate Telegram channels
+100+ languages
+SOURCE
+P
+PT · ES · DE · JP
+4 channels
+Auto-translated posts from 4 markets.
+DESTINATION
+E
+EN: Newsroom
+1 channel
+Auto-translated posts from 4 markets.
+Foreign-language Telegram feeds (Portuguese, Spanish, German, Japanese and more) pipe into one English destination. Each post is translated on the way , so one channel serves every market.
+Reliability
+Why TeleFeed ?
+Plenty of Telegram forwarding bots exist. TeleFeed has been forwarding since 2019 and keeps your setups running through Telegram's rate limits, restarts and the middle of the night, without you checking on them.
+01 / Reliability
+Live
+99.98 % uptime
+Stays up, day and night.
+If a server restarts or a Telegram session drops, TeleFeed reconnects on its own and sends what was posted in the meantime. Self-hosted bots and userbot scripts stop when the machine they run on does; your setups keep running overnight without you checking on them.
+90d ago all systems normal now
+View status
+02 / Throughput
+10M+ / day
+Holds steady when Telegram throttles.
+One account can push bursts of up to 1,000 messages a minute, enough for the busiest crypto signal channels, trading rooms and news feeds. When Telegram slows an account down, TeleFeed paces it to Telegram's limits and keeps going, where many forwarding bots and scripts stall.
+00:00 1,000 msg/min &middot; peak per account now
+Per-account limits depend on the account's standing with Telegram and may flex up or down.
+03 / Heritage
+7 years &middot; since 2019
+Battle-tested through every Telegram API change.
+TeleFeed has kept up with Telegram's changes for seven years and is one of the longest-running forwarding services still in active development. Rate limits, API changes and content restrictions like “Restrict Saving Content” have all been handled along the way, and each fix reaches every setup without you doing anything.
+2019 launched
+2026 leading
+Customer stories
+Who uses TeleFeed ?
+TeleFeed users include solo traders, channel admins, community managers, newsroom editors, and analysts. Some are mirroring a single VIP channel; others run 40+ wire feeds through one inbox or archive locked content their account already has access to.
+Live in 5 minutes.
+@builder_log · indie creator
+Five minutes from Start to live forwarding. TeleFeed shows a list of every chat I'm already in: pick source, pick destination, done. No googling 'how to get the Telegram chat ID', no API hunting. Three mirror channels off my main feed in two months. Pain-free.
+Fixed with
+Connect
+Chats
+Redirection
+5 min
+to launch a new mirror channel · 3 mirrors live
+2 years archived in one afternoon.
+@research_log · analyst
+Two years of locked content archived in one afternoon. Three sources had “Restrict Saving Content” on, the full lockdown. TeleFeed cloned them into my archive, and a live setup keeps new posts flowing.
+Fixed with
+Clone
+Redirection
+2 yrs
+of locked content archived in one afternoon · 3 restricted sources
+0 missed calls in 8 months.
+@alpha_calls · founder
+I was missing 6–7 calls a day across three free bots when the source pushed 400+ alerts an hour. TeleFeed paces the queue, stays under Telegram's rate-limit caps, and hasn't dropped a message in eight months. Fed days included.
+Fixed with
+Redirection
+Burst Mode
+0
+missed calls in 8 months, vs 6–7/day before · 12.4k subscribers
+17 noisy feeds, one digest.
+solo trader · reading queue
+I chain filter → whitelist → delay → forward across 17 noisy trading channels. Build the rule once and forget it. Instead of doom-scrolling at 6am I get one clean morning briefing: only the 2–3 keywords per channel I actually trade on.
+Fixed with
+Filter
+Whitelist
+Delay
+17 → 1
+noisy feeds collapsed into one daily digest · 17 sources tracked
+1 hr/day of rebranding, gone.
+@deals_log · affiliate channel
+I run an Amazon deals reseller channel. TeleFeed pulls product posts from a public deals aggregator, swaps the source's affiliate link for mine with one regex rule, and watermarks my logo onto the product image before it lands. Every repost arrives on-brand, affiliate revenue routes through my tag, and I never open Photoshop again.
+Fixed with
+Transformation
+Watermark
+Redirection
+1 hr
+/day of manual rebranding eliminated · Amazon deals reseller
+40 min/week of cleanup, gone.
+@vip_signals · admin
+I mirror a captcha-gated paid VIP source into my own sub-channels. TeleFeed reads it through my own account, so no bot has to be added to the source. Posts land as clean copies without the "Forwarded from" tag, and one regex rule strips the promo footer that changes every week. 40 min/week of cleanup, gone.
+Fixed with
+Transformation
+Action
+Redirection
+40 min
+/ week saved on manual cleanup · 9.1k VIP members
+42 wires, one editor inbox.
+@reuters_desk · editor
+Aggregating 42 wire channels into one newsroom inbox used to be a Python script that broke every other week. TeleFeed runs whitelist + translation + dedup mid-pipeline, so editors only see English headlines matching their beats. A year in, hasn't broken once.
+Fixed with
+Whitelist
+Translate
+Filter
+42 → 1
+channels collapsed into one editor inbox · 42 wires
+1 source, 4 regional languages.
+@global_desk · PM
+We auto-forward one Portuguese source into Spanish, English, German and French regional channels, one setup per language. Each region's mod just edits headlines instead of translating from scratch. Four full-time translators → one part-time editor.
+Fixed with
+Redirection
+Translate
+4 → 1
+translators replaced by one part-time editor · 4 regional languages
+Why not just use Telegram's built-in forward?
+Telegram's built-in forward is manual. TeleFeed automates it and adds everything it's missing.
+TeleFeed
+Manual forward
+Forwards messages automatically, 24/7
+Manual action required each time
+Filter by keyword, sender, or message type
+All messages come through
+Forward from restricted and protected channels
+Blocked by Telegram restrictions
+Edit captions, replace text, strip formatting
+Messages forward unchanged
+Auto-translate into over 100 languages
+Arrives in source language only
+Remove the "Forwarded from" attribution label
+Attribution tag always visible
+Aggregate many source channels into one destination
+One source per manual action
+Schedule or delay when messages are delivered
+Delivers immediately, no scheduling
+Archive and back up channel content automatically
+Manual save only
+Mirror private and paid VIP Telegram channels
+Requires channel to allow forwarding
+Frequently asked questions
+How do I auto forward Telegram messages?
+Open @tg_feedbot on Telegram and connect your account. TeleFeed lists every chat you're in, so you pick a source and a destination from the list and the setup goes live. From then on, every new post in the source is copied to the destination as it's published. Add filters, rewriting or translation to the same setup whenever you like.
+Is there a free plan?
+Yes. The Free plan is free forever and ad-supported: 5 setups, each with up to 5 sources and 5 destinations, private channels included, no card needed. Every new account also starts with a 5-day Pro trial of every feature. Paid plans start at $7 a month, remove the ads and add tools like Clone, filters, rewriting, translation and scheduling. Compare the plans .
+Do I need to know a chat's ID to set up forwarding?
+No. When you connect your account, TeleFeed lists every Telegram chat you're already in (channels, groups, DMs, even bot conversations) and you pick source and destination from the list. No chat IDs , no Bot API queries, no lookup tools. That includes private channels and invite-only groups: if your account is a member, the chat is in the list.
+How do I forward messages from a private Telegram channel?
+Join it with your own Telegram account first, by invite link or join request; paid VIP channels work the same way. Then open @tg_feedbot, connect that account, and pick the private channel from your chat list as the source and your channel as the destination. New posts arrive as copies, with no bot added to the source and no permission needed from the owner. Channels that block forwarding and saving work too; the Mirror page explains private and restricted channels .
+Does TeleFeed need admin permissions in the source or destination?
+No admin role is required anywhere. In the source chat (channel, group, DM, or bot), viewing access is enough: if your account can see the messages, TeleFeed can read them. In the destination , your account just needs permission to post . That is also why TeleFeed works on channels where you are only a subscriber, including private and restricted ones, without asking the owner for anything.
+What's the difference between TeleFeed and a Telegram bot?
+Most Telegram bots run on the Bot API : they have to be added to a chat, usually as an admin, before they can read it, so they can't forward from channels you don't run. TeleFeed works through your own Telegram account instead. That's why you connect your account once, and why it can forward from any channel, group, DM or bot chat your account can see, without admin roles in the source or destination.
+Will TeleFeed get my Telegram account banned?
+TeleFeed has run since 2019 with no pattern of bans on the accounts using it. It paces every account to stay inside Telegram's rate limits, and your login session is stored encrypted and never shared with anyone. The session also shows in Telegram under Settings → Devices , so you can end it there at any time. How TeleFeed handles your account .
+How reliable is TeleFeed?
+TeleFeed runs at 99.98% uptime . If a server restarts or a Telegram session drops, it reconnects on its own. Posts published while an account was down are sent once it's back, as long as the gap fits the account's catch-up window : 15 minutes by default, and you can set it to 30 minutes, an hour or a day, or switch it off.
+How do I back up or export a Telegram chat?
+Use Clone to copy any chat your account can access (channel, group, DM, or bot conversation) into a destination you own, old messages included, reposted in order. Then keep a live setup on the same source and destination so new messages follow as they arrive. View access in the source is enough; no admin permissions needed.
+Ready when you are
+Start forwarding in the next 60 seconds .
+Open @tg_feedbot, connect your Telegram account, and pick a source and a destination. Your first setup can be live in under a minute. Every new account starts with a 5-day Pro trial, no card needed, and moves to the Free plan afterwards unless you upgrade.
+Open TeleFeed
+Free plan included · no card required
+TeleFeed
+TeleFeed is a Telegram forwarding bot, in production since 2019, that works on every chat your account can see, including channels, groups, DMs, and bot conversations.
+Open in Telegram
+Product
+Mirror
+Clone
+Filter
+Rewrite
+Translate
+Schedule & Delay
+Pricing
+Guides
+Telegram Translator
+Telegram Stars
+How to Schedule a Message on Telegram
+Telegram Welcome Message
+Telegram AI
+How to Make Money on Telegram
+All posts
+Company
+Status
+Security
+Documentation
+Terms of Service
+Privacy Policy
+support@telefeed.app
+© 2026 TeleFeed. All rights reserved. Updated Dec 24, 2026 .

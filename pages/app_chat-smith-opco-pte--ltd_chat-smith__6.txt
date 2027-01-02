@@ -1,0 +1,225 @@
+URL: https://chatsmith.io/faq
+FINAL: https://chatsmith.io/faq
+STATUS: 200
+TITLE: Chat Smith - FAQs
+FETCHED: 2027-01-02T12:13:32.144Z
+
+Chat Smith - FAQs
+Meet Daily Smith, your AI email agent for Gmail and Calendar. Try it free →
+Chat Smith
+Design Skills Brand & print
+Logo Design Popular A logo from a few words Business Card Design Print-ready in minutes Poster Design Events, sales and launches Flyer Design Hand-outs that get read Leaflet Design Folded handouts packed with info
+Social, ads & more
+Social Content Design Popular Posts, stories and covers Ads Design Ad visuals for every size Menu Design Menus for cafés and restaurants Slide Design Slides from a topic or outline Product Photo New Studio shots of your product
+Tools Edit an image
+Resize Image Any size for any platform Remove Background One click, clean edges Generate Background Describe a new scene Upscale Image New Sharper, bigger, cleaner Expand Image Add more space around a photo
+Tools Image tools Photos & portraits
+Image Generator Turn words into an image Couple Photo Generator Couple portraits in any style Headshot Generator Popular Profile photos from a selfie Avatar Generator Profile pictures in any style Caricature Generator Fun, exaggerated portraits
+Covers, posters & more
+Book Cover Generator Covers for any genre Travel Poster Generator Vintage-style travel posters Wallpaper Generator Wallpapers for phone and desktop Bingo Card Generator Printable bingo for class or parties
+Writing tools Create
+AI Writer Draft any text from a short prompt Story Generator Popular Original stories from a simple idea Poem Generator Poems in any style or mood Lyric Writer Song lyrics with rhythm and rhyme Plot Twist Generator Surprising turns for your story Quote Generator Quotes for posts and speeches Blog Writer Full blog posts from a topic Speech Writer Speeches for any stage or occasion Script Writer Scripts for videos, ads and shows
+Rewrite & check
+Grammar Checker Fix grammar in your own voice Paraphrasing Tool Same meaning, new words Humanizer Make AI text sound natural AI Detector Check if text was AI-written Rewording Tool Say it again in new words Sentence Rewriter Smoother, clearer sentences Summarizer Key points from long text Spell Checker Catch typos and spelling mistakes Antonym Finder Find the opposite word fast
+Work & marketing
+Email Writer Clear emails in seconds Proposal Generator Clear proposals for any project Business Plan Generator Clear plans, section by section Cover Letter Generator Letters tailored to the job Slogan Generator Catchy taglines for your brand Tagline Generator Short lines that sum up your brand Ad Copy Generator Ad text that gets clicks Poll Maker Quick polls for any audience
+Document tools Slides & decks
+Slide Generator Slides from a topic or outline Presentation Maker Complete decks in minutes Pitch Deck Generator Investor-ready pitch decks
+Docs & resumes
+Article Summarizer Key points from any article Resume Builder A clean resume, step by step Resume Checker Feedback to sharpen your resume
+Convert
+Morse Code Translator Text to Morse and back
+Study tools Math
+Math Solver Solve equations step by step Algebra Solver Simplify and solve for x Geometry Solver Shapes, angles and proofs Trigonometry Solver Sines, cosines and identities Linear Algebra Solver Matrices, vectors and systems Statistics Solver Mean, variance and tests Probability Solver Odds and outcomes, worked out Discrete Math Solver Logic, sets and graphs
+Science & humanities
+Homework Solver Popular Step-by-step help in any subject Science Solver Answers across every science Physics Solver Work through physics problems Chemistry Solver Reactions and formulas explained Biology Solver Clear answers on living systems History Helper Events, causes and timelines Geography Solver Maps, places and climates
+Learn & practice
+Quiz Generator Turn notes into quick quizzes Test Generator Full tests from your material Worksheet Generator Printable practice for any topic Flashcard Generator Study cards on any topic Bingo Card Generator Printable bingo for class or parties Study Planner A schedule that fits your exams
+Seasonal Popular This season
+Thanksgiving Photo Generator Cozy fall photos for the holiday Black Friday Banner Generator Sale banners that grab attention Cyber Monday Banner Generator Deal banners for online sales Christmas Card Generator Festive cards for family and friends Christmas Wishes Generator Warm holiday messages in seconds New Year Greetings Generator Cheerful wishes for the year ahead
+Holidays
+Halloween Photo Generator Spooky costumes and scenes Halloween Wishes Generator Fun and spooky messages Halloween Greeting Card Maker Cards with a spooky twist Valentine Photo Generator Romantic photos for two
+Celebrations
+Birthday Wishes Generator Heartfelt wishes in seconds Birthday Card Generator Custom cards for any age Greeting Card Generator Cards for any occasion
+AI models New GPT
+GPT-6 Sol Popular Deep answers to complex questions GPT-6 Luna Fast answers for everyday questions Claude
+Claude Sonnet 5.5 New Write, analyze and code with care Claude Haiku 5.5 Quick answers and key facts
+Gemini
+Gemini 4 Argon New Deep analysis for hard questions Gemini 3.8 Flash Speed and clarity for big tasks Image models
+GPT Image 2.6 Flare New Detailed images from a prompt Nano Banana 3 New Create and edit images in chat
+Grok
+Grok 4.5 Explore complex topics and ideas Grok 4 Fast Quick answers and fresh ideas DeepSeek
+DeepSeek V4 Pro Research and complex analysis DeepSeek V4 Flash Key insights from long documents
+Templates Design Studio Brand & print
+Logo Popular Marks and wordmarks for your brand Business Card Your name, role and contact details Poster Bold layouts for events and launches Flyer Promos to print or share
+Food, social & ads
+Menu Food and drink menus, easy to scan Social Content Popular Posts, covers and video thumbnails Ads Product ads sized for social feeds Product Photo New Studio and lifestyle product shots
+Browse all templates →
+Writing Studio Slide
+Report & Update New Weekly reviews and status updates Decision & Approval Upcoming Lay out options, get a clear yes Investor Pitch Upcoming Your story for investors Product Proposal Upcoming Pitch a new product or feature Sales Pitch Upcoming A clear case to win the deal
+More formats
+Email Upcoming Ready-to-send emails Report Upcoming Structured written reports Resume Upcoming Resumes that get read
+Trending This week
+Trending templates Popular What everyone is remixing now Black Friday New Sale posters, ads and social posts
+Prompt Library Categories All 12 categories
+Writing Popular Essays, emails and editing Marketing Campaigns, copy and strategy SEO Keywords, briefs and meta tags Social Media Posts, captions and calendars Image Popular Photos, art and design ideas Technology Code, docs and debugging Education Lessons, study and quizzes Business Plans, pitches and analysis Career Resumes, interviews and growth Productivity Planning, notes and focus Creative Stories, poems and ideas Personal Travel, health and everyday life
+Browse the whole library →
+Image collections Photos & design
+Couple photos Popular Portraits made for two Family photos Shots for every generation Headshots Popular Professional profile photos Pet portraits Your pet as the star Caricature Fun portraits from your photo Retro style New Film looks from every decade Cinematic style Scenes that look like film stills Tattoo Ideas, styles and placement 3D model Figurines, busts and 3D prints T-shirt Graphic, vintage and slogan tees Photo editing Fix, retouch and restyle photos Card Cards for every occasion Product photos Clean shots that sell Logo Marks for any brand Poster Events, sales and launches Flyer Promos to print or share Menu Menus for cafés and restaurants
+All image prompts →
+Creative collections Creative & writing
+Story Popular Plots and story starters Poem Love poems, haiku and rhymes Music Lyrics, hooks and song ideas Color analysis Your colors and brand palettes Design Briefs, branding and UI ideas Astrology New Charts, zodiac and horoscopes Presentation Outlines, slides and speaker notes
+All creative prompts →
+Occasions Holidays & moments
+Birthday Christmas Popular Thanksgiving New Year Lunar New Year Valentine’s Day Women’s Day Easter Mother’s Day Graduation Father’s Day Back to school Mid-Autumn Halloween Weddings New baby Farewell World Cup
+All occasions & calendar →
+Trending This week
+Trending prompts Popular Hand-picked and refreshed weekly Trending image prompts The image trends everyone is posting
+Agent New AI agents Email & calendar
+Email Agent - Daily Smith Daily briefs from your Gmail and Calendar
+Pricing
+English العربية 中文 Español ไทย 한국어 日本語 हिंदी Tiếng Việt Malay
+Sign in U Try Free
+Design Skills
+Logo Design Business Card Design Poster Design Flyer Design Leaflet Design Social Content Design Ads Design Menu Design Slide Design
+Tools
+Resize Image Remove Background Generate Background Upscale Image Expand Image
+Tools Image tools
+Image Generator Couple Photo Generator Book Cover Generator Headshot Generator Caricature Generator Bingo Card Generator Travel Poster Generator Avatar Generator Wallpaper Generator
+Writing tools
+AI Writer Story Generator Poem Generator Lyric Writer Plot Twist Generator Quote Generator Blog Writer Speech Writer Script Writer Grammar Checker Paraphrasing Tool Humanizer AI Detector Rewording Tool Sentence Rewriter Summarizer Spell Checker Antonym Finder Email Writer Proposal Generator Business Plan Generator Cover Letter Generator Slogan Generator Tagline Generator Ad Copy Generator Poll Maker
+Document tools
+Slide Generator Presentation Maker Pitch Deck Generator Morse Code Translator Article Summarizer Resume Builder Resume Checker
+Study tools
+Math Solver Algebra Solver Geometry Solver Trigonometry Solver Linear Algebra Solver Statistics Solver Probability Solver Discrete Math Solver Homework Solver Science Solver Physics Solver Chemistry Solver Biology Solver History Helper Geography Solver Quiz Generator Test Generator Worksheet Generator Flashcard Generator Bingo Card Generator Study Planner
+Seasonal
+Thanksgiving Photo Generator Black Friday Banner Generator Cyber Monday Banner Generator Christmas Card Generator Christmas Wishes Generator New Year Greetings Generator Halloween Photo Generator Halloween Wishes Generator Halloween Greeting Card Maker Valentine Photo Generator Birthday Wishes Generator Birthday Card Generator Greeting Card Generator
+AI models
+GPT-6 Sol GPT-6 Luna Gemini 4 Argon Gemini 3.8 Flash Claude Sonnet 5.5 Claude Haiku 5.5 Grok 4.5 Grok 4 Fast DeepSeek V4 Pro DeepSeek V4 Flash GPT Image 2.6 Flare Nano Banana 3
+Templates Start here
+All templates Trending templates Black Friday
+Design Studio
+Logo Business Card Poster Flyer Menu Social Content Ads
+Writing Studio
+Slide · Report & Update
+Prompt Library Start here
+All prompts Trending prompts
+Categories
+Writing Marketing SEO Social Media Image Technology Education Business Career Productivity Creative Personal
+Image collections
+Couple photos Family photos Headshots Pet portraits Caricature Retro style Cinematic style Tattoo 3D model T-shirt Photo editing Card Product photos Logo Poster Flyer Menu
+Creative collections
+Story Poem Music Color analysis Design Astrology Presentation
+Occasions
+All occasions Birthday Christmas Thanksgiving New Year Lunar New Year Valentine’s Day Women’s Day Easter Mother’s Day Graduation Father’s Day Back to school Mid-Autumn Halloween Weddings New baby Farewell World Cup
+Agent New AI agents
+Email Agent - Daily Smith
+Pricing Sign in U Account Try Free
+Home
+Help center
+Help center
+Got questions? Find answers.
+About Chat Smith
+Learn about the app and its purpose.
+Features
+Discover what the app can do.
+Quick Fix
+Quick solutions for common problems.
+Pro Perks
+See what premium membership offers.
+Billing
+Help with payments and invoices.
+Account
+Manage your account settings.
+Common issues
+Troubleshoot common issues.
+Chat Smith
+Chat Smith is an all-in-one AI assistant that brings top AI models together in one place. Chat, write, research, create images and design, on the web, iPhone and Android.
+Top AI models inside
+Download the app
+Design Skills
+Logo
+Poster
+Flyer
+Social Content
+Ads
+Menu
+Business Card
+Product Photo
+Slide
+Image Tools
+Resize Image
+Remove Background
+Generate Background
+Upscale Image
+Expand Image
+Image Generator
+Headshot Generator
+Couple Photo Generator
+Birthday Card Generator
+Templates
+Logo Templates
+Slide Templates
+Poster Templates
+Flyer Templates
+Menu Templates
+Ads Templates
+Business Card Templates
+Social Content Templates
+Product Photo Templates
+Prompt Library
+Writing Prompts
+Marketing Prompts
+SEO Prompts
+Social Media Prompts
+Image Prompts
+Technology Prompts
+Education Prompts
+Business Prompts
+Creative Prompts
+AI Models
+GPT-6 Luna
+GPT-6 Sol
+Gemini 4 Argon
+Claude Sonnet 5.5
+Claude Haiku 5.5
+Grok 4.5
+DeepSeek V4 Pro
+Nano Banana Pro
+Nano Banana 3
+GPT Image 2.6 Flare
+Writing Tools
+Grammar Checker
+Spell Checker
+AI Summarizer
+AI Detector
+AI Humanizer
+Paraphrasing Tool
+Rewording Tool
+AI Email Writer
+Story Generator
+Poem Generator
+Study Tools
+Homework Solver
+Math Solver
+Physics Solver
+Biology Solver
+Chemistry Solver
+Geometry Solver
+Science Solver
+History Helper
+Quiz Generator
+Flashcard Generator
+Resources
+About Us
+Daily Smith Agent
+Pricing
+Download
+Sign in
+Blog
+Help center
+Newsroom
+a16z Top 50 Gen AI App
+Featured on Google Play
+© 2026 Chat Smith Pte, Ltd. All rights reserved. Privacy Terms Refund Help Center Contact
+English العربية 中文 Español ไทย 한국어 日本語 हिंदी Tiếng Việt
